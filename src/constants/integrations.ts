@@ -1,0 +1,66 @@
+import type { Integration, ProductStatus } from "@/types/product";
+import { routes } from "./routes";
+
+export const statusLabels: Record<ProductStatus, string> = {
+  live: "Available",
+  beta: "Beta",
+  "in-development": "In development",
+  "coming-soon": "Coming soon",
+  planned: "Planned",
+};
+
+/**
+ * Single source of truth for what exists today. Update a status here and
+ * every badge, page and comparison across the site reflects it.
+ */
+export const integrations: Integration[] = [
+  {
+    slug: "mobile-app",
+    name: "FitID Mobile App",
+    href: routes.forShoppers,
+    status: "in-development",
+    audience: "shoppers",
+    summary:
+      "Create your FitID, add fit information, generate virtual try-ons and manage your profile.",
+  },
+  {
+    slug: "chrome-extension",
+    name: "Chrome Extension",
+    href: routes.chromeExtension,
+    status: "planned",
+    audience: "shoppers",
+    summary:
+      "Bring your FitID to supported online stores while you browse, without leaving the product page.",
+  },
+  {
+    slug: "shopify",
+    name: "Shopify",
+    href: routes.shopify,
+    status: "planned",
+    audience: "merchants",
+    summary:
+      "Add virtual try-on and size guidance to Shopify product pages through an app you install from your admin.",
+  },
+  {
+    slug: "woocommerce",
+    name: "WooCommerce",
+    href: routes.woocommerce,
+    status: "planned",
+    audience: "merchants",
+    summary:
+      "A WordPress plugin that connects WooCommerce catalogs and size charts to FitID.",
+  },
+  {
+    slug: "merchant-api",
+    name: "Merchant API & SDKs",
+    href: routes.developers,
+    status: "in-development",
+    audience: "developers",
+    summary:
+      "Programmatic access to try-on generation and size guidance for custom storefronts.",
+  },
+];
+
+export function getIntegration(slug: string): Integration | undefined {
+  return integrations.find((i) => i.slug === slug);
+}

@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
+import { routes } from "@/constants/routes";
+import { createMetadata } from "@/lib/seo";
+import { ContactForm } from "@/components/marketing/ContactForm";
+import { PageHero } from "@/components/marketing/PageHero";
+import { Section } from "@/components/ui/Section";
+
+export const metadata: Metadata = createMetadata({
+  title: "Contact FitID — Business, Developer and Support Enquiries",
+  description:
+    "Get in touch with FitID about merchant partnerships, API access, press, security or general questions. We usually reply within a few business days.",
+  path: routes.contact,
+});
+
+const channels = [
+  { label: "General", email: siteConfig.contact.general, note: "Questions about the app or the product." },
+  { label: "Business & partnerships", email: siteConfig.contact.business, note: "Stores, brands, platforms and agencies." },
+  { label: "Security", email: siteConfig.contact.security, note: "Report a vulnerability or a security concern." },
+  { label: "Privacy", email: siteConfig.contact.privacy, note: "Data requests and privacy questions." },
+];
+
+export default function ContactPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Contact"
+        title="Talk to us"
+        description="Whether you run a store, build software, or just have a question about FitID, we'd like to hear from you."
+        breadcrumbs={[{ name: "Contact", path: routes.contact }]}
+      />
+      <Section ariaLabelledBy="contact-form-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <h2 id="contact-form-title" className="text-2xl font-semibold tracking-tight text-ink">
+              Send a message
+            </h2>
+            <p className="mt-2 text-muted">We usually reply within a few business days.</p>
+            <div className="mt-8">
+              <ContactForm />
+            </div>
+          </div>
+          <aside className="lg:col-span-5" aria-label="Direct email addresses">
+            <h2 className="text-lg font-semibold text-ink">Prefer email?</h2>
+            <ul className="mt-4 divide-y divide-line rounded-xl border border-line">
+              {channels.map((channel) => (
+                <li key={channel.label} className="p-4">
+                  <p className="text-sm font-semibold text-ink">{channel.label}</p>
+                  <a
+                    href={`mailto:${channel.email}`}
+                    className="mt-0.5 block break-all text-sm text-primary-500 underline underline-offset-2"
+                  >
+                    {channel.email}
+                  </a>
+                  <p className="mt-1 text-sm text-muted">{channel.note}</p>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </div>
+      </Section>
+    </>
+  );
+}
