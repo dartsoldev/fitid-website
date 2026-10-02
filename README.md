@@ -1,57 +1,70 @@
-# FitID — Public Website (PART 1)
+# FitID — Website + CMS
 
-Marketing, SEO, merchant-acquisition and developer landing site for FitID. This is **not** the mobile app.
+Public marketing site, SEO blog and a permission-based admin CMS for FitID. This is **not** the consumer mobile app; admin accounts are staff-only and completely separate from shopper accounts.
 
 ## Stack
 
-- Next.js (App Router, Server Components by default), TypeScript strict
-- Tailwind CSS v4 (design tokens in `src/app/globals.css`)
-- `next/image`, `next/font` (Inter + Geist Mono), `lucide-react` icons, `zod` validation
-- No database yet — data access goes through repository interfaces ready for MongoDB in PART 2
+- Next.js 16 (App Router, Server Components, `proxy.ts` edge guard), React 19, TypeScript strict
+- Tailwind CSS v4, `next/image`, `next/font` (Inter + Geist Mono), `lucide-react`
+- MongoDB (official driver) — embedded `mongodb-memory-server` for zero-config local dev
+- Tiptap (structured JSON content, allow-list sanitized), `sharp` for image optimization, `zod` validation
 
-## Commands
+## Local setup
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run lint
-npm run typecheck
-npm run build
-npm start
+cp .env.example .env.local      # then set ADMIN_BOOTSTRAP_EMAIL / ADMIN_BOOTSTRAP_PASSWORD (12+ chars)
+npm run dev                     # http://localhost:3000 — embedded MongoDB starts automatically
+npm run seed:content            # optional: categories + 10 published articles
 ```
 
-Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` before deploying (canonical URLs, sitemap and JSON-LD depend on it).
+Open `/admin/login`. The first load creates the Super Admin from the bootstrap variables (only while no admins exist). Remove the variables afterwards.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Dev server |
+| `npm run build` / `npm start` | Production build / serve |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run lint` | ESLint (Next core-web-vitals + TS) |
+| `npm test` | Unit tests (sanitizer, permissions, password hashing, SEO checks, rate limiter) |
+| `npm run seed:content` | Idempotent content seed |
+| `npm run admin:bootstrap` | Create the first Super Admin from env (CLI alternative) |
 
 ## Structure
 
 ```
 src/
-  app/            routes, layout, sitemap.ts, robots.ts, icon.tsx, opengraph-image.tsx
-  components/
-    layout/       Header, ProductMenu (client), MobileNav (client), Footer
-    home/         homepage sections
-    marketing/    shared page building blocks (PageHero, FeatureGrid, CtaBand, forms, …)
-    blog/         BlogCard, ArticleContent, TableOfContents, ShareActions (client), RelatedArticles
-    ui/           Button, Container, Section, SectionHeading, Badge, Card, Logo
-    seo/          JsonLd, Breadcrumbs
+  app/
+    (site)/            public pages, blog, error/not-found boundaries
+    admin/(auth)/      login, invite/[token], forgot-password, reset/[token]
+    admin/(dashboard)/ protected CMS pages (layout validates the session)
+    api/admin/         JSON API — every mutation checks Origin + permission
+    uploads/           serves local-disk media (STORAGE_DRIVER=local)
+    sitemap.ts, robots.ts, icon.tsx, opengraph-image.tsx
+  proxy.ts             edge redirect for /admin + noindex/no-store headers
+  components/          layout, home, marketing, blog, admin, ui, seo
   lib/
-    seo.ts        createMetadata() — canonical, OpenGraph, Twitter, robots
-    schema.ts     JSON-LD builders (Organization, WebSite, BreadcrumbList, FAQPage, Article)
-    blog/         repository interface + static seed content
-    repositories/ leads repository interface (waitlist + contact)
-    actions/      server actions (zod-validated)
-  constants/      routes, nav, integrations (single source of truth for statuses), faq, pricing, steps
-  config/site.ts  site name, URL, contact addresses, external links, feature flags
-  types/          blog, nav, product
+    admin/             auth (session, password, tokens, rate-limit, bootstrap), services, validation, seed
+    blog/              public read model (published posts only)
+    content/           rich document schema + sanitizer, TOC, legacy converter
+    db/mongo.ts        connection + indexes
+    storage/           local disk + S3-compatible (SigV4) providers
+    email/             transport abstraction (console by default)
+    logger.ts          structured, redacting logger
+  constants/ config/ types/
+docs/
+  seo/                 research.md, keyword-map.md, content-roadmap.md, internal-linking.md
+  security/            hardening.md (review, CSP, residual risks)
+  operations/          backup-recovery.md
+  qa-checklist.md
 ```
 
-## Honesty rules baked in
+## Roles and permissions
 
-- Integration/feature availability comes only from `src/constants/integrations.ts`. Change a status there and every badge and page updates.
-- No prices are shown until set in `src/constants/pricing.ts`.
-- FAQPage schema is emitted only where the FAQ is visibly rendered.
-- The hero shows an illustrative preview until `NEXT_PUBLIC_HERO_SCREENSHOT` points at a real screenshot.
+`SUPER_ADMIN` (all) → `ADMIN` (all, cannot manage Super Admins) → `MANAGER` (content incl. publish, team view, SEO, audit) → `EDITOR` (write/edit, no publish). Custom roles and per-user grants/denials are supported; nobody can assign a permission they do not hold. Enforcement is server-side in `lib/admin/auth/current.ts`; UI only hides what the API would refuse.
 
-## PART 2 (not built yet)
+## Deployment checklist
 
-Admin dashboard, authentication, MongoDB persistence for blog posts and leads, CSP headers, analytics.
+See `docs/qa-checklist.md`. In short: set `MONGODB_URI`, `NEXT_PUBLIC_SITE_URL`, S3/R2 storage variables, bootstrap variables (then remove), enable database backups, and confirm the CSP/HSTS headers on the deployed origin.

@@ -32,11 +32,11 @@ export function PageHero({
     <div className={cn("border-b border-line bg-white", className)}>
       <Container className="pb-12 pt-8 sm:pb-16 sm:pt-10 lg:pb-20 lg:pt-12">
         {breadcrumbs ? <Breadcrumbs items={breadcrumbs} className="mb-6" /> : null}
-        <div className={cn("grid gap-10", aside && "lg:grid-cols-12 lg:items-center")}>
+        <div className={cn("grid gap-10", Boolean(aside) && "lg:grid-cols-12 lg:items-center")}>
           <div
             className={cn(
               "max-w-3xl",
-              aside && "lg:col-span-7",
+              Boolean(aside) && "lg:col-span-7",
               align === "center" && "mx-auto text-center",
             )}
           >

@@ -1,3 +1,5 @@
+import { logger } from "@/lib/logger";
+
 /**
  * Lead capture boundary (contact messages + waitlist signups).
  *
@@ -37,11 +39,8 @@ export interface LeadRepository {
 class LoggingLeadRepository implements LeadRepository {
   async save(lead: Lead): Promise<{ id: string }> {
     const id = `local_${Date.now().toString(36)}`;
-    // Never log the message body or full email in production once a real
-    // store is attached; this is a development placeholder only.
-    if (process.env.NODE_ENV !== "production") {
-      console.info("[leads] received", { id, kind: lead.kind, createdAt: lead.createdAt.toISOString() });
-    }
+    // Development placeholder: records that a lead arrived, never its contents.
+    logger.info("lead_received", { id, kind: lead.kind });
     return { id };
   }
 }

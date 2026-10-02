@@ -1,26 +1,69 @@
 import type { NextConfig } from "next";
 
+const isProd = process.env.NODE_ENV === "production";
+const mediaHost = process.env.NEXT_PUBLIC_MEDIA_HOST?.trim();
+
 /**
- * Baseline security headers. CSP is intentionally left for PART 2, when the
- * admin dashboard and any third-party scripts are known.
+ * Content-Security-Policy (production only; dev needs eval for Turbopack).
+ *
+ * Why 'unsafe-inline' for scripts: the marketing pages are fully static, so a
+ * per-request nonce is not possible, and Next.js hydration relies on inline
+ * bootstrap scripts. This still blocks external script origins, plugins,
+ * framing and form hijacking. If the site later becomes fully dynamic, switch
+ * to a nonce-based CSP via proxy.ts. External origins required today: none
+ * (fonts are self-hosted by next/font). Media host is allowed for images
+ * when NEXT_PUBLIC_MEDIA_HOST is set (S3/R2 storage).
  */
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob:${mediaHost ? ` https://${mediaHost}` : ""}`,
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "media-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), browsing-topics=()" },
   { key: "X-DNS-Prefetch-Control", value: "on" },
+  ...(isProd
+    ? [
+        { key: "Content-Security-Policy", value: csp },
+        { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+      ]
+    : []),
 ];
+
+const noIndex = [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Native / Node-only packages stay out of the bundler.
+  serverExternalPackages: ["mongodb", "mongodb-memory-server", "sharp"],
+  // Local data (embedded MongoDB, uploads) must never be traced into the server bundle.
+  outputFileTracingExcludes: { "*": [".data/**", "node_modules/mongodb-memory-server/**", "node_modules/.cache/**"] },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [320, 360, 390, 430, 640, 768, 820, 1024, 1280, 1440, 1920],
+    remotePatterns: mediaHost ? [{ protocol: "https", hostname: mediaHost }] : [],
   },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      { source: "/admin/:path*", headers: noIndex },
+      { source: "/api/:path*", headers: noIndex },
+      { source: "/uploads/:path*", headers: noIndex },
+    ];
   },
 };
 

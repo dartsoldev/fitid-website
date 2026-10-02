@@ -2,11 +2,13 @@ import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { routes } from "@/constants/routes";
 import type { Integration } from "@/types/product";
+import type { ReadingLink } from "@/constants/related-reading";
 import type { WaitlistAudience } from "@/lib/repositories/leads";
 import { FeatureGrid } from "./FeatureGrid";
 import { FlowDiagram, type FlowNode } from "./FlowDiagram";
 import { HonestyNote } from "./HonestyNote";
 import { PageHero } from "./PageHero";
+import { RelatedReading } from "./RelatedReading";
 import { WaitlistForm } from "./WaitlistForm";
 import { StatusBadge } from "@/components/ui/Badge";
 import { Section } from "@/components/ui/Section";
@@ -31,6 +33,8 @@ interface IntegrationPageProps {
   contextPlaceholder?: string;
   /** Extra honesty text specific to this integration */
   honesty: ReactNode;
+  /** Curated articles for this integration */
+  reading?: ReadingLink[];
 }
 
 /**
@@ -53,6 +57,7 @@ export function IntegrationPage({
   contextLabel,
   contextPlaceholder,
   honesty,
+  reading,
 }: IntegrationPageProps) {
   return (
     <>
@@ -89,6 +94,8 @@ export function IntegrationPage({
           ))}
         </ol>
       </Section>
+
+      {reading ? <RelatedReading items={reading} /> : null}
 
       <Section id="waitlist" ariaLabelledBy="int-wait-title" containerSize="narrow">
         <div className="rounded-2xl border border-line p-6 sm:p-10">

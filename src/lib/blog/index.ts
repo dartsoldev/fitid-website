@@ -1,68 +1,136 @@
-import type { BlogPost, ContentBlock, TocItem } from "@/types/blog";
-import { readingTimeMinutes, slugify } from "@/lib/utils";
-import { blogRepository } from "./repository";
+import "server-only";
+import { ObjectId, type Filter } from "mongodb";
+import { collections, getDb } from "@/lib/db/mongo";
+import { promoteDuePosts } from "@/lib/admin/services/posts";
+import type { CategoryDoc, PostDoc } from "@/lib/admin/types";
+import { readingTimeMinutes, type RichDoc } from "@/lib/content/schema";
 
-export async function getPublishedPosts(): Promise<BlogPost[]> {
-  return blogRepository.listPublished();
+/**
+ * Public blog data access. Only posts that are actually live are returned:
+ * status "published" (scheduled posts are promoted when their time arrives).
+ * Draft, scheduled and archived posts never leave this module.
+ */
+
+export interface PublicPost {
+  id: string;
+  slug: string;
+  title: string;
+  description: string; // excerpt
+  category: { name: string; slug: string } | null;
+  author: { name: string };
+  publishedAt: string;
+  updatedAt: string;
+  image: { src: string; alt: string } | null;
+  tags: string[];
+  content: RichDoc;
+  readingTime: number;
+  seo: PostDoc["seo"];
+  social: PostDoc["social"];
 }
 
-export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
-  return blogRepository.findBySlug(slug);
+export interface PublicPostSummary extends Omit<PublicPost, "content"> {
+  content?: undefined;
 }
 
-/** Related = same category first, then most recent others. Excludes self. */
-export async function getRelatedPosts(post: BlogPost, limit = 3): Promise<BlogPost[]> {
-  const all = (await getPublishedPosts()).filter((p) => p.slug !== post.slug);
-  const sameCategory = all.filter((p) => p.category === post.category);
-  const others = all.filter((p) => p.category !== post.category);
-  return [...sameCategory, ...others].slice(0, limit);
+const LIVE: Filter<PostDoc> = { status: "published" };
+
+async function categoryMap(): Promise<Map<string, { name: string; slug: string }>> {
+  const db = await getDb();
+  const cats = await db.collection<CategoryDoc>(collections.blogCategories).find({}).toArray();
+  return new Map(cats.map((c) => [c._id.toString(), { name: c.name, slug: c.slug }]));
 }
 
-export async function getCategories(): Promise<string[]> {
-  const all = await getPublishedPosts();
-  return Array.from(new Set(all.map((p) => p.category)));
+function toPublic(doc: PostDoc, cats: Map<string, { name: string; slug: string }>): PublicPost {
+  const publishedAt = doc.publishedAt ?? doc.createdAt;
+  return {
+    id: doc._id.toString(),
+    slug: doc.slug,
+    title: doc.title,
+    description: doc.excerpt,
+    category: doc.categoryId ? (cats.get(doc.categoryId.toString()) ?? null) : null,
+    author: { name: doc.authorName },
+    publishedAt: publishedAt.toISOString(),
+    updatedAt: (doc.updatedAt > publishedAt ? doc.updatedAt : publishedAt).toISOString(),
+    image: doc.featuredImage ? { src: doc.featuredImage, alt: doc.featuredImageAlt } : null,
+    tags: doc.tags,
+    content: doc.content,
+    readingTime: readingTimeMinutes(doc.content),
+    seo: doc.seo,
+    social: doc.social,
+  };
 }
 
-/** Flattens blocks to plain text for reading-time estimation. */
-export function blocksToText(blocks: ContentBlock[]): string {
-  return blocks
-    .map((b) => {
-      switch (b.type) {
-        case "heading":
-        case "paragraph":
-          return b.text;
-        case "list":
-          return b.items.join(" ");
-        case "callout":
-          return `${b.title ?? ""} ${b.text}`;
-        case "table":
-          return [b.headers.join(" "), ...b.rows.map((r) => r.join(" "))].join(" ");
-      }
-    })
-    .join(" ");
+function summary(post: PublicPost): PublicPostSummary {
+  const { content: _content, ...rest } = post;
+  void _content;
+  return rest;
 }
 
-export function getReadingTime(post: BlogPost): number {
-  return readingTimeMinutes(blocksToText(post.content));
+export async function getPublishedPosts(limit = 200): Promise<PublicPostSummary[]> {
+  await promoteDuePosts();
+  const db = await getDb();
+  const [docs, cats] = await Promise.all([
+    db.collection<PostDoc>(collections.blogPosts).find(LIVE).sort({ publishedAt: -1 }).limit(limit).toArray(),
+    categoryMap(),
+  ]);
+  return docs.map((d) => summary(toPublic(d, cats)));
 }
 
-/** Assigns stable heading ids and returns the TOC. Ids are deduplicated. */
-export function buildToc(blocks: ContentBlock[]): { blocks: ContentBlock[]; toc: TocItem[] } {
-  const seen = new Map<string, number>();
-  const toc: TocItem[] = [];
-
-  const withIds = blocks.map((block) => {
-    if (block.type !== "heading") return block;
-    const base = block.id ?? slugify(block.text);
-    const count = seen.get(base) ?? 0;
-    seen.set(base, count + 1);
-    const id = count === 0 ? base : `${base}-${count + 1}`;
-    toc.push({ id, text: block.text, level: block.level });
-    return { ...block, id };
-  });
-
-  return { blocks: withIds, toc };
+export async function getPostBySlug(slug: string): Promise<PublicPost | null> {
+  await promoteDuePosts();
+  const db = await getDb();
+  const doc = await db.collection<PostDoc>(collections.blogPosts).findOne({ ...LIVE, slug });
+  if (!doc) return null;
+  return toPublic(doc, await categoryMap());
 }
 
-/** Longer articles get a table of contents; short ones don't need one. */
-export const TOC_MIN_HEADINGS = 4;
+/** Same category first, then most recent. Never includes the post itself. */
+export async function getRelatedPosts(post: PublicPost, limit = 3): Promise<PublicPostSummary[]> {
+  const db = await getDb();
+  const cats = await categoryMap();
+  const exclude = new ObjectId(post.id);
+  const col = db.collection<PostDoc>(collections.blogPosts);
+  const sameCategory = post.category
+    ? await col
+        .find({ ...LIVE, _id: { $ne: exclude }, categoryId: { $in: Array.from(cats.entries()).filter(([, c]) => c.slug === post.category?.slug).map(([id]) => new ObjectId(id)) } })
+        .sort({ publishedAt: -1 })
+        .limit(limit)
+        .toArray()
+    : [];
+  const need = limit - sameCategory.length;
+  const others =
+    need > 0
+      ? await col
+          .find({ ...LIVE, _id: { $nin: [exclude, ...sameCategory.map((d) => d._id)] } })
+          .sort({ publishedAt: -1 })
+          .limit(need)
+          .toArray()
+      : [];
+  return [...sameCategory, ...others].map((d) => summary(toPublic(d, cats)));
+}
+
+export async function getCategories(): Promise<{ name: string; slug: string; count: number }[]> {
+  await promoteDuePosts();
+  const db = await getDb();
+  const counts = await db
+    .collection<PostDoc>(collections.blogPosts)
+    .aggregate<{ _id: ObjectId | null; count: number }>([{ $match: LIVE }, { $group: { _id: "$categoryId", count: { $sum: 1 } } }])
+    .toArray();
+  const cats = await categoryMap();
+  return counts
+    .filter((c) => c._id && cats.has(c._id.toString()))
+    .map((c) => ({ ...cats.get(c._id!.toString())!, count: c.count }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Sitemap entries: live and indexable only. */
+export async function getSitemapPosts(): Promise<{ slug: string; lastModified: Date }[]> {
+  await promoteDuePosts();
+  const db = await getDb();
+  const docs = await db
+    .collection<PostDoc>(collections.blogPosts)
+    .find({ ...LIVE, "seo.noindex": { $ne: true } })
+    .project<Pick<PostDoc, "slug" | "updatedAt" | "publishedAt">>({ slug: 1, updatedAt: 1, publishedAt: 1 })
+    .toArray();
+  return docs.map((d) => ({ slug: d.slug, lastModified: d.updatedAt > (d.publishedAt ?? d.updatedAt) ? d.updatedAt : (d.publishedAt ?? d.updatedAt) }));
+}

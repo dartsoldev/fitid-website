@@ -1,5 +1,17 @@
 import { absoluteUrl, siteConfig } from "@/config/site";
-import type { BlogPost, FaqItem } from "@/types";
+import type { FaqItem } from "@/types";
+
+/** Minimal article shape needed for structured data (matches PublicPost). */
+export interface ArticleLike {
+  title: string;
+  description: string;
+  image: { src: string; alt: string } | null;
+  publishedAt: string;
+  updatedAt: string;
+  author: { name: string };
+  category: { name: string } | null;
+  tags: string[];
+}
 
 /**
  * JSON-LD builders. Only emit schema that reflects visible page content.
@@ -80,24 +92,24 @@ export function faqSchema(items: FaqItem[]): JsonLd {
   };
 }
 
-export function articleSchema(post: BlogPost, path: string): JsonLd {
+export function articleSchema(post: ArticleLike, path: string): JsonLd {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
     description: post.description,
-    image: [absoluteUrl(post.image.src)],
+    ...(post.image ? { image: [absoluteUrl(post.image.src)] } : {}),
     datePublished: post.publishedAt,
-    dateModified: post.updatedAt ?? post.publishedAt,
+    dateModified: post.updatedAt,
     author: {
-      "@type": "Organization",
+      "@type": "Person",
       name: post.author.name,
       url: siteConfig.url,
     },
     publisher: { "@id": ORG_ID },
     mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(path) },
-    articleSection: post.category,
-    keywords: post.tags?.join(", "),
+    ...(post.category ? { articleSection: post.category.name } : {}),
+    ...(post.tags.length ? { keywords: post.tags.join(", ") } : {}),
     inLanguage: "en",
   };
 }

@@ -1,7 +1,7 @@
-import type { BlogPost } from "@/types/blog";
+import type { PublicPostSummary } from "@/lib/blog";
 import { BlogCard } from "./BlogCard";
 
-export function RelatedArticles({ posts }: { posts: BlogPost[] }) {
+export function RelatedArticles({ posts }: { posts: PublicPostSummary[] }) {
   if (posts.length === 0) return null;
   return (
     <section aria-labelledby="related-title" className="border-t border-line pt-12">

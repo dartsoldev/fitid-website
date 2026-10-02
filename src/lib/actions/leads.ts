@@ -1,7 +1,11 @@
 "use server";
 
+import { headers } from "next/headers";
 import { z } from "zod";
+import { RateLimitError } from "@/lib/admin/auth/errors";
+import { enforceRateLimit, RATE_LIMITS } from "@/lib/admin/auth/rate-limit";
 import type { FormState } from "@/lib/forms";
+import { logger } from "@/lib/logger";
 import { leadRepository } from "@/lib/repositories/leads";
 
 const email = z
@@ -39,7 +43,29 @@ function toFieldErrors(error: z.ZodError): Record<string, string> {
   return out;
 }
 
+async function clientIp(): Promise<string> {
+  const h = await headers();
+  return (h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? h.get("x-real-ip") ?? "unknown").slice(0, 64);
+}
+
+/** Per-IP throttle for public forms; returns a friendly state when exceeded. */
+async function throttle(kind: string): Promise<FormState | null> {
+  try {
+    await enforceRateLimit(`form:${kind}:${await clientIp()}`, RATE_LIMITS.publicFormPerIp);
+    return null;
+  } catch (error) {
+    if (error instanceof RateLimitError) {
+      logger.security("public_form_rate_limited", { kind });
+      return { status: "error", message: "Too many submissions from your connection. Please try again in a few minutes." };
+    }
+    throw error;
+  }
+}
+
 export async function joinWaitlist(_prev: FormState, formData: FormData): Promise<FormState> {
+  const limited = await throttle("waitlist");
+  if (limited) return limited;
+
   const parsed = waitlistSchema.safeParse({
     email: formData.get("email"),
     audience: formData.get("audience"),
@@ -49,6 +75,11 @@ export async function joinWaitlist(_prev: FormState, formData: FormData): Promis
   });
 
   if (!parsed.success) {
+    // Honeypot hits are reported as success so bots learn nothing.
+    if (parsed.error.issues.some((i) => i.path[0] === "website")) {
+      logger.security("honeypot_triggered", { form: "waitlist" });
+      return { status: "success", message: "You're on the list. We'll email you when there's news." };
+    }
     return { status: "error", message: "Please check the form.", fieldErrors: toFieldErrors(parsed.error) };
   }
 
@@ -62,12 +93,16 @@ export async function joinWaitlist(_prev: FormState, formData: FormData): Promis
       createdAt: new Date(),
     });
     return { status: "success", message: "You're on the list. We'll email you when there's news." };
-  } catch {
+  } catch (error) {
+    logger.error("waitlist_save_failed", { error });
     return { status: "error", message: "Something went wrong. Please try again in a moment." };
   }
 }
 
 export async function sendContactMessage(_prev: FormState, formData: FormData): Promise<FormState> {
+  const limited = await throttle("contact");
+  if (limited) return limited;
+
   const parsed = contactSchema.safeParse({
     name: formData.get("name"),
     email: formData.get("email"),
@@ -77,6 +112,10 @@ export async function sendContactMessage(_prev: FormState, formData: FormData): 
   });
 
   if (!parsed.success) {
+    if (parsed.error.issues.some((i) => i.path[0] === "website")) {
+      logger.security("honeypot_triggered", { form: "contact" });
+      return { status: "success", message: "Thanks — your message has been received." };
+    }
     return { status: "error", message: "Please check the form.", fieldErrors: toFieldErrors(parsed.error) };
   }
 
@@ -93,7 +132,8 @@ export async function sendContactMessage(_prev: FormState, formData: FormData): 
       status: "success",
       message: "Thanks — your message has been received. We usually reply within a few business days.",
     };
-  } catch {
+  } catch (error) {
+    logger.error("contact_save_failed", { error });
     return { status: "error", message: "Something went wrong. Please try again in a moment." };
   }
 }

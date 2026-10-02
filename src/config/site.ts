@@ -39,8 +39,6 @@ export const siteConfig = {
     getApp: process.env.NEXT_PUBLIC_APP_URL ?? "/for-shoppers#get-fitid",
     /** "Sign In / Open App" */
     signIn: process.env.NEXT_PUBLIC_SIGN_IN_URL ?? "/for-shoppers#get-fitid",
-    /** Developer documentation portal (not yet live) */
-    docs: process.env.NEXT_PUBLIC_DOCS_URL ?? "/developers",
   },
   /**
    * Optional real product imagery. When a path is provided the hero renders

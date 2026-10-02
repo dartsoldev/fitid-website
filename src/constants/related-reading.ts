@@ -1,0 +1,42 @@
+/**
+ * Curated article links for marketing pages (see docs/seo/internal-linking.md).
+ * Static on purpose: marketing pages stay fully static and never hit the DB.
+ * Slugs must match seeded/published posts; update when a planned post goes live.
+ */
+export interface ReadingLink {
+  slug: string;
+  title: string;
+  note: string;
+}
+
+export const relatedReading = {
+  virtualTryOn: [
+    { slug: "virtual-try-on-vs-fit-what-the-image-cant-tell-you", title: "Try-on vs fit: what the image can't tell you", note: "Why a convincing image is not a size decision." },
+    { slug: "what-is-a-virtual-fitting-room", title: "What is a virtual fitting room?", note: "AR, 3D avatars and AI try-on compared." },
+    { slug: "what-is-virtual-try-on", title: "What is virtual try-on? A plain-English guide", note: "How image try-on works, step by step." },
+    { slug: "virtual-try-on-privacy-body-photos", title: "How your photo should be handled", note: "Questions to ask any try-on tool about data." },
+  ],
+  sizeRecommendation: [
+    { slug: "how-size-recommendation-systems-work", title: "How size recommendation systems work", note: "Quiz, measurements or scan — the trade-offs." },
+    { slug: "how-to-measure-yourself-for-clothes", title: "How to measure yourself for clothes", note: "Chest, waist, hips, inseam — done right." },
+    { slug: "why-clothing-sizes-vary-between-brands", title: "Why sizes vary between brands", note: "Ease, grading and label drift explained." },
+    { slug: "how-to-read-a-size-chart", title: "How to read a size chart correctly", note: "Body charts vs garment charts." },
+  ],
+  business: [
+    { slug: "reducing-returns-fashion-ecommerce", title: "Reducing returns in fashion ecommerce", note: "Practical steps that address fit-related returns." },
+    { slug: "virtual-try-on-for-shopify-stores", title: "Virtual try-on for Shopify stores", note: "A checklist before you install any app." },
+    { slug: "how-size-recommendation-systems-work", title: "How size recommendation systems work", note: "What your size charts feed into." },
+    { slug: "virtual-try-on-privacy-body-photos", title: "How shopper photos should be handled", note: "The questions your customers will ask you." },
+  ],
+  shopify: [
+    { slug: "virtual-try-on-for-shopify-stores", title: "Virtual try-on for Shopify stores", note: "What to check before installing an app." },
+    { slug: "what-is-a-virtual-fitting-room", title: "What is a virtual fitting room?", note: "Which try-on technology suits apparel." },
+  ],
+  forShoppers: [
+    { slug: "how-to-measure-yourself-for-clothes", title: "How to measure yourself for clothes", note: "Five minutes with a tape measure." },
+    { slug: "virtual-try-on-vs-fit-what-the-image-cant-tell-you", title: "Try-on vs fit", note: "Use the image for look, measurements for size." },
+    { slug: "virtual-try-on-privacy-body-photos", title: "Your photo and virtual try-on", note: "What happens to your data, plainly." },
+  ],
+} satisfies Record<string, ReadingLink[]>;
+
+export type RelatedReadingKey = keyof typeof relatedReading;

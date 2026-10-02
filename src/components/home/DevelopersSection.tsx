@@ -30,9 +30,9 @@ export function DevelopersSection() {
             View Developers
           </Button>
         </div>
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <div className="overflow-hidden rounded-xl border border-line bg-ink">
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2.5">
               <span className="font-mono text-xs text-white/60">request.http</span>
               <Badge tone="warning">Preview — not yet available</Badge>
             </div>

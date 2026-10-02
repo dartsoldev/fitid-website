@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import type { NavGroup, NavItem } from "@/types/nav";
@@ -18,6 +19,9 @@ interface MobileNavProps {
 /**
  * Full-screen mobile drawer. Traps focus while open, locks page scroll,
  * closes on Escape and on navigation.
+ *
+ * The panel is portaled to <body>: the sticky header uses backdrop-filter,
+ * which would otherwise become the containing block for a fixed child.
  */
 export function MobileNav({ productGroup, primary }: MobileNavProps) {
   const pathname = usePathname();
@@ -73,20 +77,7 @@ export function MobileNav({ productGroup, primary }: MobileNavProps) {
   const itemClass =
     "flex min-h-12 items-center rounded-lg px-3 text-base font-medium text-ink hover:bg-surface";
 
-  return (
-    <div className="lg:hidden">
-      <button
-        ref={triggerRef}
-        type="button"
-        aria-expanded={open}
-        aria-controls={panelId}
-        aria-label={open ? "Close menu" : "Open menu"}
-        onClick={() => setOpen((v) => !v)}
-        className="inline-flex size-11 items-center justify-center rounded-md text-ink hover:bg-surface"
-      >
-        {open ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
-      </button>
-
+  const panel = (
       <div
         id={panelId}
         ref={panelRef}
@@ -144,6 +135,23 @@ export function MobileNav({ productGroup, primary }: MobileNavProps) {
           </Button>
         </div>
       </div>
+  );
+
+  return (
+    <div className="lg:hidden">
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        aria-label={open ? "Close menu" : "Open menu"}
+        onClick={() => setOpen((v) => !v)}
+        className="inline-flex size-11 items-center justify-center rounded-md text-ink hover:bg-surface"
+      >
+        {open ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
+      </button>
+
+      {open ? createPortal(panel, document.body) : null}
     </div>
   );
 }
