@@ -17,6 +17,7 @@ import {
   type Units,
 } from "@/lib/size/quick-size";
 import { readSavedAnswers, writeSavedAnswers } from "@/lib/size/saved-answers";
+import { recommendFromStoreChart, type StoreChart } from "@/lib/size/store-chart";
 import { cn } from "@/lib/utils";
 
 const STEPS = 4;
@@ -33,7 +34,14 @@ const FIT_OPTIONS: { value: FitPreference; label: string; hint: string }[] = [
 ];
 
 /** Four easy questions, one per screen, then a size. Nothing leaves the browser. */
-export function SizeQuiz({ className }: { className?: string }) {
+export function SizeQuiz({
+  className,
+  storeChart,
+}: {
+  className?: string;
+  /** Store widget: the store's own size chart for this product. Its size is shown instead of our generic ones. */
+  storeChart?: StoreChart | null;
+}) {
   const [step, setStep] = useState(0);
   const [units, setUnits] = useState<Units>("metric");
   const [sex, setSex] = useState<Sex | null>(null);
@@ -138,7 +146,9 @@ export function SizeQuiz({ className }: { className?: string }) {
   }
 
   const done = step >= STEPS && sex !== null && fit !== null;
-  const results = done ? recommendSizes({ sex, heightCm, weightKg, fit }) : [];
+  const answers = done ? { sex, heightCm, weightKg, fit } : null;
+  const fromStore = answers && storeChart ? recommendFromStoreChart(storeChart, answers) : null;
+  const results = fromStore ? [fromStore] : answers ? recommendSizes(answers) : [];
   const numberInput =
     "h-14 w-full rounded-xl border border-line bg-white px-4 text-center text-2xl font-semibold text-ink outline-none focus:border-primary-500";
 
@@ -286,7 +296,7 @@ export function SizeQuiz({ className }: { className?: string }) {
                 <p className="text-sm font-medium text-muted">{result.categoryLabel}</p>
                 <p className="mt-1 flex items-baseline gap-2">
                   <span className="text-4xl font-extrabold tracking-tight text-ink">{result.size}</span>
-                  <span className="text-sm text-muted">{result.sizeLabel}</span>
+                  {result.sizeLabel === result.size ? null : <span className="text-sm text-muted">{result.sizeLabel}</span>}
                 </p>
                 <p className="mt-2 text-sm text-ink">{result.reason}</p>
                 {result.between ? (
@@ -298,8 +308,9 @@ export function SizeQuiz({ className }: { className?: string }) {
             ))}
           </ul>
           <p className="mt-4 text-sm text-muted">
-            This is a best guess from your height and weight, using a general size chart. Brands cut differently, so check the
-            store&apos;s own chart when it has one.
+            {fromStore
+              ? "This comes from this store's own size chart and your height and weight. It is still an estimate."
+              : "This is a best guess from your height and weight, using a general size chart. Brands cut differently, so check the store's own chart when it has one."}
           </p>
           <button
             type="button"

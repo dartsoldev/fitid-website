@@ -18,16 +18,23 @@
  *                                Their pictures are made in the background so switching is instant.
  *   data-outfit="CSS selector"   products that go with this one ("wear it with"), given the same way.
  *                                After a try-on, one tap adds a piece to the same picture.
+ *
+ * Optional size chart: paste the <script type="application/json" data-tryonist-sizes> line
+ * from https://www.tryonist.com/install into the page. Shoppers then get your real sizes.
  */
 (function () {
   "use strict";
   if (window.__tryonistWidget) return;
   window.__tryonistWidget = true;
 
+  // The Tryonist browser extension runs this same file with its own settings instead of a script tag.
+  var extension = window.__tryonistExtension || null;
   var script = document.currentScript;
-  if (!script || !script.src) return;
-  var base = new URL(script.src).origin;
-  var settings = script.dataset || {};
+  if (!extension && (!script || !script.src)) return;
+  var base = extension ? extension.base : new URL(script.src).origin;
+  // The bare domain redirects to www; the panel must be opened on the address it really lives at.
+  if (base === "https://tryonist.com") base = "https://www.tryonist.com";
+  var settings = (extension ? extension.settings : script.dataset) || {};
   var label = settings.label || "See it on me";
   var color = settings.color || "#243dff";
   var FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
@@ -109,6 +116,17 @@
     return urls;
   }
 
+  /** The store's own size chart, if the page carries one (made on tryonist.com/install). */
+  function sizeChart() {
+    var node = document.querySelector("script[data-tryonist-sizes]");
+    if (!node) return null;
+    try {
+      return JSON.parse(node.textContent || "");
+    } catch {
+      return null;
+    }
+  }
+
   function makeButton(floating) {
     var button = document.createElement("button");
     button.type = "button";
@@ -136,21 +154,56 @@
     });
     if (floating) css(button, { position: "fixed", right: "16px", bottom: "16px", "z-index": "2147483000" });
     else css(button, { width: "100%", margin: "10px 0" });
-    button.addEventListener("click", open);
+    button.addEventListener("click", function () {
+      open();
+    });
     return button;
   }
 
-  function open() {
-    if (overlay) return;
-    // While a try-on is on the page, the product photo is the one we already swapped.
-    var img = showingTryOn && product ? product.img : findProductImage();
-    if (img && (!product || product.img !== img)) {
-      // Remember the original picture once, so "Show original" always goes back to it.
-      product = { img: img, url: garmentUrl(img), src: img.getAttribute("src"), srcset: img.getAttribute("srcset"), sizes: img.getAttribute("sizes") };
-      showingTryOn = false;
+  function remember(img, url) {
+    return {
+      img: img,
+      url: url,
+      src: img ? img.getAttribute("src") : null,
+      srcset: img ? img.getAttribute("srcset") : null,
+      sizes: img ? img.getAttribute("sizes") : null,
+    };
+  }
+
+  /** The <img> on the page showing this picture, if there is one. */
+  function imageByUrl(url) {
+    var images = Array.prototype.slice.call(document.images);
+    for (var i = 0; i < images.length; i++) {
+      if (absolute(images[i].currentSrc || "") === url || absolute(images[i].src || "") === url) return images[i];
     }
-    var url = product && product.img === img ? product.url : "";
-    if (!img || !url) {
+    return null;
+  }
+
+  /**
+   * Open the try-on panel. With no argument the product photo is found on the page.
+   * `wantedUrl` (used by the browser extension) picks one particular picture instead.
+   */
+  function open(wantedUrl) {
+    if (overlay) return;
+    var wanted = typeof wantedUrl === "string" && wantedUrl ? absolute(wantedUrl) : "";
+    if (wanted) {
+      if (!product || product.url !== wanted) {
+        if (showingTryOn) show(false);
+        product = remember(imageByUrl(wanted), /^https?:\/\//.test(wanted) ? wanted : "");
+        showingTryOn = false;
+      }
+    } else {
+      // While a try-on is on the page, the product photo is the one we already swapped.
+      var img = (showingTryOn && product && product.img) || findProductImage();
+      if (img && (!product || product.img !== img)) {
+        // Remember the original picture once, so "Show original" always goes back to it.
+        product = remember(img, garmentUrl(img));
+        showingTryOn = false;
+      }
+      if (!img) product = null;
+    }
+    var url = product ? product.url : "";
+    if (!url) {
       window.alert("Sorry, we could not find the product photo on this page.");
       return;
     }
@@ -215,12 +268,14 @@
   }
 
   function restore(attribute, value) {
+    if (!product.img) return;
     if (value === null) product.img.removeAttribute(attribute);
     else product.img.setAttribute(attribute, value);
   }
 
   function show(tryOn) {
-    if (!product || !tryOnUrl) return;
+    // A picture chosen through the extension may not be an <img> we can swap; then only the panel shows it.
+    if (!product || !product.img || !tryOnUrl) return;
     showingTryOn = tryOn;
     if (tryOn) {
       // srcset would win over src, so it is taken off while the try-on is shown.
@@ -268,11 +323,17 @@
     if (event.origin !== base || !frame || event.source !== frame.contentWindow) return;
     var data = event.data || {};
     if (data.type === "tryonist:close") close();
+    if (data.type === "tryonist:ready") {
+      var chart = sizeChart();
+      if (chart) frame.contentWindow.postMessage({ type: "tryonist:sizes", chart: chart }, base);
+    }
     if (data.type === "tryonist:result" && data.image instanceof Blob && /^image\//.test(data.image.type)) {
       if (tryOnUrl) URL.revokeObjectURL(tryOnUrl);
       tryOnUrl = URL.createObjectURL(data.image);
-      addChip();
-      show(true);
+      if (product && product.img) {
+        addChip();
+        show(true);
+      }
     }
   });
 
@@ -281,6 +342,12 @@
   });
 
   function start() {
+    if (extension) {
+      // No button on the page: the extension's toolbar button and right-click menu open the panel.
+      window.__tryonistOpen = open;
+      open(extension.image);
+      return;
+    }
     var target = settings.target ? document.querySelector(settings.target) : null;
     if (target && target.parentNode) target.parentNode.insertBefore(makeButton(false), target.nextSibling);
     else document.body.appendChild(makeButton(true));

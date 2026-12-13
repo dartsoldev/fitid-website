@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "seed:content": "node --conditions=react-server --import tsx scripts/seed.ts",
     "rename:brand": "node --conditions=react-server --import tsx scripts/rename-brand.ts",
+    "build:extension": "node scripts/build-extension.mjs",
     "admin:bootstrap": "node --conditions=react-server --import tsx scripts/bootstrap-admin.ts",
     "test": "node --conditions=react-server --import tsx --test tests/*.test.ts"
   },

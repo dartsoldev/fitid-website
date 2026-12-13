@@ -1,17 +1,21 @@
 "use client";
 
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { SizeQuiz } from "@/components/size/SizeQuiz";
 import { TryOnDemo } from "@/components/tryon/TryOnDemo";
 import { LogoMark } from "@/components/ui/Logo";
+import { sanitizeStoreChart, type StoreChart } from "@/lib/size/store-chart";
 
 /**
  * The try-on panel a store shows inside its own product page (in an iframe
  * opened by /widget.js). It talks to the store page with two messages:
  *   { type: "tryonist:result", image: Blob }  the try-on image now on show (also when a colour is switched)
  *   { type: "tryonist:close" }                the shopper closed the panel
- * Messages are only sent to the store origin the widget told us about.
+ *   { type: "tryonist:ready" }                the panel has loaded
+ * and accepts one from it:
+ *   { type: "tryonist:sizes", chart }         the store's size chart for this product
+ * Messages are only sent to, and accepted from, the store origin the widget told us about.
  */
 export function EmbedTryOn({
   garmentUrl,
@@ -39,6 +43,19 @@ export function EmbedTryOn({
 
   const close = useCallback(() => post({ type: "tryonist:close" }), [post]);
 
+  // Ask the store page for its size chart (if it has one) and keep only a clean copy.
+  const [storeChart, setStoreChart] = useState<StoreChart | null>(null);
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== storeOrigin || event.source !== window.parent) return;
+      const data = event.data as { type?: unknown; chart?: unknown } | null;
+      if (data?.type === "tryonist:sizes") setStoreChart(sanitizeStoreChart(data.chart));
+    };
+    window.addEventListener("message", onMessage);
+    post({ type: "tryonist:ready" });
+    return () => window.removeEventListener("message", onMessage);
+  }, [post, storeOrigin]);
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape" && !document.querySelector("dialog[open]")) close();
@@ -65,12 +82,12 @@ export function EmbedTryOn({
       </header>
 
       <div className="pt-5">
-        <TryOnDemo garmentUrl={garmentUrl} moreGarments={moreGarments} outfitGarments={outfitGarments} onResult={sendResult} />
+        <TryOnDemo garmentUrl={garmentUrl} moreGarments={moreGarments} outfitGarments={outfitGarments} storeChart={storeChart} onResult={sendResult} />
       </div>
 
       <div id="quick-size" className="mt-8 scroll-mt-20">
         <h2 className="text-lg font-semibold text-ink">Find your size in four taps</h2>
-        <SizeQuiz className="mt-3" />
+        <SizeQuiz className="mt-3" storeChart={storeChart} />
       </div>
 
       <p className="mt-6 text-center text-xs text-muted">

@@ -43,3 +43,6 @@ next-env.d.ts
 # Local data (embedded MongoDB, uploads)
 .data/
 !.env.example
+
+# browser extension build output
+/dist-extension

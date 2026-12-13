@@ -26,6 +26,7 @@ import {
 import { SizeSummary } from "@/components/size/SizeSummary";
 import { ShareButton } from "@/components/tryon/ShareButton";
 import type { QuickCategory } from "@/lib/size/quick-size";
+import type { StoreChart } from "@/lib/size/store-chart";
 import { cn } from "@/lib/utils";
 
 type Phase = "idle" | "uploading" | "processing" | "done" | "error";
@@ -76,6 +77,7 @@ export function TryOnDemo({
   garmentUrl,
   moreGarments = NO_GARMENTS,
   outfitGarments = NO_GARMENTS,
+  storeChart,
   onResult,
 }: {
   /** Store widget: the product image to try on. The garment picker is replaced by this image. */
@@ -84,6 +86,8 @@ export function TryOnDemo({
   moreGarments?: readonly string[];
   /** Store widget: products that go with this one. After a try-on, one tap adds them to the same picture. */
   outfitGarments?: readonly string[];
+  /** Store widget: the store's own size chart for this product. */
+  storeChart?: StoreChart | null;
   /** Called with each finished image (the store widget shows it on the product page). */
   onResult?: (image: Blob) => void;
 } = {}) {
@@ -490,7 +494,7 @@ export function TryOnDemo({
 
       <div className="lg:col-span-5">
         {/* The size is known at once; the image below takes a few seconds. */}
-        <SizeSummary focus={SIZE_FOCUS[chosenOrDetected ?? ""]} quizHref="#quick-size" className="mb-3" />
+        <SizeSummary focus={SIZE_FOCUS[chosenOrDetected ?? ""]} quizHref="#quick-size" storeChart={storeChart} className="mb-3" />
         <div
           aria-live="polite"
           className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface"

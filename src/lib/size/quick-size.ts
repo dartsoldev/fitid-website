@@ -126,11 +126,22 @@ export function sizeLabel(size: string): string {
   return SIZE_WORDS[size] ?? size;
 }
 
-function recommendFor(category: QuickCategory, body: EstimatedBody, fit: FitPreference): SizeResult {
-  const chart = CHARTS[category];
-  const rows = chart.rows;
-  const value = chart.area === "chest" ? body.chestCm : body.waistCm;
+export interface SizeRow {
+  size: string;
+  min: number;
+  max: number;
+}
 
+/**
+ * Pick a size from rows ordered small to large, for one body value in cm.
+ * Used for our generic charts and for a store's own chart.
+ */
+export function pickSize(
+  rows: readonly SizeRow[],
+  value: number,
+  fit: FitPreference,
+  area: string,
+): Pick<SizeResult, "size" | "sizeLabel" | "between" | "reason"> {
   // The size whose range holds the value; below or above the chart, the first or last size.
   let index = rows.findIndex((row) => value < row.max);
   if (index === -1) index = rows.length - 1;
@@ -150,9 +161,14 @@ function recommendFor(category: QuickCategory, body: EstimatedBody, fit: FitPref
   const label = sizeLabel(size);
   const reason = between
     ? `You are between ${sizeLabel(between.snugger)} and ${sizeLabel(between.looser)}. ${label} matches how you like your clothes to fit.`
-    : `${label} should fit your ${chart.area} ${FIT_WORDS[fit]}.`;
+    : `${label} should fit your ${area} ${FIT_WORDS[fit]}.`;
+  return { size, sizeLabel: label, between, reason };
+}
 
-  return { category, categoryLabel: chart.label, size, sizeLabel: label, between, reason };
+function recommendFor(category: QuickCategory, body: EstimatedBody, fit: FitPreference): SizeResult {
+  const chart = CHARTS[category];
+  const value = chart.area === "chest" ? body.chestCm : body.waistCm;
+  return { category, categoryLabel: chart.label, ...pickSize(chart.rows, value, fit, chart.area) };
 }
 
 /** One result per kind of garment. Dresses are only shown for women. */

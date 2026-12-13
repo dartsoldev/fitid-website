@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { ArrowDown, Ruler } from "lucide-react";
 import { recommendSizes, type QuickCategory, type SizeResult } from "@/lib/size/quick-size";
-import { SIZE_ANSWERS_EVENT, readSavedAnswers } from "@/lib/size/saved-answers";
+import { SIZE_ANSWERS_EVENT, readSavedAnswers, type SavedAnswers } from "@/lib/size/saved-answers";
+import { recommendFromStoreChart, type StoreChart } from "@/lib/size/store-chart";
 import { cn } from "@/lib/utils";
 
 /**
@@ -14,21 +15,23 @@ import { cn } from "@/lib/utils";
 export function SizeSummary({
   focus,
   quizHref,
+  storeChart,
   className,
 }: {
+  /** Store widget: the store's own size chart for this product. Its size replaces our generic ones. */
+  storeChart?: StoreChart | null;
   /** The kind of garment being tried on, when known. That size is shown large. */
   focus?: QuickCategory;
   /** Where the size quiz is on this page, e.g. "#quick-size". */
   quizHref: string;
   className?: string;
 }) {
-  const [results, setResults] = useState<SizeResult[] | null>(null);
+  const [answers, setAnswers] = useState<SavedAnswers | null>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const load = () => {
-      const saved = readSavedAnswers();
-      setResults(saved ? recommendSizes(saved) : null);
+      setAnswers(readSavedAnswers());
       setReady(true);
     };
     const first = setTimeout(load, 0);
@@ -43,6 +46,9 @@ export function SizeSummary({
 
   // Nothing until we know: avoids a flash of the "find your size" prompt for people who already answered.
   if (!ready) return null;
+
+  const fromStore = answers && storeChart ? recommendFromStoreChart(storeChart, answers) : null;
+  const results: SizeResult[] | null = fromStore ? [fromStore] : answers ? recommendSizes(answers) : null;
 
   if (!results) {
     return (
@@ -66,7 +72,7 @@ export function SizeSummary({
   }
 
   // Dresses are only estimated for women; fall back to the top size otherwise.
-  const main = results.find((result) => result.category === focus) ?? (focus === "dresses" ? results[0] : undefined);
+  const main = fromStore ?? results.find((result) => result.category === focus) ?? (focus === "dresses" ? results[0] : undefined);
   const others = results.filter((result) => result !== main);
 
   return (
@@ -83,7 +89,8 @@ export function SizeSummary({
           <p className="mt-1 flex items-baseline gap-2">
             <span className="text-3xl font-extrabold tracking-tight text-ink">{main.size}</span>
             <span className="text-sm text-muted">
-              {main.sizeLabel} · {main.categoryLabel.toLowerCase()}
+              {main.sizeLabel === main.size ? "" : `${main.sizeLabel} · `}
+              {main.categoryLabel.toLowerCase()}
             </span>
           </p>
           {main.between ? (
@@ -101,7 +108,9 @@ export function SizeSummary({
           </span>
         ))}
       </p>
-      <p className="mt-1.5 text-xs text-muted">A best guess from your height and weight.</p>
+      <p className="mt-1.5 text-xs text-muted">
+        {fromStore ? "From this store's size chart and your height and weight." : "A best guess from your height and weight."}
+      </p>
     </div>
   );
 }

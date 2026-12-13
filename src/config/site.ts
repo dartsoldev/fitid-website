@@ -64,6 +64,13 @@ export const siteConfig = {
   },
 } as const;
 
+/**
+ * The address stores load the widget from. It is fixed to the www address on purpose:
+ * the bare domain redirects, and the widget and its panel must share one exact address
+ * to be allowed to talk to each other.
+ */
+export const WIDGET_SCRIPT_URL = "https://www.tryonist.com/widget.js";
+
 export type SiteConfig = typeof siteConfig;
 
 /** Postal address on one line, e.g. for legal pages. */
