@@ -8,6 +8,12 @@ import { assertSameSite, clientIp, modelFetch, toModelImage, tryOnError, tryOnJs
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
+/**
+ * Quality passes the model makes per image (server allows 10 to 50, its own default is 30).
+ * 20 measured about 22 s instead of 30 s with no visible quality loss on our test photos.
+ */
+const TRYON_STEPS = 20;
+
 const categories = new Set<string>(TRYON_CATEGORIES.map((c) => c.value));
 const photoTypes = new Set<string>(TRYON_PHOTO_TYPES.map((c) => c.value));
 
@@ -48,7 +54,7 @@ export async function POST(request: NextRequest) {
     const response = await modelFetch("/run", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ person_image: person, garment_image: garment, category, garment_photo_type: photoType }),
+      body: JSON.stringify({ person_image: person, garment_image: garment, category, garment_photo_type: photoType, num_timesteps: TRYON_STEPS }),
     });
     if (!response.ok) {
       logger.error("tryon_submit_failed", { status: response.status });

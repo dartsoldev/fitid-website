@@ -1,7 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { Download, ImagePlus, Loader2, RefreshCw, Shirt, Sparkles, UserRound, X } from "lucide-react";
+import { Download, ImagePlus, Loader2, RefreshCw, Shirt, Sparkles, UserRound, X, Zap } from "lucide-react";
+import {
+  KEEP_DAYS,
+  forgetEverything,
+  forgetPersonPhoto,
+  loadPersonPhoto,
+  loadResult,
+  rememberPhotoEnabled,
+  savePersonPhoto,
+  saveResult,
+  setRememberPhoto,
+  tryOnKey,
+} from "@/lib/tryon/browser-store";
 import {
   TRYON_CATEGORIES,
   TRYON_MAX_SIDE,
@@ -19,7 +31,7 @@ interface Picked {
   preview: string;
 }
 
-const POLL_MS = 3000;
+const POLL_MS = 1500;
 const GIVE_UP_MS = 6 * 60 * 1000;
 
 /** Downscale in the browser so phone photos upload quickly and stay under request limits. */
@@ -46,7 +58,8 @@ export function TryOnDemo() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [message, setMessage] = useState("");
   const [elapsed, setElapsed] = useState(0);
-  const [result, setResult] = useState<{ url: string; seconds?: number } | null>(null);
+  const [result, setResult] = useState<{ url: string; seconds?: number; instant?: boolean } | null>(null);
+  const [remember, setRemember] = useState(false);
   const [remaining, setRemaining] = useState<number | null>(null);
   const run = useRef(0);
 
@@ -54,6 +67,33 @@ export function TryOnDemo() {
   useEffect(() => () => void (run.current += 1), []);
 
   const busy = phase === "uploading" || phase === "processing";
+
+  // Bring back the visitor's own photo if they asked this browser to remember it.
+  useEffect(() => {
+    if (!rememberPhotoEnabled()) return;
+    let cancelled = false;
+    void loadPersonPhoto().then((blob) => {
+      if (cancelled) return;
+      setRemember(true);
+      if (blob) setPerson((current) => current ?? { blob, preview: URL.createObjectURL(blob) });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  function toggleRemember(next: boolean) {
+    setRemember(next);
+    setRememberPhoto(next);
+    if (next && person) void savePersonPhoto(person.blob);
+    if (!next) void forgetEverything();
+  }
+
+  function pickPerson(value: Picked | null) {
+    setPerson(value);
+    if (value && remember) void savePersonPhoto(value.blob);
+    if (!value) void forgetPersonPhoto();
+  }
 
   useEffect(() => {
     if (!busy) return;
@@ -84,6 +124,16 @@ export function TryOnDemo() {
     setResult(null);
 
     try {
+      // Same photo, same garment, same options: show the image already made on this device.
+      const key = await tryOnKey(person.blob, garment.blob, `${category}|${photoType}`);
+      const saved = key ? await loadResult(key) : null;
+      if (mine !== run.current) return;
+      if (saved) {
+        setResult({ url: URL.createObjectURL(saved.blob), seconds: saved.seconds, instant: true });
+        setPhase("done");
+        return;
+      }
+
       const form = new FormData();
       form.append("person", person.blob, "person.jpg");
       form.append("garment", garment.blob, "garment.jpg");
@@ -106,8 +156,13 @@ export function TryOnDemo() {
         const status = (await poll.json().catch(() => ({}))) as Partial<TryOnStatusResponse> & { error?: string };
         if (!poll.ok) throw new Error(status.error ?? "The try-on could not be loaded.");
         if (status.status === "completed" && status.imageUrl) {
+          // Keep a copy on this device so the same try-on is instant next time.
+          const image = await fetch(status.imageUrl)
+            .then((response) => (response.ok ? response.blob() : null))
+            .catch(() => null);
           if (mine !== run.current) return;
-          setResult({ url: status.imageUrl, seconds: status.seconds });
+          if (image && key) void saveResult(key, image, status.seconds);
+          setResult({ url: image ? URL.createObjectURL(image) : status.imageUrl, seconds: status.seconds });
           setPhase("done");
           return;
         }
@@ -139,8 +194,8 @@ export function TryOnDemo() {
             icon={<UserRound className="size-6" />}
             picked={person}
             disabled={busy}
-            onPick={(file) => pick(file, setPerson)}
-            onClear={() => setPerson(null)}
+            onPick={(file) => pick(file, pickPerson)}
+            onClear={() => pickPerson(null)}
           />
           <Dropzone
             step="2"
@@ -153,6 +208,23 @@ export function TryOnDemo() {
             onClear={() => setGarment(null)}
           />
         </div>
+
+        <label className="mt-3 flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-white px-4 py-3">
+          <input
+            type="checkbox"
+            checked={remember}
+            disabled={busy}
+            onChange={(event) => toggleRemember(event.target.checked)}
+            className="mt-0.5 size-5 shrink-0 accent-primary-500"
+          />
+          <span className="text-sm">
+            <span className="font-semibold text-ink">Remember my photo on this device</span>
+            <span className="mt-0.5 block text-muted">
+              You won&apos;t need to add it again. The saved copy stays in this browser only, for {KEEP_DAYS} days. Untick
+              to remove it.
+            </span>
+          </span>
+        </label>
 
         <div className="mt-5 grid gap-5 rounded-2xl border border-line bg-white p-5 sm:grid-cols-2">
           <Choice legend="3 · What is it?" options={TRYON_CATEGORIES} value={category} onChange={setCategory} disabled={busy} />
@@ -174,7 +246,7 @@ export function TryOnDemo() {
               ? `${remaining} free ${remaining === 1 ? "try" : "tries"} left today.`
               : !person || !garment
                 ? "Add both photos to continue."
-                : "Takes about 30 seconds. The first one can take a minute."}
+                : "Takes about 20 seconds. The first one can take a minute."}
           </p>
         </div>
 
@@ -231,7 +303,14 @@ export function TryOnDemo() {
               <RefreshCw className="size-4" aria-hidden="true" />
               Try another
             </button>
-            {result.seconds ? <span className="text-sm text-muted">Generated in {Math.round(result.seconds)}s</span> : null}
+            {result.instant ? (
+              <span className="inline-flex items-center gap-1.5 text-sm text-muted">
+                <Zap className="size-4 text-primary-500" aria-hidden="true" />
+                Shown instantly. You tried this one before, so it did not use a free try.
+              </span>
+            ) : result.seconds ? (
+              <span className="text-sm text-muted">Generated in {Math.round(result.seconds)}s</span>
+            ) : null}
           </div>
         ) : null}
       </div>
