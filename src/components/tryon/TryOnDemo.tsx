@@ -61,7 +61,15 @@ async function prepare(file: File): Promise<Blob> {
   return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("no blob"))), "image/jpeg", 0.9));
 }
 
-export function TryOnDemo() {
+export function TryOnDemo({
+  garmentUrl,
+  onResult,
+}: {
+  /** Store widget: the product image to try on. The garment picker is replaced by this image. */
+  garmentUrl?: string;
+  /** Called with each finished image (the store widget shows it on the product page). */
+  onResult?: (image: Blob) => void;
+} = {}) {
   const [person, setPerson] = useState<Picked | null>(null);
   const [garment, setGarment] = useState<Picked | null>(null);
   // "auto" lets the model server work these out, so shoppers are not asked.
@@ -130,7 +138,7 @@ export function TryOnDemo() {
   }, []);
 
   async function generate() {
-    if (!person || !garment || busy) return;
+    if (!person || !(garment || garmentUrl) || busy) return;
     const mine = (run.current += 1);
     setPhase("uploading");
     setElapsed(0);
@@ -139,18 +147,21 @@ export function TryOnDemo() {
 
     try {
       // Same photo, same garment, same options: show the image already made on this device.
-      const key = await tryOnKey(person.blob, garment.blob, `${category}|${photoType}`);
+      const garmentBlob = garment?.blob ?? new Blob([garmentUrl ?? ""]);
+      const key = await tryOnKey(person.blob, garmentBlob, `${category}|${photoType}`);
       const saved = key ? await loadResult(key) : null;
       if (mine !== run.current) return;
       if (saved) {
         setResult({ url: URL.createObjectURL(saved.blob), seconds: saved.seconds, instant: true });
         setPhase("done");
+        onResult?.(saved.blob);
         return;
       }
 
       const form = new FormData();
       form.append("person", person.blob, "person.jpg");
-      form.append("garment", garment.blob, "garment.jpg");
+      if (garmentUrl) form.append("garmentUrl", garmentUrl);
+      else if (garment) form.append("garment", garment.blob, "garment.jpg");
       form.append("category", category);
       form.append("photoType", photoType);
 
@@ -176,6 +187,7 @@ export function TryOnDemo() {
             .catch(() => null);
           if (mine !== run.current) return;
           if (image && key) void saveResult(key, image, status.seconds);
+          if (image) onResult?.(image);
           setResult({
             url: image ? URL.createObjectURL(image) : status.imageUrl,
             seconds: status.seconds,
@@ -217,16 +229,24 @@ export function TryOnDemo() {
             onPick={(file) => pick(file, pickPerson)}
             onClear={() => pickPerson(null)}
           />
-          <Dropzone
-            step="2"
-            title="Garment photo"
-            hint="A product photo of the clothing"
-            icon={<Shirt className="size-6" />}
-            picked={garment}
-            disabled={busy}
-            onPick={(file) => pick(file, setGarment)}
-            onClear={() => setGarment(null)}
-          />
+          {garmentUrl ? (
+            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border-2 border-line bg-white">
+              {/* eslint-disable-next-line @next/next/no-img-element -- the store's own product image, any host */}
+              <img src={garmentUrl} alt="The product you are trying on" referrerPolicy="no-referrer" className="size-full object-cover" />
+              <span className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2.5 py-1 text-xs font-medium text-ink shadow-card">This product</span>
+            </div>
+          ) : (
+            <Dropzone
+              step="2"
+              title="Garment photo"
+              hint="A product photo of the clothing"
+              icon={<Shirt className="size-6" />}
+              picked={garment}
+              disabled={busy}
+              onPick={(file) => pick(file, setGarment)}
+              onClear={() => setGarment(null)}
+            />
+          )}
         </div>
 
         <label className="mt-3 flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-white px-4 py-3">
@@ -267,7 +287,7 @@ export function TryOnDemo() {
           <button
             type="button"
             onClick={generate}
-            disabled={!person || !garment || busy}
+            disabled={!person || !(garment || garmentUrl) || busy}
             className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-primary-500 px-6 text-base font-medium text-white transition-colors hover:bg-primary-600 disabled:pointer-events-none disabled:opacity-50"
           >
             {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Sparkles className="size-4" aria-hidden="true" />}
@@ -276,8 +296,10 @@ export function TryOnDemo() {
           <p className="text-sm text-muted">
             {remaining !== null
               ? `${remaining} free ${remaining === 1 ? "try" : "tries"} left today.`
-              : !person || !garment
-                ? "Add both photos to continue."
+              : !person || !(garment || garmentUrl)
+                ? garmentUrl
+                  ? "Add your photo to continue."
+                  : "Add both photos to continue."
                 : "Takes about 20 seconds. The first one can take a minute."}
           </p>
         </div>

@@ -3,7 +3,7 @@ import { HttpError, RateLimitError, ValidationError } from "@/lib/admin/auth/err
 import { rateLimiter } from "@/lib/admin/auth/rate-limit";
 import { logger } from "@/lib/logger";
 import { TRYON_AUTO, TRYON_CATEGORIES, TRYON_PHOTO_TYPES } from "@/lib/tryon/config";
-import { assertSameSite, clientIp, modelFetch, toModelImage, tryOnError, tryOnJson, TRYON_LIMITS } from "@/lib/tryon/server";
+import { assertSameSite, clientIp, modelFetch, toGarmentUrl, toModelImage, tryOnError, tryOnJson, TRYON_LIMITS } from "@/lib/tryon/server";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -17,7 +17,11 @@ const TRYON_STEPS = 20;
 const categories = new Set<string>([TRYON_AUTO, ...TRYON_CATEGORIES.map((c) => c.value)]);
 const photoTypes = new Set<string>([TRYON_AUTO, ...TRYON_PHOTO_TYPES.map((c) => c.value)]);
 
-/** Start a try-on. Body: multipart form with `person`, `garment`, and optional `category`, `photoType` (default "auto"). */
+/**
+ * Start a try-on. Body: multipart form with `person`, then either `garment` (an image file)
+ * or `garmentUrl` (a public https link, used by the store widget), and optional
+ * `category`, `photoType` (default "auto").
+ */
 export async function POST(request: NextRequest) {
   try {
     assertSameSite(request);
@@ -35,7 +39,7 @@ export async function POST(request: NextRequest) {
 
     const [person, garment] = await Promise.all([
       toModelImage(form.get("person"), "your photo"),
-      toModelImage(form.get("garment"), "the garment photo"),
+      form.has("garmentUrl") ? toGarmentUrl(form.get("garmentUrl")) : toModelImage(form.get("garment"), "the garment photo"),
     ]);
 
     // Count the attempt only once the input is valid, so a bad upload does not use up a free try.

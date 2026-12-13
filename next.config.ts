@@ -43,6 +43,17 @@ const securityHeaders = [
     : []),
 ];
 
+/**
+ * The store widget (/embed) is the one page meant to be shown inside other
+ * websites, so it may be framed anywhere and may display the store's own
+ * product image. Everything else keeps the strict rules above.
+ */
+const embedCsp = csp.replace("frame-ancestors 'none'", "frame-ancestors *").replace("img-src 'self' data: blob:", "img-src 'self' data: blob: https:");
+const embedHeaders = [
+  ...securityHeaders.filter((header) => header.key !== "X-Frame-Options" && header.key !== "Content-Security-Policy"),
+  ...(isProd ? [{ key: "Content-Security-Policy", value: embedCsp }] : []),
+];
+
 const noIndex = [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }];
 
 const nextConfig: NextConfig = {
@@ -59,7 +70,8 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      { source: "/(.*)", headers: securityHeaders },
+      { source: "/((?!embed$).*)", headers: securityHeaders },
+      { source: "/embed", headers: [...embedHeaders, ...noIndex] },
       { source: "/admin/:path*", headers: noIndex },
       { source: "/api/:path*", headers: noIndex },
       { source: "/uploads/:path*", headers: noIndex },

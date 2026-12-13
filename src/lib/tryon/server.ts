@@ -86,6 +86,28 @@ export async function toModelImage(value: FormDataEntryValue | null, label: stri
   }
 }
 
+/**
+ * A garment given as a link (the store widget sends the product image URL).
+ * The model server downloads it, so only plain public https addresses are let through:
+ * no IP addresses, no local or internal names, no credentials, no odd ports.
+ */
+export function toGarmentUrl(value: FormDataEntryValue | null): string {
+  const invalid = new ValidationError("We could not use this product image. Try another product.");
+  if (typeof value !== "string" || value.length < 12 || value.length > 2000) throw invalid;
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    throw invalid;
+  }
+  const host = url.hostname.toLowerCase();
+  const publicName = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host) && /[a-z]/.test(host.split(".").pop() ?? "");
+  const internal = /(^|\.)(localhost|local|internal|lan|home|corp|intranet|test|invalid|example)$/.test(host);
+  if (url.protocol !== "https:" || url.username || url.password || url.port || !publicName || internal) throw invalid;
+  url.hash = "";
+  return url.toString();
+}
+
 function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
