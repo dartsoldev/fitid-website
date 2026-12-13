@@ -49,13 +49,28 @@ export const siteConfig = {
   },
   /** Honest, public product status labels used across the site. */
   legal: {
-    entityName: "Tryonist",
+    /** The registered company that operates Tryonist. */
+    entityName: "DartSol LLC",
+    address: {
+      street: "5900 Balcones Dr, Ste 39512",
+      city: "Austin",
+      region: "TX",
+      postalCode: "78731",
+      country: "United States",
+      countryCode: "US",
+    },
     privacyUpdated: "2026-09-01",
     termsUpdated: "2026-09-01",
   },
 } as const;
 
 export type SiteConfig = typeof siteConfig;
+
+/** Postal address on one line, e.g. for legal pages. */
+export function formatAddress(): string {
+  const a = siteConfig.legal.address;
+  return `${a.street}, ${a.city}, ${a.region} ${a.postalCode}, ${a.country}`;
+}
 
 export function absoluteUrl(path = "/"): string {
   if (/^https?:\/\//i.test(path)) return path;

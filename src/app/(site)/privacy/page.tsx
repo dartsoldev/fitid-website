@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/config/site";
+import { formatAddress, siteConfig } from "@/config/site";
 import { routes } from "@/constants/routes";
 import { createMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/marketing/LegalPage";
@@ -174,7 +174,8 @@ export default function PrivacyPage() {
           content: (
             <p>
               We will update this policy as the product evolves and show the date of the latest version at the top.
-              Questions: <a href={`mailto:${siteConfig.contact.privacy}`}>{siteConfig.contact.privacy}</a>.
+              Questions: <a href={`mailto:${siteConfig.contact.privacy}`}>{siteConfig.contact.privacy}</a>, or write to{" "}
+              {siteConfig.legal.entityName}, {formatAddress()}.
             </p>
           ),
         },

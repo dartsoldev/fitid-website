@@ -56,6 +56,15 @@ export default function ContactPage() {
                 </li>
               ))}
             </ul>
+            <h2 className="mt-8 text-lg font-semibold text-ink">Mailing address</h2>
+            <address className="mt-4 rounded-xl border border-line p-4 text-sm not-italic text-muted">
+              <span className="block font-semibold text-ink">{siteConfig.legal.entityName}</span>
+              <span className="block">{siteConfig.legal.address.street}</span>
+              <span className="block">
+                {siteConfig.legal.address.city}, {siteConfig.legal.address.region} {siteConfig.legal.address.postalCode}
+              </span>
+              <span className="block">{siteConfig.legal.address.country}</span>
+            </address>
           </aside>
         </div>
       </Section>

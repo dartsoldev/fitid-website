@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
+import { formatAddress, siteConfig } from "@/config/site";
 import { footerColumns } from "@/constants/nav";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
@@ -43,7 +43,12 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} {siteConfig.legal.entityName}. All rights reserved.</p>
+          <div>
+            <p>
+              © {year} {siteConfig.name}, a product of {siteConfig.legal.entityName}. All rights reserved.
+            </p>
+            <address className="mt-1 text-xs not-italic">{formatAddress()}</address>
+          </div>
           <p className="text-xs">
             Virtual try-on images are visualizations and size guidance is advisory. Fit may vary.
           </p>

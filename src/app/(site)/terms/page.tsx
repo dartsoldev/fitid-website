@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/config/site";
+import { formatAddress, siteConfig } from "@/config/site";
 import { routes } from "@/constants/routes";
 import { createMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/marketing/LegalPage";
@@ -145,7 +145,8 @@ export default function TermsPage() {
             <p>
               These terms are the entire agreement between you and Tryonist regarding the service. If any part is found
               unenforceable, the rest remains in effect. Questions about these terms:{" "}
-              <a href={`mailto:${siteConfig.contact.general}`}>{siteConfig.contact.general}</a>.
+              <a href={`mailto:${siteConfig.contact.general}`}>{siteConfig.contact.general}</a>, or write to{" "}
+              {siteConfig.legal.entityName}, {formatAddress()}.
             </p>
           ),
         },

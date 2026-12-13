@@ -29,7 +29,16 @@ export function organizationSchema(): JsonLd {
     "@type": "Organization",
     "@id": ORG_ID,
     name: siteConfig.name,
+    legalName: siteConfig.legal.entityName,
     url: siteConfig.url,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: siteConfig.legal.address.street,
+      addressLocality: siteConfig.legal.address.city,
+      addressRegion: siteConfig.legal.address.region,
+      postalCode: siteConfig.legal.address.postalCode,
+      addressCountry: siteConfig.legal.address.countryCode,
+    },
     logo: {
       "@type": "ImageObject",
       url: absoluteUrl("/icon"),
