@@ -7,6 +7,7 @@ import { tryOnConfigured } from "@/lib/tryon/server";
 import { FeatureGrid } from "@/components/marketing/FeatureGrid";
 import { HonestyNote } from "@/components/marketing/HonestyNote";
 import { PageHero } from "@/components/marketing/PageHero";
+import { SizeQuiz } from "@/components/size/SizeQuiz";
 import { TryOnDemo } from "@/components/tryon/TryOnDemo";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -55,6 +56,16 @@ export default function TryOnPage() {
             .
           </HonestyNote>
         )}
+      </Section>
+
+      <Section ariaLabelledBy="quick-size-title" spacing="compact" containerSize="narrow">
+        <SectionHeading
+          id="quick-size-title"
+          eyebrow="Not sure about your size?"
+          title="Find your size in four taps"
+          description="No tape measure and no account. Answer four easy questions and get a size."
+        />
+        <SizeQuiz className="mt-8" />
       </Section>
 
       <Section tone="surface" ariaLabelledBy="demo-tips-title">

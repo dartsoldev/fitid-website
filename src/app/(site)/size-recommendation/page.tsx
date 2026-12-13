@@ -10,6 +10,7 @@ import { FeatureGrid } from "@/components/marketing/FeatureGrid";
 import { FlowDiagram } from "@/components/marketing/FlowDiagram";
 import { HonestyNote } from "@/components/marketing/HonestyNote";
 import { PageHero } from "@/components/marketing/PageHero";
+import { SizeQuiz } from "@/components/size/SizeQuiz";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -64,6 +65,16 @@ export default function SizeRecommendationPage() {
           </>
         }
       />
+
+      <Section ariaLabelledBy="quick-size-title" spacing="compact" containerSize="narrow">
+        <SectionHeading
+          id="quick-size-title"
+          eyebrow="Try it now"
+          title="Find your size in four taps"
+          description="No tape measure and no account. Answer four easy questions and get a size."
+        />
+        <SizeQuiz className="mt-8" />
+      </Section>
 
       <Section ariaLabelledBy="inputs-title">
         <SectionHeading
