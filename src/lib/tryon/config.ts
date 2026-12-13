@@ -16,6 +16,9 @@ export const TRYON_PHOTO_TYPES = [
 export type TryOnCategory = (typeof TRYON_CATEGORIES)[number]["value"];
 export type TryOnPhotoType = (typeof TRYON_PHOTO_TYPES)[number]["value"];
 
+/** Sent instead of a category or photo type to let the model server work it out from the garment photo. */
+export const TRYON_AUTO = "auto";
+
 /** Longest side sent to the model. Larger images are downscaled in the browser first. */
 export const TRYON_MAX_SIDE = 1536;
 
@@ -33,6 +36,9 @@ export interface TryOnStatusResponse {
   imageUrl?: string;
   /** GPU seconds reported by the model server. */
   seconds?: number;
+  /** What the model used for this image (useful when the request said "auto"). */
+  category?: TryOnCategory;
+  photoType?: TryOnPhotoType;
   /** User-safe message when failed. */
   error?: string;
 }

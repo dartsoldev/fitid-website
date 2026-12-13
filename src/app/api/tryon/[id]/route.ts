@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { HttpError, RateLimitError } from "@/lib/admin/auth/errors";
 import { rateLimiter } from "@/lib/admin/auth/rate-limit";
-import type { TryOnStatusResponse } from "@/lib/tryon/config";
+import { TRYON_CATEGORIES, TRYON_PHOTO_TYPES, type TryOnStatusResponse } from "@/lib/tryon/config";
 import { assertJobId, clientIp, modelFetch, tryOnError, tryOnJson, TRYON_LIMITS } from "@/lib/tryon/server";
 
 export const runtime = "nodejs";
@@ -22,10 +22,22 @@ export async function GET(request: NextRequest, context: { params: Promise<{ id:
     if (response.status === 404) throw new HttpError(404, "Try-on not found.");
     if (!response.ok) throw new HttpError(502, "The model server did not answer. Still trying…");
 
-    const data = (await response.json()) as { status?: string; seconds?: number; error_code?: string };
+    const data = (await response.json()) as {
+      status?: string;
+      seconds?: number;
+      error_code?: string;
+      category?: string;
+      garment_photo_type?: string;
+    };
     let body: TryOnStatusResponse;
     if (data.status === "completed") {
-      body = { status: "completed", imageUrl: `/api/tryon/${id}/image`, seconds: typeof data.seconds === "number" ? data.seconds : undefined };
+      body = {
+        status: "completed",
+        imageUrl: `/api/tryon/${id}/image`,
+        seconds: typeof data.seconds === "number" ? data.seconds : undefined,
+        category: TRYON_CATEGORIES.find((c) => c.value === data.category)?.value,
+        photoType: TRYON_PHOTO_TYPES.find((c) => c.value === data.garment_photo_type)?.value,
+      };
     } else if (data.status === "failed") {
       body = { status: "failed", error: FAILURES[data.error_code ?? ""] ?? "The try-on could not be generated. Please try again with different photos." };
     } else {

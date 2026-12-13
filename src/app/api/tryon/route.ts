@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 import { HttpError, RateLimitError, ValidationError } from "@/lib/admin/auth/errors";
 import { rateLimiter } from "@/lib/admin/auth/rate-limit";
 import { logger } from "@/lib/logger";
-import { TRYON_CATEGORIES, TRYON_PHOTO_TYPES } from "@/lib/tryon/config";
+import { TRYON_AUTO, TRYON_CATEGORIES, TRYON_PHOTO_TYPES } from "@/lib/tryon/config";
 import { assertSameSite, clientIp, modelFetch, toModelImage, tryOnError, tryOnJson, TRYON_LIMITS } from "@/lib/tryon/server";
 
 export const runtime = "nodejs";
@@ -14,10 +14,10 @@ export const maxDuration = 60;
  */
 const TRYON_STEPS = 20;
 
-const categories = new Set<string>(TRYON_CATEGORIES.map((c) => c.value));
-const photoTypes = new Set<string>(TRYON_PHOTO_TYPES.map((c) => c.value));
+const categories = new Set<string>([TRYON_AUTO, ...TRYON_CATEGORIES.map((c) => c.value)]);
+const photoTypes = new Set<string>([TRYON_AUTO, ...TRYON_PHOTO_TYPES.map((c) => c.value)]);
 
-/** Start a try-on. Body: multipart form with `person`, `garment`, `category`, `photoType`. */
+/** Start a try-on. Body: multipart form with `person`, `garment`, and optional `category`, `photoType` (default "auto"). */
 export async function POST(request: NextRequest) {
   try {
     assertSameSite(request);
@@ -29,8 +29,8 @@ export async function POST(request: NextRequest) {
       throw new ValidationError("Send the two images as a form upload.");
     }
 
-    const category = String(form.get("category") ?? "tops");
-    const photoType = String(form.get("photoType") ?? "model");
+    const category = String(form.get("category") ?? TRYON_AUTO);
+    const photoType = String(form.get("photoType") ?? TRYON_AUTO);
     if (!categories.has(category) || !photoTypes.has(photoType)) throw new ValidationError("Choose a garment type.");
 
     const [person, garment] = await Promise.all([

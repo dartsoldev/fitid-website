@@ -16,18 +16,10 @@ import {
   type Sex,
   type Units,
 } from "@/lib/size/quick-size";
+import { readSavedAnswers, writeSavedAnswers } from "@/lib/size/saved-answers";
 import { cn } from "@/lib/utils";
 
-const STORAGE_KEY = "tryonist.size";
 const STEPS = 4;
-
-interface Saved {
-  sex: Sex;
-  heightCm: number;
-  weightKg: number;
-  fit: FitPreference;
-  units: Units;
-}
 
 const SEX_OPTIONS: { value: Sex; label: string }[] = [
   { value: "female", label: "Women" },
@@ -39,33 +31,6 @@ const FIT_OPTIONS: { value: FitPreference; label: string; hint: string }[] = [
   { value: "regular", label: "Regular", hint: "Not tight, not loose" },
   { value: "relaxed", label: "Relaxed", hint: "Room to move" },
 ];
-
-function readSaved(): Saved | null {
-  try {
-    const value = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null") as Partial<Saved> | null;
-    if (!value) return null;
-    const ok =
-      (value.sex === "female" || value.sex === "male") &&
-      typeof value.heightCm === "number" &&
-      heightInRange(value.heightCm) &&
-      typeof value.weightKg === "number" &&
-      weightInRange(value.weightKg) &&
-      FIT_OPTIONS.some((option) => option.value === value.fit) &&
-      (value.units === "metric" || value.units === "imperial");
-    return ok ? (value as Saved) : null;
-  } catch {
-    return null;
-  }
-}
-
-function writeSaved(value: Saved | null): void {
-  try {
-    if (value) localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
-    else localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    /* storage blocked: answers simply are not remembered */
-  }
-}
 
 /** Four easy questions, one per screen, then a size. Nothing leaves the browser. */
 export function SizeQuiz({ className }: { className?: string }) {
@@ -85,7 +50,7 @@ export function SizeQuiz({ className }: { className?: string }) {
     let cancelled = false;
     void Promise.resolve().then(() => {
       if (cancelled) return;
-      const saved = readSaved();
+      const saved = readSavedAnswers();
       if (!saved) {
         if (/^en-US$/i.test(navigator.language)) setUnits("imperial");
         return;
@@ -156,12 +121,12 @@ export function SizeQuiz({ className }: { className?: string }) {
 
   function chooseFit(value: FitPreference) {
     setFit(value);
-    if (sex) writeSaved({ sex, heightCm, weightKg, fit: value, units });
+    if (sex) writeSavedAnswers({ sex, heightCm, weightKg, fit: value, units });
     setStep(STEPS);
   }
 
   function startOver() {
-    writeSaved(null);
+    writeSavedAnswers(null);
     setSex(null);
     setCm("");
     setFeet("");

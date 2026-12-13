@@ -58,7 +58,7 @@ export default function TryOnPage() {
         )}
       </Section>
 
-      <Section ariaLabelledBy="quick-size-title" spacing="compact" containerSize="narrow">
+      <Section id="quick-size" ariaLabelledBy="quick-size-title" spacing="compact" containerSize="narrow">
         <SectionHeading
           id="quick-size-title"
           eyebrow="Not sure about your size?"

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { Download, ImagePlus, Loader2, RefreshCw, Shirt, Sparkles, UserRound, X, Zap } from "lucide-react";
+import { Camera, Download, Images, ImagePlus, Loader2, RefreshCw, ScanLine, Shirt, Sparkles, Sun, Timer, UserRound, X, Zap } from "lucide-react";
 import {
   KEEP_DAYS,
   forgetEverything,
@@ -15,6 +15,7 @@ import {
   tryOnKey,
 } from "@/lib/tryon/browser-store";
 import {
+  TRYON_AUTO,
   TRYON_CATEGORIES,
   TRYON_MAX_SIDE,
   TRYON_PHOTO_TYPES,
@@ -22,6 +23,9 @@ import {
   type TryOnPhotoType,
   type TryOnStatusResponse,
 } from "@/lib/tryon/config";
+import { SizeSummary } from "@/components/size/SizeSummary";
+import { ShareButton } from "@/components/tryon/ShareButton";
+import type { QuickCategory } from "@/lib/size/quick-size";
 import { cn } from "@/lib/utils";
 
 type Phase = "idle" | "uploading" | "processing" | "done" | "error";
@@ -32,6 +36,13 @@ interface Picked {
 }
 
 const POLL_MS = 1500;
+
+type Auto = typeof TRYON_AUTO;
+/** Which size to show large for each kind of garment. */
+const SIZE_FOCUS: Record<string, QuickCategory | undefined> = { tops: "tops", bottoms: "bottoms", "one-pieces": "dresses" };
+const AUTO_OPTION = { value: TRYON_AUTO, label: "Auto", hint: "We work it out from the garment photo" } as const;
+const CATEGORY_OPTIONS = [AUTO_OPTION, ...TRYON_CATEGORIES] as const;
+const PHOTO_TYPE_OPTIONS = [AUTO_OPTION, ...TRYON_PHOTO_TYPES] as const;
 const GIVE_UP_MS = 6 * 60 * 1000;
 
 /** Downscale in the browser so phone photos upload quickly and stay under request limits. */
@@ -53,12 +64,13 @@ async function prepare(file: File): Promise<Blob> {
 export function TryOnDemo() {
   const [person, setPerson] = useState<Picked | null>(null);
   const [garment, setGarment] = useState<Picked | null>(null);
-  const [category, setCategory] = useState<TryOnCategory>("tops");
-  const [photoType, setPhotoType] = useState<TryOnPhotoType>("model");
+  // "auto" lets the model server work these out, so shoppers are not asked.
+  const [category, setCategory] = useState<TryOnCategory | Auto>(TRYON_AUTO);
+  const [photoType, setPhotoType] = useState<TryOnPhotoType | Auto>(TRYON_AUTO);
   const [phase, setPhase] = useState<Phase>("idle");
   const [message, setMessage] = useState("");
   const [elapsed, setElapsed] = useState(0);
-  const [result, setResult] = useState<{ url: string; seconds?: number; instant?: boolean } | null>(null);
+  const [result, setResult] = useState<{ url: string; seconds?: number; instant?: boolean; seenAs?: string; category?: TryOnCategory } | null>(null);
   const [remember, setRemember] = useState(false);
   const [remaining, setRemaining] = useState<number | null>(null);
   const run = useRef(0);
@@ -67,6 +79,8 @@ export function TryOnDemo() {
   useEffect(() => () => void (run.current += 1), []);
 
   const busy = phase === "uploading" || phase === "processing";
+  // The shopper's own choice wins; otherwise what the model detected for the last image.
+  const chosenOrDetected = category !== TRYON_AUTO ? category : result?.category;
 
   // Bring back the visitor's own photo if they asked this browser to remember it.
   useEffect(() => {
@@ -162,7 +176,12 @@ export function TryOnDemo() {
             .catch(() => null);
           if (mine !== run.current) return;
           if (image && key) void saveResult(key, image, status.seconds);
-          setResult({ url: image ? URL.createObjectURL(image) : status.imageUrl, seconds: status.seconds });
+          setResult({
+            url: image ? URL.createObjectURL(image) : status.imageUrl,
+            seconds: status.seconds,
+            seenAs: category === TRYON_AUTO || photoType === TRYON_AUTO ? describe(status.category, status.photoType) : undefined,
+            category: status.category,
+          });
           setPhase("done");
           return;
         }
@@ -190,8 +209,9 @@ export function TryOnDemo() {
           <Dropzone
             step="1"
             title="Your photo"
-            hint="Front-facing, good light, upper body visible"
+            hint="Front-facing, good light, head to knees"
             icon={<UserRound className="size-6" />}
+            guide
             picked={person}
             disabled={busy}
             onPick={(file) => pick(file, pickPerson)}
@@ -226,10 +246,22 @@ export function TryOnDemo() {
           </span>
         </label>
 
-        <div className="mt-5 grid gap-5 rounded-2xl border border-line bg-white p-5 sm:grid-cols-2">
-          <Choice legend="3 · What is it?" options={TRYON_CATEGORIES} value={category} onChange={setCategory} disabled={busy} />
-          <Choice legend="4 · How is it shown?" options={TRYON_PHOTO_TYPES} value={photoType} onChange={setPhotoType} disabled={busy} />
-        </div>
+        <details className="group mt-3 rounded-xl border border-line bg-white">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm [&::-webkit-details-marker]:hidden">
+            <span>
+              <span className="font-semibold text-ink">Garment type: </span>
+              <span className="text-muted">
+                {category === TRYON_AUTO && photoType === TRYON_AUTO ? "detected automatically" : "chosen by you"}
+              </span>
+            </span>
+            <span className="shrink-0 font-medium text-primary-500 group-open:hidden">Change</span>
+            <span className="hidden shrink-0 font-medium text-primary-500 group-open:inline">Hide</span>
+          </summary>
+          <div className="grid gap-5 border-t border-line p-4 sm:grid-cols-2">
+            <Choice legend="What is it?" options={CATEGORY_OPTIONS} value={category} onChange={setCategory} disabled={busy} />
+            <Choice legend="How is it shown?" options={PHOTO_TYPE_OPTIONS} value={photoType} onChange={setPhotoType} disabled={busy} />
+          </div>
+        </details>
 
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
           <button
@@ -258,6 +290,8 @@ export function TryOnDemo() {
       </div>
 
       <div className="lg:col-span-5">
+        {/* The size is known at once; the image below takes a few seconds. */}
+        <SizeSummary focus={SIZE_FOCUS[chosenOrDetected ?? ""]} quizHref="#quick-size" className="mb-3" />
         <div
           aria-live="polite"
           className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface"
@@ -287,6 +321,10 @@ export function TryOnDemo() {
 
         {phase === "done" && result ? (
           <div className="mt-4 flex flex-wrap items-center gap-3">
+            <ShareButton
+              imageUrl={result.url}
+              className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary-500 px-4 text-[15px] font-medium text-white transition-colors hover:bg-primary-600"
+            />
             <a
               href={result.url}
               download="tryonist-try-on.jpg"
@@ -311,11 +349,24 @@ export function TryOnDemo() {
             ) : result.seconds ? (
               <span className="text-sm text-muted">Generated in {Math.round(result.seconds)}s</span>
             ) : null}
+            {result.seenAs ? (
+              <p className="basis-full text-sm text-muted">
+                We treated the garment as {result.seenAs}. Not right? Open &ldquo;Garment type&rdquo; and choose it yourself.
+              </p>
+            ) : null}
           </div>
         ) : null}
       </div>
     </div>
   );
+}
+
+/** Plain words for what the model decided, e.g. "a top worn by a person". */
+function describe(category?: TryOnCategory, photoType?: TryOnPhotoType): string | undefined {
+  if (!category || !photoType) return undefined;
+  const what = { tops: "a top", bottoms: "a bottom", "one-pieces": "a full outfit" }[category];
+  const how = photoType === "model" ? "worn by a person" : "shown on its own";
+  return `${what} ${how}`;
 }
 
 function Dropzone({
@@ -325,6 +376,7 @@ function Dropzone({
   icon,
   picked,
   disabled,
+  guide = false,
   onPick,
   onClear,
 }: {
@@ -334,16 +386,25 @@ function Dropzone({
   icon: React.ReactNode;
   picked: Picked | null;
   disabled: boolean;
+  /** Show the short photo tips (with camera and gallery buttons) before the first pick. */
+  guide?: boolean;
   onPick: (file: File | undefined) => void;
   onClear: () => void;
 }) {
   const id = useId();
   const [over, setOver] = useState(false);
+  const sheet = useRef<HTMLDialogElement>(null);
 
   return (
     <div className="relative">
       <label
         htmlFor={id}
+        onClick={(event) => {
+          // First pick of your own photo: show the tips instead of jumping straight to the file picker.
+          if (!guide || picked || !sheet.current) return;
+          event.preventDefault();
+          sheet.current.showModal();
+        }}
         onDragOver={(event) => {
           event.preventDefault();
           setOver(true);
@@ -401,7 +462,111 @@ function Dropzone({
           <X className="size-4" aria-hidden="true" />
         </button>
       ) : null}
+      {guide ? (
+        <PhotoGuide
+          ref={sheet}
+          onPick={(file) => {
+            sheet.current?.close();
+            onPick(file);
+          }}
+        />
+      ) : null}
     </div>
+  );
+}
+
+const PHOTO_TIPS = [
+  { icon: ScanLine, title: "Show your whole body", text: "Head to knees or lower. Stand straight and face the camera." },
+  { icon: Timer, title: "Mirror or self-timer", text: "Face a mirror, or set the phone down and use the self-timer." },
+  { icon: Sun, title: "Face the light", text: "Keep the window or lamp in front of you, not behind you." },
+] as const;
+
+/** Bottom sheet with three short photo tips and the two ways to add a photo. */
+function PhotoGuide({ ref, onPick }: { ref: React.RefObject<HTMLDialogElement | null>; onPick: (file: File | undefined) => void }) {
+  const titleId = useId();
+  const cameraId = useId();
+  const galleryId = useId();
+  const action =
+    "flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-5 text-base font-medium transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary-500";
+
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby={titleId}
+      onClick={(event) => {
+        // A click on the dimmed area (the dialog element itself) closes the sheet.
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      }}
+      className="fixed inset-x-0 top-auto bottom-0 m-0 w-full max-w-full rounded-t-3xl bg-white p-0 text-left shadow-float backdrop:bg-ink/50 sm:inset-0 sm:m-auto sm:max-w-md sm:rounded-3xl"
+    >
+      <div className="p-6 pb-8 sm:p-7">
+        <div className="flex items-start justify-between gap-4">
+          <h3 id={titleId} className="text-xl font-semibold tracking-tight text-ink">
+            For a good try-on photo
+          </h3>
+          <button
+            type="button"
+            onClick={() => ref.current?.close()}
+            aria-label="Close photo tips"
+            className="-mt-1 -mr-1 flex size-10 shrink-0 items-center justify-center rounded-full text-ink hover:bg-surface"
+          >
+            <X className="size-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <ul className="mt-4 divide-y divide-line">
+          {PHOTO_TIPS.map((tip) => (
+            <li key={tip.title} className="flex items-start gap-4 py-3.5">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-500" aria-hidden="true">
+                <tip.icon className="size-5" />
+              </span>
+              <span>
+                <span className="block text-[15px] font-semibold text-ink">{tip.title}</span>
+                <span className="mt-0.5 block text-sm text-muted">{tip.text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-5 grid gap-3">
+          {/* On phones this opens the camera; on computers the browser falls back to the file picker. */}
+          <label htmlFor={cameraId} className={cn(action, "bg-primary-500 text-white hover:bg-primary-600 pointer-fine:hidden")}>
+            <Camera className="size-5" aria-hidden="true" />
+            Open the camera
+            <input
+              id={cameraId}
+              type="file"
+              accept="image/*"
+              capture="user"
+              className="sr-only"
+              onChange={(event) => {
+                onPick(event.target.files?.[0]);
+                event.target.value = "";
+              }}
+            />
+          </label>
+          <label
+            htmlFor={galleryId}
+            className={cn(action, "border border-line bg-white text-ink hover:bg-surface pointer-fine:border-transparent pointer-fine:bg-primary-500 pointer-fine:text-white pointer-fine:hover:bg-primary-600")}
+          >
+            <Images className="size-5" aria-hidden="true" />
+            <span className="pointer-fine:hidden">From my gallery</span>
+            <span className="hidden pointer-fine:inline">Choose a photo</span>
+            <input
+              id={galleryId}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              className="sr-only"
+              onChange={(event) => {
+                onPick(event.target.files?.[0]);
+                event.target.value = "";
+              }}
+            />
+          </label>
+        </div>
+        <p className="mt-4 text-center text-xs text-muted">Your photo is used only to make your try-on.</p>
+      </div>
+    </dialog>
   );
 }
 
