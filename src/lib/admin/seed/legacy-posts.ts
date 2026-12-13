@@ -22,7 +22,7 @@ export interface LegacyPost {
  * Editorial rules: no invented statistics, no fake quotes, practical advice.
  */
 
-const fitidTeam: LegacyPost["author"] = { name: "FitID Team", role: "Product & Fit Research" };
+const brandTeam: LegacyPost["author"] = { name: "Tryonist Team", role: "Product & Fit Research" };
 
 export const legacyPosts: LegacyPost[] = [
   {
@@ -31,7 +31,7 @@ export const legacyPosts: LegacyPost[] = [
     description:
       "A step-by-step guide to taking accurate body measurements for online clothes shopping, with the common mistakes that throw sizing off.",
     category: "Fit & Sizing",
-    author: fitidTeam,
+    author: brandTeam,
     publishedAt: "2026-08-12",
     updatedAt: "2026-09-10",
     status: "published",
@@ -106,7 +106,7 @@ export const legacyPosts: LegacyPost[] = [
       { type: "heading", level: 2, text: "Recording your measurements" },
       {
         type: "paragraph",
-        text: "Write down each measurement with the date and the unit. If you save them in a fit profile such as FitID, you only need to do this once and can reuse the same numbers across every store you shop, rather than re-measuring for each size chart.",
+        text: "Write down each measurement with the date and the unit. If you save them in a fit profile such as Tryonist, you only need to do this once and can reuse the same numbers across every store you shop, rather than re-measuring for each size chart.",
       },
     ],
   },
@@ -116,7 +116,7 @@ export const legacyPosts: LegacyPost[] = [
     description:
       "A medium in one store is a large in another. Here is why sizing is inconsistent across brands and how to shop around it.",
     category: "Fit & Sizing",
-    author: fitidTeam,
+    author: brandTeam,
     publishedAt: "2026-08-26",
     status: "published",
     image: {
@@ -171,7 +171,7 @@ export const legacyPosts: LegacyPost[] = [
           "Read the fit description — \"relaxed\", \"slim\", \"true to size\" — and treat it as a hint about ease.",
           "Check the fabric composition. Stretch content changes how forgiving a size will be.",
           "When you find a brand that fits, note the size and the specific style. Brands are usually consistent within a product line even when they differ from each other.",
-          "Use tools that translate your measurements to a brand's chart for you. This is the problem FitID's size guidance is built to solve, using your profile together with the store's own size chart.",
+          "Use tools that translate your measurements to a brand's chart for you. This is the problem Tryonist's size guidance is built to solve, using your profile together with the store's own size chart.",
         ],
       },
       {
@@ -187,7 +187,7 @@ export const legacyPosts: LegacyPost[] = [
     description:
       "Virtual try-on lets you see clothing visualized on you before buying. Learn how AI try-on works, what it is good at, and where its limits are.",
     category: "Virtual Try-On",
-    author: fitidTeam,
+    author: brandTeam,
     publishedAt: "2026-09-04",
     status: "published",
     image: {
@@ -200,7 +200,7 @@ export const legacyPosts: LegacyPost[] = [
     content: [
       {
         type: "paragraph",
-        text: "Virtual try-on is a family of technologies that let you see what a garment may look like on you without physically putting it on. Some approaches use augmented reality on a live camera feed; others generate a still image from a photo. FitID uses the image-based approach, which is what this guide focuses on.",
+        text: "Virtual try-on is a family of technologies that let you see what a garment may look like on you without physically putting it on. Some approaches use augmented reality on a live camera feed; others generate a still image from a photo. Tryonist uses the image-based approach, which is what this guide focuses on.",
       },
       { type: "heading", level: 2, text: "The basic idea" },
       {
@@ -237,12 +237,12 @@ export const legacyPosts: LegacyPost[] = [
       {
         type: "callout",
         title: "Visualization versus fit",
-        text: "This distinction matters. Virtual try-on answers \"how might this look on me?\". Size guidance answers \"which size should I order?\". FitID treats these as separate questions and answers them with different inputs — a try-on uses your photo; size guidance uses your measurements and the merchant's size chart.",
+        text: "This distinction matters. Virtual try-on answers \"how might this look on me?\". Size guidance answers \"which size should I order?\". Tryonist treats these as separate questions and answers them with different inputs — a try-on uses your photo; size guidance uses your measurements and the merchant's size chart.",
       },
       { type: "heading", level: 2, text: "Privacy considerations" },
       {
         type: "paragraph",
-        text: "Try-on requires a photo of you, so it is worth asking any service how that photo is stored, who can see it and how to delete it. FitID is designed so that your photos are used to generate results for you and are not handed to the stores you shop with. Our Privacy Policy and Security page describe this in more detail.",
+        text: "Try-on requires a photo of you, so it is worth asking any service how that photo is stored, who can see it and how to delete it. Tryonist is designed so that your photos are used to generate results for you and are not handed to the stores you shop with. Our Privacy Policy and Security page describe this in more detail.",
       },
       { type: "heading", level: 2, text: "Getting the best result" },
       {
@@ -262,7 +262,7 @@ export const legacyPosts: LegacyPost[] = [
     description:
       "Body charts, garment charts, ease and fit notes explained, so you can pick the right size from any brand's size chart with confidence.",
     category: "Fit & Sizing",
-    author: fitidTeam,
+    author: brandTeam,
     publishedAt: "2026-09-15",
     status: "published",
     image: {
@@ -323,8 +323,8 @@ export const legacyPosts: LegacyPost[] = [
       },
       {
         type: "callout",
-        title: "Where FitID fits in",
-        text: "FitID's size guidance does this comparison for you. It takes your saved measurements, the garment's information and the merchant's chart where available, and shows which size is the closest match along with the reasoning — so you can still apply your own preference.",
+        title: "Where Tryonist fits in",
+        text: "Tryonist's size guidance does this comparison for you. It takes your saved measurements, the garment's information and the merchant's chart where available, and shows which size is the closest match along with the reasoning — so you can still apply your own preference.",
       },
     ],
   },
@@ -334,7 +334,7 @@ export const legacyPosts: LegacyPost[] = [
     description:
       "Fit-related returns are expensive and avoidable. Practical steps fashion stores can take to help customers choose the right size and product the first time.",
     category: "For Merchants",
-    author: fitidTeam,
+    author: brandTeam,
     publishedAt: "2026-09-20",
     status: "published",
     image: {
@@ -377,7 +377,7 @@ export const legacyPosts: LegacyPost[] = [
       { type: "heading", level: 2, text: "Add fit tools to the product page" },
       {
         type: "paragraph",
-        text: "Size recommendation tools convert a customer's measurements into a suggestion for your specific chart, which removes the mental arithmetic that leads to guesses. Virtual try-on addresses the other big reason for returns — \"it did not look how I expected\" — by letting customers visualize the item on themselves before buying. FitID is designed to provide both through a single integration, with the shopper's fit profile reused across stores so they are not asked to enter measurements every time.",
+        text: "Size recommendation tools convert a customer's measurements into a suggestion for your specific chart, which removes the mental arithmetic that leads to guesses. Virtual try-on addresses the other big reason for returns — \"it did not look how I expected\" — by letting customers visualize the item on themselves before buying. Tryonist is designed to provide both through a single integration, with the shopper's fit profile reused across stores so they are not asked to enter measurements every time.",
       },
       {
         type: "callout",

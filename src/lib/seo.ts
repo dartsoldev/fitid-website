@@ -24,7 +24,7 @@ interface CreateMetadataOptions {
 /**
  * Builds a complete, consistent Metadata object for a public page.
  * Titles here are page titles only — the root layout applies the
- * "%s | FitID" template.
+ * "%s | Tryonist" template.
  */
 export function createMetadata({
   title,

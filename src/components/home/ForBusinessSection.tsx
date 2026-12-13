@@ -22,7 +22,7 @@ export function ForBusinessSection() {
             id="business-title"
             eyebrow="For fashion businesses"
             title="Give every shopper a fitting room"
-            description="Add virtual try-on and size guidance to your store without asking shoppers to re-enter measurements. FitID connects to your catalog and size charts; shoppers bring their profile."
+            description="Add virtual try-on and size guidance to your store without asking shoppers to re-enter measurements. Tryonist connects to your catalog and size charts; shoppers bring their profile."
             inverted
           />
           <Button
@@ -32,7 +32,7 @@ export function ForBusinessSection() {
             className="mt-8"
             icon={<ArrowRight className="size-4" />}
           >
-            Explore FitID for Business
+            Explore Tryonist for Business
           </Button>
         </div>
         <div className="lg:col-span-7">
@@ -55,7 +55,7 @@ export function ForBusinessSection() {
               label="Store integration flow"
               nodes={[
                 { label: "Your store" },
-                { label: "FitID integration", emphasis: true },
+                { label: "Tryonist integration", emphasis: true },
                 { label: "Try-on + size guidance" },
                 { label: "Shopper decides" },
               ]}

@@ -7,7 +7,7 @@ import { LegalPage } from "@/components/marketing/LegalPage";
 export const metadata: Metadata = createMetadata({
   title: "Privacy Policy",
   description:
-    "How FitID collects, uses, shares and protects personal data including body measurements and photos, and the choices and rights you have.",
+    "How Tryonist collects, uses, shares and protects personal data including body measurements and photos, and the choices and rights you have.",
   path: routes.privacy,
 });
 
@@ -17,7 +17,7 @@ export default function PrivacyPage() {
       title="Privacy Policy"
       path={routes.privacy}
       updatedAt={siteConfig.legal.privacyUpdated}
-      intro="This policy explains what personal data FitID collects through this website and the FitID app, how we use it, who we share it with, and the choices you have. Because FitID works with body measurements and photos, we have tried to be specific rather than generic."
+      intro="This policy explains what personal data Tryonist collects through this website and the Tryonist app, how we use it, who we share it with, and the choices you have. Because Tryonist works with body measurements and photos, we have tried to be specific rather than generic."
       sections={[
         {
           id: "scope",
@@ -25,10 +25,10 @@ export default function PrivacyPage() {
           content: (
             <>
               <p>
-                {siteConfig.legal.entityName} (&ldquo;FitID&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) operates the
-                website at {siteConfig.url} and the FitID mobile application. This policy applies to both. Where a store
-                or third-party platform integrates FitID, that store&apos;s own privacy policy governs the data it
-                collects on its site; this policy governs what FitID does.
+                {siteConfig.legal.entityName} (&ldquo;Tryonist&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) operates the
+                website at {siteConfig.url} and the Tryonist mobile application. This policy applies to both. Where a store
+                or third-party platform integrates Tryonist, that store&apos;s own privacy policy governs the data it
+                collects on its site; this policy governs what Tryonist does.
               </p>
             </>
           ),
@@ -44,13 +44,13 @@ export default function PrivacyPage() {
                 type and pages visited, which our hosting provider logs for security and reliability.
               </p>
               <p>
-                <strong>In the app</strong>, when you create a FitID we collect your account details (email address,
+                <strong>In the app</strong>, when you create a Tryonist profile we collect your account details (email address,
                 authentication credentials), the fit information you choose to add (body measurements, height, and one or
                 more photos of yourself), garments you select, and the try-on images and size guidance generated for you.
               </p>
               <p>
                 Photos and body measurements are sensitive. We only collect them when you actively add them, and you can
-                use parts of FitID without them (for example, size guidance without a photo).
+                use parts of Tryonist without them (for example, size guidance without a photo).
               </p>
             </>
           ),
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
           title: "3. How we use it",
           content: (
             <ul>
-              <li>To create and maintain your FitID and generate virtual try-ons and size guidance for you.</li>
+              <li>To create and maintain your Tryonist profile and generate virtual try-ons and size guidance for you.</li>
               <li>To let a store you have authorized request try-ons and size guidance for its products.</li>
               <li>To respond to messages and waitlist signups you send us.</li>
               <li>To secure, monitor and improve the service, including debugging and abuse prevention.</li>
@@ -93,7 +93,7 @@ export default function PrivacyPage() {
           content: (
             <>
               <p>
-                <strong>Stores you authorize.</strong> When you connect your FitID to a store, that store receives the
+                <strong>Stores you authorize.</strong> When you connect your Tryonist profile to a store, that store receives the
                 try-on results and size guidance for its products. It does not receive your original photos. It may
                 receive the measurement categories used to produce guidance where necessary to display it.
               </p>
@@ -114,7 +114,7 @@ export default function PrivacyPage() {
           title: "6. Retention",
           content: (
             <p>
-              We keep your FitID data for as long as your account is active. When you delete a photo, a try-on, or your
+              We keep your Tryonist data for as long as your account is active. When you delete a photo, a try-on, or your
               account, we remove it from active systems promptly and from backups within our standard backup cycle.
               Website form submissions are retained as long as needed to respond and for a reasonable period afterwards.
             </p>
@@ -127,7 +127,7 @@ export default function PrivacyPage() {
             <>
               <ul>
                 <li>Access, correct or delete your profile data from within the app.</li>
-                <li>Revoke a store&apos;s access to your FitID at any time.</li>
+                <li>Revoke a store&apos;s access to your Tryonist profile at any time.</li>
                 <li>Unsubscribe from marketing emails using the link in any message.</li>
                 <li>
                   Depending on where you live, you may have additional rights (such as data portability or objection).
@@ -153,7 +153,7 @@ export default function PrivacyPage() {
           title: "9. Children",
           content: (
             <p>
-              FitID is not directed at children under 16 and we do not knowingly collect their personal data. If you
+              Tryonist is not directed at children under 16 and we do not knowingly collect their personal data. If you
               believe a child has provided data to us, contact us and we will delete it.
             </p>
           ),

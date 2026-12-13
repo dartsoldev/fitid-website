@@ -1,4 +1,4 @@
-# FitID Website — PART 2 + PART 3 Final Report
+# Tryonist Website — PART 2 + PART 3 Final Report
 
 Date: 2026-09-26. Build: `next build` passes; `tsc --noEmit`, `eslint`, and `npm test` (18 tests) pass.
 

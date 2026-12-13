@@ -19,7 +19,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
   return (
     <>
       <h1 className="text-xl font-semibold tracking-tight text-ink">Sign in</h1>
-      <p className="mt-1 text-sm text-muted">Use your staff account to manage the FitID website.</p>
+      <p className="mt-1 text-sm text-muted">Use your staff account to manage the Tryonist website.</p>
       {bootstrap.status === "not-configured" ? (
         <Alert className="mt-5">
           No admin accounts exist yet. Set <code className="font-mono text-xs">ADMIN_BOOTSTRAP_EMAIL</code> and{" "}

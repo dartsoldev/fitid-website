@@ -19,7 +19,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "Pricing: Developer, Store and Enterprise Plans",
   description:
-    "FitID pricing is being finalized. See the planned Developer, Starter, Growth and Enterprise tiers and join the waitlist to hear when prices are published.",
+    "Tryonist pricing is being finalized. See the planned Developer, Starter, Growth and Enterprise tiers and join the waitlist to hear when prices are published.",
   path: routes.pricing,
 });
 
@@ -30,7 +30,7 @@ export default function PricingPage() {
       <PageHero
         eyebrow="Pricing"
         title="Simple plans. Published when they're real."
-        description="We haven't finalized prices yet, and we'd rather say so than invent numbers. Here is the plan structure FitID is being built around, so you can see where you'd fit."
+        description="We haven't finalized prices yet, and we'd rather say so than invent numbers. Here is the plan structure Tryonist is being built around, so you can see where you'd fit."
         breadcrumbs={[{ name: "Pricing", path: routes.pricing }]}
         align="center"
       />

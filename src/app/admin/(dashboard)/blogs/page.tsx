@@ -39,7 +39,7 @@ export default async function AdminBlogsPage({ searchParams }: { searchParams: P
     <>
       <PageHeader
         title="Blog posts"
-        description="Write, schedule and publish articles for fitid.app/blog."
+        description="Write, schedule and publish articles for tryonist.com/blog."
         actions={hasPermission(admin, "blog.create") ? <Button href="/admin/blogs/new">New post</Button> : undefined}
       />
 

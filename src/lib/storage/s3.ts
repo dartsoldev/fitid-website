@@ -12,7 +12,7 @@ export interface S3Config {
   bucket: string;
   accessKeyId: string;
   secretAccessKey: string;
-  publicBaseUrl: string; // e.g. https://media.fitid.app
+  publicBaseUrl: string; // e.g. https://media.tryonist.com
   forcePathStyle: boolean;
 }
 

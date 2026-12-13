@@ -47,7 +47,7 @@ export function Header() {
           {/* Shown from xl up: at lg the nav needs the room. */}
           <span className="hidden xl:block">
             <Button href={siteConfig.links.getApp} variant="ghost" size="sm">
-              Get FitID
+              Get Tryonist
             </Button>
           </span>
           <Button href={routes.tryOn} size="sm">

@@ -1,4 +1,4 @@
-# FitID Keyword Map
+# Tryonist Keyword Map
 
 Derived from `research.md` (live SERP review, 2026-09-26). Search volumes and difficulty were **not** available and must be verified in Google Search Console / a keyword tool before prioritising spend. Each intent has exactly one canonical target to prevent cannibalization; supporting pages link to the canonical target rather than competing with it.
 
@@ -10,25 +10,25 @@ Legend — **Page type:** P = product/marketing page, I = integration page, B = 
 
 | Primary keyword | Intent | Canonical URL | Type | Secondary concepts | Internal links to | CTA | Content angle | Status |
 |---|---|---|---|---|---|---|---|---|
-| virtual try-on clothes / AI virtual try on | commercial (tool) | `/virtual-try-on` | P | AI try-on, photo requirements, limitations, privacy | how-it-works, size-recommendation, blog: try-on vs fit, privacy | Get FitID | Honest product page: look vs fit distinction, photo tips | live |
-| how does AI virtual try-on work | informational | `/blog/what-is-virtual-try-on` | B | image generation pipeline, inputs, best results | /virtual-try-on, try-on vs fit | Get FitID | Plain-English pipeline explainer | live |
-| virtual fitting room | informational | `/blog/what-is-a-virtual-fitting-room` | B | AR vs 3D avatar vs AI image, what each needs | /virtual-try-on, size-rec systems post, /integrations | Get FitID | Neutral comparison, reusable-profile angle | live |
+| virtual try-on clothes / AI virtual try on | commercial (tool) | `/virtual-try-on` | P | AI try-on, photo requirements, limitations, privacy | how-it-works, size-recommendation, blog: try-on vs fit, privacy | Get Tryonist | Honest product page: look vs fit distinction, photo tips | live |
+| how does AI virtual try-on work | informational | `/blog/what-is-virtual-try-on` | B | image generation pipeline, inputs, best results | /virtual-try-on, try-on vs fit | Get Tryonist | Plain-English pipeline explainer | live |
+| virtual fitting room | informational | `/blog/what-is-a-virtual-fitting-room` | B | AR vs 3D avatar vs AI image, what each needs | /virtual-try-on, size-rec systems post, /integrations | Get Tryonist | Neutral comparison, reusable-profile angle | live |
 | virtual try-on vs virtual fitting room | informational | `/blog/what-is-a-virtual-fitting-room` (section) | B | terminology | same | — | Answered inside the VFR article — no separate page (avoids duplicate intent) | live |
-| does virtual try-on show fit / try-on accuracy | informational | `/blog/virtual-try-on-vs-fit-what-the-image-cant-tell-you` | B | pixels vs measurements, what it's good for | /size-recommendation, size-rec systems post, measuring guide | Get FitID | Gap #1 from research: nobody explains look ≠ fit | live |
-| how to take a photo for virtual try-on | informational | `/blog/how-to-take-a-good-photo-for-ai-try-on` | B | lighting, pose, fitted clothing, background | /virtual-try-on, privacy post | Get FitID | Independent photo guide (only Google's help doc exists) | planned |
-| virtual try-on privacy / is my photo stored | informational | `/blog/virtual-try-on-privacy-body-photos` | B | retention, deletion, sharing with stores, consent | /security, /privacy, Shopify checklist | Get FitID | Gap #5: photo data handling | live |
+| does virtual try-on show fit / try-on accuracy | informational | `/blog/virtual-try-on-vs-fit-what-the-image-cant-tell-you` | B | pixels vs measurements, what it's good for | /size-recommendation, size-rec systems post, measuring guide | Get Tryonist | Gap #1 from research: nobody explains look ≠ fit | live |
+| how to take a photo for virtual try-on | informational | `/blog/how-to-take-a-good-photo-for-ai-try-on` | B | lighting, pose, fitted clothing, background | /virtual-try-on, privacy post | Get Tryonist | Independent photo guide (only Google's help doc exists) | planned |
+| virtual try-on privacy / is my photo stored | informational | `/blog/virtual-try-on-privacy-body-photos` | B | retention, deletion, sharing with stores, consent | /security, /privacy, Shopify checklist | Get Tryonist | Gap #5: photo data handling | live |
 
 ## Cluster 2 — Clothing Size / Fit
 
 | Primary keyword | Intent | Canonical URL | Type | Secondary concepts | Internal links to | CTA | Content angle | Status |
 |---|---|---|---|---|---|---|---|---|
-| clothing size recommendation / find my size | commercial+informational | `/size-recommendation` | P | measurements, size charts, reasoning, confidence | how-it-works, measuring guide, sizes-vary post | Get FitID | Product page: inputs, process, honesty | live |
-| how to measure yourself for clothes | informational | `/blog/how-to-measure-yourself-for-clothes` | B | chest, waist, hips, inseam, mistakes | /size-recommendation | Get FitID | Practical how-to | live |
-| why clothing sizes vary between brands | informational | `/blog/why-clothing-sizes-vary-between-brands` | B | ease, grading, vanity sizing, fabric | size-rec page, size chart post | Get FitID | Explainer + what to do | live |
-| how to read a size chart | informational | `/blog/how-to-read-a-size-chart` | B | body vs garment chart, ease, units | measuring guide, size-rec page | Get FitID | How-to with table | live |
-| how do size recommendation systems work | informational | `/blog/how-size-recommendation-systems-work` | B | quiz vs measurements vs scan, chart parsing | /size-recommendation, /business, sizes-vary | Get FitID / Business | Gap #8: neutral input trade-offs | live |
-| between sizes what to do | informational | `/blog/between-two-sizes-how-to-choose` | B | ease, fit preference, fabric stretch | size chart post, size-rec page | Get FitID | Decision guide | planned |
-| clothing size converter US UK EU | informational | `/blog/clothing-size-conversion-what-the-charts-miss` | B | regional systems, why converters mislead | sizes-vary, measuring guide | Get FitID | Honest take: conversion ≠ fit | planned |
+| clothing size recommendation / find my size | commercial+informational | `/size-recommendation` | P | measurements, size charts, reasoning, confidence | how-it-works, measuring guide, sizes-vary post | Get Tryonist | Product page: inputs, process, honesty | live |
+| how to measure yourself for clothes | informational | `/blog/how-to-measure-yourself-for-clothes` | B | chest, waist, hips, inseam, mistakes | /size-recommendation | Get Tryonist | Practical how-to | live |
+| why clothing sizes vary between brands | informational | `/blog/why-clothing-sizes-vary-between-brands` | B | ease, grading, vanity sizing, fabric | size-rec page, size chart post | Get Tryonist | Explainer + what to do | live |
+| how to read a size chart | informational | `/blog/how-to-read-a-size-chart` | B | body vs garment chart, ease, units | measuring guide, size-rec page | Get Tryonist | How-to with table | live |
+| how do size recommendation systems work | informational | `/blog/how-size-recommendation-systems-work` | B | quiz vs measurements vs scan, chart parsing | /size-recommendation, /business, sizes-vary | Get Tryonist / Business | Gap #8: neutral input trade-offs | live |
+| between sizes what to do | informational | `/blog/between-two-sizes-how-to-choose` | B | ease, fit preference, fabric stretch | size chart post, size-rec page | Get Tryonist | Decision guide | planned |
+| clothing size converter US UK EU | informational | `/blog/clothing-size-conversion-what-the-charts-miss` | B | regional systems, why converters mislead | sizes-vary, measuring guide | Get Tryonist | Honest take: conversion ≠ fit | planned |
 
 ## Cluster 3 — Shopify / Ecommerce
 
@@ -53,20 +53,20 @@ Legend — **Page type:** P = product/marketing page, I = integration page, B = 
 
 | Primary keyword | Intent | Canonical URL | Type | Secondary concepts | Internal links to | CTA | Content angle | Status |
 |---|---|---|---|---|---|---|---|---|
-| fashion fit technology | informational (weak SERP) | `/blog/fit-technology-glossary` | B | VTO, VFR, fit profile, grading, ease, bracketing, digital twin | product pages, relevant posts | Get FitID | Glossary hub (low priority, supports other pages) | planned |
+| fashion fit technology | informational (weak SERP) | `/blog/fit-technology-glossary` | B | VTO, VFR, fit profile, grading, ease, bracketing, digital twin | product pages, relevant posts | Get Tryonist | Glossary hub (low priority, supports other pages) | planned |
 | AI in fashion ecommerce | informational | `/blog/ai-in-fashion-ecommerce-what-actually-helps-shoppers` | B | try-on, sizing, search, styling; honest limits | /business, VFR post | Merchant waitlist | Grounded overview, no hype | planned |
-| computer vision in online fashion | informational | `/blog/computer-vision-in-online-fashion-plain-english` | B | segmentation, pose, generation, measurement estimation | try-on vs fit, size-rec systems | Get FitID | Plain-English technical explainer | planned |
-| how online clothing fit technology works | informational | `/blog/how-online-clothing-fit-technology-works` | B | end-to-end: profile → try-on → guidance | how-it-works, product pages | Get FitID | Overview linking the cluster | planned |
+| computer vision in online fashion | informational | `/blog/computer-vision-in-online-fashion-plain-english` | B | segmentation, pose, generation, measurement estimation | try-on vs fit, size-rec systems | Get Tryonist | Plain-English technical explainer | planned |
+| how online clothing fit technology works | informational | `/blog/how-online-clothing-fit-technology-works` | B | end-to-end: profile → try-on → guidance | how-it-works, product pages | Get Tryonist | Overview linking the cluster | planned |
 
 ## Cluster 6 — Consumer Informational
 
 | Primary keyword | Intent | Canonical URL | Type | Secondary concepts | Internal links to | CTA | Content angle | Status |
 |---|---|---|---|---|---|---|---|---|
-| how to choose the right clothing size online | informational | `/blog/how-to-choose-the-right-clothing-size-online` | B | measure, read chart, fit notes, reviews, returns | measuring guide, size chart post, size-rec page | Get FitID | Step-by-step consumer guide (hub for cluster 2) | planned |
+| how to choose the right clothing size online | informational | `/blog/how-to-choose-the-right-clothing-size-online` | B | measure, read chart, fit notes, reviews, returns | measuring guide, size chart post, size-rec page | Get Tryonist | Step-by-step consumer guide (hub for cluster 2) | planned |
 | why am I a different size in every store | informational | `/blog/why-clothing-sizes-vary-between-brands` | B | same as sizes-vary | — | — | Same intent as sizes-vary — consolidated, no new page | live |
-| how to shop from a new clothing brand online | informational | `/blog/shopping-a-new-clothing-brand-online-without-guessing` | B | fit notes, charts, try-on, return policy | /for-shoppers, product pages | Get FitID | Practical checklist | planned |
+| how to shop from a new clothing brand online | informational | `/blog/shopping-a-new-clothing-brand-online-without-guessing` | B | fit notes, charts, try-on, return policy | /for-shoppers, product pages | Get Tryonist | Practical checklist | planned |
 | do I need a tape measure to find my size | informational | `/blog/how-to-measure-yourself-for-clothes` (section) | B | alternatives, accuracy | — | — | Answered inside measuring guide | live |
-| what is a fit profile | informational | `/blog/what-is-a-fit-profile` | B | reusable profile, what it stores, how stores use it | /how-it-works, privacy post | Get FitID | Gap #2: portable profile concept absent from SERPs | planned |
+| what is a fit profile | informational | `/blog/what-is-a-fit-profile` | B | reusable profile, what it stores, how stores use it | /how-it-works, privacy post | Get Tryonist | Gap #2: portable profile concept absent from SERPs | planned |
 
 ## Cluster 7 — Merchant / Developer
 
@@ -76,7 +76,7 @@ Legend — **Page type:** P = product/marketing page, I = integration page, B = 
 | size recommendation API | commercial (developer) | `/developers` (section) | D | size-guidance endpoint | — | Developer waitlist | Same page — no separate thin page | live |
 | how to integrate virtual try-on into a custom storefront | informational (dev) | `/blog/integrating-virtual-try-on-into-a-custom-storefront` | B | architecture, async, webhooks, consent | /developers | Developer waitlist | Conceptual integration guide | planned |
 | virtual try-on pricing / how try-on is billed | commercial | `/pricing` | P | usage-based, tiers, enterprise | /business | Contact | Honest "coming soon" | live |
-| FitID for business / fit technology for retailers | commercial | `/business` | P | — | — | Merchant waitlist | — | live |
+| Tryonist for business / fit technology for retailers | commercial | `/business` | P | — | — | Merchant waitlist | — | live |
 
 ---
 
@@ -85,4 +85,4 @@ Legend — **Page type:** P = product/marketing page, I = integration page, B = 
 1. **One canonical per intent.** Product pages own commercial intent; blog posts own informational intent for the same topic and link *to* the product page rather than restating its pitch.
 2. **Merged intents** (no separate page): "virtual try-on vs virtual fitting room" → inside the VFR article; "why am I a different size in every store" → sizes-vary article; "size recommendation API" → developers page section; "do I need a tape measure" → measuring guide section.
 3. **Title differentiation:** the existing `what-is-virtual-try-on` (definition + pipeline) and the new `virtual-try-on-vs-fit…` (limitations + fit) target different questions and cross-link once each.
-4. **Integration pages vs blog checklists:** the integration page answers "does FitID have a Shopify app?"; the checklist answers "how do I evaluate any Shopify try-on app?". Different intent, mutual links.
+4. **Integration pages vs blog checklists:** the integration page answers "does Tryonist have a Shopify app?"; the checklist answers "how do I evaluate any Shopify try-on app?". Different intent, mutual links.

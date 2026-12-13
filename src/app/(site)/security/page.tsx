@@ -12,7 +12,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "Security: How We Protect Fit Data and Photos",
   description:
-    "How FitID protects shopper photos and measurements: encryption in transit and at rest, consent-scoped store access, deletion on request and responsible disclosure.",
+    "How Tryonist protects shopper photos and measurements: encryption in transit and at rest, consent-scoped store access, deletion on request and responsible disclosure.",
   path: routes.security,
 });
 
@@ -25,12 +25,12 @@ const practices = [
   {
     icon: EyeOff,
     title: "Stores never receive photos",
-    description: "Merchants receive try-on results and size guidance. The source photo stays inside FitID.",
+    description: "Merchants receive try-on results and size guidance. The source photo stays inside Tryonist.",
   },
   {
     icon: KeyRound,
     title: "Consent-scoped access",
-    description: "A store can only use your FitID after you authorize it, and only for what you authorized. Access can be revoked.",
+    description: "A store can only use your Tryonist profile after you authorize it, and only for what you authorized. Access can be revoked.",
   },
   {
     icon: Database,
@@ -55,12 +55,12 @@ export default function SecurityPage() {
       <PageHero
         eyebrow="Security"
         title="Fit data is personal. We treat it that way."
-        description="FitID handles body measurements and photos, so security and privacy are part of the architecture rather than an afterthought. This page describes how the system is designed and how to reach us if you find a problem."
+        description="Tryonist handles body measurements and photos, so security and privacy are part of the architecture rather than an afterthought. This page describes how the system is designed and how to reach us if you find a problem."
         breadcrumbs={[{ name: "Security", path: routes.security }]}
       />
 
       <Section ariaLabelledBy="practices-title">
-        <SectionHeading id="practices-title" eyebrow="Design principles" title="How FitID protects your data" />
+        <SectionHeading id="practices-title" eyebrow="Design principles" title="How Tryonist protects your data" />
         <FeatureGrid features={practices} columns={3} className="mt-10" />
       </Section>
 
@@ -72,7 +72,7 @@ export default function SecurityPage() {
         />
         <ol className="mt-8 space-y-4">
           {[
-            "Your FitID photo is retrieved from encrypted storage for your request only.",
+            "Your profile photo is retrieved from encrypted storage for your request only.",
             "It is combined with the garment image to generate the try-on result.",
             "The result is stored in your profile so you can review and compare it.",
             "If a store initiated the try-on, the store receives the result image, never your original photo.",
@@ -104,7 +104,7 @@ export default function SecurityPage() {
           </p>
         </div>
         <HonestyNote className="mt-8" title="Certifications">
-          FitID does not currently hold third-party certifications such as SOC 2 or ISO 27001. We will publish compliance
+          Tryonist does not currently hold third-party certifications such as SOC 2 or ISO 27001. We will publish compliance
           details on this page as they are obtained. Enterprise customers can request our security questionnaire via{" "}
           <a href={routes.contact} className="text-primary-500 underline underline-offset-2">
             Contact

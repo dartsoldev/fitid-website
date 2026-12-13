@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
     const mine = await rateLimiter.hit(`tryon:ip:${ip}`, TRYON_LIMITS.perIp.limit, TRYON_LIMITS.perIp.windowMs);
     if (!mine.ok) {
       logger.security("tryon_ip_limit", { ip });
-      throw new HttpError(429, "You have used today's free try-ons. Come back tomorrow, or get the FitID app for more.");
+      throw new HttpError(429, "You have used today's free try-ons. Come back tomorrow, or get the Tryonist app for more.");
     }
     const everyone = await rateLimiter.hit("tryon:global", TRYON_LIMITS.global.limit, TRYON_LIMITS.global.windowMs);
     if (!everyone.ok) {

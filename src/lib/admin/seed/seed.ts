@@ -80,7 +80,7 @@ export async function seedContent(): Promise<SeedSummary> {
       featuredImage: post.featuredImage ?? "",
       featuredImageAlt: post.featuredImageAlt ?? "",
       authorId: null,
-      authorName: "FitID Team",
+      authorName: "Tryonist Team",
       categoryId,
       tags,
       status: "published",

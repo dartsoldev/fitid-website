@@ -217,7 +217,7 @@ export function TryOnDemo() {
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <a
               href={result.url}
-              download="fitid-try-on.jpg"
+              download="tryonist-try-on.jpg"
               className="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-white px-4 text-[15px] font-medium text-ink hover:bg-surface"
             >
               <Download className="size-4" aria-hidden="true" />

@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { routes } from "@/constants/routes";
-import { fitidSteps } from "@/constants/steps";
+import { tryonistSteps } from "@/constants/steps";
 import { StepList } from "@/components/marketing/StepList";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
@@ -12,15 +12,15 @@ export function HowItWorksSection() {
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading
           id="how-title"
-          eyebrow="How FitID works"
+          eyebrow="How Tryonist works"
           title="One profile. Five steps. Fewer guesses."
-          description="Set up your FitID once, then reuse it for every try-on and size decision."
+          description="Set up your Tryonist profile once, then reuse it for every try-on and size decision."
         />
         <Button href={routes.howItWorks} variant="secondary" icon={<ArrowRight className="size-4" />}>
           Full walkthrough
         </Button>
       </div>
-      <StepList steps={fitidSteps} className="mt-12" />
+      <StepList steps={tryonistSteps} className="mt-12" />
     </Section>
   );
 }

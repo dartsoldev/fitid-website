@@ -17,7 +17,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "AI Virtual Try-On: See Clothes On You First",
   description:
-    "FitID's AI virtual try-on generates an image of a garment on you from your fit profile. Learn what it shows, what it can't, and how to get the best result.",
+    "Tryonist's AI virtual try-on generates an image of a garment on you from your fit profile. Learn what it shows, what it can't, and how to get the best result.",
   path: routes.virtualTryOn,
   keywords: ["virtual try-on", "AI try on clothes", "try clothes online", "virtual fitting"],
 });
@@ -41,12 +41,12 @@ export default function VirtualTryOnPage() {
       <PageHero
         eyebrow="Virtual try-on"
         title="See clothing on you, before it ships"
-        description="FitID's virtual try-on uses AI to generate an image of a garment on your body from the photo in your FitID. It answers the question product photos can't: how might this look on me?"
+        description="Tryonist's virtual try-on uses AI to generate an image of a garment on your body from the photo in your Tryonist profile. It answers the question product photos can't: how might this look on me?"
         breadcrumbs={[{ name: "Virtual Try-On", path: routes.virtualTryOn }]}
         actions={
           <>
             <Button href={siteConfig.links.getApp} size="lg" icon={<ArrowRight className="size-4" />}>
-              Get FitID
+              Get Tryonist
             </Button>
             <Button href={routes.howItWorks} variant="secondary" size="lg">
               How it works
@@ -60,13 +60,13 @@ export default function VirtualTryOnPage() {
           id="tryon-how-title"
           eyebrow="How it works"
           title="From your photo to a generated image"
-          description="You choose a garment; FitID combines it with your FitID photo and returns a new image showing the garment on you."
+          description="You choose a garment; Tryonist combines it with your profile photo and returns a new image showing the garment on you."
         />
         <div className="mt-10">
           <FlowDiagram
             label="Virtual try-on process"
             nodes={[
-              { label: "Your FitID photo", caption: "Stored in your profile" },
+              { label: "Your profile photo", caption: "Stored in your profile" },
               { label: "Garment image", caption: "From the app or a store" },
               { label: "AI generation", caption: "Pose-aware rendering", emphasis: true },
               { label: "Try-on image", caption: "Yours to review" },
@@ -115,7 +115,7 @@ export default function VirtualTryOnPage() {
         <SectionHeading id="tips-title" eyebrow="Best results" title="Three things that make a big difference" />
         <FeatureGrid features={tips} columns={3} className="mt-10" />
         <HonestyNote className="mt-8" title="Your photo stays yours">
-          Your FitID photo is used to generate try-ons for you. Stores you shop with do not receive it. You can replace or
+          Your profile photo is used to generate try-ons for you. Stores you shop with do not receive it. You can replace or
           delete it at any time from the app. See our{" "}
           <a href={routes.privacy} className="text-primary-500 underline underline-offset-2">
             Privacy Policy
@@ -132,8 +132,8 @@ export default function VirtualTryOnPage() {
 
       <CtaBand
         title="Try it on your next purchase."
-        description="Create your FitID and generate your first virtual try-on."
-        primary={{ label: "Get FitID", href: siteConfig.links.getApp }}
+        description="Create your Tryonist profile and generate your first virtual try-on."
+        primary={{ label: "Get Tryonist", href: siteConfig.links.getApp }}
         secondary={{ label: "Size guidance", href: routes.sizeRecommendation }}
       />
     </>

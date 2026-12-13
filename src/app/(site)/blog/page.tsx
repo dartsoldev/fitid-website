@@ -11,7 +11,7 @@ import { Container } from "@/components/ui/Container";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = createMetadata({
-  title: "FitID Blog — Fit, Sizing and Virtual Try-On Guides",
+  title: "Tryonist Blog — Fit, Sizing and Virtual Try-On Guides",
   description:
     "Practical guides on measuring yourself, reading size charts, why sizes vary between brands, how virtual try-on works, and reducing returns in fashion ecommerce.",
   path: routes.blog,

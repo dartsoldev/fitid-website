@@ -11,7 +11,7 @@ Content-Type: application/json
 Authorization: Bearer <api_key>
 
 {
-  "fitid_token": "fit_...",
+  "tryonist_token": "try_...",
   "garment": { "image_url": "https://.../dress.jpg", "category": "dress" }
 }`;
 
@@ -24,7 +24,7 @@ export function DevelopersSection() {
             id="developers-title"
             eyebrow="Developers"
             title="An API for try-on and size guidance"
-            description="FitID is designed API-first. Merchants and platforms send a garment and a shopper's FitID token; FitID returns a try-on result and size guidance. SDKs and platform plugins sit on top of the same API."
+            description="Tryonist is designed API-first. Merchants and platforms send a garment and a shopper's Tryonist token; Tryonist returns a try-on result and size guidance. SDKs and platform plugins sit on top of the same API."
           />
           <Button href={routes.developers} variant="secondary" className="mt-8" icon={<ArrowRight className="size-4" />}>
             View Developers
@@ -45,7 +45,7 @@ export function DevelopersSection() {
               label="API request flow"
               nodes={[
                 { label: "Merchant" },
-                { label: "FitID API", emphasis: true },
+                { label: "Tryonist API", emphasis: true },
                 { label: "Try-on provider" },
                 { label: "Result" },
               ]}

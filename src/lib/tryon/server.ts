@@ -10,7 +10,7 @@ import { TRYON_FREE_PER_DAY, TRYON_MAX_SIDE, TRYON_MAX_UPLOAD_BYTES } from "./co
  * Server side of the public try-on demo.
  *
  * The browser only ever talks to this site (/api/tryon/*). These helpers
- * forward the work to the FitID model server with a secret key that never
+ * forward the work to the Tryonist model server with a secret key that never
  * reaches the browser.
  */
 

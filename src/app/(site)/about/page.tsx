@@ -10,9 +10,9 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = createMetadata({
-  title: "About FitID — Why We're Building a Reusable Fit Profile",
+  title: "About Tryonist — Why We're Building a Reusable Fit Profile",
   description:
-    "FitID is building one reusable fit profile for virtual try-on and size guidance across online fashion. What we believe, where we are, and what we will not claim.",
+    "Tryonist is building one reusable fit profile for virtual try-on and size guidance across online fashion. What we believe, where we are, and what we will not claim.",
   path: routes.about,
 });
 
@@ -45,12 +45,12 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title="Your fit. Everywhere."
-        description="FitID exists because buying clothes online still means guessing. We're building one reusable fit profile that powers AI virtual try-on and personalized size guidance across the app, stores and the browser."
+        description="Tryonist exists because buying clothes online still means guessing. We're building one reusable fit profile that powers AI virtual try-on and personalized size guidance across the app, stores and the browser."
         breadcrumbs={[{ name: "About", path: routes.about }]}
       />
 
       <Section ariaLabelledBy="story-title" containerSize="narrow">
-        <SectionHeading id="story-title" eyebrow="Why FitID" title="The problem we're working on" />
+        <SectionHeading id="story-title" eyebrow="Why Tryonist" title="The problem we're working on" />
         <div className="prose mt-8">
           <p>
             Two questions stop people from buying clothes online: how will this look on me, and which size should I
@@ -59,7 +59,7 @@ export default function AboutPage() {
           </p>
           <p>
             Most attempts to fix this live inside a single store. You enter your measurements there, and they stay
-            there. FitID takes a different approach: one profile, created once in the app, that any supported store or
+            there. Tryonist takes a different approach: one profile, created once in the app, that any supported store or
             browser can use with your permission.
           </p>
           <p>
@@ -95,9 +95,9 @@ export default function AboutPage() {
       </Section>
 
       <CtaBand
-        title="Follow along as FitID ships."
+        title="Follow along as Tryonist ships."
         description="Join the waitlist for the app or for merchant integrations."
-        primary={{ label: "Get FitID", href: siteConfig.links.getApp }}
+        primary={{ label: "Get Tryonist", href: siteConfig.links.getApp }}
         secondary={{ label: "For Business", href: routes.business }}
       />
     </>

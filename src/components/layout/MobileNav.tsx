@@ -131,7 +131,7 @@ export function MobileNav({ productGroup, primary }: MobileNavProps) {
             Try it live
           </Button>
           <Button href={siteConfig.links.getApp} variant="secondary" size="lg" fullWidth>
-            Get FitID
+            Get Tryonist
           </Button>
         </div>
       </div>

@@ -16,12 +16,12 @@ export const statusLabels: Record<ProductStatus, string> = {
 export const integrations: Integration[] = [
   {
     slug: "mobile-app",
-    name: "FitID Mobile App",
+    name: "Tryonist Mobile App",
     href: routes.forShoppers,
     status: "in-development",
     audience: "shoppers",
     summary:
-      "Create your FitID, add fit information, generate virtual try-ons and manage your profile.",
+      "Create your Tryonist profile, add fit information, generate virtual try-ons and manage your profile.",
   },
   {
     slug: "chrome-extension",
@@ -30,7 +30,7 @@ export const integrations: Integration[] = [
     status: "planned",
     audience: "shoppers",
     summary:
-      "Bring your FitID to supported online stores while you browse, without leaving the product page.",
+      "Bring your Tryonist profile to supported online stores while you browse, without leaving the product page.",
   },
   {
     slug: "shopify",
@@ -48,7 +48,7 @@ export const integrations: Integration[] = [
     status: "planned",
     audience: "merchants",
     summary:
-      "A WordPress plugin that connects WooCommerce catalogs and size charts to FitID.",
+      "A WordPress plugin that connects WooCommerce catalogs and size charts to Tryonist.",
   },
   {
     slug: "merchant-api",

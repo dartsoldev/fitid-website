@@ -13,7 +13,7 @@ export const pricingTiers: PricingTier[] = [
     priceLabel: "Coming soon",
     priceNote: "Free tier planned",
     description:
-      "For developers exploring the FitID API and integrations in a sandbox environment.",
+      "For developers exploring the Tryonist API and integrations in a sandbox environment.",
     features: [
       "Sandbox API access",
       "Limited try-on generations",

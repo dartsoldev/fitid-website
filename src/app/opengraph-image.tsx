@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/config/site";
 
-export const alt = "FitID — Your fit. Everywhere.";
+export const alt = "Tryonist — Your fit. Everywhere.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -23,23 +23,22 @@ export default function OpenGraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: 14,
-              background: "#243DFF",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <svg width="36" height="36" viewBox="0 0 32 32">
-              <path d="M10 9.5h12M10 9.5v13M10 16h8" stroke="#fff" strokeWidth="2.75" strokeLinecap="round" fill="none" />
-              <circle cx="22" cy="22.5" r="2" fill="#fff" />
-            </svg>
+          <svg width="64" height="64" viewBox="6 6 68 68">
+            <path
+              d="M10 24v-8a6 6 0 0 1 6-6h8M56 10h8a6 6 0 0 1 6 6v8M70 56v8a6 6 0 0 1-6 6h-8M24 70h-8a6 6 0 0 1-6-6v-8"
+              stroke="#111827"
+              strokeWidth="4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              fill="none"
+            />
+            <path d="M31 22l-13 8 5 10 6-3v22h22V37l6 3 5-10-13-8c-2 6-16 6-18 0z" fill="#243DFF" />
+          </svg>
+          <div style={{ display: "flex", fontSize: 42, fontWeight: 600, letterSpacing: -1 }}>
+            <span>Try</span>
+            <span style={{ color: "#243DFF" }}>on</span>
+            <span>ist</span>
           </div>
-          <div style={{ fontSize: 40, fontWeight: 600, letterSpacing: -1 }}>{siteConfig.name}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 68, fontWeight: 600, letterSpacing: -2.5, lineHeight: 1.05, maxWidth: 1000 }}>

@@ -19,16 +19,16 @@ export default function Icon() {
           borderRadius: 44,
         }}
       >
-        <svg width="132" height="132" viewBox="0 0 32 32">
+        <svg width="156" height="156" viewBox="6 6 68 68">
           <path
-            d="M10 9.5h12M10 9.5v13M10 16h8"
+            d="M10 24v-8a6 6 0 0 1 6-6h8M56 10h8a6 6 0 0 1 6 6v8M70 56v8a6 6 0 0 1-6 6h-8M24 70h-8a6 6 0 0 1-6-6v-8"
             stroke="#fff"
-            strokeWidth="2.75"
+            strokeWidth="5"
             strokeLinecap="round"
             strokeLinejoin="round"
             fill="none"
           />
-          <circle cx="22" cy="22.5" r="2" fill="#fff" />
+          <path d="M31 22l-13 8 5 10 6-3v22h22V37l6 3 5-10-13-8c-2 6-16 6-18 0z" fill="#fff" />
         </svg>
       </div>
     ),

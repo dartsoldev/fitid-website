@@ -19,7 +19,7 @@ export default function NotFound() {
       <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
         <Button href={routes.home}>Back to home</Button>
         <Button href={routes.howItWorks} variant="secondary">
-          How FitID works
+          How Tryonist works
         </Button>
       </div>
     </Container>

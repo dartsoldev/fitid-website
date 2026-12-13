@@ -1,4 +1,4 @@
-# FitID Blog — 30-Post Content Roadmap
+# Tryonist Blog — 30-Post Content Roadmap
 
 Built from `research.md` and `keyword-map.md`. Ten posts are live (5 from PART 1, 5 from PART 2); twenty are planned. Each planned post has a distinct intent that no existing page owns. Publish in priority order; do not publish thin versions to "fill" the list — each needs a real answer, examples and at least three internal links.
 
@@ -42,7 +42,7 @@ Priority: **P1** = fills a research-observed gap with low competition; **P2** = 
 - Original writing, specific examples, no invented statistics, no customer names, no competitor wording.
 - One H1 (the title); H2 sections; H3 only where a section genuinely splits.
 - Say plainly that try-on shows look and size guidance is advisory; never claim guaranteed fit.
-- At least three internal links: one product/integration page, one related article, one CTA that matches the reader (shopper → Get FitID, merchant → waitlist, developer → developer waitlist).
+- At least three internal links: one product/integration page, one related article, one CTA that matches the reader (shopper → Get Tryonist, merchant → waitlist, developer → developer waitlist).
 - Set a focus keyword in the editor and use the checks as guidance, not a score.
 - Featured image with descriptive alt text; abstract brand artwork is fine, no fake screenshots.
 - Update `updated_at` when content changes materially, not for typo fixes.

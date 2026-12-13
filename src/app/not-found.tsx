@@ -17,7 +17,7 @@ export default function RootNotFound() {
       <p className="mt-3 max-w-md text-muted">The link may be out of date, or the page may have moved.</p>
       <div className="mt-8 flex gap-3">
         <Link href="/" className="inline-flex h-11 items-center rounded-lg bg-primary-500 px-5 text-[15px] font-medium text-white hover:bg-primary-600">
-          Go to fitid.app
+          Go to tryonist.com
         </Link>
         <Link href="/admin" className="inline-flex h-11 items-center rounded-lg border border-line bg-white px-5 text-[15px] font-medium text-ink hover:bg-surface">
           Admin

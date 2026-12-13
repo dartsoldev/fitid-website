@@ -1,10 +1,10 @@
 import type { Step } from "@/components/marketing/StepList";
 
-/** The five-step FitID flow, shared by Home and /how-it-works. */
-export const fitidSteps: Step[] = [
+/** The five-step Tryonist flow, shared by Home and /how-it-works. */
+export const tryonistSteps: Step[] = [
   {
-    title: "Create your FitID",
-    description: "Set up a profile in the FitID app. This becomes the one fit identity you reuse everywhere.",
+    title: "Create your Tryonist profile",
+    description: "Set up a profile in the Tryonist app. This becomes the one fit identity you reuse everywhere.",
   },
   {
     title: "Add your fit information",
@@ -16,7 +16,7 @@ export const fitidSteps: Step[] = [
   },
   {
     title: "Generate a virtual try-on",
-    description: "FitID produces an image that visualizes how the garment may look on you.",
+    description: "Tryonist produces an image that visualizes how the garment may look on you.",
   },
   {
     title: "Review size guidance",

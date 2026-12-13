@@ -112,7 +112,7 @@ export function WaitlistForm({
         </p>
       ) : null}
       <p className="mt-3 text-xs text-muted">
-        We only use your email to tell you about FitID availability. No spam, unsubscribe any time.
+        We only use your email to tell you about Tryonist availability. No spam, unsubscribe any time.
       </p>
     </form>
   );

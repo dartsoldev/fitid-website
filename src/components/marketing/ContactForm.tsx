@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 const topics = [
   { value: "general", label: "General question" },
-  { value: "business", label: "FitID for Business / partnerships" },
+  { value: "business", label: "Tryonist for Business / partnerships" },
   { value: "developers", label: "API & developer access" },
   { value: "press", label: "Press & media" },
   { value: "security", label: "Security or privacy" },

@@ -15,8 +15,8 @@ export function FaqSection() {
           <SectionHeading
             id="faq-title"
             eyebrow="FAQ"
-            title="Questions people ask before trying FitID"
-            description="Straight answers about what FitID does, what it doesn't, and what happens to your data."
+            title="Questions people ask before trying Tryonist"
+            description="Straight answers about what Tryonist does, what it doesn't, and what happens to your data."
           />
         </div>
         <div className="lg:col-span-8">

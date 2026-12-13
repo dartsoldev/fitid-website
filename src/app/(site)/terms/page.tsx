@@ -7,7 +7,7 @@ import { LegalPage } from "@/components/marketing/LegalPage";
 export const metadata: Metadata = createMetadata({
   title: "Terms of Service",
   description:
-    "The terms that govern use of the FitID website and app, including what virtual try-on and size guidance do and do not promise.",
+    "The terms that govern use of the Tryonist website and app, including what virtual try-on and size guidance do and do not promise.",
   path: routes.terms,
 });
 
@@ -17,14 +17,14 @@ export default function TermsPage() {
       title="Terms of Service"
       path={routes.terms}
       updatedAt={siteConfig.legal.termsUpdated}
-      intro="These terms govern your use of the FitID website and the FitID app. By using them you agree to these terms. If you are using FitID on behalf of a business, you confirm you have authority to bind that business."
+      intro="These terms govern your use of the Tryonist website and the Tryonist app. By using them you agree to these terms. If you are using Tryonist on behalf of a business, you confirm you have authority to bind that business."
       sections={[
         {
           id: "service",
           title: "1. The service",
           content: (
             <p>
-              FitID provides a fit profile, AI-generated virtual try-on images and size guidance for clothing. Some
+              Tryonist provides a fit profile, AI-generated virtual try-on images and size guidance for clothing. Some
               features described on this website are labeled as planned, in development or coming soon; those are not
               yet available and are described for information only.
             </p>
@@ -35,7 +35,7 @@ export default function TermsPage() {
           title: "2. Accounts",
           content: (
             <ul>
-              <li>You must be at least 16 years old to create a FitID.</li>
+              <li>You must be at least 16 years old to create a Tryonist profile.</li>
               <li>You are responsible for keeping your credentials secure and for activity under your account.</li>
               <li>You must provide accurate information and only upload photos of yourself, or of people who have consented.</li>
             </ul>
@@ -48,12 +48,12 @@ export default function TermsPage() {
             <>
               <p>
                 Virtual try-on images are generated visualizations. They approximate how a garment may look and can be
-                inaccurate in color, fit, drape or detail. They are not a representation by FitID or any store that the
+                inaccurate in color, fit, drape or detail. They are not a representation by Tryonist or any store that the
                 garment will look or fit as shown.
               </p>
               <p>
                 Size guidance is advisory. It depends on the accuracy of your measurements and on the information the
-                store or brand provides. Sizing varies by brand, cut and personal preference. FitID is not responsible
+                store or brand provides. Sizing varies by brand, cut and personal preference. Tryonist is not responsible
                 for purchases that do not fit, and your remedy for an unsuitable item is the selling store&apos;s return
                 policy.
               </p>
@@ -67,7 +67,7 @@ export default function TermsPage() {
             <ul>
               <li>Do not upload unlawful content or images of people without their consent.</li>
               <li>Do not attempt to reverse-engineer, scrape, overload or interfere with the service.</li>
-              <li>Do not use FitID to create misleading, harmful or sexualized imagery of any person.</li>
+              <li>Do not use Tryonist to create misleading, harmful or sexualized imagery of any person.</li>
               <li>Do not use generated images in a way that infringes a store&apos;s or brand&apos;s rights.</li>
             </ul>
           ),
@@ -77,7 +77,7 @@ export default function TermsPage() {
           title: "5. Your content and generated images",
           content: (
             <p>
-              You retain ownership of the photos and information you upload. You grant FitID a limited license to
+              You retain ownership of the photos and information you upload. You grant Tryonist a limited license to
               process them to provide the service, as described in the <a href={routes.privacy}>Privacy Policy</a>.
               Generated try-on images are provided for your personal, non-commercial use in deciding what to buy, unless
               a separate agreement says otherwise.
@@ -89,7 +89,7 @@ export default function TermsPage() {
           title: "6. Stores and third parties",
           content: (
             <p>
-              Stores that integrate FitID are independent businesses. FitID does not sell clothing, process payments or
+              Stores that integrate Tryonist are independent businesses. Tryonist does not sell clothing, process payments or
               handle shipping and returns. Your purchase contract is with the store, and the store&apos;s terms and
               policies apply to it.
             </p>
@@ -100,7 +100,7 @@ export default function TermsPage() {
           title: "7. Business and developer use",
           content: (
             <p>
-              Use of the FitID API, plugins or merchant features will be governed by separate business terms, which
+              Use of the Tryonist API, plugins or merchant features will be governed by separate business terms, which
               will be provided before access is granted. Preview documentation on this website is informational and
               does not create any obligation to provide the described features.
             </p>
@@ -111,7 +111,7 @@ export default function TermsPage() {
           title: "8. Availability and changes",
           content: (
             <p>
-              FitID is an evolving product. We may change, suspend or discontinue features, and we do not guarantee
+              Tryonist is an evolving product. We may change, suspend or discontinue features, and we do not guarantee
               uninterrupted availability. We will give reasonable notice of material changes where practical.
             </p>
           ),
@@ -122,7 +122,7 @@ export default function TermsPage() {
           content: (
             <p>
               The service is provided &ldquo;as is&rdquo; without warranties of any kind, to the extent permitted by
-              law. To the same extent, FitID is not liable for indirect, incidental or consequential losses, and our
+              law. To the same extent, Tryonist is not liable for indirect, incidental or consequential losses, and our
               total liability for any claim is limited to the amount you paid us in the twelve months before the claim
               (or, if nothing, a nominal amount). Nothing in these terms limits liability that cannot be limited by law.
             </p>
@@ -143,7 +143,7 @@ export default function TermsPage() {
           title: "11. General",
           content: (
             <p>
-              These terms are the entire agreement between you and FitID regarding the service. If any part is found
+              These terms are the entire agreement between you and Tryonist regarding the service. If any part is found
               unenforceable, the rest remains in effect. Questions about these terms:{" "}
               <a href={`mailto:${siteConfig.contact.general}`}>{siteConfig.contact.general}</a>.
             </p>

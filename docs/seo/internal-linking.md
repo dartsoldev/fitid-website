@@ -37,10 +37,10 @@ Principle: every page links **up** to its cluster's product page, **across** to 
 | virtual-try-on-vs-fit… | /virtual-try-on, /size-recommendation, how-size-recommendation-systems-work, how-to-measure-yourself-for-clothes |
 | what-is-a-virtual-fitting-room | /virtual-try-on, /size-recommendation, /integrations, how-size-recommendation-systems-work |
 | how-size-recommendation-systems-work | /size-recommendation, /business, how-to-measure…, why-sizes-vary…, reducing-returns… |
-| how-to-measure-yourself-for-clothes | (in-text mention of FitID profile) |
+| how-to-measure-yourself-for-clothes | (in-text mention of Tryonist profile) |
 | why-clothing-sizes-vary-between-brands | (size guidance mention) |
 | how-to-read-a-size-chart | (size guidance mention) |
-| reducing-returns-fashion-ecommerce | (FitID integration mention) |
+| reducing-returns-fashion-ecommerce | (Tryonist integration mention) |
 | virtual-try-on-for-shopify-stores | /integrations/shopify, /security, /business#waitlist, what-is-a-virtual-fitting-room, virtual-try-on-vs-fit… |
 | virtual-try-on-privacy-body-photos | /privacy, /security, virtual-try-on-for-shopify-stores |
 

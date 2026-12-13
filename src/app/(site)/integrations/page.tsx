@@ -11,7 +11,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "Integrations: App, Shopify, WooCommerce, Chrome",
   description:
-    "Where FitID works today and what is coming: mobile app, Shopify and WooCommerce integrations, Chrome extension and merchant API, with an honest status for each.",
+    "Where Tryonist works today and what is coming: mobile app, Shopify and WooCommerce integrations, Chrome extension and merchant API, with an honest status for each.",
   path: routes.integrations,
 });
 
@@ -23,18 +23,18 @@ export default function IntegrationsPage() {
     <>
       <PageHero
         eyebrow="Integrations"
-        title="One FitID, everywhere you shop"
-        description="FitID is designed as a single fit profile that works across the app, supported online stores and your browser. This page lists every surface and its current status."
+        title="One Tryonist profile, everywhere you shop"
+        description="Tryonist is designed as a single fit profile that works across the app, supported online stores and your browser. This page lists every surface and its current status."
         breadcrumbs={[{ name: "Integrations", path: routes.integrations }]}
       />
 
       <Section ariaLabelledBy="shopper-int-title">
-        <SectionHeading id="shopper-int-title" eyebrow="For shoppers" title="Where you use your FitID" />
+        <SectionHeading id="shopper-int-title" eyebrow="For shoppers" title="Where you use your Tryonist profile" />
         <IntegrationStatusList items={shopperItems} className="mt-10" />
       </Section>
 
       <Section tone="surface" ariaLabelledBy="merchant-int-title">
-        <SectionHeading id="merchant-int-title" eyebrow="For stores & developers" title="How stores connect to FitID" />
+        <SectionHeading id="merchant-int-title" eyebrow="For stores & developers" title="How stores connect to Tryonist" />
         <IntegrationStatusList items={merchantItems} className="mt-10" />
       </Section>
 
@@ -61,7 +61,7 @@ export default function IntegrationsPage() {
       </Section>
 
       <CtaBand
-        title="Want FitID on your store?"
+        title="Want Tryonist on your store?"
         description="Join the merchant waitlist and we'll contact you as integrations open up."
         primary={{ label: "Join merchant waitlist", href: `${routes.business}#waitlist` }}
         secondary={{ label: "Developer API", href: routes.developers }}

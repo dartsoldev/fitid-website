@@ -7,9 +7,9 @@ import { PageHero } from "@/components/marketing/PageHero";
 import { Section } from "@/components/ui/Section";
 
 export const metadata: Metadata = createMetadata({
-  title: "Contact FitID — Business, Developer and Support Enquiries",
+  title: "Contact Tryonist — Business, Developer and Support Enquiries",
   description:
-    "Get in touch with FitID about merchant partnerships, API access, press, security or general questions. We usually reply within a few business days.",
+    "Get in touch with Tryonist about merchant partnerships, API access, press, security or general questions. We usually reply within a few business days.",
   path: routes.contact,
 });
 
@@ -26,7 +26,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Talk to us"
-        description="Whether you run a store, build software, or just have a question about FitID, we'd like to hear from you."
+        description="Whether you run a store, build software, or just have a question about Tryonist, we'd like to hear from you."
         breadcrumbs={[{ name: "Contact", path: routes.contact }]}
       />
       <Section ariaLabelledBy="contact-form-title">

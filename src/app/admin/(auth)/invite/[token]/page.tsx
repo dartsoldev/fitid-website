@@ -25,7 +25,7 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
 
   return (
     <>
-      <h1 className="text-xl font-semibold tracking-tight text-ink">Welcome to the FitID admin</h1>
+      <h1 className="text-xl font-semibold tracking-tight text-ink">Welcome to the Tryonist admin</h1>
       <p className="mt-1 text-sm text-muted">Choose a password to activate your account. You will be signed in afterwards.</p>
       <div className="mt-6">
         <SetPasswordForm mode="invite" token={token} email={state.email ?? ""} />

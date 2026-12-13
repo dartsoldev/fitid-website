@@ -17,7 +17,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "Clothing Size Recommendation That Shows Why",
   description:
-    "FitID recommends a clothing size using your measurements, garment information and the brand's own size chart, and shows the reasoning. Guidance, not guesswork.",
+    "Tryonist recommends a clothing size using your measurements, garment information and the brand's own size chart, and shows the reasoning. Guidance, not guesswork.",
   path: routes.sizeRecommendation,
   keywords: ["size recommendation", "find my size", "clothing size guide", "which size should I order"],
 });
@@ -26,7 +26,7 @@ const inputs = [
   {
     icon: Ruler,
     title: "Your measurements",
-    description: "Chest, waist, hips, inseam and more — stored once in your FitID. The more you add, the more garment types FitID can advise on.",
+    description: "Chest, waist, hips, inseam and more — stored once in your Tryonist profile. The more you add, the more garment types Tryonist can advise on.",
   },
   {
     icon: Shirt,
@@ -41,7 +41,7 @@ const inputs = [
   {
     icon: GitCompare,
     title: "Your preference",
-    description: "Whether you like a closer or roomier fit. FitID shows the closest size and the neighbors so you can choose.",
+    description: "Whether you like a closer or roomier fit. Tryonist shows the closest size and the neighbors so you can choose.",
   },
 ];
 
@@ -51,12 +51,12 @@ export default function SizeRecommendationPage() {
       <PageHero
         eyebrow="Size recommendation"
         title="Which size — and why"
-        description="FitID compares what it knows about you with what it knows about the garment and the brand, then shows the closest size with the reasoning. It is designed to replace guessing, not your judgment."
+        description="Tryonist compares what it knows about you with what it knows about the garment and the brand, then shows the closest size with the reasoning. It is designed to replace guessing, not your judgment."
         breadcrumbs={[{ name: "Size Recommendation", path: routes.sizeRecommendation }]}
         actions={
           <>
             <Button href={siteConfig.links.getApp} size="lg" icon={<ArrowRight className="size-4" />}>
-              Get FitID
+              Get Tryonist
             </Button>
             <Button href={routes.blogPost("how-to-measure-yourself-for-clothes")} variant="secondary" size="lg">
               How to measure yourself
@@ -70,7 +70,7 @@ export default function SizeRecommendationPage() {
           id="inputs-title"
           eyebrow="What goes in"
           title="Four inputs, weighed together"
-          description="Recommendations are only as good as the data behind them, so FitID is explicit about what it used."
+          description="Recommendations are only as good as the data behind them, so Tryonist is explicit about what it used."
         />
         <FeatureGrid features={inputs} columns={4} className="mt-10" />
       </Section>
@@ -85,7 +85,7 @@ export default function SizeRecommendationPage() {
           <FlowDiagram
             label="Size recommendation process"
             nodes={[
-              { label: "Your FitID", caption: "Measurements" },
+              { label: "Your Tryonist profile", caption: "Measurements" },
               { label: "Garment + chart", caption: "From the merchant" },
               { label: "Comparison", caption: "Per measurement, per size", emphasis: true },
               { label: "Closest size", caption: "With reasoning" },
@@ -120,10 +120,10 @@ export default function SizeRecommendationPage() {
           id="why-vary-title"
           eyebrow="Why this is hard"
           title="Sizes aren't standardized, so labels aren't enough"
-          description="A medium in one brand can be a large in another. Brands cut for different bodies, add different ease, and shift their labels over time. That is why FitID works from measurements and the brand's own chart instead of the letter on the tag."
+          description="A medium in one brand can be a large in another. Brands cut for different bodies, add different ease, and shift their labels over time. That is why Tryonist works from measurements and the brand's own chart instead of the letter on the tag."
         />
         <HonestyNote className="mt-8" title="Guidance, not a guarantee">
-          When a store has no size chart or the garment lacks fit information, FitID says so and offers a lower-confidence
+          When a store has no size chart or the garment lacks fit information, Tryonist says so and offers a lower-confidence
           suggestion or none at all. Even with good data, cut and personal preference vary — check the return policy.
         </HonestyNote>
         <p className="mt-6 text-[15px] text-muted">
@@ -143,8 +143,8 @@ export default function SizeRecommendationPage() {
 
       <CtaBand
         title="Stop ordering two sizes to be safe."
-        description="Save your measurements once and get size guidance wherever FitID is supported."
-        primary={{ label: "Get FitID", href: siteConfig.links.getApp }}
+        description="Save your measurements once and get size guidance wherever Tryonist is supported."
+        primary={{ label: "Get Tryonist", href: siteConfig.links.getApp }}
         secondary={{ label: "For stores: add size guidance", href: routes.business }}
       />
     </>

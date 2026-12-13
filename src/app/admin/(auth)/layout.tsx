@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { LogoMark } from "@/components/ui/Logo";
 
 export const metadata: Metadata = {
-  title: { default: "FitID Admin", template: "%s | FitID Admin" },
+  title: { default: "Tryonist Admin", template: "%s | Tryonist Admin" },
   robots: { index: false, follow: false, nocache: true },
 };
 
@@ -16,13 +16,13 @@ export default function AdminAuthLayout({ children }: { children: ReactNode }) {
         <div className="w-full max-w-md">
           <div className="mb-6 flex items-center justify-center gap-2">
             <LogoMark />
-            <span className="text-lg font-semibold tracking-tight text-ink">FitID Admin</span>
+            <span className="text-lg font-semibold tracking-tight text-ink">Tryonist Admin</span>
           </div>
           <div className="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8">{children}</div>
           <p className="mt-6 text-center text-xs text-muted">
-            Staff access only. This is not the FitID shopper app.{" "}
+            Staff access only. This is not the Tryonist shopper app.{" "}
             <Link href="/" className="underline underline-offset-2 hover:text-ink">
-              Back to fitid.app
+              Back to tryonist.com
             </Link>
           </p>
         </div>

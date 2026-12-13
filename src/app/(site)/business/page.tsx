@@ -19,7 +19,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "For Business: Try-On & Size Guidance for Stores",
   description:
-    "Add AI virtual try-on and size recommendations to your fashion store. FitID connects your catalog and size charts to a reusable shopper fit profile.",
+    "Add AI virtual try-on and size recommendations to your fashion store. Tryonist connects your catalog and size charts to a reusable shopper fit profile.",
   path: routes.business,
   keywords: ["virtual try-on for ecommerce", "size recommendation for Shopify", "reduce fashion returns", "fit technology"],
 });
@@ -38,7 +38,7 @@ const capabilities = [
   {
     icon: Fingerprint,
     title: "Universal fit profile",
-    description: "Shoppers arrive with a FitID already set up. No measurement forms on your site, no drop-off at that step.",
+    description: "Shoppers arrive with a Tryonist profile already set up. No measurement forms on your site, no drop-off at that step.",
   },
   {
     icon: Code2,
@@ -48,12 +48,12 @@ const capabilities = [
   {
     icon: Blocks,
     title: "Integrations",
-    description: "Shopify and WooCommerce apps are planned so most stores can add FitID without custom development.",
+    description: "Shopify and WooCommerce apps are planned so most stores can add Tryonist without custom development.",
   },
   {
     icon: Lock,
     title: "Privacy-conscious architecture",
-    description: "Shopper photos stay with FitID. Your store receives try-on results and size guidance, not personal images.",
+    description: "Shopper photos stay with Tryonist. Your store receives try-on results and size guidance, not personal images.",
   },
 ];
 
@@ -72,7 +72,7 @@ export default function BusinessPage() {
       <PageHero
         eyebrow="For business"
         title="Give every shopper a fitting room"
-        description="FitID adds virtual try-on and size guidance to your store, powered by a fit profile shoppers set up once and reuse everywhere. Fewer guesses at checkout, fewer fit-related returns."
+        description="Tryonist adds virtual try-on and size guidance to your store, powered by a fit profile shoppers set up once and reuse everywhere. Fewer guesses at checkout, fewer fit-related returns."
         breadcrumbs={[{ name: "For Business", path: routes.business }]}
         actions={
           <>
@@ -91,14 +91,14 @@ export default function BusinessPage() {
           id="arch-title"
           eyebrow="How it fits your store"
           title="One integration, two capabilities"
-          description="FitID sits between your storefront and the shopper's profile. Your catalog and size charts go in; try-on results and size guidance come out."
+          description="Tryonist sits between your storefront and the shopper's profile. Your catalog and size charts go in; try-on results and size guidance come out."
         />
         <div className="mt-10">
           <FlowDiagram
             label="Store integration architecture"
             nodes={[
               { label: "Your store", caption: "Catalog + size charts" },
-              { label: "FitID integration", caption: "App, plugin or API", emphasis: true },
+              { label: "Tryonist integration", caption: "App, plugin or API", emphasis: true },
               { label: "Virtual try-on", caption: "Generated for the shopper" },
               { label: "Size guidance", caption: "From your chart" },
               { label: "Shopper experience", caption: "On your product page" },
@@ -108,7 +108,7 @@ export default function BusinessPage() {
       </Section>
 
       <Section tone="surface" ariaLabelledBy="cap-title">
-        <SectionHeading id="cap-title" eyebrow="Capabilities" title="What FitID brings to your product pages" />
+        <SectionHeading id="cap-title" eyebrow="Capabilities" title="What Tryonist brings to your product pages" />
         <FeatureGrid features={capabilities} columns={3} className="mt-10" />
       </Section>
 
@@ -119,7 +119,7 @@ export default function BusinessPage() {
               id="who-title"
               eyebrow="Who it's for"
               title="Built for stores that sell clothing online"
-              description="If fit uncertainty costs you conversions or returns, FitID is designed for you."
+              description="If fit uncertainty costs you conversions or returns, Tryonist is designed for you."
             />
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
@@ -162,7 +162,7 @@ export default function BusinessPage() {
           />
         </div>
         <HonestyNote className="mt-6" title="No customer logos, no invented results">
-          FitID is an early-stage product. We&apos;ll publish case studies and outcomes when we have them from real
+          Tryonist is an early-stage product. We&apos;ll publish case studies and outcomes when we have them from real
           merchants — not before. Prefer a conversation?{" "}
           <a href={`mailto:${siteConfig.contact.business}`} className="text-primary-500 underline underline-offset-2">
             {siteConfig.contact.business}
