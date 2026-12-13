@@ -127,11 +127,11 @@ export function MobileNav({ productGroup, primary }: MobileNavProps) {
         </nav>
 
         <div className="grid gap-2 border-t border-line p-4 sm:p-6">
-          <Button href={siteConfig.links.getApp} size="lg" fullWidth>
-            Get FitID
+          <Button href="/try-on" size="lg" fullWidth>
+            Try it live
           </Button>
-          <Button href={siteConfig.links.signIn} variant="secondary" size="lg" fullWidth>
-            Sign In / Open App
+          <Button href={siteConfig.links.getApp} variant="secondary" size="lg" fullWidth>
+            Get FitID
           </Button>
         </div>
       </div>

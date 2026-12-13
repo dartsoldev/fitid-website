@@ -1,0 +1,38 @@
+import type { NextRequest } from "next/server";
+import { HttpError, RateLimitError } from "@/lib/admin/auth/errors";
+import { rateLimiter } from "@/lib/admin/auth/rate-limit";
+import type { TryOnStatusResponse } from "@/lib/tryon/config";
+import { assertJobId, clientIp, modelFetch, tryOnError, tryOnJson, TRYON_LIMITS } from "@/lib/tryon/server";
+
+export const runtime = "nodejs";
+
+const FAILURES: Record<string, string> = {
+  invalid_image: "The model could not use one of the photos. Try a clear, front-facing photo and a clean garment image.",
+  expired: "This try-on has expired. Please generate it again.",
+};
+
+/** Poll a try-on started with POST /api/tryon. */
+export async function GET(request: NextRequest, context: { params: Promise<{ id: string }> }) {
+  try {
+    const id = assertJobId((await context.params).id);
+    const polls = await rateLimiter.hit(`tryon:poll:${clientIp(request)}`, TRYON_LIMITS.pollPerIp.limit, TRYON_LIMITS.pollPerIp.windowMs);
+    if (!polls.ok) throw new RateLimitError(polls.retryAfterSeconds);
+
+    const response = await modelFetch(`/status/${id}`, { timeoutMs: 30_000 });
+    if (response.status === 404) throw new HttpError(404, "Try-on not found.");
+    if (!response.ok) throw new HttpError(502, "The model server did not answer. Still trying…");
+
+    const data = (await response.json()) as { status?: string; seconds?: number; error_code?: string };
+    let body: TryOnStatusResponse;
+    if (data.status === "completed") {
+      body = { status: "completed", imageUrl: `/api/tryon/${id}/image`, seconds: typeof data.seconds === "number" ? data.seconds : undefined };
+    } else if (data.status === "failed") {
+      body = { status: "failed", error: FAILURES[data.error_code ?? ""] ?? "The try-on could not be generated. Please try again with different photos." };
+    } else {
+      body = { status: "processing" };
+    }
+    return tryOnJson(body);
+  } catch (error) {
+    return tryOnError(error, request);
+  }
+}

@@ -30,9 +30,14 @@ export function VirtualTryOnSection() {
               </li>
             ))}
           </ul>
-          <Button href={routes.virtualTryOn} variant="secondary" className="mt-8" icon={<ArrowRight className="size-4" />}>
-            Learn about virtual try-on
-          </Button>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button href={routes.tryOn} icon={<ArrowRight className="size-4" />}>
+              Try it live
+            </Button>
+            <Button href={routes.virtualTryOn} variant="secondary">
+              Learn about virtual try-on
+            </Button>
+          </div>
         </div>
         <div className="lg:col-span-6 lg:pt-10">
           <HonestyNote title="Visualization, not a guarantee of fit">

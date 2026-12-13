@@ -38,6 +38,7 @@ export const footerColumns: FooterColumn[] = [
     heading: "Product",
     links: [
       { label: "How It Works", href: routes.howItWorks },
+      { label: "Try It Live", href: routes.tryOn },
       { label: "Virtual Try-On", href: routes.virtualTryOn },
       { label: "Size Recommendation", href: routes.sizeRecommendation },
       { label: "For Shoppers", href: routes.forShoppers },

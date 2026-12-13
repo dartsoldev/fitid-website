@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { primaryNav, productMenu } from "@/constants/nav";
+import { routes } from "@/constants/routes";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
@@ -32,7 +33,7 @@ export function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex h-10 items-center rounded-md px-3 text-[15px] font-medium text-ink/80 hover:bg-surface hover:text-ink"
+                    className="inline-flex h-10 items-center whitespace-nowrap rounded-md px-3 text-[15px] font-medium text-ink/80 hover:bg-surface hover:text-ink"
                   >
                     {item.label}
                   </Link>
@@ -43,11 +44,14 @@ export function Header() {
         </div>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Button href={siteConfig.links.signIn} variant="ghost" size="sm">
-            Sign In / Open App
-          </Button>
-          <Button href={siteConfig.links.getApp} size="sm">
-            Get FitID
+          {/* Shown from xl up: at lg the nav needs the room. */}
+          <span className="hidden xl:block">
+            <Button href={siteConfig.links.getApp} variant="ghost" size="sm">
+              Get FitID
+            </Button>
+          </span>
+          <Button href={routes.tryOn} size="sm">
+            Try it live
           </Button>
         </div>
 

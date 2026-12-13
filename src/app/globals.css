@@ -100,6 +100,86 @@
 }
 
 /* ------------------------------------------------------------------
+   Motion: hero illustration ("hv-"), entrance, try-on demo
+   Everything here is decorative and is switched off for visitors who
+   prefer reduced motion (see the media query at the end of this block).
+   ------------------------------------------------------------------ */
+@keyframes hv-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes hv-scan {
+  0% { transform: translateY(60px); opacity: 0; }
+  8% { opacity: 1; }
+  70% { transform: translateY(470px); opacity: 1; }
+  78%, 100% { transform: translateY(470px); opacity: 0; }
+}
+/* One garment per third of a 9s loop. */
+@keyframes hv-shirt {
+  0%, 30% { fill: #243dff; }
+  34%, 63% { fill: #f97362; }
+  67%, 96% { fill: #12a594; }
+  100% { fill: #243dff; }
+}
+@keyframes hv-pick {
+  0%, 30% { opacity: 1; }
+  34%, 100% { opacity: 0; }
+}
+@keyframes hv-twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.9; }
+}
+@keyframes hv-size {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+/* Movement only, never opacity: if a browser does not run the animation
+   (background tab, screenshot tools, crawlers) the text must still be visible. */
+@keyframes rise-in {
+  from { transform: translateY(16px); }
+  to { transform: translateY(0); }
+}
+@keyframes tryon-sweep {
+  0% { transform: translateY(-110%); }
+  100% { transform: translateY(110%); }
+}
+
+.hv-float { animation: hv-float 6s ease-in-out infinite; }
+.hv-float-slow { animation: hv-float 8s ease-in-out infinite; }
+.hv-float-delay { animation: hv-float 7s ease-in-out -3s infinite; }
+.hv-scan { animation: hv-scan 3s ease-in-out infinite; }
+.hv-shirt { animation: hv-shirt 9s linear infinite; }
+.hv-pick-1, .hv-pick-2, .hv-pick-3 { opacity: 0; animation: hv-pick 9s linear infinite; }
+.hv-pick-2 { animation-delay: 3s; }
+.hv-pick-3 { animation-delay: 6s; }
+.hv-twinkle { animation: hv-twinkle 3.2s ease-in-out infinite; }
+.hv-twinkle-2 { animation-delay: -1.1s; }
+.hv-twinkle-3 { animation-delay: -2.2s; }
+.hv-size { transform-box: fill-box; transform-origin: center; animation: hv-size 3s ease-in-out infinite; }
+
+/* Staggered entrance for hero copy: set --rise-delay on each element. */
+.rise-in { animation: rise-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--rise-delay, 0s); }
+
+/* Sweep over the icon while a try-on is generating. */
+.tryon-scan { overflow: hidden; }
+.tryon-scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent, rgb(36 61 255 / 0.28), transparent);
+  animation: tryon-sweep 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-float, .hv-float-slow, .hv-float-delay, .hv-shirt, .hv-twinkle, .hv-size, .rise-in, .tryon-scan::after {
+    animation: none;
+  }
+  .hv-scan { display: none; }
+  .hv-pick-1 { animation: none; opacity: 1; }
+  .hv-pick-2, .hv-pick-3 { animation: none; opacity: 0; }
+}
+
+/* ------------------------------------------------------------------
    Long-form content (blog articles, legal pages)
    ------------------------------------------------------------------ */
 .prose {
