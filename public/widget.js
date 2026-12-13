@@ -13,6 +13,11 @@
  *   data-target="CSS selector"   put the button after this element (default: floating button)
  *   data-label="See it on me"    the button text
  *   data-color="#243dff"         the button colour
+ *   data-variants="CSS selector" the same product in other colours: <img> elements, or any
+ *                                elements with a data-tryonist-image="https://..." attribute.
+ *                                Their pictures are made in the background so switching is instant.
+ *   data-outfit="CSS selector"   products that go with this one ("wear it with"), given the same way.
+ *                                After a try-on, one tap adds a piece to the same picture.
  */
 (function () {
   "use strict";
@@ -86,6 +91,24 @@
     return /^https?:\/\//.test(url) ? url : "";
   }
 
+  /** Image links found by a selector setting (at most 4), without the main product image. */
+  function linksFrom(selector, mainUrl) {
+    if (!selector) return [];
+    var urls = [];
+    var nodes;
+    try {
+      nodes = document.querySelectorAll(selector);
+    } catch {
+      return [];
+    }
+    Array.prototype.forEach.call(nodes, function (node) {
+      var raw = node.getAttribute("data-tryonist-image") || (node.tagName === "IMG" ? node.currentSrc || node.src : "");
+      var url = raw ? absolute(raw) : "";
+      if (/^https?:\/\//.test(url) && url !== mainUrl && urls.indexOf(url) === -1 && urls.length < 4) urls.push(url);
+    });
+    return urls;
+  }
+
   function makeButton(floating) {
     var button = document.createElement("button");
     button.type = "button";
@@ -150,7 +173,22 @@
     frame = document.createElement("iframe");
     frame.title = "Tryonist virtual try-on";
     frame.allow = "clipboard-write; web-share";
-    frame.src = base + "/embed?garment=" + encodeURIComponent(url) + "&origin=" + encodeURIComponent(location.origin);
+    frame.src =
+      base +
+      "/embed?garment=" +
+      encodeURIComponent(url) +
+      "&origin=" +
+      encodeURIComponent(location.origin) +
+      linksFrom(settings.variants, url)
+        .map(function (other) {
+          return "&more=" + encodeURIComponent(other);
+        })
+        .join("") +
+      linksFrom(settings.outfit, url)
+        .map(function (other) {
+          return "&outfit=" + encodeURIComponent(other);
+        })
+        .join("");
     var wide = window.innerWidth >= 720;
     css(frame, {
       width: wide ? "min(760px, 94vw)" : "100%",

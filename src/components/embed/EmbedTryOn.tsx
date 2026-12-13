@@ -9,11 +9,27 @@ import { LogoMark } from "@/components/ui/Logo";
 /**
  * The try-on panel a store shows inside its own product page (in an iframe
  * opened by /widget.js). It talks to the store page with two messages:
- *   { type: "tryonist:result", image: Blob }  a finished try-on image
+ *   { type: "tryonist:result", image: Blob }  the try-on image now on show (also when a colour is switched)
  *   { type: "tryonist:close" }                the shopper closed the panel
  * Messages are only sent to the store origin the widget told us about.
  */
-export function EmbedTryOn({ garmentUrl, storeOrigin }: { garmentUrl: string; storeOrigin: string }) {
+export function EmbedTryOn({
+  garmentUrl,
+  moreGarments,
+  outfitGarments,
+  storeOrigin,
+}: {
+  /** Products that go with this one (optional). */
+  outfitGarments: readonly string[];
+  garmentUrl: string;
+  /** The same product in other colours (optional). */
+  moreGarments: readonly string[];
+  storeOrigin: string;
+}) {
+  const sendResult = useCallback((image: Blob) => {
+    if (window.parent !== window) window.parent.postMessage({ type: "tryonist:result", image }, storeOrigin);
+  }, [storeOrigin]);
+
   const post = useCallback(
     (message: Record<string, unknown>) => {
       if (window.parent !== window) window.parent.postMessage(message, storeOrigin);
@@ -49,7 +65,7 @@ export function EmbedTryOn({ garmentUrl, storeOrigin }: { garmentUrl: string; st
       </header>
 
       <div className="pt-5">
-        <TryOnDemo garmentUrl={garmentUrl} onResult={(image) => post({ type: "tryonist:result", image })} />
+        <TryOnDemo garmentUrl={garmentUrl} moreGarments={moreGarments} outfitGarments={outfitGarments} onResult={sendResult} />
       </div>
 
       <div id="quick-size" className="mt-8 scroll-mt-20">

@@ -3,7 +3,19 @@ import { HttpError, RateLimitError, ValidationError } from "@/lib/admin/auth/err
 import { rateLimiter } from "@/lib/admin/auth/rate-limit";
 import { logger } from "@/lib/logger";
 import { TRYON_AUTO, TRYON_CATEGORIES, TRYON_PHOTO_TYPES } from "@/lib/tryon/config";
-import { assertSameSite, clientIp, modelFetch, toGarmentUrl, toModelImage, tryOnError, tryOnJson, TRYON_LIMITS } from "@/lib/tryon/server";
+import {
+  assertSameSite,
+  clientIp,
+  issueExtrasToken,
+  modelFetch,
+  readExtrasToken,
+  toGarmentUrl,
+  toModelImage,
+  tryOnError,
+  tryOnJson,
+  TRYON_EXTRAS,
+  TRYON_LIMITS,
+} from "@/lib/tryon/server";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -21,6 +33,9 @@ const photoTypes = new Set<string>([TRYON_AUTO, ...TRYON_PHOTO_TYPES.map((c) => 
  * Start a try-on. Body: multipart form with `person`, then either `garment` (an image file)
  * or `garmentUrl` (a public https link, used by the store widget), and optional
  * `category`, `photoType` (default "auto").
+ *
+ * With `extrasToken` (from an earlier reply) the request is one of the widget's background
+ * "other colours" pictures: it does not use a free try, but only a few are allowed per token.
  */
 export async function POST(request: NextRequest) {
   try {
@@ -44,10 +59,20 @@ export async function POST(request: NextRequest) {
 
     // Count the attempt only once the input is valid, so a bad upload does not use up a free try.
     const ip = clientIp(request);
-    const mine = await rateLimiter.hit(`tryon:ip:${ip}`, TRYON_LIMITS.perIp.limit, TRYON_LIMITS.perIp.windowMs);
-    if (!mine.ok) {
-      logger.security("tryon_ip_limit", { ip });
-      throw new HttpError(429, "You have used today's free try-ons. Come back tomorrow, or get the Tryonist app for more.");
+    const isExtra = form.has("extrasToken");
+    let remaining: number | undefined;
+    if (isExtra) {
+      const tokenId = form.has("garmentUrl") ? readExtrasToken(form.get("extrasToken"), ip) : null;
+      if (!tokenId) throw new HttpError(403, "This background try-on is not allowed.");
+      const extras = await rateLimiter.hit(`tryon:extras:${tokenId}`, TRYON_EXTRAS.perTryOn, TRYON_EXTRAS.windowMs);
+      if (!extras.ok) throw new HttpError(429, "No more background try-ons for this picture.");
+    } else {
+      const mine = await rateLimiter.hit(`tryon:ip:${ip}`, TRYON_LIMITS.perIp.limit, TRYON_LIMITS.perIp.windowMs);
+      if (!mine.ok) {
+        logger.security("tryon_ip_limit", { ip });
+        throw new HttpError(429, "You have used today's free try-ons. Come back tomorrow, or get the Tryonist app for more.");
+      }
+      remaining = mine.remaining;
     }
     const everyone = await rateLimiter.hit("tryon:global", TRYON_LIMITS.global.limit, TRYON_LIMITS.global.windowMs);
     if (!everyone.ok) {
@@ -67,7 +92,7 @@ export async function POST(request: NextRequest) {
     const data = (await response.json()) as { id?: unknown };
     if (typeof data.id !== "string") throw new HttpError(502, "The model server sent an unexpected reply.");
 
-    return tryOnJson({ id: data.id, remaining: mine.remaining }, 202);
+    return tryOnJson({ id: data.id, remaining, extrasToken: isExtra ? undefined : issueExtrasToken(ip) }, 202);
   } catch (error) {
     return tryOnError(error, request);
   }

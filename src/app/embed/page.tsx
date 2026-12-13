@@ -20,14 +20,26 @@ function httpsUrl(value: string | string[] | undefined): URL | null {
   }
 }
 
+/** How many other colours of the product the panel will offer. */
+const MAX_MORE = 4;
+
 /**
  * The page the store widget opens in an iframe:
  *   /embed?garment=<product image url>&origin=<the store's origin>
+ *          [&more=<other colour image url>]...   [&outfit=<matching product image url>]...
  */
 export default async function EmbedPage({ searchParams }: PageProps<"/embed">) {
   const params = await searchParams;
   const garment = httpsUrl(params.garment);
   const origin = httpsUrl(params.origin);
+  const links = (values: string | string[] | undefined) =>
+    [values ?? []]
+      .flat()
+      .map((value) => httpsUrl(value)?.toString())
+      .filter((value, index, all): value is string => Boolean(value) && value !== garment?.toString() && all.indexOf(value) === index)
+      .slice(0, MAX_MORE);
+  const more = links(params.more);
+  const outfit = links(params.outfit).filter((value) => !more.includes(value));
 
   if (!garment || !origin || !tryOnConfigured()) {
     return (
@@ -43,7 +55,7 @@ export default async function EmbedPage({ searchParams }: PageProps<"/embed">) {
 
   return (
     <main className="flex-1 bg-white">
-      <EmbedTryOn garmentUrl={garment.toString()} storeOrigin={origin.origin} />
+      <EmbedTryOn garmentUrl={garment.toString()} moreGarments={more} outfitGarments={outfit} storeOrigin={origin.origin} />
     </main>
   );
 }

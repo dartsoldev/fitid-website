@@ -1,4 +1,5 @@
 import "server-only";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import sharp from "sharp";
@@ -28,6 +29,35 @@ export const TRYON_LIMITS = {
   global: { limit: intFromEnv("TRYON_DEMO_GLOBAL_PER_DAY", 200), windowMs: DAY_MS },
   pollPerIp: { limit: 900, windowMs: 10 * 60 * 1000 },
 } as const;
+
+/**
+ * "Other colours": after a real (counted) try-on, the store widget may make a few
+ * more pictures of the same shopper in the background, so switching colour is instant.
+ * Those extra pictures do not use the visitor's free tries, so each real try-on comes
+ * with a short-lived signed token that allows only a small number of them.
+ */
+export const TRYON_EXTRAS = { perTryOn: 3, windowMs: 10 * 60 * 1000 } as const;
+
+function signExtra(payload: string): string {
+  return createHmac("sha256", `tryon-extras:${process.env.TRYON_API_KEY ?? ""}`).update(payload).digest("base64url");
+}
+
+/** A token for the visitor at `ip`, valid for TRYON_EXTRAS.windowMs. */
+export function issueExtrasToken(ip: string): string {
+  const id = randomBytes(12).toString("base64url");
+  const expires = Date.now() + TRYON_EXTRAS.windowMs;
+  return `${id}.${expires}.${signExtra(`${id}.${expires}.${ip}`)}`;
+}
+
+/** Returns the token's id when it is genuine, unexpired and was issued to this visitor; otherwise null. */
+export function readExtrasToken(token: unknown, ip: string): string | null {
+  if (typeof token !== "string" || token.length > 200 || !process.env.TRYON_API_KEY) return null;
+  const [id, expires, signature, ...rest] = token.split(".");
+  if (!id || !expires || !signature || rest.length > 0 || !/^\d+$/.test(expires) || Number(expires) < Date.now()) return null;
+  const expected = Buffer.from(signExtra(`${id}.${expires}.${ip}`));
+  const given = Buffer.from(signature);
+  return expected.length === given.length && timingSafeEqual(expected, given) ? id : null;
+}
 
 export function tryOnConfigured(): boolean {
   return Boolean(process.env.TRYON_BASE_URL?.trim() && process.env.TRYON_API_KEY?.trim());

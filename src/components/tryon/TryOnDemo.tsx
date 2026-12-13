@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { Camera, Download, Images, ImagePlus, Loader2, RefreshCw, ScanLine, Shirt, Sparkles, Sun, Timer, UserRound, X, Zap } from "lucide-react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { Camera, Check, Download, Plus, Images, ImagePlus, Loader2, RefreshCw, ScanLine, Shirt, Sparkles, Sun, Timer, UserRound, X, Zap } from "lucide-react";
 import {
   KEEP_DAYS,
   forgetEverything,
@@ -37,6 +37,17 @@ interface Picked {
 
 const POLL_MS = 1500;
 
+const NO_GARMENTS: readonly string[] = [];
+
+interface JobResult {
+  image: Blob | null;
+  imageUrl: string;
+  seconds?: number;
+  category?: TryOnCategory;
+  photoType?: TryOnPhotoType;
+  extrasToken?: string;
+}
+
 type Auto = typeof TRYON_AUTO;
 /** Which size to show large for each kind of garment. */
 const SIZE_FOCUS: Record<string, QuickCategory | undefined> = { tops: "tops", bottoms: "bottoms", "one-pieces": "dresses" };
@@ -63,10 +74,16 @@ async function prepare(file: File): Promise<Blob> {
 
 export function TryOnDemo({
   garmentUrl,
+  moreGarments = NO_GARMENTS,
+  outfitGarments = NO_GARMENTS,
   onResult,
 }: {
   /** Store widget: the product image to try on. The garment picker is replaced by this image. */
   garmentUrl?: string;
+  /** Store widget: the same product in other colours. They are made in the background after the first try-on. */
+  moreGarments?: readonly string[];
+  /** Store widget: products that go with this one. After a try-on, one tap adds them to the same picture. */
+  outfitGarments?: readonly string[];
   /** Called with each finished image (the store widget shows it on the product page). */
   onResult?: (image: Blob) => void;
 } = {}) {
@@ -78,13 +95,50 @@ export function TryOnDemo({
   const [phase, setPhase] = useState<Phase>("idle");
   const [message, setMessage] = useState("");
   const [elapsed, setElapsed] = useState(0);
-  const [result, setResult] = useState<{ url: string; seconds?: number; instant?: boolean; seenAs?: string; category?: TryOnCategory } | null>(null);
+  const [result, setResult] = useState<{ url: string; blob?: Blob; seconds?: number; instant?: boolean; seenAs?: string; category?: TryOnCategory } | null>(null);
+  // Full outfit (demo page): the picture so far, which the next piece is added to.
+  const [look, setLook] = useState<{ blob: Blob; url: string } | null>(null);
   const [remember, setRemember] = useState(false);
   const [remaining, setRemaining] = useState<number | null>(null);
   const run = useRef(0);
+  // Store widget: which colour is shown, which ones already have a picture, and which is being made.
+  const [activeUrl, setActiveUrl] = useState(garmentUrl);
+  const [ready, setReady] = useState<ReadonlySet<string>>(new Set());
+  const [making, setMaking] = useState<string | null>(null);
+  const extrasRun = useRef(0);
+  const colours = useMemo(() => (garmentUrl && moreGarments.length > 0 ? [garmentUrl, ...moreGarments] : NO_GARMENTS), [garmentUrl, moreGarments]);
 
   // Cancel any in-flight polling when the component goes away.
-  useEffect(() => () => void (run.current += 1), []);
+  useEffect(
+    () => () => {
+      run.current += 1;
+      extrasRun.current += 1;
+    },
+    [],
+  );
+
+  // Mark the colours that already have a picture on this device for the current photo.
+  useEffect(() => {
+    if (colours.length === 0) return;
+    let cancelled = false;
+    extrasRun.current += 1; // a new photo or setting makes any background work out of date
+    void (async () => {
+      const found = new Set<string>();
+      if (person) {
+        for (const url of colours) {
+          const key = await tryOnKey(person.blob, new Blob([url]), `${category}|${photoType}`);
+          if (key && (await loadResult(key))) found.add(url);
+        }
+      }
+      if (!cancelled) {
+        setReady(found);
+        setMaking(null);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [person, category, photoType, colours]);
 
   const busy = phase === "uploading" || phase === "processing";
   // The shopper's own choice wins; otherwise what the model detected for the last image.
@@ -137,9 +191,84 @@ export function TryOnDemo({
     }
   }, []);
 
-  async function generate() {
-    if (!person || !(garment || garmentUrl) || busy) return;
+  /** Start one try-on on the server and wait for its image. Returns null when it is no longer wanted. */
+  async function runJob(
+    personBlob: Blob,
+    garmentOf: { url?: string; blob?: Blob },
+    stillWanted: () => boolean,
+    options: { extrasToken?: string; onStarted?: (remaining?: number) => void } = {},
+  ): Promise<JobResult | null> {
+    const form = new FormData();
+    form.append("person", personBlob, "person.jpg");
+    if (garmentOf.url) form.append("garmentUrl", garmentOf.url);
+    else if (garmentOf.blob) form.append("garment", garmentOf.blob, "garment.jpg");
+    form.append("category", category);
+    form.append("photoType", photoType);
+    if (options.extrasToken) form.append("extrasToken", options.extrasToken);
+
+    const start = await fetch("/api/tryon", { method: "POST", body: form });
+    const started = (await start.json().catch(() => ({}))) as { id?: string; remaining?: number; extrasToken?: string; error?: string };
+    if (!start.ok || !started.id) throw new Error(started.error ?? "The try-on could not be started. Please try again.");
+    if (!stillWanted()) return null;
+    options.onStarted?.(started.remaining);
+
+    const deadline = Date.now() + GIVE_UP_MS;
+    while (Date.now() < deadline) {
+      await new Promise((resolve) => setTimeout(resolve, POLL_MS));
+      if (!stillWanted()) return null;
+      const poll = await fetch(`/api/tryon/${started.id}`, { cache: "no-store" }).catch(() => null);
+      if (!poll || poll.status >= 500 || poll.status === 429) continue; // brief hiccup: keep waiting
+      const status = (await poll.json().catch(() => ({}))) as Partial<TryOnStatusResponse> & { error?: string };
+      if (!poll.ok) throw new Error(status.error ?? "The try-on could not be loaded.");
+      if (status.status === "completed" && status.imageUrl) {
+        const image = await fetch(status.imageUrl)
+          .then((response) => (response.ok ? response.blob() : null))
+          .catch(() => null);
+        if (!stillWanted()) return null;
+        return { image, imageUrl: status.imageUrl, seconds: status.seconds, category: status.category, photoType: status.photoType, extrasToken: started.extrasToken };
+      }
+      if (status.status === "failed") throw new Error(status.error ?? "The try-on could not be generated.");
+    }
+    throw new Error("This is taking longer than expected. Please try again.");
+  }
+
+  /** Quietly make the other colours, one after another, so a tap on them is instant. */
+  async function makeOtherColours(personBlob: Blob, extrasToken: string, doneUrl: string) {
+    const mine = (extrasRun.current += 1);
+    const wanted = () => mine === extrasRun.current;
+    try {
+      for (const url of colours) {
+        if (url === doneUrl) continue;
+        const key = await tryOnKey(personBlob, new Blob([url]), `${category}|${photoType}`);
+        if (!wanted()) return;
+        if (!key) return; // nowhere to keep the picture
+        if (!(await loadResult(key))) {
+          setMaking(url);
+          const job = await runJob(personBlob, { url }, wanted, { extrasToken });
+          if (!job || !wanted()) return;
+          if (!job.image) continue;
+          await saveResult(key, job.image, job.seconds);
+        }
+        if (!wanted()) return;
+        setReady((current) => new Set(current).add(url));
+      }
+    } catch {
+      /* background work: a failure only means that colour is made when it is tapped */
+    } finally {
+      if (wanted()) setMaking(null);
+    }
+  }
+
+  /**
+   * Make a try-on. `colour` is a product image link (store widget). `onto` is an earlier
+   * result to add this piece to, which is how a full outfit is built one piece at a time.
+   */
+  async function generate(colour?: string, onto?: Blob) {
+    const url = colour ?? activeUrl ?? garmentUrl;
+    if (!person || !(garment || url) || busy) return;
     const mine = (run.current += 1);
+    const layered = Boolean(onto ?? look);
+    const personBlob = onto ?? look?.blob ?? person.blob;
     setPhase("uploading");
     setElapsed(0);
     setMessage("");
@@ -147,59 +276,43 @@ export function TryOnDemo({
 
     try {
       // Same photo, same garment, same options: show the image already made on this device.
-      const garmentBlob = garment?.blob ?? new Blob([garmentUrl ?? ""]);
-      const key = await tryOnKey(person.blob, garmentBlob, `${category}|${photoType}`);
+      const garmentBlob = url ? new Blob([url]) : garment!.blob;
+      const key = await tryOnKey(personBlob, garmentBlob, `${category}|${photoType}`);
       const saved = key ? await loadResult(key) : null;
       if (mine !== run.current) return;
       if (saved) {
-        setResult({ url: URL.createObjectURL(saved.blob), seconds: saved.seconds, instant: true });
+        setResult({ url: URL.createObjectURL(saved.blob), blob: saved.blob, seconds: saved.seconds, instant: true });
         setPhase("done");
+        setLook(null);
         onResult?.(saved.blob);
         return;
       }
 
-      const form = new FormData();
-      form.append("person", person.blob, "person.jpg");
-      if (garmentUrl) form.append("garmentUrl", garmentUrl);
-      else if (garment) form.append("garment", garment.blob, "garment.jpg");
-      form.append("category", category);
-      form.append("photoType", photoType);
+      // A picture for this colour may be half made in the background: stop that and make it now.
+      extrasRun.current += 1;
+      setMaking(null);
 
-      const start = await fetch("/api/tryon", { method: "POST", body: form });
-      const started = (await start.json().catch(() => ({}))) as { id?: string; remaining?: number; error?: string };
-      if (!start.ok || !started.id) throw new Error(started.error ?? "The try-on could not be started. Please try again.");
-      if (typeof started.remaining === "number") setRemaining(started.remaining);
-      if (mine !== run.current) return;
-      setPhase("processing");
-
-      const deadline = Date.now() + GIVE_UP_MS;
-      while (Date.now() < deadline) {
-        await new Promise((resolve) => setTimeout(resolve, POLL_MS));
-        if (mine !== run.current) return;
-        const poll = await fetch(`/api/tryon/${started.id}`, { cache: "no-store" }).catch(() => null);
-        if (!poll || poll.status >= 500 || poll.status === 429) continue; // brief hiccup: keep waiting
-        const status = (await poll.json().catch(() => ({}))) as Partial<TryOnStatusResponse> & { error?: string };
-        if (!poll.ok) throw new Error(status.error ?? "The try-on could not be loaded.");
-        if (status.status === "completed" && status.imageUrl) {
-          // Keep a copy on this device so the same try-on is instant next time.
-          const image = await fetch(status.imageUrl)
-            .then((response) => (response.ok ? response.blob() : null))
-            .catch(() => null);
-          if (mine !== run.current) return;
-          if (image && key) void saveResult(key, image, status.seconds);
-          if (image) onResult?.(image);
-          setResult({
-            url: image ? URL.createObjectURL(image) : status.imageUrl,
-            seconds: status.seconds,
-            seenAs: category === TRYON_AUTO || photoType === TRYON_AUTO ? describe(status.category, status.photoType) : undefined,
-            category: status.category,
-          });
-          setPhase("done");
-          return;
-        }
-        if (status.status === "failed") throw new Error(status.error ?? "The try-on could not be generated.");
-      }
-      throw new Error("This is taking longer than expected. Please try again.");
+      const job = await runJob(personBlob, url ? { url } : { blob: garment!.blob }, () => mine === run.current, {
+        onStarted: (left) => {
+          if (typeof left === "number") setRemaining(left);
+          setPhase("processing");
+        },
+      });
+      if (!job) return;
+      // Keep a copy on this device so the same try-on is instant next time.
+      if (job.image && key) void saveResult(key, job.image, job.seconds);
+      if (job.image) onResult?.(job.image);
+      if (url && job.image && !layered) setReady((current) => new Set(current).add(url));
+      setLook(null);
+      setResult({
+        url: job.image ? URL.createObjectURL(job.image) : job.imageUrl,
+        blob: job.image ?? undefined,
+        seconds: job.seconds,
+        seenAs: category === TRYON_AUTO || photoType === TRYON_AUTO ? describe(job.category, job.photoType) : undefined,
+        category: job.category,
+      });
+      setPhase("done");
+      if (url && job.extrasToken && colours.length > 1 && !layered) void makeOtherColours(personBlob, job.extrasToken, url);
     } catch (error) {
       if (mine !== run.current) return;
       setPhase("error");
@@ -209,6 +322,18 @@ export function TryOnDemo({
 
   function reset() {
     run.current += 1;
+    setPhase("idle");
+    setResult(null);
+    setLook(null);
+    setMessage("");
+  }
+
+  /** Demo page: keep this picture and let the shopper pick one more piece to add to it. */
+  function addPiece() {
+    if (!result?.blob) return;
+    run.current += 1;
+    setLook({ blob: result.blob, url: result.url });
+    setGarment(null);
     setPhase("idle");
     setResult(null);
     setMessage("");
@@ -232,7 +357,7 @@ export function TryOnDemo({
           {garmentUrl ? (
             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border-2 border-line bg-white">
               {/* eslint-disable-next-line @next/next/no-img-element -- the store's own product image, any host */}
-              <img src={garmentUrl} alt="The product you are trying on" referrerPolicy="no-referrer" className="size-full object-cover" />
+              <img src={activeUrl ?? garmentUrl} alt="The product you are trying on" referrerPolicy="no-referrer" className="size-full object-cover" />
               <span className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2.5 py-1 text-xs font-medium text-ink shadow-card">This product</span>
             </div>
           ) : (
@@ -248,6 +373,54 @@ export function TryOnDemo({
             />
           )}
         </div>
+
+        {colours.length > 1 ? (
+          <div className="mt-3 rounded-xl border border-line bg-white px-4 py-3">
+            <p className="text-sm font-semibold text-ink">Other colours</p>
+            <ul className="mt-2 flex flex-wrap gap-2.5">
+              {colours.map((url, index) => {
+                const active = url === (activeUrl ?? garmentUrl);
+                return (
+                  <li key={url}>
+                    <button
+                      type="button"
+                      disabled={busy || !person}
+                      aria-pressed={active}
+                      aria-label={`Colour ${index + 1}${ready.has(url) ? ", ready" : making === url ? ", being made" : ""}`}
+                      onClick={() => {
+                        setActiveUrl(url);
+                        void generate(url);
+                      }}
+                      className={cn(
+                        "relative block size-16 overflow-hidden rounded-lg border-2 bg-surface transition-colors disabled:opacity-60",
+                        active ? "border-primary-500" : "border-line hover:border-primary-300",
+                      )}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element -- the store's own product image, any host */}
+                      <img src={url} alt="" referrerPolicy="no-referrer" className="size-full object-cover" />
+                      {ready.has(url) ? (
+                        <span className="absolute right-0.5 bottom-0.5 flex size-5 items-center justify-center rounded-full bg-success text-white">
+                          <Check className="size-3.5" aria-hidden="true" />
+                        </span>
+                      ) : making === url ? (
+                        <span className="absolute right-0.5 bottom-0.5 flex size-5 items-center justify-center rounded-full bg-white text-primary-500">
+                          <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+                        </span>
+                      ) : null}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-2 text-xs text-muted">
+              {!person
+                ? "Add your photo first."
+                : making
+                  ? "Getting the other colours ready for you…"
+                  : "A tick means that colour is ready and shows at once."}
+            </p>
+          </div>
+        ) : null}
 
         <label className="mt-3 flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-white px-4 py-3">
           <input
@@ -286,7 +459,7 @@ export function TryOnDemo({
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
           <button
             type="button"
-            onClick={generate}
+            onClick={() => generate()}
             disabled={!person || !(garment || garmentUrl) || busy}
             className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-primary-500 px-6 text-base font-medium text-white transition-colors hover:bg-primary-600 disabled:pointer-events-none disabled:opacity-50"
           >
@@ -296,11 +469,15 @@ export function TryOnDemo({
           <p className="text-sm text-muted">
             {remaining !== null
               ? `${remaining} free ${remaining === 1 ? "try" : "tries"} left today.`
-              : !person || !(garment || garmentUrl)
+              : look && !garment
+                ? "Now add the next piece, for example trousers."
+                : !person || !(garment || garmentUrl)
                 ? garmentUrl
                   ? "Add your photo to continue."
                   : "Add both photos to continue."
-                : "Takes about 20 seconds. The first one can take a minute."}
+                : look
+                  ? "This piece will be added to your look."
+                  : "Takes about 20 seconds. The first one can take a minute."}
           </p>
         </div>
 
@@ -333,6 +510,12 @@ export function TryOnDemo({
                 </p>
               </div>
             </div>
+          ) : look ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element -- the shopper's own earlier result (local blob) */}
+              <img src={look.url} alt="Your look so far" className="size-full object-contain" />
+              <span className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2.5 py-1 text-xs font-medium text-ink shadow-card">Your look so far</span>
+            </>
           ) : (
             <div className="flex flex-col items-center gap-3 px-6 text-center text-muted">
               <Sparkles className="size-8 text-primary-300" aria-hidden="true" />
@@ -355,13 +538,23 @@ export function TryOnDemo({
               <Download className="size-4" aria-hidden="true" />
               Download
             </a>
+            {!garmentUrl && result.blob ? (
+              <button
+                type="button"
+                onClick={addPiece}
+                className="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-white px-4 text-[15px] font-medium text-ink hover:bg-surface"
+              >
+                <Plus className="size-4" aria-hidden="true" />
+                Add another piece
+              </button>
+            ) : null}
             <button
               type="button"
               onClick={reset}
               className="inline-flex h-11 items-center gap-2 rounded-lg px-4 text-[15px] font-medium text-ink hover:bg-surface"
             >
               <RefreshCw className="size-4" aria-hidden="true" />
-              Try another
+              {garmentUrl ? "Start again" : "Try another"}
             </button>
             {result.instant ? (
               <span className="inline-flex items-center gap-1.5 text-sm text-muted">
@@ -376,6 +569,34 @@ export function TryOnDemo({
                 We treated the garment as {result.seenAs}. Not right? Open &ldquo;Garment type&rdquo; and choose it yourself.
               </p>
             ) : null}
+          </div>
+        ) : null}
+
+        {outfitGarments.length > 0 && garmentUrl ? (
+          <div className="mt-4 rounded-xl border border-line bg-white px-4 py-3">
+            <p className="text-sm font-semibold text-ink">Wear it with</p>
+            <ul className="mt-2 flex flex-wrap gap-2.5">
+              {outfitGarments.map((url, index) => (
+                <li key={url}>
+                  <button
+                    type="button"
+                    disabled={busy || phase !== "done" || !result?.blob}
+                    aria-label={`Add matching piece ${index + 1} to this picture`}
+                    onClick={() => void generate(url, result?.blob)}
+                    className="relative block size-16 overflow-hidden rounded-lg border-2 border-line bg-surface transition-colors hover:border-primary-300 disabled:opacity-60"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element -- the store's own product image, any host */}
+                    <img src={url} alt="" referrerPolicy="no-referrer" className="size-full object-cover" />
+                    <span className="absolute right-0.5 bottom-0.5 flex size-5 items-center justify-center rounded-full bg-primary-500 text-white">
+                      <Plus className="size-3.5" aria-hidden="true" />
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-muted">
+              {phase === "done" && result?.blob ? "Tap a piece to add it to this picture. It uses one try." : "Make your try-on first, then add a matching piece."}
+            </p>
           </div>
         ) : null}
       </div>
