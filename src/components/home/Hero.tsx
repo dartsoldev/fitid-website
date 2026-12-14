@@ -87,7 +87,7 @@ export function Hero() {
 
           <div className="rise-in mt-6 flex flex-col gap-3 sm:flex-row sm:items-center" style={delay(0.24)}>
             <Button
-              href={routes.tryOn}
+              href="#try-now"
               size="lg"
               icon={<ArrowRight className="size-4" />}
               className="h-14 w-full text-base shadow-float sm:h-12 sm:w-auto"

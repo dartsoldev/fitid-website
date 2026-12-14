@@ -10,7 +10,9 @@ import { HonestyNote } from "./HonestyNote";
 import { PageHero } from "./PageHero";
 import { RelatedReading } from "./RelatedReading";
 import { WaitlistForm } from "./WaitlistForm";
+import { StepList, type Step } from "./StepList";
 import { StatusBadge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -35,6 +37,8 @@ interface IntegrationPageProps {
   honesty: ReactNode;
   /** Curated articles for this integration */
   reading?: ReadingLink[];
+  /** When the store button already works on this platform: where its line goes. */
+  worksToday?: { platform: string; steps: Step[] };
 }
 
 /**
@@ -58,6 +62,7 @@ export function IntegrationPage({
   contextPlaceholder,
   honesty,
   reading,
+  worksToday,
 }: IntegrationPageProps) {
   return (
     <>
@@ -69,11 +74,49 @@ export function IntegrationPage({
           { name: "Integrations", path: routes.integrations },
           { name: integration.name, path: integration.href },
         ]}
-        actions={<StatusBadge status={integration.status} />}
+        actions={
+          worksToday ? (
+            <>
+              <Button href={routes.install} size="lg">
+                Add it to my store today
+              </Button>
+              <Button href={routes.demoStore} size="lg" variant="secondary">
+                See the demo store
+              </Button>
+            </>
+          ) : (
+            <StatusBadge status={integration.status} />
+          )
+        }
       />
 
+      {worksToday ? (
+        <Section tone="surface" ariaLabelledBy="int-today-title">
+          <SectionHeading
+            id="int-today-title"
+            eyebrow="Works today"
+            title={`Add try-on to your ${worksToday.platform} store now, without waiting for the app`}
+            description="Paste one line into your product page. Shoppers get a 'See it on me' button, add one photo and see your product on themselves. It is free while we are in early access."
+          />
+          <StepList steps={worksToday.steps} layout="timeline" className="mt-10" />
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Button href={routes.install} size="lg">
+              Get my line
+            </Button>
+            <Button href={routes.demoStore} size="lg" variant="secondary">
+              See it on a demo store
+            </Button>
+          </div>
+        </Section>
+      ) : null}
+
       <Section ariaLabelledBy="int-cap-title">
-        <SectionHeading id="int-cap-title" eyebrow="What it's designed to do" title="Intended capabilities" />
+        <SectionHeading
+          id="int-cap-title"
+          eyebrow={worksToday ? "Coming next" : "What it's designed to do"}
+          title={worksToday ? `The planned one-click ${worksToday.platform} app` : "Intended capabilities"}
+        />
+        {worksToday ? <div className="mt-4"><StatusBadge status={integration.status} /></div> : null}
         <FeatureGrid features={capabilities} columns={3} className="mt-10" />
       </Section>
 

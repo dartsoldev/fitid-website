@@ -11,7 +11,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "Integrations: App, Shopify, WooCommerce, Chrome",
   description:
-    "Where Tryonist works today and what is coming: mobile app, Shopify and WooCommerce integrations, Chrome extension and merchant API, with an honest status for each.",
+    "Where Tryonist works today and what is coming: store button, Shopify, WooCommerce, mobile app, Chrome extension and API, with an honest status for each.",
   path: routes.integrations,
 });
 

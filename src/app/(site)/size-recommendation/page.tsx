@@ -18,7 +18,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "Clothing Size Recommendation That Shows Why",
   description:
-    "Tryonist recommends a clothing size using your measurements, garment information and the brand's own size chart, and shows the reasoning. Guidance, not guesswork.",
+    "Tryonist suggests a clothing size from your measurements, the garment and the brand's own size chart, and shows why. Guidance, not guesswork.",
   path: routes.sizeRecommendation,
   keywords: ["size recommendation", "find my size", "clothing size guide", "which size should I order"],
 });

@@ -12,6 +12,7 @@ import { Hero } from "@/components/home/Hero";
 import { HowItWorksSection } from "@/components/home/HowItWorksSection";
 import { ProblemSection } from "@/components/home/ProblemSection";
 import { SizeGuidanceSection } from "@/components/home/SizeGuidanceSection";
+import { TryNowSection } from "@/components/home/TryNowSection";
 import { VirtualTryOnSection } from "@/components/home/VirtualTryOnSection";
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <TryNowSection />
       <ProblemSection />
       <HowItWorksSection />
       <VirtualTryOnSection />

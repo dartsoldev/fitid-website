@@ -12,7 +12,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "Security: How We Protect Fit Data and Photos",
   description:
-    "How Tryonist protects shopper photos and measurements: encryption in transit and at rest, consent-scoped store access, deletion on request and responsible disclosure.",
+    "How Tryonist protects shopper photos and measurements: encryption in transit, short storage, deletion on request and responsible disclosure.",
   path: routes.security,
 });
 

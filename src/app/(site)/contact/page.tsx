@@ -7,7 +7,7 @@ import { PageHero } from "@/components/marketing/PageHero";
 import { Section } from "@/components/ui/Section";
 
 export const metadata: Metadata = createMetadata({
-  title: "Contact Tryonist — Business, Developer and Support Enquiries",
+  title: "Contact Tryonist: Sales, Developers and Support",
   description:
     "Get in touch with Tryonist about merchant partnerships, API access, press, security or general questions. We usually reply within a few business days.",
   path: routes.contact,

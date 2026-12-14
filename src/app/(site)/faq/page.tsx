@@ -13,7 +13,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = createMetadata({
-  title: "FAQ: Virtual Try-On Questions for Shoppers and Stores",
+  title: "Virtual Try-On FAQ for Shoppers and Stores",
   description:
     "Plain answers about Tryonist: how virtual try-on works, what it costs, how to add it to a Shopify or WooCommerce store, and what happens to your photo.",
   path: routes.faq,

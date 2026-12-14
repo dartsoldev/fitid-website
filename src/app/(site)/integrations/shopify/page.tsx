@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LayoutDashboard, Ruler, Sparkles, Table2 } from "lucide-react";
 import { getIntegration } from "@/constants/integrations";
+import { installSteps } from "@/constants/install-steps";
 import { routes } from "@/constants/routes";
 import { createMetadata } from "@/lib/seo";
 import { IntegrationPage } from "@/components/marketing/IntegrationPage";
 import { relatedReading } from "@/constants/related-reading";
 
 export const metadata: Metadata = createMetadata({
-  title: "Shopify Virtual Try-On & Size App (Planned)",
+  title: "Virtual Try-On for Shopify: Add It in One Line",
   description:
-    "The planned Tryonist Shopify app adds AI virtual try-on and size recommendations to product pages using your own size charts. Join the merchant waitlist.",
+    "Add an AI virtual try-on button to your Shopify product pages today with one line of code. Free in early access. A one-click Shopify app is planned.",
   path: routes.shopify,
   keywords: ["Shopify virtual try-on app", "Shopify size recommendation", "Shopify fit app"],
 });
@@ -24,7 +25,7 @@ export default function ShopifyIntegrationPage() {
       integration={integration}
       eyebrow="Shopify"
       title="Tryonist for Shopify"
-      description="A Shopify app that adds virtual try-on and size guidance to your product pages, using your catalog and size charts. Shoppers connect their Tryonist profile; you install from your admin."
+      description="Add virtual try-on and size guidance to your Shopify product pages. Today it takes one line of code in your theme. A one-click Shopify app is planned."
       capabilities={[
         {
           icon: Sparkles,
@@ -61,6 +62,7 @@ export default function ShopifyIntegrationPage() {
         { title: "Shoppers connect", body: "A shopper with a Tryonist profile authorizes your store once; their profile does the rest." },
       ]}
       reading={relatedReading.shopify}
+      worksToday={{ platform: "Shopify", steps: installSteps.shopify }}
       audience="merchant"
       waitlistTitle="Join the Shopify waitlist"
       waitlistDescription="Leave your store URL and we'll contact you as the Shopify app approaches beta. Early merchants get direct input on the widget design."
@@ -68,8 +70,8 @@ export default function ShopifyIntegrationPage() {
       contextPlaceholder="yourstore.myshopify.com"
       honesty={
         <>
-          The Tryonist Shopify app is <strong>planned</strong> and is not yet listed on the Shopify App Store. Feature
-          details above describe the intended design and may change before release.
+          The one-click Tryonist Shopify app is <strong>planned</strong> and is not yet listed on the Shopify App Store. Feature
+          details above describe the intended design and may change before release. The script line above works on Shopify today.
         </>
       }
     />

@@ -7,7 +7,7 @@ import { createMetadata } from "@/lib/seo";
 import { IntegrationPage } from "@/components/marketing/IntegrationPage";
 
 export const metadata: Metadata = createMetadata({
-  title: "Chrome Extension: Try-On While You Browse (Planned)",
+  title: "Chrome Extension for Virtual Try-On (Planned)",
   description:
     "The planned Tryonist Chrome extension brings virtual try-on and size guidance to supported stores while you browse, without leaving the product page.",
   path: routes.chromeExtension,

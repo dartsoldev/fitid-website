@@ -15,6 +15,15 @@ export const statusLabels: Record<ProductStatus, string> = {
  */
 export const integrations: Integration[] = [
   {
+    slug: "store-button",
+    name: "Store Button (any website)",
+    href: routes.install,
+    status: "live",
+    audience: "merchants",
+    summary:
+      "Add a 'See it on me' button to any product page with one line of code. Works on Shopify, WooCommerce and custom sites today.",
+  },
+  {
     slug: "mobile-app",
     name: "Tryonist Mobile App",
     href: routes.forShoppers,
@@ -39,7 +48,7 @@ export const integrations: Integration[] = [
     status: "planned",
     audience: "merchants",
     summary:
-      "Add virtual try-on and size guidance to Shopify product pages through an app you install from your admin.",
+      "A one-click app you install from your Shopify admin. Until it is ready, the store button already works on Shopify.",
   },
   {
     slug: "woocommerce",
@@ -48,7 +57,7 @@ export const integrations: Integration[] = [
     status: "planned",
     audience: "merchants",
     summary:
-      "A WordPress plugin that connects WooCommerce catalogs and size charts to Tryonist.",
+      "A WordPress plugin that connects WooCommerce catalogs and size charts. Until it is ready, the store button already works on WooCommerce.",
   },
   {
     slug: "merchant-api",

@@ -57,4 +57,4 @@ export const sitemapRoutes: { path: string; priority: number; changeFrequency: "
 ];
 
 /** Paths that must never be crawled or listed. Not a security control. */
-export const disallowedPaths = ["/admin", "/api", "/login", "/account", "/dashboard", "/_next"];
+export const disallowedPaths = ["/admin", "/api", "/login", "/account", "/dashboard"];

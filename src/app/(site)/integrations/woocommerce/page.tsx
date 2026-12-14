@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Plug, Ruler, Sparkles, Table2 } from "lucide-react";
 import { getIntegration } from "@/constants/integrations";
+import { installSteps } from "@/constants/install-steps";
 import { routes } from "@/constants/routes";
 import { createMetadata } from "@/lib/seo";
 import { IntegrationPage } from "@/components/marketing/IntegrationPage";
 
 export const metadata: Metadata = createMetadata({
-  title: "WooCommerce Virtual Try-On Plugin (Planned)",
+  title: "WooCommerce Virtual Try-On in One Line of Code",
   description:
-    "The planned Tryonist WordPress plugin will bring AI virtual try-on and size recommendations to WooCommerce product pages using your size charts. Join the waitlist.",
+    "Add an AI virtual try-on button to your WooCommerce product pages today with one line of code. Free in early access. A WordPress plugin is planned.",
   path: routes.woocommerce,
   keywords: ["WooCommerce virtual try-on", "WooCommerce size recommendation plugin", "WordPress fit plugin"],
 });
@@ -23,7 +24,7 @@ export default function WooCommerceIntegrationPage() {
       integration={integration}
       eyebrow="WooCommerce"
       title="Tryonist for WooCommerce"
-      description="A WordPress plugin that connects your WooCommerce catalog and size charts to Tryonist, adding virtual try-on and size guidance to product pages without custom development."
+      description="Add virtual try-on and size guidance to your WooCommerce product pages. Today it takes one line of code in a snippet plugin. A Tryonist WordPress plugin is planned."
       capabilities={[
         {
           icon: Sparkles,
@@ -64,10 +65,11 @@ export default function WooCommerceIntegrationPage() {
       waitlistDescription="Tell us your store URL and we'll reach out when the plugin approaches beta."
       contextLabel="Store URL"
       contextPlaceholder="https://yourstore.com"
+      worksToday={{ platform: "WooCommerce", steps: installSteps.woocommerce }}
       honesty={
         <>
           The Tryonist WooCommerce plugin is <strong>planned</strong> and is not yet published to the WordPress plugin
-          directory. The design above is our intended approach and may change before release.
+          directory. The design above is our intended approach and may change before release. The script line above works on WooCommerce today.
         </>
       }
     />

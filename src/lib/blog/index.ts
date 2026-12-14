@@ -1,5 +1,6 @@
 import "server-only";
 import { ObjectId, type Filter } from "mongodb";
+import { revalidateTag, unstable_cache } from "next/cache";
 import { collections, getDb } from "@/lib/db/mongo";
 import { promoteDuePosts } from "@/lib/admin/services/posts";
 import type { CategoryDoc, PostDoc } from "@/lib/admin/types";
@@ -9,7 +10,23 @@ import { readingTimeMinutes, type RichDoc } from "@/lib/content/schema";
  * Public blog data access. Only posts that are actually live are returned:
  * status "published" (scheduled posts are promoted when their time arrives).
  * Draft, scheduled and archived posts never leave this module.
+ *
+ * Every public read is cached for a few minutes, so blog pages do not wait for
+ * the database on each visit. The admin calls `refreshPublicBlog()` after any
+ * change to a post or category, so changes still show at once.
  */
+
+/** Cache tag shared by every public blog read. */
+export const BLOG_CACHE_TAG = "public-blog";
+/** Seconds a cached read is used before it is fetched again (also how late a scheduled post can appear). */
+const BLOG_CACHE_SECONDS = 300;
+/** Call after the admin changes a post or category, so the public blog shows it at once. */
+export function refreshPublicBlog(): void {
+  revalidateTag(BLOG_CACHE_TAG, { expire: 0 });
+}
+
+const cached = <A extends unknown[], R>(name: string, load: (...args: A) => Promise<R>) =>
+  unstable_cache(load, ["blog", name], { tags: [BLOG_CACHE_TAG], revalidate: BLOG_CACHE_SECONDS });
 
 export interface PublicPost {
   id: string;
@@ -66,7 +83,7 @@ function summary(post: PublicPost): PublicPostSummary {
   return rest;
 }
 
-export async function getPublishedPosts(limit = 200): Promise<PublicPostSummary[]> {
+async function loadPublishedPosts(limit = 200): Promise<PublicPostSummary[]> {
   await promoteDuePosts();
   const db = await getDb();
   const [docs, cats] = await Promise.all([
@@ -76,7 +93,7 @@ export async function getPublishedPosts(limit = 200): Promise<PublicPostSummary[
   return docs.map((d) => summary(toPublic(d, cats)));
 }
 
-export async function getPostBySlug(slug: string): Promise<PublicPost | null> {
+async function loadPostBySlug(slug: string): Promise<PublicPost | null> {
   await promoteDuePosts();
   const db = await getDb();
   const doc = await db.collection<PostDoc>(collections.blogPosts).findOne({ ...LIVE, slug });
@@ -84,15 +101,14 @@ export async function getPostBySlug(slug: string): Promise<PublicPost | null> {
   return toPublic(doc, await categoryMap());
 }
 
-/** Same category first, then most recent. Never includes the post itself. */
-export async function getRelatedPosts(post: PublicPost, limit = 3): Promise<PublicPostSummary[]> {
+async function loadRelatedPosts(postId: string, categorySlug: string | null, limit: number): Promise<PublicPostSummary[]> {
   const db = await getDb();
   const cats = await categoryMap();
-  const exclude = new ObjectId(post.id);
+  const exclude = new ObjectId(postId);
   const col = db.collection<PostDoc>(collections.blogPosts);
-  const sameCategory = post.category
+  const sameCategory = categorySlug
     ? await col
-        .find({ ...LIVE, _id: { $ne: exclude }, categoryId: { $in: Array.from(cats.entries()).filter(([, c]) => c.slug === post.category?.slug).map(([id]) => new ObjectId(id)) } })
+        .find({ ...LIVE, _id: { $ne: exclude }, categoryId: { $in: Array.from(cats.entries()).filter(([, c]) => c.slug === categorySlug).map(([id]) => new ObjectId(id)) } })
         .sort({ publishedAt: -1 })
         .limit(limit)
         .toArray()
@@ -109,7 +125,7 @@ export async function getRelatedPosts(post: PublicPost, limit = 3): Promise<Publ
   return [...sameCategory, ...others].map((d) => summary(toPublic(d, cats)));
 }
 
-export async function getCategories(): Promise<{ name: string; slug: string; count: number }[]> {
+async function loadCategories(): Promise<{ name: string; slug: string; count: number }[]> {
   await promoteDuePosts();
   const db = await getDb();
   const counts = await db
@@ -123,8 +139,7 @@ export async function getCategories(): Promise<{ name: string; slug: string; cou
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
-/** Sitemap entries: live and indexable only. */
-export async function getSitemapPosts(): Promise<{ slug: string; lastModified: Date }[]> {
+async function loadSitemapPosts(): Promise<{ slug: string; lastModified: string }[]> {
   await promoteDuePosts();
   const db = await getDb();
   const docs = await db
@@ -132,5 +147,22 @@ export async function getSitemapPosts(): Promise<{ slug: string; lastModified: D
     .find({ ...LIVE, "seo.noindex": { $ne: true } })
     .project<Pick<PostDoc, "slug" | "updatedAt" | "publishedAt">>({ slug: 1, updatedAt: 1, publishedAt: 1 })
     .toArray();
-  return docs.map((d) => ({ slug: d.slug, lastModified: d.updatedAt > (d.publishedAt ?? d.updatedAt) ? d.updatedAt : (d.publishedAt ?? d.updatedAt) }));
+  // Dates are kept as text, because cached values are stored as JSON.
+  return docs.map((d) => ({ slug: d.slug, lastModified: (d.updatedAt > (d.publishedAt ?? d.updatedAt) ? d.updatedAt : (d.publishedAt ?? d.updatedAt)).toISOString() }));
+}
+
+export const getPublishedPosts = cached("posts", loadPublishedPosts);
+export const getPostBySlug = cached("post", loadPostBySlug);
+export const getCategories = cached("categories", loadCategories);
+const relatedPosts = cached("related", loadRelatedPosts);
+const sitemapPosts = cached("sitemap", loadSitemapPosts);
+
+/** Same category first, then most recent. Never includes the post itself. */
+export function getRelatedPosts(post: PublicPost, limit = 3): Promise<PublicPostSummary[]> {
+  return relatedPosts(post.id, post.category?.slug ?? null, limit);
+}
+
+/** Sitemap entries: live and indexable only. */
+export async function getSitemapPosts(): Promise<{ slug: string; lastModified: Date }[]> {
+  return (await sitemapPosts()).map((post) => ({ slug: post.slug, lastModified: new Date(post.lastModified) }));
 }

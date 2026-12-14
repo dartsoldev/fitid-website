@@ -1,5 +1,6 @@
 import { assertSameOrigin, getClientIp, handle, json, readJson, type RouteContext } from "@/lib/admin/api";
 import { requirePermission } from "@/lib/admin/auth/current";
+import { refreshPublicBlog } from "@/lib/blog";
 import { transitionPost } from "@/lib/admin/services/posts";
 import { postStatusSchema, type PostStatusAction } from "@/lib/admin/validation";
 import type { Permission } from "@/lib/admin/permissions";
@@ -19,5 +20,6 @@ export const POST = handle<{ id: string }>(async (request, context: RouteContext
   const actor = await requirePermission(PERMISSION_FOR[action]);
   const { id } = await context.params;
   const post = await transitionPost(id, action, { scheduledAt }, actor, getClientIp(request));
+  refreshPublicBlog();
   return json({ post });
 });

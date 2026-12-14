@@ -76,11 +76,11 @@ export default function BusinessPage() {
         breadcrumbs={[{ name: "For Business", path: routes.business }]}
         actions={
           <>
-            <Button href="#waitlist" size="lg" icon={<ArrowRight className="size-4" />}>
-              Join merchant waitlist
+            <Button href={routes.install} size="lg" icon={<ArrowRight className="size-4" />}>
+              Add it to my store free
             </Button>
-            <Button href={routes.contact} variant="secondary" size="lg">
-              Talk to us
+            <Button href={routes.demoStore} variant="secondary" size="lg">
+              See the demo store
             </Button>
           </>
         }

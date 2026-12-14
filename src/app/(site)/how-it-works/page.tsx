@@ -16,7 +16,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "How Tryonist Works: Profile to Try-On to Size",
   description:
-    "A step-by-step look at how Tryonist works: create a fit profile, add measurements and a photo, choose clothing, generate a virtual try-on and review size guidance.",
+    "A step-by-step look at how Tryonist works: add a photo and measurements, pick clothing, see a virtual try-on and get a size suggestion.",
   path: routes.howItWorks,
 });
 

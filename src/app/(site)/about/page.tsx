@@ -10,9 +10,9 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = createMetadata({
-  title: "About Tryonist — Why We're Building a Reusable Fit Profile",
+  title: "About Tryonist: Our Mission and Where We Are",
   description:
-    "Tryonist is building one reusable fit profile for virtual try-on and size guidance across online fashion. What we believe, where we are, and what we will not claim.",
+    "Tryonist is building one reusable fit profile for virtual try-on and size guidance in online fashion. What we believe, where we are, and what we won't claim.",
   path: routes.about,
 });
 
