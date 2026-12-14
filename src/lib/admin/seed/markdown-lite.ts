@@ -77,6 +77,24 @@ export function md(source: string): RichDoc {
       content.push({ type: ordered ? "orderedList" : "bulletList", attrs: ordered ? { start: 1 } : undefined, content: items });
       continue;
     }
+    // Simple tables: a "| a | b |" header row, a "|---|---|" line, then rows.
+    if (trimmed.startsWith("|") && /^\|[\s:|-]+\|$/.test(lines[i + 1]?.trim() ?? "")) {
+      flushParagraph(buffer);
+      const cells = (row: string) => row.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim());
+      const cell = (type: "tableHeader" | "tableCell", text: string): RichNode => ({
+        type,
+        attrs: { colspan: 1, rowspan: 1 },
+        content: [para(text)],
+      });
+      const rows: RichNode[] = [{ type: "tableRow", content: cells(trimmed).map((text) => cell("tableHeader", text)) }];
+      i += 2;
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        rows.push({ type: "tableRow", content: cells(lines[i]).map((text) => cell("tableCell", text)) });
+        i++;
+      }
+      content.push({ type: "table", content: rows });
+      continue;
+    }
     if (trimmed.startsWith("> ")) {
       flushParagraph(buffer);
       const quoteLines: string[] = [];

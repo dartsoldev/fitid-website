@@ -74,4 +74,10 @@ export const seoTargets: Record<string, SeoTarget> = {
     metaDescription:
       "Before you upload a photo for virtual try-on, ask these 6 questions about who sees it, how long it is kept and how to delete it. Plus Tryonist's answers.",
   },
+  "how-to-make-a-size-chart-for-your-clothing-brand": {
+    focusKeyword: "how to make a size chart",
+    metaTitle: "How to Make a Size Chart for a Clothing Brand",
+    metaDescription:
+      "Build a size chart for your clothing brand in 6 steps: measure samples, set size steps, add ease, publish on Shopify. Free size chart template included.",
+  },
 };

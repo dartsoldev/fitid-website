@@ -335,4 +335,114 @@ If you add try-on to your store, shoppers will ask *you* the questions above, an
 Body photos and measurements are yours. A try-on or sizing tool should use them for the job you asked it to do, keep them for as long as you want, show them to no one you did not choose, and let you delete them. If a tool cannot answer those points plainly, that is the answer.
 `),
   },
+  {
+    slug: "how-to-make-a-size-chart-for-your-clothing-brand",
+    title: "How to Make a Size Chart for Your Clothing Brand (Free Template)",
+    excerpt:
+      "A step-by-step way to build a size chart shoppers can trust: measure your samples, set the steps between sizes, turn garment numbers into body ranges, and publish it on Shopify or any store.",
+    category: "For Merchants",
+    tags: ["size chart", "clothing brand", "Shopify", "merchants"],
+    featuredImage: "/images/blog/make-size-chart.svg",
+    featuredImageAlt: "Drawing of a T-shirt with a measuring line across the chest, next to a blank size chart table",
+    publishedAt: "2026-12-14",
+    focusKeyword: "how to make a size chart",
+    metaTitle: "How to Make a Size Chart for a Clothing Brand",
+    metaDescription:
+      "Build a size chart for your clothing brand in 6 steps: measure samples, set size steps, add ease, publish on Shopify. Free size chart template included.",
+    content: md(`
+A size chart is the one page every shopper checks before choosing between two sizes. When it is vague, copied from another brand, or missing, people guess, and guessing is how fit returns start. The good news is that a small brand can make a reliable chart in an afternoon with a tape measure and its own samples.
+
+This guide walks through how to make a size chart for your clothing brand step by step, with a free template you can copy at the end.
+
+## Step 1: Decide which kind of chart you are making
+
+There are two kinds, and mixing them up is the most common mistake.
+
+- **A body chart** lists the body measurements each size is made for: "M fits a 94 to 102 cm chest". This is what shoppers compare their own measurements with.
+- **A garment chart** lists the measurements of the clothing itself, laid flat: "M measures 54 cm across the chest". This helps shoppers compare with a piece they already own.
+
+A body chart is the one most shoppers need. If you can, publish both: a body chart for choosing, and two or three garment measurements (chest width, length, sleeve or inseam) for checking. Our guide on [how to read a size chart](/blog/how-to-read-a-size-chart) explains the difference from the shopper's side.
+
+## Step 2: Measure your samples, not someone else's chart
+
+Copying a big brand's chart is tempting, but your patterns, fabrics and fit are not theirs. Measure your own finished garments, one of each size, laid flat on a table and smoothed out without stretching.
+
+- **Chest:** straight across, 2.5 cm (1 in) below the armholes, then double it.
+- **Waist:** straight across the narrowest point or the waistband, then double it.
+- **Hips:** across the widest point of the seat, then double it.
+- **Length:** from the highest point of the shoulder down to the hem.
+- **Sleeve:** from the shoulder seam to the cuff.
+- **Inseam:** from the crotch seam down the inside leg to the hem.
+
+Measure two pieces per size if you can. If they differ, you have learned something about your production tolerance, and your chart should use ranges rather than single numbers.
+
+## Step 3: Check the steps between sizes
+
+The difference from one size to the next is called the grade. Look at your measurements in order: the steps between S, M, L and XL should be even and sensible. Your manufacturer's grading specification is the best source here; if your numbers do not match it, measure again before you publish.
+
+Uneven steps are a warning sign. If M is 3 cm bigger than S but L is 8 cm bigger than M, shoppers who sit between sizes will get very different results depending on where they land.
+
+## Step 4: Turn garment numbers into body ranges
+
+A garment is always bigger than the body it fits. The extra room is called ease, and it depends on the style: a fitted shirt has little, an oversized hoodie has a lot. To make a body chart, take away the ease from the garment measurement.
+
+The honest way to find your ease is to try the samples on real people of known measurements and note which size they prefer. Even three or four people per size will tell you more than any formula. Write the result as a range, for example "chest 94 to 102 cm", so that each size starts where the last one ends.
+
+## Step 5: Build the table
+
+Use one row per size and one column per measurement that matters for that garment. Show both centimetres and inches if you sell to the US, UK and Europe. Here is a template for tops. The numbers are example values only; replace every one with your own.
+
+| Size | Chest (cm) | Chest (in) | Waist (cm) | Waist (in) |
+|---|---|---|---|---|
+| S | 86 to 94 | 34 to 37 | 72 to 80 | 28 to 31.5 |
+| M | 94 to 102 | 37 to 40 | 80 to 88 | 31.5 to 34.5 |
+| L | 102 to 110 | 40 to 43.5 | 88 to 96 | 34.5 to 38 |
+| XL | 110 to 118 | 43.5 to 46.5 | 96 to 104 | 38 to 41 |
+
+And one for trousers and jeans:
+
+| Size | Waist (cm) | Hips (cm) | Inseam (cm) |
+|---|---|---|---|
+| 30 | 76 to 80 | 94 to 98 | 81 |
+| 32 | 81 to 85 | 99 to 103 | 81 |
+| 34 | 86 to 90 | 104 to 108 | 81 |
+| 36 | 91 to 95 | 109 to 113 | 81 |
+
+Under the table, add one or two plain lines of fit advice: "Slim fit. If you are between sizes, choose the larger size." Only say it if it is true for that product.
+
+## Step 6: Publish it where shoppers decide
+
+A chart helps only if people see it at the moment they choose a size.
+
+- **On Shopify:** in your admin go to Online Store, then Pages, and create a "Size guide" page. The page editor has a table button, so you can paste the table straight in. Then add a "Size guide" link next to the size selector or in the product description, so shoppers do not have to leave the product page to find it.
+- **On WooCommerce or any other site:** the same idea works. Make one size guide page per product type, and link to it from every product page of that type.
+- **Per product, when fit differs:** if one product runs small, give it its own chart. A single store-wide chart is only right when every product shares the same fit.
+
+## Make your chart do the work for shoppers
+
+Most shoppers will not get the tape measure out, even with a perfect chart. A size tool can do the comparison for them: they answer a few quick questions and get a size in your own labels.
+
+Tryonist can read your chart for exactly this. On the [install page](/install#builder), paste your chart as simple rows (the size, then the lowest and highest chest or waist number, as in the example on that page) and it becomes one extra line for your product page. Shoppers then see a size suggestion in your sizes, such as M or 32, next to a virtual try-on of the product. It is free while Tryonist is in early access, and nothing you paste on that page is sent to us.
+
+## Common mistakes
+
+- Copying another brand's chart instead of measuring your own samples.
+- Mixing body and garment measurements in one table without saying which is which.
+- Single numbers instead of ranges, which leaves shoppers between sizes with no answer.
+- One chart for every product when some styles fit very differently.
+- Hiding the chart in the footer, far from the size selector.
+- Forgetting to update the chart when a new production run changes the fit.
+
+## How to make a size chart: quick checklist
+
+1. Choose body chart, garment chart, or both.
+2. Measure one or two finished samples of every size, laid flat.
+3. Check the steps between sizes are even.
+4. Remove ease to get body ranges, and test on real people.
+5. Build the table in centimetres and inches, with a fit note.
+6. Link it right next to the size selector on every product page.
+
+A clear chart will not remove every return, but it gives shoppers a real answer instead of a guess. For more ways to cut fit-related returns, see our guide on [reducing clothing returns](/blog/reducing-returns-fashion-ecommerce).
+`),
+  },
 ];
