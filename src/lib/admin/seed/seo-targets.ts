@@ -80,4 +80,10 @@ export const seoTargets: Record<string, SeoTarget> = {
     metaDescription:
       "Build a size chart for your clothing brand in 6 steps: measure samples, set size steps, add ease, publish on Shopify. Free size chart template included.",
   },
+  "virtual-try-on-for-woocommerce": {
+    focusKeyword: "virtual try on for woocommerce",
+    metaTitle: "Virtual Try-On for WooCommerce: Plugin or Code?",
+    metaDescription:
+      "Add virtual try-on to your WooCommerce store: compare try-on plugins with a one-line button (API keys, photos, speed), then set it up in 5 minutes.",
+  },
 };

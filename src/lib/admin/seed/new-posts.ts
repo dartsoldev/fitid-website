@@ -1,3 +1,4 @@
+import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
 import { md } from "./markdown-lite";
 import type { SeedPost } from "./types";
 
@@ -443,6 +444,69 @@ Tryonist can read your chart for exactly this. On the [install page](/install#bu
 6. Link it right next to the size selector on every product page.
 
 A clear chart will not remove every return, but it gives shoppers a real answer instead of a guess. For more ways to cut fit-related returns, see our guide on [reducing clothing returns](/blog/reducing-returns-fashion-ecommerce).
+`),
+  },
+  {
+    slug: "virtual-try-on-for-woocommerce",
+    title: "Virtual Try-On for WooCommerce: A Plugin or One Line of Code?",
+    excerpt:
+      "Two ways to add virtual try-on to a WooCommerce store, what each one really involves (API keys, hosting, shopper photos), and step-by-step instructions for adding a try-on button in a few minutes.",
+    category: "For Merchants",
+    tags: ["WooCommerce", "WordPress", "virtual try-on", "merchants"],
+    featuredImage: "/images/blog/woocommerce-try-on.svg",
+    featuredImageAlt: "Drawing of a product page with a try-on button under the add to cart button",
+    publishedAt: "2026-12-14",
+    focusKeyword: "virtual try on for woocommerce",
+    content: md(`
+If you sell clothes on WooCommerce, adding virtual try-on lets shoppers see a product on a photo of themselves before they buy. Search the WordPress plugin directory and you will find a growing list of try-on plugins. Before you install one, it helps to know that there are really two ways to add virtual try-on for WooCommerce, and they work very differently behind the scenes.
+
+## Two ways to add virtual try-on for WooCommerce
+
+- **A try-on plugin** that you install in WordPress. The plugin adds the button and the upload screen to your product pages, and sends each try-on to an AI service to make the picture.
+- **A hosted try-on button** that you add with one line of code. The service runs the AI on its own servers, and the line only adds the button and the try-on window to your page.
+
+Both can work well. The difference is in who runs the AI, who pays for each picture, and where your shoppers' photos go.
+
+## What a try-on plugin usually involves
+
+Making a try-on picture needs a large AI model and a powerful graphics card (GPU). Ordinary WordPress hosting does not have one, so most try-on plugins do not make the pictures on your server. Instead they connect to an outside AI service. Read the plugin's description for these points:
+
+- **Your own API key.** Many plugins ask you to create an account with an AI provider and paste in a key. Each try-on is then billed to you by that provider, on top of any price for the plugin itself.
+- **Where photos go.** Your shopper's photo is sent to the plugin's service or to the AI provider. Check what they keep, for how long, and whether it can be used for training. Your privacy policy will need to say this.
+- **Speed and load.** A plugin that loads its scripts on every page, or waits for the AI on your own server, can slow your store down. Look for one that only loads on product pages.
+- **Updates.** A plugin is code running inside your WordPress site, so it needs to be kept up to date like any other plugin.
+
+## What a one-line try-on button involves
+
+A hosted button works like an embedded video: one script line loads it, and everything heavy happens on the service's own servers.
+
+- **No API key and no GPU.** The service runs the model, so there is nothing to configure on your hosting.
+- **Photos stay off your server.** The shopper uploads their photo into the try-on window, which belongs to the service, so it never touches your WordPress site or database.
+- **Easy to remove.** Delete or switch off the line and the button is gone.
+
+The trade-off is that you rely on the service for the AI, and the button looks like the service's own design rather than a fully custom part of your theme. Our [Shopify checklist](/blog/virtual-try-on-for-shopify-stores) covers the questions to ask any try-on tool, and they apply to WooCommerce too.
+
+## How to add a try-on button to WooCommerce, step by step
+
+This is how to add Tryonist, which works as a one-line button. It takes about five minutes and needs no changes to your theme files.
+
+1. **Get your line.** Open the [install page](/install#builder) and copy the script line. If you have a size chart, paste it there too; you get a second line that lets shoppers see a size suggestion in your own sizes.
+2. **Install a snippet plugin.** In WordPress admin go to Plugins, then Add New, and install a free code snippet plugin such as WPCode. This is safer than editing your theme, because theme updates will not remove your line.
+3. **Add a footer snippet.** Create a new HTML snippet, paste the line (and the size chart line, if you have one), and set it to load in the site footer on single product pages only.
+4. **Turn it on and test.** Activate the snippet, open a product page, and press the "See it on me" button. Check it on your phone as well as your computer.
+
+By default the button floats in the corner of the product page. To place it right under your Add to cart button instead, add \`data-target="form.cart"\` to the script line, which works on most WooCommerce themes. The button finds your main product photo by itself; if it picks the wrong picture, add \`data-image=".woocommerce-product-gallery__image img"\` so it uses the gallery's main image.
+
+## Tips for good try-on results
+
+- **Use clean product photos.** A garment on a plain background, or worn by a model facing the camera, gives the best results. Busy lifestyle photos give the AI less to work with.
+- **Start with the right categories.** Tops, trousers, skirts and dresses work best today. Shoes, bags and jewellery are not supported.
+- **Add your size chart.** A try-on shows how something looks, not which size fits. Our guide on [how to make a size chart](/blog/how-to-make-a-size-chart-for-your-clothing-brand) shows how to build one, and the install page turns it into a line in a minute.
+- **Tell shoppers what happens to their photo.** Add a sentence to your product page or privacy policy. Shoppers are more willing to upload a photo when they know where it goes.
+
+## What it costs
+
+Tryonist is free while it is in early access: each shopper can make ${TRYON_FREE_PER_DAY} try-ons a day on your store, and you pay nothing. Paid plans with higher limits will come later, with prices published before anyone is charged. A one-click WooCommerce plugin is also [planned](/integrations/woocommerce); until then, the line above is the way to add it. You can see exactly what shoppers get on our [demo store](/demo-store) before you add anything to your own.
 `),
   },
 ];
