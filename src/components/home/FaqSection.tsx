@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { homeFaq } from "@/constants/faq";
+import { routes } from "@/constants/routes";
 import { faqSchema } from "@/lib/schema";
 import { FaqList } from "@/components/marketing/FaqList";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -21,6 +23,11 @@ export function FaqSection() {
         </div>
         <div className="lg:col-span-8">
           <FaqList items={homeFaq} />
+          <p className="mt-6 text-[15px]">
+            <Link href={routes.faq} className="font-medium text-primary-500 underline underline-offset-2">
+              See all questions
+            </Link>
+          </p>
         </div>
       </div>
     </Section>

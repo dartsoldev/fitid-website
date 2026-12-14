@@ -46,9 +46,14 @@ export default function InstallPage() {
         description="Paste one line into your product page. Shoppers get a 'See it on me' button, add one photo, and see your product on themselves. The picture then replaces your product photo."
         breadcrumbs={[{ name: "Add to your store", path: routes.install }]}
         actions={
-          <Button href="#builder" size="lg">
-            Get my line
-          </Button>
+          <>
+            <Button href="#builder" size="lg">
+              Get my line
+            </Button>
+            <Button href={routes.demoStore} size="lg" variant="secondary">
+              See it on a demo store
+            </Button>
+          </>
         }
       />
 

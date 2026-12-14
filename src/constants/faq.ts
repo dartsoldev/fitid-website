@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/types/product";
+import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
 
 /** Homepage FAQ. Rendered visibly and mirrored into FAQPage JSON-LD. */
 export const homeFaq: FaqItem[] = [
@@ -59,5 +60,151 @@ export const pricingFaq: FaqItem[] = [
     question: "Do you offer enterprise agreements?",
     answer:
       "Yes. Larger retailers with custom volume, security or contract needs can contact us to discuss an enterprise arrangement.",
+  },
+];
+
+export interface FaqGroup {
+  /** Used as the section's anchor, e.g. /faq#stores */
+  id: string;
+  title: string;
+  description: string;
+  items: FaqItem[];
+}
+
+/** The full FAQ page (/faq). Every answer must be true today; update it when the product changes. */
+export const faqGroups: FaqGroup[] = [
+  {
+    id: "shoppers",
+    title: "For shoppers",
+    description: "Trying clothes on your own photo and getting a size.",
+    items: [
+      {
+        question: "What does Tryonist do?",
+        answer:
+          "Tryonist shows a piece of clothing on your own photo before you buy it, and suggests a size. You can use it on tryonist.com, and on online stores that have added the Tryonist button to their product pages.",
+      },
+      {
+        question: "How do I try something on?",
+        answer:
+          "On the Try It Live page, add a photo of yourself and a photo of the clothing. On a store that uses Tryonist, press 'See it on me' on the product page and add one photo of yourself. The store's product photo is used for the clothing.",
+      },
+      {
+        question: "Do I need an account?",
+        answer: "No. You can try clothes on without signing up and without giving an email address.",
+      },
+      {
+        question: "Is it free?",
+        answer: `Yes. Every visitor gets ${TRYON_FREE_PER_DAY} free try-ons a day. There is nothing to pay for as a shopper today.`,
+      },
+      {
+        question: "How long does a picture take?",
+        answer:
+          "About 20 seconds. The first picture after a quiet period can take up to a minute, because the AI server has to wake up first.",
+      },
+      {
+        question: "How real is the picture?",
+        answer:
+          "It is a picture made by AI to show how the clothing may look on you. It helps you decide, but it is not a fitting. Fabric, stretch and cut can look different in real life, and the picture does not tell you whether a size fits.",
+      },
+      {
+        question: "Which photo works best?",
+        answer:
+          "Stand facing the camera with your upper body visible and your arms a little away from your sides. Use daylight or a bright room, and avoid blur and strong shadows.",
+      },
+      {
+        question: "How does the size suggestion work?",
+        answer:
+          "You answer four short questions and Tryonist estimates a size. If the store has given us its own size chart, you are told one of that store's real sizes. It is an estimate, not a promise, so check the store's return policy.",
+      },
+      {
+        question: "Is there a mobile app or a browser extension?",
+        answer:
+          "Both are being built and neither is available yet. The mobile app is not in the app stores and the Chrome extension is not in the Chrome Web Store. Today Tryonist works on this website and on stores that use the button.",
+      },
+    ],
+  },
+  {
+    id: "stores",
+    title: "For online stores",
+    description: "Adding the 'See it on me' button to your product pages.",
+    items: [
+      {
+        question: "How do I add Tryonist to my store?",
+        answer:
+          "Paste one script line into your product page. The Add to your store page makes the line for you and shows where it goes on Shopify, WooCommerce and other websites. It takes a few minutes and you do not need an account.",
+      },
+      {
+        question: "Can I see it working before I add it?",
+        answer:
+          "Yes. The demo store is a sample shop with the button on every product page. Open a product, press 'See it on me' and add a photo.",
+      },
+      {
+        question: "Which platforms does it work on?",
+        answer:
+          "Any website where you can paste a script line into the product page. That includes Shopify, WooCommerce (WordPress) and custom sites. A Shopify app and a WooCommerce plugin are planned, but they are not available yet.",
+      },
+      {
+        question: "What does it cost?",
+        answer: `It is free while we are in early access. Each shopper gets ${TRYON_FREE_PER_DAY} free try-ons a day on your store. Paid plans with higher limits and a store dashboard are not available yet, and prices will be published on the Pricing page before anything is charged.`,
+      },
+      {
+        question: "Can shoppers get my own sizes?",
+        answer:
+          "Yes. Upload your size chart as a CSV file on the Add to your store page. It gives you a second line to paste, and shoppers are then told one of your real sizes instead of a general S, M or L.",
+      },
+      {
+        question: "Can I change how the button looks?",
+        answer:
+          "Yes. You can change the button text and colour and choose where on the page it appears. Without a chosen place it shows as a floating button in the corner.",
+      },
+      {
+        question: "What do my product photos need?",
+        answer:
+          "Each photo must be on a public https address so our server can read it, and it should show one piece of clothing clearly, either worn by a person or on a plain background.",
+      },
+      {
+        question: "Will it slow my pages down?",
+        answer:
+          "The script is small and loads in the background, so it does not block your page. The try-on panel is only loaded when a shopper presses the button.",
+      },
+      {
+        question: "Do I receive my shoppers' photos?",
+        answer:
+          "No. A shopper's photo goes only to Tryonist to make their picture. It is never sent to your store, and you do not need to store or protect it.",
+      },
+      {
+        question: "How do I remove it?",
+        answer: "Delete the script line from your product page. Nothing else is installed.",
+      },
+    ],
+  },
+  {
+    id: "privacy",
+    title: "Photos and privacy",
+    description: "What happens to the photo you add.",
+    items: [
+      {
+        question: "What happens to my photo?",
+        answer:
+          "Your photo is sent to Tryonist's AI server only to make your picture. The photo and the result are kept for a short time, up to 7 days, and are then removed.",
+      },
+      {
+        question: "Are my photos used to train AI?",
+        answer: "No. We do not use your photos to train AI models unless you give separate, clear permission.",
+      },
+      {
+        question: "Does the store see my photo?",
+        answer: "No. The store only shows the button. Your photo and your picture are not sent to the store.",
+      },
+      {
+        question: "Do you sell my data?",
+        answer: "No. We do not sell personal data.",
+      },
+      {
+        question: "How do I delete my data?",
+        answer:
+          "Photos used on the website and on stores are removed by themselves within 7 days. If you have a Tryonist account, the Delete account page explains how to delete the account and everything in it.",
+      },
+    ],
   },
 ];
