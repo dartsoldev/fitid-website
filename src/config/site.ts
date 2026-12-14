@@ -59,7 +59,7 @@ export const siteConfig = {
       country: "United States",
       countryCode: "US",
     },
-    privacyUpdated: "2026-09-01",
+    privacyUpdated: "2026-12-14",
     termsUpdated: "2026-09-01",
   },
 } as const;

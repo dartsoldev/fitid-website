@@ -17,6 +17,7 @@ export const routes = {
   about: "/about",
   contact: "/contact",
   privacy: "/privacy",
+  deleteAccount: "/delete-account",
   terms: "/terms",
   security: "/security",
   blog: "/blog",
@@ -46,6 +47,7 @@ export const sitemapRoutes: { path: string; priority: number; changeFrequency: "
   { path: routes.contact, priority: 0.5, changeFrequency: "yearly" },
   { path: routes.security, priority: 0.5, changeFrequency: "yearly" },
   { path: routes.privacy, priority: 0.3, changeFrequency: "yearly" },
+  { path: routes.deleteAccount, priority: 0.3, changeFrequency: "yearly" },
   { path: routes.terms, priority: 0.3, changeFrequency: "yearly" },
   { path: routes.blog, priority: 0.7, changeFrequency: "weekly" },
 ];

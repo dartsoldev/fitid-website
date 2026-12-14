@@ -74,6 +74,7 @@ export const footerColumns: FooterColumn[] = [
     links: [
       { label: "Privacy", href: routes.privacy },
       { label: "Terms", href: routes.terms },
+      { label: "Delete account", href: routes.deleteAccount },
     ],
   },
 ];

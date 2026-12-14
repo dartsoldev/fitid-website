@@ -44,9 +44,34 @@ export default function PrivacyPage() {
                 type and pages visited, which our hosting provider logs for security and reliability.
               </p>
               <p>
-                <strong>In the app</strong>, when you create a Tryonist profile we collect your account details (email address,
-                authentication credentials), the fit information you choose to add (body measurements, height, and one or
-                more photos of yourself), garments you select, and the try-on images and size guidance generated for you.
+                <strong>In the app</strong>, when you create a Tryonist profile we collect:
+              </p>
+              <ul>
+                <li>
+                  <strong>Account details:</strong> your name, email address and sign-in details. If you sign in with
+                  Google, we receive your name and email address from Google, never your Google password.
+                </li>
+                <li>
+                  <strong>Fit information:</strong> gender, height and weight, and, if you choose to add them, your date
+                  of birth and body measurements. We use these only to suggest a clothing size.
+                </li>
+                <li>
+                  <strong>Photos:</strong> the photos of yourself and of clothes that you add, and the try-on pictures
+                  made from them.
+                </li>
+                <li>
+                  <strong>What you do in the app:</strong> wardrobe items you add, items you save, your try-on history
+                  and the size guidance shown to you.
+                </li>
+                <li>
+                  <strong>Notifications:</strong> if you allow notifications, a token that lets us send price alerts to
+                  your phone. You can switch alerts off in the app at any time.
+                </li>
+              </ul>
+              <p>
+                Answers to the quick size questions are kept on your phone. They are sent to us only to work out a size
+                and are not stored on our servers. The app does not collect your location, contacts or payment details:
+                you buy on the store&apos;s own website.
               </p>
               <p>
                 Photos and body measurements are sensitive. We only collect them when you actively add them, and you can
@@ -62,6 +87,7 @@ export default function PrivacyPage() {
             <ul>
               <li>To create and maintain your Tryonist profile and generate virtual try-ons and size guidance for you.</li>
               <li>To let a store you have authorized request try-ons and size guidance for its products.</li>
+              <li>To tell you when an item you saved gets cheaper, if you have price alerts switched on.</li>
               <li>To respond to messages and waitlist signups you send us.</li>
               <li>To secure, monitor and improve the service, including debugging and abuse prevention.</li>
               <li>To send service messages, and marketing emails only where you have opted in.</li>
@@ -127,6 +153,13 @@ export default function PrivacyPage() {
             <>
               <ul>
                 <li>Access, correct or delete your profile data from within the app.</li>
+                <li>
+                  In the app, under Profile, then Privacy and my data, you can download a copy of your data, delete your
+                  body photos, delete your try-on history, or delete your whole account.
+                </li>
+                <li>
+                  If you no longer have the app, see <a href={routes.deleteAccount}>how to delete your account</a>.
+                </li>
                 <li>Revoke a store&apos;s access to your Tryonist profile at any time.</li>
                 <li>Unsubscribe from marketing emails using the link in any message.</li>
                 <li>
