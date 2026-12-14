@@ -211,7 +211,7 @@ For stores, the practical implication is that publishing accurate, product-speci
     content: md(`
 Search the Shopify App Store for virtual try-on and you will find a growing list of apps, many of them new and with only a handful of reviews. That is not a reason to avoid the category; apparel try-on has only recently become good enough to be useful. It is a reason to evaluate carefully rather than install the first listing with a promising headline.
 
-This checklist is written for stores selling clothing. It applies whether you are looking at an existing app or waiting for the [Tryonist Shopify integration](/integrations/shopify), which is planned and not yet listed.
+This checklist is written for stores selling clothing. It applies to any app you are looking at, including Tryonist: our try-on button already works on Shopify with one line in your theme, and a one-click [Shopify app](/integrations/shopify) is planned.
 
 ## 1. Which kind of try-on is it?
 
@@ -233,7 +233,7 @@ Look for a theme app extension or app block you can position yourself, rather th
 
 This is the question Shopify's own guidance flags as unresolved, and the one your customers will ask. Find out where photos are stored, for how long, whether the vendor uses them for anything other than generating the try-on, and how a shopper deletes them. Ask whether *you* as the merchant receive the photo (you probably should not want to). The answers belong in your privacy policy.
 
-Tryonist's design keeps the shopper's photo inside Tryonist; stores receive the generated result and size guidance only. The [security page](/security) explains the model.
+With Tryonist, the shopper's photo goes to Tryonist, not to your store's server, and the shopper sees the result and a size suggestion. The [security page](/security) explains how.
 
 ## 6. Does it help with size, or only with look?
 
@@ -258,7 +258,7 @@ Decide before launch. Sensible signals are try-on usage per product view, add-to
 3. Watch usage and return reasons for a few weeks.
 4. Expand category by category, fixing product photography as you go.
 
-If you would like to be notified when Tryonist's Shopify app reaches beta, or to talk through your store's needs, the [merchant waitlist](/business#waitlist) is the place to start.
+If you want to try this on your own store, the [install page](/install) has the one line to copy, and the [demo store](/demo-store) shows what shoppers will see. It is free while Tryonist is in early access.
 `),
   },
   {
@@ -288,31 +288,31 @@ A photo used for try-on shows your body in fitted clothing. Measurements describ
 
 The obvious answer is “the try-on tool”. The less obvious one is whether the *store* you are shopping in also receives it. Many store-installed widgets upload your photo through the store's site, and it is not always clear where it lands.
 
-**Tryonist's answer:** stores never receive your photo. When a connected store requests a try-on, Tryonist generates the image and the store receives the result and any size guidance, not the source photo. Our [security page](/security) describes the flow step by step.
+**Tryonist's answer:** the store does not receive your photo. When you use the Tryonist button on a store, your photo goes to Tryonist, which makes the image and shows it to you. Our [security page](/security) describes the flow step by step.
 
 ### 2. Is it used for anything other than my try-on?
 
 Photos are valuable training data for the models that power try-on. Some services reserve the right to use uploads that way. That is a choice you should get to make explicitly, not one buried in terms.
 
-**Tryonist's answer:** your photos are used to generate results for you. We do not train models on them without separate, explicit consent, and any third-party model provider we use is contractually limited to processing images to fulfil your request.
+**Tryonist's answer:** your photos are used to generate results for you. We do not train models on them without separate, explicit consent.
 
 ### 3. How long is it kept, and can I delete it?
 
 Look for a clear retention statement and a delete control you can find without emailing support.
 
-**Tryonist's answer:** your profile, including photos and generated try-ons, stays while your account is active. You can replace or delete a photo, a try-on, or the whole account from the app, and deletion removes the data from active systems promptly.
+**Tryonist's answer:** on tryonist.com and on stores, your recent try-on results are saved in your own browser and expire after 7 days. In the app, you can delete a photo, a try-on or your whole account yourself. The [privacy policy](/privacy) sets out exactly what is kept and for how long.
 
 ### 4. Can I revoke a store's access?
 
 If you connected a store once, you should be able to disconnect it later.
 
-**Tryonist's answer:** yes. Store connections are consent-scoped tokens you can revoke at any time.
+**Tryonist's answer:** today there is nothing to disconnect. Using the Tryonist button on a store does not link your account to that store or give the store any of your data.
 
 ### 5. Is the data encrypted?
 
 In transit (while it travels) and at rest (while it is stored). This is table stakes, but it is still worth confirming.
 
-**Tryonist's answer:** all traffic uses TLS, and stored photos and profile data are encrypted at rest.
+**Tryonist's answer:** all traffic uses TLS (the padlock in your browser). The [privacy policy](/privacy) describes how stored data is protected.
 
 ### 6. What do they do if something goes wrong?
 

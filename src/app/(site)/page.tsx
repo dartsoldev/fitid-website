@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { routes } from "@/constants/routes";
+import { softwareApplicationSchema } from "@/lib/schema";
 import { createMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { DevelopersSection } from "@/components/home/DevelopersSection";
 import { EverywhereSection } from "@/components/home/EverywhereSection";
@@ -10,6 +12,7 @@ import { ForBusinessSection } from "@/components/home/ForBusinessSection";
 import { ForShoppersSection } from "@/components/home/ForShoppersSection";
 import { Hero } from "@/components/home/Hero";
 import { HowItWorksSection } from "@/components/home/HowItWorksSection";
+import { PricingSummarySection } from "@/components/home/PricingSummarySection";
 import { ProblemSection } from "@/components/home/ProblemSection";
 import { SizeGuidanceSection } from "@/components/home/SizeGuidanceSection";
 import { TryNowSection } from "@/components/home/TryNowSection";
@@ -30,6 +33,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={softwareApplicationSchema()} />
       <Hero />
       <TryNowSection />
       <ProblemSection />
@@ -40,6 +44,7 @@ export default function HomePage() {
       <ForShoppersSection />
       <ForBusinessSection />
       <DevelopersSection />
+      <PricingSummarySection />
       <FaqSection />
       <CtaBand
         id="get-started"

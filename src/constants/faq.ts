@@ -21,12 +21,12 @@ export const homeFaq: FaqItem[] = [
   {
     question: "Is Tryonist free to use?",
     answer:
-      "Pricing for shoppers and businesses has not been finalized. We will publish plans on the Pricing page before launch. Until then, you can join the waitlist to be notified.",
+      `Yes, today it is. Shoppers get ${TRYON_FREE_PER_DAY} free try-ons a day with no account or card, and stores can add the try-on button free while we are in early access. Paid plans with higher limits will come later, and their prices will be on the Pricing page before anyone is charged.`,
   },
   {
     question: "Which stores and platforms does Tryonist work with?",
     answer:
-      "Tryonist is being built as one profile that works across a mobile app, a browser extension and merchant integrations for Shopify and WooCommerce. The Integrations page lists the current status of each — nothing is marked available until it is.",
+      "Today the try-on button works on any store website, including Shopify and WooCommerce, with one line of code, and you can try it here on tryonist.com. A mobile app, a Chrome extension and one-click Shopify and WooCommerce apps are planned. The Integrations page shows the honest status of each.",
   },
   {
     question: "What happens to my photos and measurements?",
@@ -36,7 +36,7 @@ export const homeFaq: FaqItem[] = [
   {
     question: "Can I use Tryonist for my online store?",
     answer:
-      "Yes — Tryonist for Business is designed for fashion stores, ecommerce brands and retailers who want to offer virtual try-on and size guidance. Join the merchant waitlist and we will contact you as integrations open up.",
+      "Yes. Copy one line from the Install page into your product pages and a Try it on button appears for your shoppers. It is free in early access, and you can see it working first on our demo store.",
   },
 ];
 

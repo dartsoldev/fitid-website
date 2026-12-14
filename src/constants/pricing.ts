@@ -1,5 +1,6 @@
 import type { PricingTier } from "@/types/product";
 import { routes } from "./routes";
+import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
 
 /**
  * Pricing architecture. Prices are intentionally not set — labels are honest
@@ -70,5 +71,57 @@ export const pricingTiers: PricingTier[] = [
       "Roadmap partnership",
     ],
     cta: { label: "Talk to us", href: routes.contact },
+  },
+];
+
+export interface PricingTodayItem {
+  id: string;
+  who: string;
+  price: string;
+  status: "now" | "later";
+  points: string[];
+  cta: { label: string; href: string };
+}
+
+/**
+ * What Tryonist actually costs today, in early access. Shown on the home page
+ * and at the top of the Pricing page. Keep it true: change it the day it changes.
+ */
+export const pricingToday: PricingTodayItem[] = [
+  {
+    id: "shoppers",
+    who: "Shoppers",
+    price: "Free",
+    status: "now",
+    points: [
+      `${TRYON_FREE_PER_DAY} free try-ons a day`,
+      "No account or card needed",
+      "Size suggestion included",
+    ],
+    cta: { label: "Try it now", href: `${routes.home}#try-now` },
+  },
+  {
+    id: "stores",
+    who: "Stores",
+    price: "Free in early access",
+    status: "now",
+    points: [
+      "One line of code on your product pages",
+      "Works on Shopify, WooCommerce and any website",
+      `Each shopper gets ${TRYON_FREE_PER_DAY} free try-ons a day`,
+    ],
+    cta: { label: "Add it to my store", href: routes.install },
+  },
+  {
+    id: "paid",
+    who: "Paid plans",
+    price: "Not available yet",
+    status: "later",
+    points: [
+      "Higher limits and a store dashboard",
+      "Prices published here before anything is charged",
+      "Larger retailers can ask us for a custom plan",
+    ],
+    cta: { label: "See planned plans", href: routes.pricing },
   },
 ];

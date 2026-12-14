@@ -1,0 +1,77 @@
+/**
+ * Search targets for the starter articles, from keyword research on 14 Dec 2026
+ * (Google suggestions for US searches, and what currently ranks). Each article
+ * aims at one real search: what shoppers or clothing stores actually type.
+ *
+ * metaTitle stays at 50 characters or less, because " | Tryonist" is added
+ * after it and Google shows about 60. metaDescription stays at 155 or less.
+ * Slugs never change here: other pages link to them.
+ */
+export interface SeoTarget {
+  focusKeyword: string;
+  metaTitle: string;
+  metaDescription: string;
+}
+
+export const seoTargets: Record<string, SeoTarget> = {
+  "how-to-measure-yourself-for-clothes": {
+    focusKeyword: "how to measure yourself for clothes",
+    metaTitle: "How to Measure Yourself for Clothes at Home",
+    metaDescription:
+      "Measure your chest, waist, hips and inseam at home, even without a tape measure. Simple steps and the mistakes that make online clothes not fit.",
+  },
+  "why-clothing-sizes-vary-between-brands": {
+    focusKeyword: "why are clothing sizes so inconsistent",
+    metaTitle: "Why Are Clothing Sizes So Inconsistent?",
+    metaDescription:
+      "A medium in one brand is a large in another. Why clothing sizes differ between brands, what vanity sizing is, and how to pick the right size anyway.",
+  },
+  "what-is-virtual-try-on": {
+    focusKeyword: "what is virtual try on",
+    metaTitle: "What Is Virtual Try-On and How Does It Work?",
+    metaDescription:
+      "Virtual try-on shows clothes on a photo of you before you buy. How AI try-on works, what it gets right, where it falls short, and how to try it free.",
+  },
+  "how-to-read-a-size-chart": {
+    focusKeyword: "how to read a clothing size chart",
+    metaTitle: "How to Read a Clothing Size Chart Correctly",
+    metaDescription:
+      "Body measurements or garment measurements? How to read a clothing size chart the right way, and how to choose when you fall between two sizes.",
+  },
+  "reducing-returns-fashion-ecommerce": {
+    focusKeyword: "how to reduce clothing returns",
+    metaTitle: "How to Reduce Clothing Returns in Your Store",
+    metaDescription:
+      "Most clothing returns come down to fit. Practical ways for online fashion stores to cut returns: size charts, product photos, fit tools and policy.",
+  },
+  "what-is-a-virtual-fitting-room": {
+    focusKeyword: "virtual fitting room",
+    metaTitle: "Virtual Fitting Room: AR vs 3D vs AI Try-On",
+    metaDescription:
+      "What a virtual fitting room is, and how AR, 3D avatars and AI try-on compare for clothes. Which one shows the look, and which one helps with fit.",
+  },
+  "virtual-try-on-vs-fit-what-the-image-cant-tell-you": {
+    focusKeyword: "is virtual try on accurate",
+    metaTitle: "Is Virtual Try-On Accurate? What It Can't Show",
+    metaDescription:
+      "AI try-on shows how clothes look on you, not whether they fit. What virtual try-on gets right, what it can't tell you, and how to check the size.",
+  },
+  "how-size-recommendation-systems-work": {
+    focusKeyword: "size recommendation tool",
+    metaTitle: "How Size Recommendation Tools Work",
+    metaDescription:
+      "Size quiz, measurements or body scan? How size recommendation tools pick a clothing size for you, the trade-offs of each, and what stores must provide.",
+  },
+  "virtual-try-on-for-shopify-stores": {
+    focusKeyword: "virtual try on shopify app",
+    metaTitle: "Virtual Try-On Shopify App: What to Check",
+    metaDescription:
+      "Choosing a virtual try-on app for your Shopify store? A 9-point checklist: try-on type, categories, photos, privacy, size help, pricing and testing.",
+  },
+  "virtual-try-on-privacy-body-photos": {
+    focusKeyword: "is virtual try on safe",
+    metaTitle: "Is Virtual Try-On Safe? What Happens to Your Photo",
+    metaDescription:
+      "Before you upload a photo for virtual try-on, ask these 6 questions about who sees it, how long it is kept and how to delete it. Plus Tryonist's answers.",
+  },
+};

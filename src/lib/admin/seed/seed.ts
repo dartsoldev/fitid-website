@@ -8,6 +8,7 @@ import type { CategoryDoc, PostDoc } from "../types";
 import { upsertTags } from "../services/categories";
 import { legacyPosts } from "./legacy-posts";
 import { newPosts } from "./new-posts";
+import { seoTargets } from "./seo-targets";
 import type { SeedPost } from "./types";
 
 /**
@@ -62,7 +63,12 @@ export async function seedContent(): Promise<SeedSummary> {
   const before = await db.collection(collections.blogCategories).countDocuments();
   const summary: SeedSummary = { categoriesCreated: 0, postsCreated: 0, postsSkipped: 0 };
 
-  for (const post of [...legacyToSeed(), ...newPosts]) {
+  // Articles get the time they actually go live, never an earlier date. Each one is
+  // a minute apart so the blog keeps the intended order (the last one is newest).
+  const seedTime = Date.now();
+  const all = [...legacyToSeed(), ...newPosts];
+  for (const [index, base] of all.entries()) {
+    const post: SeedPost = { ...base, ...seoTargets[base.slug] };
     const existing = await posts.findOne({ slug: post.slug }, { projection: { _id: 1 } });
     if (existing) {
       summary.postsSkipped++;
@@ -70,8 +76,8 @@ export async function seedContent(): Promise<SeedSummary> {
     }
     const categoryId = await ensureCategory(post.category, categoryCache);
     const tags = await upsertTags(post.tags);
-    const publishedAt = new Date(post.publishedAt);
-    const updatedAt = post.updatedAt ? new Date(post.updatedAt) : publishedAt;
+    const publishedAt = new Date(seedTime - (all.length - 1 - index) * 60_000);
+    const updatedAt = publishedAt;
     const doc: Omit<PostDoc, "_id"> = {
       title: post.title,
       slug: post.slug,

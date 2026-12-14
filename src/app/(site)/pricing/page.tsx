@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { pricingFaq } from "@/constants/faq";
 import { pricingTiers } from "@/constants/pricing";
+import { PricingToday } from "@/components/marketing/PricingToday";
 import { routes } from "@/constants/routes";
-import { faqSchema } from "@/lib/schema";
+import { faqSchema, softwareApplicationSchema } from "@/lib/schema";
 import { createMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { CtaBand } from "@/components/marketing/CtaBand";
@@ -19,27 +20,37 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "Pricing: Developer, Store and Enterprise Plans",
   description:
-    "Tryonist pricing is being finalized. See the planned Developer, Starter, Growth and Enterprise tiers and join the waitlist to hear when prices are published.",
+    "Tryonist is free in early access for shoppers and stores. See what is free today and the planned paid plans, with prices published before anything is charged.",
   path: routes.pricing,
 });
 
 export default function PricingPage() {
   return (
     <>
-      <JsonLd data={faqSchema(pricingFaq)} />
+      <JsonLd data={[softwareApplicationSchema(), faqSchema(pricingFaq)]} />
       <PageHero
         eyebrow="Pricing"
-        title="Simple plans. Published when they're real."
-        description="We haven't finalized prices yet, and we'd rather say so than invent numbers. Here is the plan structure Tryonist is being built around, so you can see where you'd fit."
+        title="Free today. Paid plans when they're real."
+        description="Shoppers and stores pay nothing in early access. We haven't set prices for paid plans yet, and we'd rather say so than invent numbers."
         breadcrumbs={[{ name: "Pricing", path: routes.pricing }]}
         align="center"
       />
 
-      <Section ariaLabelledBy="plans-title">
-        <h2 id="plans-title" className="sr-only">
-          Plans
+      <Section ariaLabelledBy="today-title" spacing="compact">
+        <h2 id="today-title" className="text-2xl font-semibold tracking-tight text-ink">
+          What it costs today
         </h2>
-        <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <PricingToday className="mt-6" />
+      </Section>
+
+      <Section ariaLabelledBy="plans-title">
+        <h2 id="plans-title" className="text-2xl font-semibold tracking-tight text-ink">
+          Planned paid plans
+        </h2>
+        <p className="mt-2 max-w-2xl text-[15px] text-muted">
+          Not on sale yet. This is the shape the plans will take, so you can see where you would fit.
+        </p>
+        <ul className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {pricingTiers.map((tier) => (
             <li
               key={tier.id}

@@ -13,11 +13,11 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = createMetadata({
-  title: "Try It Live: AI Virtual Try-On Demo",
+  title: "Free Virtual Try-On for Clothes Online",
   description:
-    "Upload a photo of yourself and a garment photo, and Tryonist's AI generates an image of the garment on you. Free demo, no account needed.",
+    "Try clothes on a photo of yourself with AI. Upload your photo and a garment, and see it on you in under a minute. Free, no sign-up needed.",
   path: routes.tryOn,
-  keywords: ["virtual try-on demo", "try on clothes online free", "AI try-on"],
+  keywords: ["virtual try on clothes online free", "try clothes on virtually", "AI try on clothes free", "virtual try on no sign up"],
 });
 
 // The demo availability depends on server env vars, so render per request.

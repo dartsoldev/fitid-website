@@ -57,6 +57,11 @@ export const legacyPosts: LegacyPost[] = [
           "Somewhere to write results down in both centimeters and inches.",
         ],
       },
+      { type: "heading", level: 2, text: "No tape measure? How to measure without one" },
+      {
+        type: "paragraph",
+        text: "Use anything long and soft that does not stretch: a piece of string, a ribbon, a shoelace or a phone charger cable. Wrap it around the body exactly as you would a tape, pinch or mark the point where it meets, then lay it flat and measure that length with a ruler or a metal tape. For trousers and shirts there is a second way: lay a pair that fits you well flat on a table and measure across the waistband or the chest, then double the number. That gives the garment's size, which you can compare with a garment chart.",
+      },
       {
         type: "callout",
         title: "Keep the tape snug, not tight",

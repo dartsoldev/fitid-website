@@ -123,6 +123,33 @@ export function articleSchema(post: ArticleLike, path: string): JsonLd {
   };
 }
 
+/**
+ * Tryonist itself, as a free web app. The offer is true today (early access is
+ * free for shoppers and stores). No rating or review fields: none exist yet.
+ */
+export function softwareApplicationSchema(): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": `${siteConfig.url}/#app`,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    description: siteConfig.description,
+    applicationCategory: "ShoppingApplication",
+    operatingSystem: "Any (web browser)",
+    browserRequirements: "Requires JavaScript",
+    featureList: ["AI virtual try-on", "Size recommendation from the store's size chart", "Try-on button for online stores"],
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+      description: "Free in early access",
+    },
+    publisher: { "@id": ORG_ID },
+    inLanguage: "en",
+  };
+}
+
 /** Serialize for a <script type="application/ld+json"> without XSS risk. */
 export function serializeJsonLd(data: JsonLd | JsonLd[]): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
