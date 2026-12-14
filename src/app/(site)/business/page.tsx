@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, Blocks, Code2, Fingerprint, Lock, Ruler, Sparkles } from "lucide-react";
+import { ArrowRight, BarChart3, Blocks, CalendarClock, Code2, Fingerprint, Lock, MousePointerClick, Ruler, Sparkles } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { integrations } from "@/constants/integrations";
 import { routes } from "@/constants/routes";
@@ -19,7 +19,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "For Business: Try-On & Size Guidance for Stores",
   description:
-    "Add AI virtual try-on and size recommendations to your fashion store. Tryonist connects your catalog and size charts to a reusable shopper fit profile.",
+    "Add AI virtual try-on and size recommendations to your fashion store. Tryonclick connects your catalog and size charts to a reusable shopper fit profile.",
   path: routes.business,
   keywords: ["virtual try-on for ecommerce", "size recommendation for Shopify", "reduce fashion returns", "fit technology"],
 });
@@ -38,7 +38,7 @@ const capabilities = [
   {
     icon: Fingerprint,
     title: "Universal fit profile",
-    description: "Shoppers arrive with a Tryonist profile already set up. No measurement forms on your site, no drop-off at that step.",
+    description: "Shoppers arrive with a Tryonclick profile already set up. No measurement forms on your site, no drop-off at that step.",
   },
   {
     icon: Code2,
@@ -48,12 +48,12 @@ const capabilities = [
   {
     icon: Blocks,
     title: "Integrations",
-    description: "Shopify and WooCommerce apps are planned so most stores can add Tryonist without custom development.",
+    description: "Shopify and WooCommerce apps are planned so most stores can add Tryonclick without custom development.",
   },
   {
     icon: Lock,
     title: "Privacy-conscious architecture",
-    description: "Shopper photos stay with Tryonist. Your store receives try-on results and size guidance, not personal images.",
+    description: "Shopper photos stay with Tryonclick. Your store receives try-on results and size guidance, not personal images.",
   },
 ];
 
@@ -72,7 +72,7 @@ export default function BusinessPage() {
       <PageHero
         eyebrow="For business"
         title="Give every shopper a fitting room"
-        description="Tryonist adds virtual try-on and size guidance to your store, powered by a fit profile shoppers set up once and reuse everywhere. Fewer guesses at checkout, fewer fit-related returns."
+        description="Tryonclick adds virtual try-on and size guidance to your store, powered by a fit profile shoppers set up once and reuse everywhere. Fewer guesses at checkout, fewer fit-related returns."
         breadcrumbs={[{ name: "For Business", path: routes.business }]}
         actions={
           <>
@@ -91,14 +91,14 @@ export default function BusinessPage() {
           id="arch-title"
           eyebrow="How it fits your store"
           title="One integration, two capabilities"
-          description="Tryonist sits between your storefront and the shopper's profile. Your catalog and size charts go in; try-on results and size guidance come out."
+          description="Tryonclick sits between your storefront and the shopper's profile. Your catalog and size charts go in; try-on results and size guidance come out."
         />
         <div className="mt-10">
           <FlowDiagram
             label="Store integration architecture"
             nodes={[
               { label: "Your store", caption: "Catalog + size charts" },
-              { label: "Tryonist integration", caption: "App, plugin or API", emphasis: true },
+              { label: "Tryonclick integration", caption: "App, plugin or API", emphasis: true },
               { label: "Virtual try-on", caption: "Generated for the shopper" },
               { label: "Size guidance", caption: "From your chart" },
               { label: "Shopper experience", caption: "On your product page" },
@@ -108,7 +108,7 @@ export default function BusinessPage() {
       </Section>
 
       <Section tone="surface" ariaLabelledBy="cap-title">
-        <SectionHeading id="cap-title" eyebrow="Capabilities" title="What Tryonist brings to your product pages" />
+        <SectionHeading id="cap-title" eyebrow="Capabilities" title="What Tryonclick brings to your product pages" />
         <FeatureGrid features={capabilities} columns={3} className="mt-10" />
       </Section>
 
@@ -119,7 +119,7 @@ export default function BusinessPage() {
               id="who-title"
               eyebrow="Who it's for"
               title="Built for stores that sell clothing online"
-              description="If fit uncertainty costs you conversions or returns, Tryonist is designed for you."
+              description="If fit uncertainty costs you conversions or returns, Tryonclick is designed for you."
             />
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
@@ -143,26 +143,74 @@ export default function BusinessPage() {
         <IntegrationStatusList items={merchantIntegrations} className="mt-10" />
       </Section>
 
-      <RelatedReading items={relatedReading.business} tone="surface" />
+      <Section ariaLabelledBy="start-title" tone="surface">
+        <SectionHeading
+          id="start-title"
+          eyebrow="Get started"
+          title="Three ways to start today"
+          description="All free while Tryonclick is in early access. Pick the one that suits you."
+        />
+        <ul className="mt-10 grid gap-5 md:grid-cols-3">
+          {[
+            {
+              icon: MousePointerClick,
+              title: "Add the button",
+              text: "Copy one line onto your product pages. No account needed. Works on Shopify, WooCommerce and any website.",
+              href: routes.install,
+              label: "Get the line",
+            },
+            {
+              icon: BarChart3,
+              title: "See your numbers",
+              text: "Sign in and add your store to get a store key. The dashboard shows how many shoppers try your products on.",
+              href: routes.dashboard,
+              label: "Open the store dashboard",
+            },
+            {
+              icon: CalendarClock,
+              title: "Book a demo",
+              text: "A short video call: we look at your store together and set up the button with you. Tell us a time that suits you.",
+              href: `${routes.contact}?topic=business#contact-form-title`,
+              label: "Book a demo",
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <li key={item.title} className="flex flex-col rounded-2xl border border-line bg-white p-6">
+                <Icon className="size-6 text-primary-500" aria-hidden="true" strokeWidth={1.75} />
+                <h3 className="mt-4 text-lg font-semibold text-ink">{item.title}</h3>
+                <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{item.text}</p>
+                <div className="mt-5">
+                  <Button href={item.href} variant="secondary" fullWidth>
+                    {item.label}
+                  </Button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </Section>
+
+      <RelatedReading items={relatedReading.business} />
 
       <Section id="waitlist" ariaLabelledBy="waitlist-title" containerSize="narrow">
         <div className="rounded-2xl border border-line p-6 sm:p-10">
           <SectionHeading
             id="waitlist-title"
-            title="Join the merchant waitlist"
-            description="Tell us about your store and we'll reach out as integrations open up. Early partners help shape the merchant dashboard and pricing."
+            title="Get news about the one-click apps"
+            description="The button works today. If you would rather wait for the one-click Shopify or WooCommerce app, leave your store here and we will tell you when it is ready."
           />
           <WaitlistForm
             audience="merchant"
             source="business"
             contextLabel="Store URL or platform"
             contextPlaceholder="mystore.com · Shopify"
-            buttonLabel="Join merchant waitlist"
+            buttonLabel="Tell me when it's ready"
             className="mt-6"
           />
         </div>
         <HonestyNote className="mt-6" title="No customer logos, no invented results">
-          Tryonist is an early-stage product. We&apos;ll publish case studies and outcomes when we have them from real
+          Tryonclick is an early-stage product. We&apos;ll publish case studies and outcomes when we have them from real
           merchants — not before. Prefer a conversation?{" "}
           <a href={`mailto:${siteConfig.contact.business}`} className="text-primary-500 underline underline-offset-2">
             {siteConfig.contact.business}

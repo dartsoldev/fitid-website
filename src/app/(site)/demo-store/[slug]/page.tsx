@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/demo-store/[slug]
   if (!product) return {};
   return createMetadata({
     title: `${product.name}: Demo Store Product`,
-    description: `A sample product page in the Tryonist demo store. Press 'See it on me' to try the ${product.name} on your own photo.`,
+    description: `A sample product page in the Tryonclick demo store. Press 'See it on me' to try the ${product.name} on your own photo.`,
     path: demoProductPath(product.slug),
     // Sample products are not real things to buy, so only the shop's front page is listed in search.
     noIndex: true,
@@ -49,10 +49,10 @@ export default async function DemoProductPage({ params }: PageProps<"/demo-store
           ]}
         />
         <DemoStoreFrame>
-          {/* The store's own size chart, in the form the Tryonist widget reads (made on the install page). */}
+          {/* The store's own size chart, in the form the Tryonclick widget reads (made on the install page). */}
           <script
             type="application/json"
-            data-tryonist-sizes=""
+            data-tryonclick-sizes=""
             dangerouslySetInnerHTML={{ __html: serializeJsonLd(product.chart as unknown as Record<string, unknown>) }}
           />
           <DemoProductView key={product.slug} product={product} pairs={pairs} />
@@ -93,7 +93,7 @@ export default async function DemoProductPage({ params }: PageProps<"/demo-store
         </DemoStoreFrame>
 
         <HonestyNote className="mt-8" title="What you are looking at">
-          {DEMO_STORE_NAME} is a sample shop. The blue &apos;See it on me&apos; button is the real Tryonist button, added
+          {DEMO_STORE_NAME} is a sample shop. The blue &apos;See it on me&apos; button is the real Tryonclick button, added
           with one line of code. The product pictures are drawings, so results on a real store with real product photos
           look more natural. The picture shows how a garment may look, not whether a size fits.
         </HonestyNote>

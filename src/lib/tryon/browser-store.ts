@@ -8,11 +8,11 @@
  * Nothing here is sent anywhere. Entries expire after KEEP_DAYS.
  */
 
-const DB_NAME = "tryonist-tryon";
+const DB_NAME = "tryonclick-tryon";
 const STORE = "items";
 const PERSON_KEY = "person";
 const RESULT_PREFIX = "result:";
-const REMEMBER_FLAG = "tryonist.rememberPhoto";
+const REMEMBER_FLAG = "tryonclick.rememberPhoto";
 
 export const KEEP_DAYS = 7;
 const KEEP_MS = KEEP_DAYS * 24 * 60 * 60 * 1000;

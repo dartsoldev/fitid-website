@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { siteConfig } from "@/config/site";
 import { getPostBySlug } from "@/lib/blog";
 
-export const alt = "Tryonist blog article";
+export const alt = "Tryonclick blog article";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const dynamic = "force-dynamic";
@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export default async function ArticleOpenGraphImage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-  const title = post?.social.ogTitle || post?.seo.metaTitle || post?.title || "Tryonist Blog";
+  const title = post?.social.ogTitle || post?.seo.metaTitle || post?.title || "Tryonclick Blog";
   const category = post?.category?.name ?? "Blog";
   const footer = `${siteConfig.url.replace(/^https?:\/\//, "")}/blog`;
 

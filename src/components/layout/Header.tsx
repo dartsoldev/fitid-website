@@ -5,6 +5,7 @@ import { routes } from "@/constants/routes";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
+import { AccountButton } from "@/components/auth/AccountButton";
 import { MobileNav } from "./MobileNav";
 import { ProductMenu } from "./ProductMenu";
 
@@ -22,7 +23,7 @@ export function Header() {
         Skip to content
       </a>
       <Container className="flex h-16 items-center justify-between gap-4">
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-6 xl:gap-8">
           <Logo />
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-1">
@@ -33,7 +34,7 @@ export function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex h-10 items-center whitespace-nowrap rounded-md px-3 text-[15px] font-medium text-ink/80 hover:bg-surface hover:text-ink"
+                    className="inline-flex h-10 items-center whitespace-nowrap rounded-md px-2 text-sm xl:px-3 xl:text-[15px] font-medium text-ink/80 hover:bg-surface hover:text-ink"
                   >
                     {item.label}
                   </Link>
@@ -47,9 +48,10 @@ export function Header() {
           {/* Shown from xl up: at lg the nav needs the room. */}
           <span className="hidden xl:block">
             <Button href={siteConfig.links.getApp} variant="ghost" size="sm">
-              Get Tryonist
+              Get Tryonclick
             </Button>
           </span>
+          <AccountButton />
           <Button href={routes.tryOn} size="sm">
             Try it live
           </Button>

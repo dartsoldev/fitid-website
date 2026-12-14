@@ -5,7 +5,7 @@ import { getCurrentAdmin, serializeAdmin } from "@/lib/admin/auth/current";
 import { AdminShell } from "@/components/admin/AdminShell";
 
 export const metadata: Metadata = {
-  title: { default: "Dashboard", template: "%s | Tryonist Admin" },
+  title: { default: "Dashboard", template: "%s | Tryonclick Admin" },
   robots: { index: false, follow: false, nocache: true },
 };
 

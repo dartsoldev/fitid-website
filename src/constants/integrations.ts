@@ -25,12 +25,12 @@ export const integrations: Integration[] = [
   },
   {
     slug: "mobile-app",
-    name: "Tryonist Mobile App",
+    name: "Tryonclick Mobile App",
     href: routes.forShoppers,
     status: "in-development",
     audience: "shoppers",
     summary:
-      "Create your Tryonist profile, add fit information, generate virtual try-ons and manage your profile.",
+      "Create your Tryonclick profile, add fit information, generate virtual try-ons and manage your profile.",
   },
   {
     slug: "chrome-extension",
@@ -39,7 +39,7 @@ export const integrations: Integration[] = [
     status: "planned",
     audience: "shoppers",
     summary:
-      "Bring your Tryonist profile to supported online stores while you browse, without leaving the product page.",
+      "Bring your Tryonclick profile to supported online stores while you browse, without leaving the product page.",
   },
   {
     slug: "shopify",

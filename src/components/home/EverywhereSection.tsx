@@ -11,9 +11,9 @@ export function EverywhereSection() {
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading
           id="everywhere-title"
-          eyebrow="One Tryonist profile, many stores"
+          eyebrow="One Tryonclick profile, many stores"
           title="Your fit profile, wherever you shop"
-          description="Tryonist is being built as a single profile that travels with you: the mobile app first, then supported online stores through merchant integrations and a browser extension. Statuses below are current and honest."
+          description="Tryonclick is being built as a single profile that travels with you: the mobile app first, then supported online stores through merchant integrations and a browser extension. Statuses below are current and honest."
         />
         <Button href={routes.integrations} variant="secondary" icon={<ArrowRight className="size-4" />}>
           All integrations

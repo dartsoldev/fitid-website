@@ -6,6 +6,9 @@ import { RateLimitError } from "@/lib/admin/auth/errors";
 import { enforceRateLimit, RATE_LIMITS } from "@/lib/admin/auth/rate-limit";
 import type { FormState } from "@/lib/forms";
 import { logger } from "@/lib/logger";
+import { absoluteUrl } from "@/config/site";
+import { emailBrand, sendEmail, teamInbox } from "@/lib/email/mailer";
+import { contactReceivedEmail, subscriberWelcomeEmail, teamAlertEmail } from "@/lib/email/templates";
 import { leadRepository } from "@/lib/repositories/leads";
 
 const email = z
@@ -84,7 +87,7 @@ export async function joinWaitlist(_prev: FormState, formData: FormData): Promis
   }
 
   try {
-    await leadRepository.save({
+    const saved = await leadRepository.save({
       kind: "waitlist",
       audience: parsed.data.audience,
       email: parsed.data.email,
@@ -92,6 +95,27 @@ export async function joinWaitlist(_prev: FormState, formData: FormData): Promis
       source: parsed.data.source,
       createdAt: new Date(),
     });
+    // Emails only the first time: signing up twice must not send two welcomes.
+    if (saved.isNew) {
+      const brand = emailBrand();
+      const [welcome, alert] = await Promise.all([
+        sendEmail({ to: parsed.data.email, email: subscriberWelcomeEmail(brand), purpose: "subscriber_welcome" }),
+        sendEmail({
+          to: teamInbox(),
+          replyTo: parsed.data.email,
+          purpose: "team_alert_subscriber",
+          email: teamAlertEmail(brand, {
+            kind: "waitlist",
+            email: parsed.data.email,
+            audience: parsed.data.audience,
+            source: parsed.data.source,
+            context: parsed.data.context,
+            adminUrl: absoluteUrl("/admin/subscribers"),
+          }),
+        }),
+      ]);
+      await leadRepository.markEmails(saved.id, { autoReplySent: welcome.sent, teamAlertSent: alert.sent });
+    }
     return { status: "success", message: "You're on the list. We'll email you when there's news." };
   } catch (error) {
     logger.error("waitlist_save_failed", { error });
@@ -120,7 +144,7 @@ export async function sendContactMessage(_prev: FormState, formData: FormData): 
   }
 
   try {
-    await leadRepository.save({
+    const saved = await leadRepository.save({
       kind: "contact",
       name: parsed.data.name,
       email: parsed.data.email,
@@ -128,6 +152,28 @@ export async function sendContactMessage(_prev: FormState, formData: FormData): 
       message: parsed.data.message,
       createdAt: new Date(),
     });
+    const brand = emailBrand();
+    const [receipt, alert] = await Promise.all([
+      sendEmail({
+        to: parsed.data.email,
+        email: contactReceivedEmail(brand, { name: parsed.data.name, message: parsed.data.message }),
+        purpose: "contact_receipt",
+      }),
+      sendEmail({
+        to: teamInbox(),
+        replyTo: parsed.data.email,
+        purpose: "team_alert_contact",
+        email: teamAlertEmail(brand, {
+          kind: "contact",
+          email: parsed.data.email,
+          name: parsed.data.name,
+          topic: parsed.data.topic,
+          message: parsed.data.message,
+          adminUrl: absoluteUrl(`/admin/inbox/${saved.id}`),
+        }),
+      }),
+    ]);
+    await leadRepository.markEmails(saved.id, { autoReplySent: receipt.sent, teamAlertSent: alert.sent });
     return {
       status: "success",
       message: "Thanks — your message has been received. We usually reply within a few business days.",

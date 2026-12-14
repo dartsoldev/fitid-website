@@ -60,7 +60,7 @@ export function ProductMenu({ group }: { group: NavGroup }) {
         aria-haspopup="true"
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "inline-flex h-10 items-center gap-1 rounded-md px-3 text-[15px] font-medium hover:bg-surface hover:text-ink",
+          "inline-flex h-10 items-center gap-1 rounded-md px-2 text-sm font-medium xl:px-3 xl:text-[15px] hover:bg-surface hover:text-ink",
           isActive ? "text-ink" : "text-ink/80",
         )}
       >

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { readTrackingIds } from "./src/lib/tracking/config";
 
 const isProd = process.env.NODE_ENV === "production";
 const mediaHost = process.env.NEXT_PUBLIC_MEDIA_HOST?.trim();
@@ -14,13 +15,32 @@ const mediaHost = process.env.NEXT_PUBLIC_MEDIA_HOST?.trim();
  * (fonts are self-hosted by next/font). Media host is allowed for images
  * when NEXT_PUBLIC_MEDIA_HOST is set (S3/R2 storage).
  */
+/**
+ * Visitor tracking hosts, allowed only when a tracking ID is set (the scripts still load
+ * only after the visitor accepts the cookie banner). See src/lib/tracking/config.ts.
+ */
+const tracking = readTrackingIds();
+const trackingScripts = [
+  ...(tracking.ga ? ["https://www.googletagmanager.com"] : []),
+  ...(tracking.pixel ? ["https://connect.facebook.net"] : []),
+];
+const trackingConnect = [
+  ...(tracking.ga ? ["https://*.google-analytics.com", "https://*.analytics.google.com", "https://www.googletagmanager.com"] : []),
+  ...(tracking.pixel ? ["https://www.facebook.com", "https://connect.facebook.net"] : []),
+];
+const trackingImages = [
+  ...(tracking.ga ? ["https://*.google-analytics.com", "https://www.googletagmanager.com"] : []),
+  ...(tracking.pixel ? ["https://www.facebook.com"] : []),
+];
+const extra = (list: string[]) => (list.length ? ` ${list.join(" ")}` : "");
+
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${extra(trackingScripts)}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob:${mediaHost ? ` https://${mediaHost}` : ""}`,
+  `img-src 'self' data: blob:${mediaHost ? ` https://${mediaHost}` : ""}${extra(trackingImages)}`,
   "font-src 'self' data:",
-  "connect-src 'self'",
+  `connect-src 'self'${extra(trackingConnect)}`,
   "media-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",

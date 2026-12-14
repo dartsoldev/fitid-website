@@ -36,6 +36,10 @@ export type AuditAction =
   | "role.update"
   | "role.delete"
   | "settings.update"
+  | "inbox.reply"
+  | "inbox.status"
+  | "inbox.delete"
+  | "inbox.export"
   | "system.bootstrap";
 
 export interface AuditActor {

@@ -20,7 +20,7 @@ export function HeroVisual() {
           <div className="relative overflow-hidden rounded-[1.25rem] border border-line bg-white">
             <Image
               src={screenshot}
-              alt="Tryonist app showing a virtual try-on result and size guidance"
+              alt="Tryonclick app showing a virtual try-on result and size guidance"
               width={1080}
               height={1350}
               priority

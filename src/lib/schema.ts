@@ -124,7 +124,7 @@ export function articleSchema(post: ArticleLike, path: string): JsonLd {
 }
 
 /**
- * Tryonist itself, as a free web app. The offer is true today (early access is
+ * Tryonclick itself, as a free web app. The offer is true today (early access is
  * free for shoppers and stores). No rating or review fields: none exist yet.
  */
 export function softwareApplicationSchema(): JsonLd {

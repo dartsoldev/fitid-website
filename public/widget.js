@@ -1,39 +1,40 @@
 /*!
- * Tryonist store widget.
+ * Tryonclick store widget.
  *
  * Add one line to a product page:
  *
- *   <script src="https://www.tryonist.com/widget.js" async></script>
+ *   <script src="https://www.tryonclick.com/widget.js" async></script>
  *
- * It adds a "See it on me" button. The button opens the Tryonist try-on panel
+ * It adds a "See it on me" button. The button opens the Tryonclick try-on panel
  * for this product, and the finished picture is shown in place of the product photo.
  *
  * Optional settings on the script tag:
  *   data-image="CSS selector"    the product <img> to use (default: found automatically)
  *   data-target="CSS selector"   put the button after this element (default: floating button)
+ *   data-key="tk_..."            your store key from the Tryonclick dashboard (counts try-ons for your store)
  *   data-label="See it on me"    the button text
  *   data-color="#243dff"         the button colour
  *   data-variants="CSS selector" the same product in other colours: <img> elements, or any
- *                                elements with a data-tryonist-image="https://..." attribute.
+ *                                elements with a data-tryonclick-image="https://..." attribute.
  *                                Their pictures are made in the background so switching is instant.
  *   data-outfit="CSS selector"   products that go with this one ("wear it with"), given the same way.
  *                                After a try-on, one tap adds a piece to the same picture.
  *
- * Optional size chart: paste the <script type="application/json" data-tryonist-sizes> line
- * from https://www.tryonist.com/install into the page. Shoppers then get your real sizes.
+ * Optional size chart: paste the <script type="application/json" data-tryonclick-sizes> line
+ * from https://www.tryonclick.com/install into the page. Shoppers then get your real sizes.
  */
 (function () {
   "use strict";
-  if (window.__tryonistWidget) return;
-  window.__tryonistWidget = true;
+  if (window.__tryonclickWidget) return;
+  window.__tryonclickWidget = true;
 
-  // The Tryonist browser extension runs this same file with its own settings instead of a script tag.
-  var extension = window.__tryonistExtension || null;
+  // The Tryonclick browser extension runs this same file with its own settings instead of a script tag.
+  var extension = window.__tryonclickExtension || null;
   var script = document.currentScript;
   if (!extension && (!script || !script.src)) return;
   var base = extension ? extension.base : new URL(script.src).origin;
   // The bare domain redirects to www; the panel must be opened on the address it really lives at.
-  if (base === "https://tryonist.com") base = "https://www.tryonist.com";
+  if (base === "https://tryonclick.com") base = "https://www.tryonclick.com";
   var settings = (extension ? extension.settings : script.dataset) || {};
   var label = settings.label || "See it on me";
   var color = settings.color || "#243dff";
@@ -109,16 +110,16 @@
       return [];
     }
     Array.prototype.forEach.call(nodes, function (node) {
-      var raw = node.getAttribute("data-tryonist-image") || (node.tagName === "IMG" ? node.currentSrc || node.src : "");
+      var raw = node.getAttribute("data-tryonclick-image") || (node.tagName === "IMG" ? node.currentSrc || node.src : "");
       var url = raw ? absolute(raw) : "";
       if (/^https?:\/\//.test(url) && url !== mainUrl && urls.indexOf(url) === -1 && urls.length < 4) urls.push(url);
     });
     return urls;
   }
 
-  /** The store's own size chart, if the page carries one (made on tryonist.com/install). */
+  /** The store's own size chart, if the page carries one (made on tryonclick.com/install). */
   function sizeChart() {
-    var node = document.querySelector("script[data-tryonist-sizes]");
+    var node = document.querySelector("script[data-tryonclick-sizes]");
     if (!node) return null;
     try {
       return JSON.parse(node.textContent || "");
@@ -130,7 +131,7 @@
   function makeButton(floating) {
     var button = document.createElement("button");
     button.type = "button";
-    button.setAttribute("data-tryonist-button", "");
+    button.setAttribute("data-tryonclick-button", "");
     button.innerHTML =
       '<svg width="18" height="18" viewBox="6 6 68 68" aria-hidden="true" focusable="false" style="flex:none">' +
       '<path d="M10 24v-8a6 6 0 0 1 6-6h8M56 10h8a6 6 0 0 1 6 6v8M70 56v8a6 6 0 0 1-6 6h-8M24 70h-8a6 6 0 0 1-6-6v-8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>' +
@@ -218,13 +219,13 @@
       "align-items": "flex-end",
       "justify-content": "center",
     });
-    overlay.setAttribute("data-tryonist-overlay", "");
+    overlay.setAttribute("data-tryonclick-overlay", "");
     overlay.addEventListener("click", function (event) {
       if (event.target === overlay) close();
     });
 
     frame = document.createElement("iframe");
-    frame.title = "Tryonist virtual try-on";
+    frame.title = "Tryonclick virtual try-on";
     frame.allow = "clipboard-write; web-share";
     frame.src =
       base +
@@ -232,6 +233,7 @@
       encodeURIComponent(url) +
       "&origin=" +
       encodeURIComponent(location.origin) +
+      (settings.key && /^tk_[A-Za-z0-9_-]{20,40}$/.test(settings.key) ? "&key=" + encodeURIComponent(settings.key) : "") +
       linksFrom(settings.variants, url)
         .map(function (other) {
           return "&more=" + encodeURIComponent(other);
@@ -296,7 +298,7 @@
     if (chip) return;
     chip = document.createElement("button");
     chip.type = "button";
-    chip.setAttribute("data-tryonist-chip", "");
+    chip.setAttribute("data-tryonclick-chip", "");
     css(chip, {
       position: "fixed",
       left: "16px",
@@ -319,15 +321,15 @@
   }
 
   window.addEventListener("message", function (event) {
-    // Only trust messages from the Tryonist panel this widget opened.
+    // Only trust messages from the Tryonclick panel this widget opened.
     if (event.origin !== base || !frame || event.source !== frame.contentWindow) return;
     var data = event.data || {};
-    if (data.type === "tryonist:close") close();
-    if (data.type === "tryonist:ready") {
+    if (data.type === "tryonclick:close") close();
+    if (data.type === "tryonclick:ready") {
       var chart = sizeChart();
-      if (chart) frame.contentWindow.postMessage({ type: "tryonist:sizes", chart: chart }, base);
+      if (chart) frame.contentWindow.postMessage({ type: "tryonclick:sizes", chart: chart }, base);
     }
-    if (data.type === "tryonist:result" && data.image instanceof Blob && /^image\//.test(data.image.type)) {
+    if (data.type === "tryonclick:result" && data.image instanceof Blob && /^image\//.test(data.image.type)) {
       if (tryOnUrl) URL.revokeObjectURL(tryOnUrl);
       tryOnUrl = URL.createObjectURL(data.image);
       if (product && product.img) {
@@ -344,7 +346,7 @@
   function start() {
     if (extension) {
       // No button on the page: the extension's toolbar button and right-click menu open the panel.
-      window.__tryonistOpen = open;
+      window.__tryonclickOpen = open;
       open(extension.image);
       return;
     }

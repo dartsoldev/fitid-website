@@ -10,11 +10,11 @@ import { sanitizeStoreChart, type StoreChart } from "@/lib/size/store-chart";
 /**
  * The try-on panel a store shows inside its own product page (in an iframe
  * opened by /widget.js). It talks to the store page with two messages:
- *   { type: "tryonist:result", image: Blob }  the try-on image now on show (also when a colour is switched)
- *   { type: "tryonist:close" }                the shopper closed the panel
- *   { type: "tryonist:ready" }                the panel has loaded
+ *   { type: "tryonclick:result", image: Blob }  the try-on image now on show (also when a colour is switched)
+ *   { type: "tryonclick:close" }                the shopper closed the panel
+ *   { type: "tryonclick:ready" }                the panel has loaded
  * and accepts one from it:
- *   { type: "tryonist:sizes", chart }         the store's size chart for this product
+ *   { type: "tryonclick:sizes", chart }         the store's size chart for this product
  * Messages are only sent to, and accepted from, the store origin the widget told us about.
  */
 export function EmbedTryOn({
@@ -22,6 +22,7 @@ export function EmbedTryOn({
   moreGarments,
   outfitGarments,
   storeOrigin,
+  storeToken,
 }: {
   /** Products that go with this one (optional). */
   outfitGarments: readonly string[];
@@ -29,9 +30,11 @@ export function EmbedTryOn({
   /** The same product in other colours (optional). */
   moreGarments: readonly string[];
   storeOrigin: string;
+  /** Set when the widget sent a valid store key for this website. */
+  storeToken?: string;
 }) {
   const sendResult = useCallback((image: Blob) => {
-    if (window.parent !== window) window.parent.postMessage({ type: "tryonist:result", image }, storeOrigin);
+    if (window.parent !== window) window.parent.postMessage({ type: "tryonclick:result", image }, storeOrigin);
   }, [storeOrigin]);
 
   const post = useCallback(
@@ -41,7 +44,7 @@ export function EmbedTryOn({
     [storeOrigin],
   );
 
-  const close = useCallback(() => post({ type: "tryonist:close" }), [post]);
+  const close = useCallback(() => post({ type: "tryonclick:close" }), [post]);
 
   // Ask the store page for its size chart (if it has one) and keep only a clean copy.
   const [storeChart, setStoreChart] = useState<StoreChart | null>(null);
@@ -49,10 +52,10 @@ export function EmbedTryOn({
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== storeOrigin || event.source !== window.parent) return;
       const data = event.data as { type?: unknown; chart?: unknown } | null;
-      if (data?.type === "tryonist:sizes") setStoreChart(sanitizeStoreChart(data.chart));
+      if (data?.type === "tryonclick:sizes") setStoreChart(sanitizeStoreChart(data.chart));
     };
     window.addEventListener("message", onMessage);
-    post({ type: "tryonist:ready" });
+    post({ type: "tryonclick:ready" });
     return () => window.removeEventListener("message", onMessage);
   }, [post, storeOrigin]);
 
@@ -82,7 +85,7 @@ export function EmbedTryOn({
       </header>
 
       <div className="pt-5">
-        <TryOnDemo garmentUrl={garmentUrl} moreGarments={moreGarments} outfitGarments={outfitGarments} storeChart={storeChart} onResult={sendResult} />
+        <TryOnDemo garmentUrl={garmentUrl} moreGarments={moreGarments} outfitGarments={outfitGarments} storeChart={storeChart} storeToken={storeToken} onResult={sendResult} />
       </div>
 
       <div id="quick-size" className="mt-8 scroll-mt-20">
@@ -92,7 +95,7 @@ export function EmbedTryOn({
 
       <p className="mt-6 text-center text-xs text-muted">
         Your photo is used only to make this picture and is removed within 7 days. Try-on images are a visualization; fit may
-        vary. Powered by Tryonist.
+        vary. Powered by Tryonclick.
       </p>
     </div>
   );

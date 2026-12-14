@@ -10,6 +10,8 @@ import {
   FileText,
   FolderOpen,
   Image as ImageIcon,
+  Inbox,
+  MailPlus,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -34,6 +36,8 @@ const icons = {
   roles: ShieldCheck,
   settings: Settings,
   audit: ScrollText,
+  inbox: Inbox,
+  subscribers: MailPlus,
 } as const;
 
 interface AdminShellProps {
@@ -178,7 +182,7 @@ export function AdminShell({ admin, children }: AdminShellProps) {
         <div className={cn("flex h-16 items-center border-b border-line", collapsed ? "justify-center" : "gap-2 px-5")}>
           <Link href="/admin" className="flex items-center gap-2 rounded-md" aria-label="Admin dashboard">
             <LogoMark />
-            {!collapsed ? <span className="text-base font-semibold tracking-tight text-ink">Tryonist Admin</span> : null}
+            {!collapsed ? <span className="text-base font-semibold tracking-tight text-ink">Tryonclick Admin</span> : null}
           </Link>
         </div>
         {nav(!collapsed)}
@@ -200,7 +204,7 @@ export function AdminShell({ admin, children }: AdminShellProps) {
           <div role="dialog" aria-modal="true" aria-label="Admin navigation" className="absolute inset-y-0 left-0 flex w-[min(20rem,85vw)] flex-col bg-white shadow-float">
             <div className="flex h-16 items-center justify-between border-b border-line px-4">
               <span className="flex items-center gap-2 text-base font-semibold text-ink">
-                <LogoMark /> Tryonist Admin
+                <LogoMark /> Tryonclick Admin
               </span>
               <button type="button" aria-label="Close menu" onClick={() => setDrawerOpen(false)} className="inline-flex size-11 items-center justify-center rounded-md hover:bg-surface">
                 <X className="size-5" aria-hidden="true" />
@@ -224,7 +228,7 @@ export function AdminShell({ admin, children }: AdminShellProps) {
             >
               <Menu className="size-5" aria-hidden="true" />
             </button>
-            <span className="text-sm font-medium text-muted md:hidden">Tryonist Admin</span>
+            <span className="text-sm font-medium text-muted md:hidden">Tryonclick Admin</span>
           </div>
           <div className="flex items-center gap-2">
             <Link

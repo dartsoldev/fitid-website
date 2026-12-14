@@ -17,14 +17,14 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "Demo Store: See Virtual Try-On on a Product Page",
   description:
-    "A sample online shop with the Tryonist button on every product page. Open a product, press 'See it on me', add one photo and see the result. No account needed.",
+    "A sample online shop with the Tryonclick button on every product page. Open a product, press 'See it on me', add one photo and see the result. No account needed.",
   path: routes.demoStore,
   keywords: ["virtual try-on demo store", "virtual try-on example", "try-on widget demo", "see it on me button"],
 });
 
 const steps = [
   { title: "Open a product", description: "Pick anything in the shop below. Each product page works like a normal store page." },
-  { title: "Press 'See it on me'", description: "The blue button under 'Add to bag' is the Tryonist button. It opens a small panel on top of the page." },
+  { title: "Press 'See it on me'", description: "The blue button under 'Add to bag' is the Tryonclick button. It opens a small panel on top of the page." },
   { title: "Add one photo", description: "Use a clear photo of yourself facing the camera. In about 20 seconds the product photo is replaced by a picture of the product on you." },
 ];
 

@@ -15,7 +15,7 @@ export async function GET(request: NextRequest, context: { params: Promise<{ id:
       headers: {
         "Content-Type": "image/jpeg",
         "Cache-Control": "private, max-age=600",
-        "Content-Disposition": 'inline; filename="tryonist-try-on.jpg"',
+        "Content-Disposition": 'inline; filename="tryonclick-try-on.jpg"',
         "X-Content-Type-Options": "nosniff",
       },
     });

@@ -143,7 +143,7 @@
 - FAQ-style questions: none observed.
 - Terminology: fit technology, digital twin, tech pack, fabric stretch, body shape analysis, made-to-measure, tension map, fit rating.
 - Competitors: Bold Metrics, Bodi.Me, Browzwear (3D design, not consumer), Tailored, True Fit, 3DLOOK.
-- Gaps: weak, mixed SERP; low priority for Tryonist except as a glossary/explainer term.
+- Gaps: weak, mixed SERP; low priority for Tryonclick except as a glossary/explainer term.
 
 ## Cross-cutting patterns
 
@@ -155,7 +155,7 @@
 
 ### Page-type patterns
 - Consumer try-on queries: SERP is saturated with near-identical vendor landing pages (upload two images, free tier, FAQ). Differentiation is low; ranking here as a new site will be hard.
-- Platform queries (Shopify/WooCommerce): app-store/marketplace listings rank directly, so a Tryonist listing itself would be the primary ranking asset; listicles by vendors (Fittingbox, GenLook) and Shopify's own blog take the rest.
+- Platform queries (Shopify/WooCommerce): app-store/marketplace listings rank directly, so a Tryonclick listing itself would be the primary ranking asset; listicles by vendors (Fittingbox, GenLook) and Shopify's own blog take the rest.
 - Sizing queries: B2B vendor landing pages + one neutral research source (Baymard) + consumer calculators/charts.
 - Merchant-strategy queries: long-form guides with 5-10 numbered tactics, FAQ block at the end, and a promoted product section.
 - Structural template that recurs across ranking pages: What is X -> How it works -> Benefits (shopper / merchant) -> Examples or apps -> Limitations -> How to implement (steps) -> FAQ.
@@ -169,12 +169,12 @@
 - Bracketing (ordering multiple sizes), wardrobing (return fraud), return rate, fit uncertainty.
 - WebAR, SDK, API, theme app extension, shortcode, BYO API key.
 
-### FAQ patterns (questions to answer on Tryonist pages)
+### FAQ patterns (questions to answer on Tryonclick pages)
 - Consumer: How does AI try-on work? Is it accurate? What photo do I need? Is my photo stored/deleted? What size am I in brand X? Why am I a different size in every store? Do I need a tape measure?
 - Merchant: Does it reduce returns / lift conversion? How is accuracy measured? What product data or size chart format is required? How long does integration take? Which categories are supported? Is it GDPR-compliant? How is it priced?
 - Comparison: AR vs AI vs 3D avatar; size recommendation vs virtual try-on; per-store tool vs reusable profile.
 
-### Content gaps Tryonist can fill honestly (no customers or stats needed)
+### Content gaps Tryonclick can fill honestly (no customers or stats needed)
 1. "Try-on vs fit": explain that a generated image shows look, not fit, and how measurements + size charts complement it. No ranking page does this.
 2. Reusable fit profile across stores: every observed sizing/try-on vendor is per-merchant; the portable-profile concept is absent from SERPs.
 3. Photo guidance for AI try-on (lighting, pose, fitted clothing) written independently; only Google's help doc covers it.
@@ -187,7 +187,7 @@
 10. "What a fit profile cannot fix" (quality, colour, taste returns) as honest positioning within "reduce returns" content.
 
 ### Cautions
-- Market-size and return-rate percentages differ from page to page and are vendor- or analyst-sourced; do not cite on Tryonist pages without checking the primary source.
+- Market-size and return-rate percentages differ from page to page and are vendor- or analyst-sourced; do not cite on Tryonclick pages without checking the primary source.
 - Vendor uplift claims (conversion, AOV, return reduction) are self-reported and should not be echoed.
 
 ## Items that still require external verification

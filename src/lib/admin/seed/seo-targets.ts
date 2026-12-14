@@ -3,7 +3,7 @@
  * (Google suggestions for US searches, and what currently ranks). Each article
  * aims at one real search: what shoppers or clothing stores actually type.
  *
- * metaTitle stays at 50 characters or less, because " | Tryonist" is added
+ * metaTitle stays at 50 characters or less, because " | Tryonclick" is added
  * after it and Google shows about 60. metaDescription stays at 155 or less.
  * Slugs never change here: other pages link to them.
  */
@@ -72,7 +72,7 @@ export const seoTargets: Record<string, SeoTarget> = {
     focusKeyword: "is virtual try on safe",
     metaTitle: "Is Virtual Try-On Safe? What Happens to Your Photo",
     metaDescription:
-      "Before you upload a photo for virtual try-on, ask these 6 questions about who sees it, how long it is kept and how to delete it. Plus Tryonist's answers.",
+      "Before you upload a photo for virtual try-on, ask these 6 questions about who sees it, how long it is kept and how to delete it. Plus Tryonclick's answers.",
   },
   "how-to-make-a-size-chart-for-your-clothing-brand": {
     focusKeyword: "how to make a size chart",
@@ -85,5 +85,11 @@ export const seoTargets: Record<string, SeoTarget> = {
     metaTitle: "Virtual Try-On for WooCommerce: Plugin or Code?",
     metaDescription:
       "Add virtual try-on to your WooCommerce store: compare try-on plugins with a one-line button (API keys, photos, speed), then set it up in 5 minutes.",
+  },
+  "how-to-find-your-clothing-size": {
+    focusKeyword: "how to find your clothing size",
+    metaTitle: "How to Find Your Clothing Size (What Size Am I?)",
+    metaDescription:
+      "4 ways to find your clothing size for online shopping: use clothes that fit, measure once, estimate from height and weight, and read the brand's chart.",
   },
 };

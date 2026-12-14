@@ -98,7 +98,7 @@ describe("chartSnippet", () => {
   it("is one script tag that cannot be broken out of", () => {
     const chart = parseChartCsv(CSV, "tops", "cm").chart!;
     const snippet = chartSnippet(chart);
-    assert.match(snippet, /^<script type="application\/json" data-tryonist-sizes>\{.*\}<\/script>$/);
+    assert.match(snippet, /^<script type="application\/json" data-tryonclick-sizes>\{.*\}<\/script>$/);
     assert.equal((snippet.match(/<\/script>/g) ?? []).length, 1);
     const json = snippet.replace(/^<script[^>]*>/, "").replace(/<\/script>$/, "");
     assert.deepEqual(sanitizeStoreChart(JSON.parse(json)), chart);

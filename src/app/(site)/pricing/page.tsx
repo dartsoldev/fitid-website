@@ -20,7 +20,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "Pricing: Developer, Store and Enterprise Plans",
   description:
-    "Tryonist is free in early access for shoppers and stores. See what is free today and the planned paid plans, with prices published before anything is charged.",
+    "Tryonclick is free in early access for shoppers and stores. See what is free today and the planned paid plans, with prices published before anything is charged.",
   path: routes.pricing,
 });
 

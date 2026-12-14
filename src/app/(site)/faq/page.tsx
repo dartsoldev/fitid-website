@@ -15,7 +15,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "Virtual Try-On FAQ for Shoppers and Stores",
   description:
-    "Plain answers about Tryonist: how virtual try-on works, what it costs, how to add it to a Shopify or WooCommerce store, and what happens to your photo.",
+    "Plain answers about Tryonclick: how virtual try-on works, what it costs, how to add it to a Shopify or WooCommerce store, and what happens to your photo.",
   path: routes.faq,
   keywords: ["virtual try-on FAQ", "how does virtual try-on work", "add virtual try-on to store", "is virtual try-on free"],
 });
@@ -44,7 +44,7 @@ export default function FaqPage() {
       <PageHero
         eyebrow="FAQ"
         title="Common questions"
-        description="Plain answers about what Tryonist does today, what it costs, and what happens to your photo."
+        description="Plain answers about what Tryonclick does today, what it costs, and what happens to your photo."
         breadcrumbs={[{ name: "FAQ", path: routes.faq }]}
         actions={
           <nav aria-label="Question groups" className="flex flex-wrap gap-2">

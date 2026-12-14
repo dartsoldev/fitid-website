@@ -1,40 +1,41 @@
 import type { FaqItem } from "@/types/product";
+import { SIGNUP_BONUS_CREDITS } from "@/lib/credits/rules";
 import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
 
 /** Homepage FAQ. Rendered visibly and mirrored into FAQPage JSON-LD. */
 export const homeFaq: FaqItem[] = [
   {
-    question: "What is Tryonist?",
+    question: "What is Tryonclick?",
     answer:
-      "Tryonist is a reusable fit profile. You create it once with your measurements and photos, then use it to generate AI-powered virtual try-ons and receive personalized size guidance across supported stores and apps.",
+      "Tryonclick is a reusable fit profile. You create it once with your measurements and photos, then use it to generate AI-powered virtual try-ons and receive personalized size guidance across supported stores and apps.",
   },
   {
     question: "How does virtual try-on work?",
     answer:
-      "You choose a garment and Tryonist generates an image that visualizes how it may look on you, based on your Tryonist profile. It is a visualization to help you decide, not a physical fitting — fabric drape, stretch and cut can differ from the generated image.",
+      "You choose a garment and Tryonclick generates an image that visualizes how it may look on you, based on your Tryonclick profile. It is a visualization to help you decide, not a physical fitting — fabric drape, stretch and cut can differ from the generated image.",
   },
   {
-    question: "Does Tryonist guarantee the recommended size will fit?",
+    question: "Does Tryonclick guarantee the recommended size will fit?",
     answer:
       "No. Size guidance combines your measurements with garment information and the merchant's size chart where available. It is designed to reduce guesswork, but sizing still varies by brand, cut and personal preference. Always check the store's return policy.",
   },
   {
-    question: "Is Tryonist free to use?",
+    question: "Is Tryonclick free to use?",
     answer:
-      `Yes, today it is. Shoppers get ${TRYON_FREE_PER_DAY} free try-ons a day with no account or card, and stores can add the try-on button free while we are in early access. Paid plans with higher limits will come later, and their prices will be on the Pricing page before anyone is charged.`,
+      `Yes, today it is. Shoppers get ${TRYON_FREE_PER_DAY} free try-ons a day with no account or card, plus ${SIGNUP_BONUS_CREDITS} free credits when they sign in with Google, and stores can add the try-on button free while we are in early access. Paid plans with higher limits will come later, and their prices will be on the Pricing page before anyone is charged.`,
   },
   {
-    question: "Which stores and platforms does Tryonist work with?",
+    question: "Which stores and platforms does Tryonclick work with?",
     answer:
-      "Today the try-on button works on any store website, including Shopify and WooCommerce, with one line of code, and you can try it here on tryonist.com. A mobile app, a Chrome extension and one-click Shopify and WooCommerce apps are planned. The Integrations page shows the honest status of each.",
+      "Today the try-on button works on any store website, including Shopify and WooCommerce, with one line of code, and you can try it here on tryonclick.com. A mobile app, a Chrome extension and one-click Shopify and WooCommerce apps are planned. The Integrations page shows the honest status of each.",
   },
   {
     question: "What happens to my photos and measurements?",
     answer:
-      "Your fit information is used to generate try-ons and size guidance for you. We design Tryonist so that stores you shop with do not receive your photos, and you can delete your profile at any time. Details are in the Privacy Policy and Security pages.",
+      "Your fit information is used to generate try-ons and size guidance for you. We design Tryonclick so that stores you shop with do not receive your photos, and you can delete your profile at any time. Details are in the Privacy Policy and Security pages.",
   },
   {
-    question: "Can I use Tryonist for my online store?",
+    question: "Can I use Tryonclick for my online store?",
     answer:
       "Yes. Copy one line from the Install page into your product pages and a Try it on button appears for your shoppers. It is free in early access, and you can see it working first on our demo store.",
   },
@@ -44,7 +45,7 @@ export const pricingFaq: FaqItem[] = [
   {
     question: "Why isn't pricing published yet?",
     answer:
-      "Tryonist is still being built. We would rather publish accurate plans once usage patterns and costs are understood than invent numbers now and change them later.",
+      "Tryonclick is still being built. We would rather publish accurate plans once usage patterns and costs are understood than invent numbers now and change them later.",
   },
   {
     question: "Will there be a free tier?",
@@ -79,14 +80,14 @@ export const faqGroups: FaqGroup[] = [
     description: "Trying clothes on your own photo and getting a size.",
     items: [
       {
-        question: "What does Tryonist do?",
+        question: "What does Tryonclick do?",
         answer:
-          "Tryonist shows a piece of clothing on your own photo before you buy it, and suggests a size. You can use it on tryonist.com, and on online stores that have added the Tryonist button to their product pages.",
+          "Tryonclick shows a piece of clothing on your own photo before you buy it, and suggests a size. You can use it on tryonclick.com, and on online stores that have added the Tryonclick button to their product pages.",
       },
       {
         question: "How do I try something on?",
         answer:
-          "On the Try It Live page, add a photo of yourself and a photo of the clothing. On a store that uses Tryonist, press 'See it on me' on the product page and add one photo of yourself. The store's product photo is used for the clothing.",
+          "On the Try It Live page, add a photo of yourself and a photo of the clothing. On a store that uses Tryonclick, press 'See it on me' on the product page and add one photo of yourself. The store's product photo is used for the clothing.",
       },
       {
         question: "Do I need an account?",
@@ -94,7 +95,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         question: "Is it free?",
-        answer: `Yes. Every visitor gets ${TRYON_FREE_PER_DAY} free try-ons a day. There is nothing to pay for as a shopper today.`,
+        answer: `Yes. Every visitor gets ${TRYON_FREE_PER_DAY} free try-ons a day, with no account and no card. Sign in with Google and you also get ${SIGNUP_BONUS_CREDITS} free credits, used only after the day's free try-ons. Packs of extra credits will be on sale on your account page soon.`,
       },
       {
         question: "How long does a picture take?",
@@ -114,12 +115,12 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "How does the size suggestion work?",
         answer:
-          "You answer four short questions and Tryonist estimates a size. If the store has given us its own size chart, you are told one of that store's real sizes. It is an estimate, not a promise, so check the store's return policy.",
+          "You answer four short questions and Tryonclick estimates a size. If the store has given us its own size chart, you are told one of that store's real sizes. It is an estimate, not a promise, so check the store's return policy.",
       },
       {
         question: "Is there a mobile app or a browser extension?",
         answer:
-          "Both are being built and neither is available yet. The mobile app is not in the app stores and the Chrome extension is not in the Chrome Web Store. Today Tryonist works on this website and on stores that use the button.",
+          "Both are being built and neither is available yet. The mobile app is not in the app stores and the Chrome extension is not in the Chrome Web Store. Today Tryonclick works on this website and on stores that use the button.",
       },
     ],
   },
@@ -129,7 +130,7 @@ export const faqGroups: FaqGroup[] = [
     description: "Adding the 'See it on me' button to your product pages.",
     items: [
       {
-        question: "How do I add Tryonist to my store?",
+        question: "How do I add Tryonclick to my store?",
         answer:
           "Paste one script line into your product page. The Add to your store page makes the line for you and shows where it goes on Shopify, WooCommerce and other websites. It takes a few minutes and you do not need an account.",
       },
@@ -145,7 +146,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         question: "What does it cost?",
-        answer: `It is free while we are in early access. Each shopper gets ${TRYON_FREE_PER_DAY} free try-ons a day on your store. Paid plans with higher limits and a store dashboard are not available yet, and prices will be published on the Pricing page before anything is charged.`,
+        answer: `It is free while we are in early access. Each shopper gets ${TRYON_FREE_PER_DAY} free try-ons a day on your store. A free store dashboard shows how many shoppers use it. Paid plans with higher limits are not available yet, and prices will be published on the Pricing page before anything is charged.`,
       },
       {
         question: "Can shoppers get my own sizes?",
@@ -170,11 +171,16 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Do I receive my shoppers' photos?",
         answer:
-          "No. A shopper's photo goes only to Tryonist to make their picture. It is never sent to your store, and you do not need to store or protect it.",
+          "No. A shopper's photo goes only to Tryonclick to make their picture. It is never sent to your store, and you do not need to store or protect it.",
       },
       {
         question: "How do I remove it?",
         answer: "Delete the script line from your product page. Nothing else is installed.",
+      },
+      {
+        question: "How do I see how many shoppers use it?",
+        answer:
+          "Sign in, open the store dashboard and add your store with its website address. You get a store key: put it in your script line (the install page has a box for it). The dashboard then shows try-ons today, this week and this month. It counts only try-ons on your own website, and never shows shoppers' photos.",
       },
     ],
   },
@@ -186,7 +192,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What happens to my photo?",
         answer:
-          "Your photo is sent to Tryonist's AI server only to make your picture. The photo and the result are kept for a short time, up to 7 days, and are then removed.",
+          "Your photo is sent to Tryonclick's AI server only to make your picture. The photo and the result are kept for a short time, up to 7 days, and are then removed.",
       },
       {
         question: "Are my photos used to train AI?",
@@ -203,7 +209,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "How do I delete my data?",
         answer:
-          "Photos used on the website and on stores are removed by themselves within 7 days. If you have a Tryonist account, the Delete account page explains how to delete the account and everything in it.",
+          "Photos used on the website and on stores are removed by themselves within 7 days. If you have a Tryonclick account, the Delete account page explains how to delete the account and everything in it.",
       },
     ],
   },

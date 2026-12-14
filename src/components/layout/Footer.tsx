@@ -3,8 +3,9 @@ import { formatAddress, siteConfig } from "@/config/site";
 import { footerColumns } from "@/constants/nav";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
+import { CookieSettingsButton } from "@/components/tracking/CookieSettingsButton";
 
-export function Footer() {
+export function Footer({ showCookieSettings = false }: { showCookieSettings?: boolean }) {
   const year = new Date().getFullYear();
 
   return (
@@ -49,9 +50,10 @@ export function Footer() {
             </p>
             <address className="mt-1 text-xs not-italic">{formatAddress()}</address>
           </div>
-          <p className="text-xs">
-            Virtual try-on images are visualizations and size guidance is advisory. Fit may vary.
-          </p>
+          <div className="flex flex-col gap-1 sm:items-end">
+            <p className="text-xs">Virtual try-on images are visualizations and size guidance is advisory. Fit may vary.</p>
+            {showCookieSettings ? <CookieSettingsButton /> : null}
+          </div>
         </div>
       </Container>
     </footer>

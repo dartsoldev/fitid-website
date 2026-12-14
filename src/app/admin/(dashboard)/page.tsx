@@ -15,7 +15,7 @@ export default async function AdminDashboardPage() {
     <>
       <PageHeader
         title={`Welcome back, ${admin!.name.split(" ")[0]}`}
-        description="What's happening on the Tryonist website."
+        description="What's happening on the Tryonclick website."
         actions={canCreate ? <Button href="/admin/blogs/new">New post</Button> : undefined}
       />
 

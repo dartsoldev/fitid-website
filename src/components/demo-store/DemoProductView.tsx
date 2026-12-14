@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { DEMO_WIDGET_SETTINGS, demoProductPath, formatDemoPrice, type DemoProduct } from "@/constants/demo-store";
 import { cn } from "@/lib/utils";
 
-const WIDGET_PARTS = "[data-tryonist-button], [data-tryonist-chip], [data-tryonist-overlay]";
+const WIDGET_PARTS = "[data-tryonclick-button], [data-tryonclick-chip], [data-tryonclick-overlay]";
 
 /**
  * Loads the real store widget (/widget.js) for the product now on show, and
@@ -15,8 +15,8 @@ const WIDGET_PARTS = "[data-tryonist-button], [data-tryonist-chip], [data-tryoni
  */
 function useStoreWidget(productImage: string) {
   useEffect(() => {
-    const flags = window as unknown as { __tryonistWidget?: boolean };
-    delete flags.__tryonistWidget;
+    const flags = window as unknown as { __tryonclickWidget?: boolean };
+    delete flags.__tryonclickWidget;
 
     const script = document.createElement("script");
     script.src = "/widget.js";
@@ -28,7 +28,7 @@ function useStoreWidget(productImage: string) {
       script.remove();
       document.querySelectorAll(WIDGET_PARTS).forEach((node) => node.remove());
       document.documentElement.style.removeProperty("overflow");
-      delete flags.__tryonistWidget;
+      delete flags.__tryonclickWidget;
     };
   }, [productImage]);
 }
@@ -74,7 +74,7 @@ export function DemoProductView({ product, pairs }: { product: DemoProduct; pair
                   key={option.name}
                   type="button"
                   data-demo-colour=""
-                  data-tryonist-image={option.image}
+                  data-tryonclick-image={option.image}
                   aria-label={option.name}
                   aria-pressed={index === colourIndex}
                   onClick={() => setColourIndex(index)}

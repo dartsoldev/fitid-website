@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { EmbedTryOn } from "@/components/embed/EmbedTryOn";
+import { logger } from "@/lib/logger";
+import { checkStoreForEmbed } from "@/lib/stores";
 import { tryOnConfigured } from "@/lib/tryon/server";
 
 export const metadata: Metadata = {
@@ -27,6 +30,11 @@ const MAX_MORE = 4;
  * The page the store widget opens in an iframe:
  *   /embed?garment=<product image url>&origin=<the store's origin>
  *          [&more=<other colour image url>]...   [&outfit=<matching product image url>]...
+ *          [&key=<the store's public key>]
+ *
+ * With a key, the store's website is checked (from the browser's Referer, else the origin the
+ * widget reported) and try-ons are counted for that store. A missing or wrong key never stops
+ * the shopper: the try-on still works, it is just not counted for any store.
  */
 export default async function EmbedPage({ searchParams }: PageProps<"/embed">) {
   const params = await searchParams;
@@ -53,9 +61,17 @@ export default async function EmbedPage({ searchParams }: PageProps<"/embed">) {
     );
   }
 
+  let storeToken: string | undefined;
+  if (typeof params.key === "string" && params.key) {
+    const referer = httpsUrl((await headers()).get("referer") ?? undefined);
+    const check = await checkStoreForEmbed(params.key, referer?.origin ?? origin.origin).catch(() => null);
+    if (check?.ok) storeToken = check.token;
+    else logger.info("embed_store_key_not_used", { reason: check ? check.reason : "error", origin: referer?.origin ?? origin.origin });
+  }
+
   return (
     <main className="flex-1 bg-white">
-      <EmbedTryOn garmentUrl={garment.toString()} moreGarments={more} outfitGarments={outfit} storeOrigin={origin.origin} />
+      <EmbedTryOn garmentUrl={garment.toString()} moreGarments={more} outfitGarments={outfit} storeOrigin={origin.origin} storeToken={storeToken} />
     </main>
   );
 }

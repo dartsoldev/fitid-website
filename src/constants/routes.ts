@@ -23,6 +23,14 @@ export const routes = {
   security: "/security",
   faq: "/faq",
   blog: "/blog",
+  signIn: "/sign-in",
+  account: "/account",
+  dashboard: "/dashboard",
+  dashboardStore: (id: string) => `/dashboard/stores/${id}`,
+  refundPolicy: "/refund-policy",
+  /** Ad landing pages (noindex, not in the sitemap). */
+  lpShoppers: "/try-free",
+  lpStores: "/add-to-store",
   blogPost: (slug: string) => `/blog/${slug}`,
 } as const;
 
@@ -53,8 +61,9 @@ export const sitemapRoutes: { path: string; priority: number; changeFrequency: "
   { path: routes.privacy, priority: 0.3, changeFrequency: "yearly" },
   { path: routes.deleteAccount, priority: 0.3, changeFrequency: "yearly" },
   { path: routes.terms, priority: 0.3, changeFrequency: "yearly" },
+  { path: routes.refundPolicy, priority: 0.3, changeFrequency: "yearly" },
   { path: routes.blog, priority: 0.7, changeFrequency: "weekly" },
 ];
 
 /** Paths that must never be crawled or listed. Not a security control. */
-export const disallowedPaths = ["/admin", "/api", "/login", "/account", "/dashboard"];
+export const disallowedPaths = ["/admin", "/api", "/login", "/sign-in", "/account", "/dashboard"];

@@ -1,8 +1,13 @@
 import type { NextRequest } from "next/server";
-import { HttpError, RateLimitError, ValidationError } from "@/lib/admin/auth/errors";
+import { HttpError, ValidationError } from "@/lib/admin/auth/errors";
 import { rateLimiter } from "@/lib/admin/auth/rate-limit";
+import type { ObjectId } from "mongodb";
+import { blockedMessage, choosePayment, linkCreditToJob, refundCreditEntry, spendCredit } from "@/lib/credits";
 import { logger } from "@/lib/logger";
-import { TRYON_AUTO, TRYON_CATEGORIES, TRYON_PHOTO_TYPES } from "@/lib/tryon/config";
+import { storeForTryOn } from "@/lib/stores";
+import { TRYON_AUTO, TRYON_CATEGORIES, TRYON_FREE_PER_DAY, TRYON_PHOTO_TYPES } from "@/lib/tryon/config";
+import { ALL_SCOPE, recordTryOn, storeScope } from "@/lib/usage";
+import { currentUser } from "@/lib/users/session";
 import {
   assertSameSite,
   clientIp,
@@ -61,6 +66,16 @@ export async function POST(request: NextRequest) {
     const ip = clientIp(request);
     const isExtra = form.has("extrasToken");
     let remaining: number | undefined;
+    // A try-on paid with a credit: who paid, and the ledger entry to give back if it fails.
+    let paidWith: { userId: ObjectId; entryId: ObjectId } | null = null;
+    let creditsLeft: number | undefined;
+    // Made through a store's key (the widget on a store's own website)?
+    let storeId: string | null = null;
+    if (!isExtra && form.has("storeToken")) {
+      const check = await storeForTryOn(form.get("storeToken"));
+      if (check && "blocked" in check) throw new HttpError(429, check.blocked, { code: "store_limit" });
+      if (check) storeId = check.store._id.toHexString();
+    }
     if (isExtra) {
       const tokenId = form.has("garmentUrl") ? readExtrasToken(form.get("extrasToken"), ip) : null;
       if (!tokenId) throw new HttpError(403, "This background try-on is not allowed.");
@@ -68,16 +83,28 @@ export async function POST(request: NextRequest) {
       if (!extras.ok) throw new HttpError(429, "No more background try-ons for this picture.");
     } else {
       const mine = await rateLimiter.hit(`tryon:ip:${ip}`, TRYON_LIMITS.perIp.limit, TRYON_LIMITS.perIp.windowMs);
-      if (!mine.ok) {
-        logger.security("tryon_ip_limit", { ip });
-        throw new HttpError(429, "You have used today's free try-ons. Come back tomorrow, or get the Tryonist app for more.");
+      if (mine.ok) {
+        remaining = mine.remaining;
+      } else {
+        // Free try-ons are used up: a signed-in shopper can pay with a credit.
+        const user = await currentUser();
+        const payment = choosePayment({ freeLeft: false, signedIn: Boolean(user), credits: user?.credits ?? 0 });
+        const entryId = payment.kind === "credit" && user ? await spendCredit(user._id) : null;
+        if (!entryId || !user) {
+          const reason = payment.kind === "blocked" ? payment.reason : "no_credits";
+          logger.security("tryon_ip_limit", { ip, reason });
+          throw new HttpError(429, blockedMessage(reason, TRYON_FREE_PER_DAY), { code: reason });
+        }
+        paidWith = { userId: user._id, entryId };
+        creditsLeft = Math.max(0, (user.credits ?? 0) - 1);
+        remaining = 0;
       }
-      remaining = mine.remaining;
     }
     const everyone = await rateLimiter.hit("tryon:global", TRYON_LIMITS.global.limit, TRYON_LIMITS.global.windowMs);
     if (!everyone.ok) {
       logger.security("tryon_global_limit", {});
-      throw new RateLimitError(everyone.retryAfterSeconds);
+      if (paidWith) await refundCreditEntry(paidWith.entryId, paidWith.userId);
+      throw new HttpError(429, "Tryonclick has made as many pictures as it can for today. Please try again tomorrow.", { code: "daily_cap" });
     }
 
     const response = await modelFetch("/run", {
@@ -85,14 +112,21 @@ export async function POST(request: NextRequest) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ person_image: person, garment_image: garment, category, garment_photo_type: photoType, num_timesteps: TRYON_STEPS }),
     });
-    if (!response.ok) {
-      logger.error("tryon_submit_failed", { status: response.status });
-      throw new HttpError(502, "The model server could not start this try-on. Please try again.");
+    const data = response.ok ? ((await response.json().catch(() => ({}))) as { id?: unknown }) : {};
+    if (!response.ok || typeof data.id !== "string") {
+      if (paidWith) await refundCreditEntry(paidWith.entryId, paidWith.userId);
+      if (!response.ok) {
+        logger.error("tryon_submit_failed", { status: response.status });
+        throw new HttpError(502, "The model server could not start this try-on. Please try again.");
+      }
+      throw new HttpError(502, "The model server sent an unexpected reply.");
     }
-    const data = (await response.json()) as { id?: unknown };
-    if (typeof data.id !== "string") throw new HttpError(502, "The model server sent an unexpected reply.");
-
-    return tryOnJson({ id: data.id, remaining, extrasToken: isExtra ? undefined : issueExtrasToken(ip) }, 202);
+    if (paidWith) await linkCreditToJob(paidWith.entryId, data.id);
+    await recordTryOn(storeId ? [ALL_SCOPE, storeScope(storeId)] : [ALL_SCOPE]);
+    return tryOnJson(
+      { id: data.id, remaining, credits: creditsLeft, usedCredit: Boolean(paidWith), extrasToken: isExtra ? undefined : issueExtrasToken(ip) },
+      202,
+    );
   } catch (error) {
     return tryOnError(error, request);
   }

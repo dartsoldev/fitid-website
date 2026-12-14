@@ -4,9 +4,9 @@
  */
 import { heightInRange, weightInRange, type FitPreference, type Sex, type Units } from "./quick-size";
 
-const STORAGE_KEY = "tryonist.size";
+const STORAGE_KEY = "tryonclick.size";
 /** Fired on `window` whenever the saved answers change in this tab. */
-export const SIZE_ANSWERS_EVENT = "tryonist:size";
+export const SIZE_ANSWERS_EVENT = "tryonclick:size";
 
 export interface SavedAnswers {
   sex: Sex;

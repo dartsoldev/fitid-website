@@ -7,9 +7,9 @@ import { PageHero } from "@/components/marketing/PageHero";
 import { Section } from "@/components/ui/Section";
 
 export const metadata: Metadata = createMetadata({
-  title: "Contact Tryonist: Sales, Developers and Support",
+  title: "Contact Tryonclick: Sales, Developers and Support",
   description:
-    "Get in touch with Tryonist about merchant partnerships, API access, press, security or general questions. We usually reply within a few business days.",
+    "Get in touch with Tryonclick about merchant partnerships, API access, press, security or general questions. We usually reply within a few business days.",
   path: routes.contact,
 });
 
@@ -20,13 +20,19 @@ const channels = [
   { label: "Privacy", email: siteConfig.contact.privacy, note: "Data requests and privacy questions." },
 ];
 
-export default function ContactPage() {
+const TOPICS = ["general", "business", "developers", "press", "security"] as const;
+type Topic = (typeof TOPICS)[number];
+
+/** "/contact?topic=business" (used by "Book a demo") opens the form on that topic. */
+export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
+  const raw = (await searchParams).topic;
+  const topic = TOPICS.find((value) => value === raw) as Topic | undefined;
   return (
     <>
       <PageHero
         eyebrow="Contact"
         title="Talk to us"
-        description="Whether you run a store, build software, or just have a question about Tryonist, we'd like to hear from you."
+        description="Whether you run a store, build software, or just have a question about Tryonclick, we'd like to hear from you."
         breadcrumbs={[{ name: "Contact", path: routes.contact }]}
       />
       <Section ariaLabelledBy="contact-form-title">
@@ -37,7 +43,7 @@ export default function ContactPage() {
             </h2>
             <p className="mt-2 text-muted">We usually reply within a few business days.</p>
             <div className="mt-8">
-              <ContactForm />
+              <ContactForm defaultTopic={topic} />
             </div>
           </div>
           <aside className="lg:col-span-5" aria-label="Direct email addresses">

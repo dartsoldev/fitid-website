@@ -5,7 +5,7 @@ import { Check, Copy, Share2 } from "lucide-react";
 
 type Mode = "share" | "copy" | "none";
 
-const SHARE_TEXT = "How does this look on me? Made with Tryonist.";
+const SHARE_TEXT = "How does this look on me? Made with Tryonclick.";
 
 /** Can this browser hand an image file to the system share sheet (WhatsApp, Messages, ...)? */
 function canShareFiles(): boolean {
@@ -60,7 +60,7 @@ export function ShareButton({ imageUrl, className }: { imageUrl: string; classNa
     try {
       const blob = await (await fetch(imageUrl)).blob();
       if (mode === "share") {
-        const file = new File([blob], "tryonist-try-on.jpg", { type: "image/jpeg" });
+        const file = new File([blob], "tryonclick-try-on.jpg", { type: "image/jpeg" });
         await navigator.share({ files: [file], text: SHARE_TEXT });
         return;
       }

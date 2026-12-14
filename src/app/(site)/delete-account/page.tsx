@@ -5,22 +5,22 @@ import { createMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/marketing/LegalPage";
 
 export const metadata: Metadata = createMetadata({
-  title: "Delete your Tryonist account",
+  title: "Delete your Tryonclick account",
   description:
-    "How to delete your Tryonist account and data: in the app, or by email if you no longer have the app. What is deleted and how long it takes.",
+    "How to delete your Tryonclick account and data: in the app, on the website, or by email if you no longer have the app. What is deleted and how long it takes.",
   path: routes.deleteAccount,
 });
 
 /** Subject line prefilled for email requests, so they are easy to find and handle. */
-const mailto = `mailto:${siteConfig.contact.privacy}?subject=${encodeURIComponent("Delete my Tryonist account")}`;
+const mailto = `mailto:${siteConfig.contact.privacy}?subject=${encodeURIComponent("Delete my Tryonclick account")}`;
 
 export default function DeleteAccountPage() {
   return (
     <LegalPage
-      title="Delete your Tryonist account"
+      title="Delete your Tryonclick account"
       path={routes.deleteAccount}
       updatedAt={siteConfig.legal.privacyUpdated}
-      intro={`You can delete your Tryonist account and everything stored with it at any time. This page explains the two ways to do it, what is deleted, and how long it takes. Tryonist is operated by ${siteConfig.legal.entityName}.`}
+      intro={`You can delete your Tryonclick account and everything stored with it at any time. This page explains the three ways to do it, what is deleted, and how long it takes. Tryonclick is operated by ${siteConfig.legal.entityName}.`}
       sections={[
         {
           id: "in-the-app",
@@ -28,7 +28,7 @@ export default function DeleteAccountPage() {
           content: (
             <>
               <ol>
-                <li>Open the Tryonist app and sign in.</li>
+                <li>Open the Tryonclick app and sign in.</li>
                 <li>
                   Go to <strong>Profile</strong>, then <strong>Privacy and my data</strong>.
                 </li>
@@ -42,13 +42,24 @@ export default function DeleteAccountPage() {
           ),
         },
         {
+          id: "on-the-website",
+          title: "2. Delete a website account",
+          content: (
+            <p>
+              If you signed in on this website with Google, open <a href={routes.account}>My account</a> and choose{" "}
+              <strong>Delete my account</strong>. A website account and an app account are separate: deleting one does
+              not delete the other.
+            </p>
+          ),
+        },
+        {
           id: "by-email",
-          title: "2. Ask us by email (if you no longer have the app)",
+          title: "3. Ask us by email (if you no longer have the app)",
           content: (
             <>
               <p>
-                Write to <a href={mailto}>{siteConfig.contact.privacy}</a> from the email address of your Tryonist
-                account, with the subject &ldquo;Delete my Tryonist account&rdquo;.
+                Write to <a href={mailto}>{siteConfig.contact.privacy}</a> from the email address of your Tryonclick
+                account, with the subject &ldquo;Delete my Tryonclick account&rdquo;.
               </p>
               <ul>
                 <li>We may reply once to confirm that the request really comes from you.</li>
@@ -60,7 +71,7 @@ export default function DeleteAccountPage() {
         },
         {
           id: "what-is-deleted",
-          title: "3. What is deleted",
+          title: "4. What is deleted",
           content: (
             <>
               <p>Deleting your account removes all of this:</p>
@@ -83,7 +94,7 @@ export default function DeleteAccountPage() {
         },
         {
           id: "what-is-kept",
-          title: "4. What is kept, and for how long",
+          title: "5. What is kept, and for how long",
           content: (
             <ul>
               <li>
@@ -103,7 +114,7 @@ export default function DeleteAccountPage() {
         },
         {
           id: "delete-part",
-          title: "5. Delete only part of your data",
+          title: "6. Delete only part of your data",
           content: (
             <>
               <p>You can keep your account and delete only some of it. In the app, under Privacy and my data:</p>

@@ -1,6 +1,6 @@
-# Tryonist — Website + CMS
+# Tryonclick — Website + CMS
 
-Public marketing site, SEO blog and a permission-based admin CMS for Tryonist. This is **not** the consumer mobile app; admin accounts are staff-only and completely separate from shopper accounts.
+Public marketing site, SEO blog and a permission-based admin CMS for Tryonclick. This is **not** the consumer mobile app; admin accounts are staff-only and completely separate from shopper accounts.
 
 ## Stack
 

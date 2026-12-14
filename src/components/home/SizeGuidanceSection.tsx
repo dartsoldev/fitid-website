@@ -9,7 +9,7 @@ const inputs = [
   {
     icon: Ruler,
     title: "Your measurements",
-    description: "Chest, waist, hips and more, saved once in your Tryonist profile and reused everywhere.",
+    description: "Chest, waist, hips and more, saved once in your Tryonclick profile and reused everywhere.",
   },
   {
     icon: Shirt,
@@ -30,7 +30,7 @@ export function SizeGuidanceSection() {
         id="size-title"
         eyebrow="Personalized size guidance"
         title="Which size, and why"
-        description="Tryonist compares what it knows about you with what it knows about the garment and shows the closest size along with the reasoning — so you can still apply your own preference for a closer or looser fit."
+        description="Tryonclick compares what it knows about you with what it knows about the garment and shows the closest size along with the reasoning — so you can still apply your own preference for a closer or looser fit."
       />
       <div className="mt-12 grid gap-6 lg:grid-cols-12 lg:gap-12">
         <ul className="grid gap-4 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-1">
@@ -53,7 +53,7 @@ export function SizeGuidanceSection() {
           <div>
             <p className="text-sm font-semibold text-ink">Guidance, not a guarantee</p>
             <p className="mt-2 text-[15px] leading-relaxed text-muted">
-              Recommendations are only as good as the data behind them. When a store has no size chart, Tryonist says so
+              Recommendations are only as good as the data behind them. When a store has no size chart, Tryonclick says so
               rather than guessing confidently.
             </p>
           </div>

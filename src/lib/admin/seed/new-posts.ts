@@ -22,7 +22,7 @@ export const newPosts: SeedPost[] = [
     content: md(`
 A “virtual fitting room” sounds like one thing. In practice the term is used for at least three technologies that work differently, need different inputs, and answer different questions. If you are a shopper deciding whether to trust one, or a store deciding which to add, the distinction matters more than the label.
 
-This guide explains the three main approaches, then shows where a reusable fit profile such as Tryonist sits among them.
+This guide explains the three main approaches, then shows where a reusable fit profile such as Tryonclick sits among them.
 
 ## The three things people call a virtual fitting room
 
@@ -44,7 +44,7 @@ The catch is on the supply side. Every garment needs a 3D pattern with fabric da
 
 ### 3. AI image try-on
 
-Image-based try-on takes a photo of you and a photo of a garment and generates a new image showing the garment on your body. It respects your pose and proportions and reproduces colour, pattern and rough length. This is the approach most consumer “AI try-on” tools use, and it is the approach [Tryonist's virtual try-on](/virtual-try-on) uses.
+Image-based try-on takes a photo of you and a photo of a garment and generates a new image showing the garment on your body. It respects your pose and proportions and reproduces colour, pattern and rough length. This is the approach most consumer “AI try-on” tools use, and it is the approach [Tryonclick's virtual try-on](/virtual-try-on) uses.
 
 Its strength is realism of appearance: it is a picture of you, not an avatar. Its limitation is that it works from pixels, not measurements. A generated image can look convincing at any size, so it cannot tell you which size to order.
 
@@ -63,13 +63,13 @@ That last point is the one most fitting-room marketing skips. Seeing a garment o
 
 Size guidance compares your body measurements with the garment's size chart and, where available, its fit notes and fabric. It does not produce a picture; it produces a recommendation and, ideally, the reasoning behind it. We explain the mechanics in [how size recommendation systems work](/blog/how-size-recommendation-systems-work).
 
-A complete virtual fitting room, then, is really two tools: something that shows you the look, and something that reasons about the fit. Tryonist is built on exactly that split. The [try-on](/virtual-try-on) answers “how might this look on me?” and the [size guidance](/size-recommendation) answers “which size should I order?”, both from one profile you set up once.
+A complete virtual fitting room, then, is really two tools: something that shows you the look, and something that reasons about the fit. Tryonclick is built on exactly that split. The [try-on](/virtual-try-on) answers “how might this look on me?” and the [size guidance](/size-recommendation) answers “which size should I order?”, both from one profile you set up once.
 
 ## Why “set up once” matters
 
 Almost every fitting room today lives inside a single store. You enter measurements or upload a photo there, and that data stays there. Shop somewhere else and you start again.
 
-A reusable fit profile flips this. Your measurements and photo live with you, and stores you choose to connect to can request a try-on or a size recommendation for their products without ever receiving your photo. That is the model Tryonist is building towards across the app, a browser extension and merchant integrations; the [integrations page](/integrations) shows what exists today and what is still planned.
+A reusable fit profile flips this. Your measurements and photo live with you, and stores you choose to connect to can request a try-on or a size recommendation for their products without ever receiving your photo. That is the model Tryonclick is building towards across the app, a browser extension and merchant integrations; the [integrations page](/integrations) shows what exists today and what is still planned.
 
 ## Questions worth asking any virtual fitting room
 
@@ -132,7 +132,7 @@ Even good size guidance is advisory. Brands cut differently, sizes drift over ti
 
 ## Using both together
 
-The practical workflow is simple: use the try-on to decide *whether* you want the garment, then use size guidance to decide *which* one to order. Tryonist keeps the two separate on purpose. The [try-on](/virtual-try-on) uses your photo; the [size guidance](/size-recommendation) uses your measurements and the store's chart, and shows its reasoning so you can size up or down deliberately.
+The practical workflow is simple: use the try-on to decide *whether* you want the garment, then use size guidance to decide *which* one to order. Tryonclick keeps the two separate on purpose. The [try-on](/virtual-try-on) uses your photo; the [size guidance](/size-recommendation) uses your measurements and the store's chart, and shows its reasoning so you can size up or down deliberately.
 
 Tools that blur the line, showing an image and implying it proves fit, are the ones to be careful with. A picture can tell you a lot about look. Only measurements can tell you about fit.
 `),
@@ -165,7 +165,7 @@ Behind the scenes the quiz maps your answers to a statistical estimate of your m
 
 Measurement-based tools ask for the numbers that actually drive fit: chest or bust, waist, hips, sometimes inseam, shoulder width and sleeve length. Each garment type uses a different subset.
 
-The trade-off is effort. Measuring takes a few minutes and a little care ([our measuring guide](/blog/how-to-measure-yourself-for-clothes) covers the common mistakes). The benefit is precision: the recommendation is comparing your real dimensions with the garment's, not an estimate of them. This is the model Tryonist's [size guidance](/size-recommendation) is built on, with the important twist that you measure once and reuse the profile rather than repeating the exercise in every store.
+The trade-off is effort. Measuring takes a few minutes and a little care ([our measuring guide](/blog/how-to-measure-yourself-for-clothes) covers the common mistakes). The benefit is precision: the recommendation is comparing your real dimensions with the garment's, not an estimate of them. This is the model Tryonclick's [size guidance](/size-recommendation) is built on, with the important twist that you measure once and reuse the profile rather than repeating the exercise in every store.
 
 ### Body scan
 
@@ -194,7 +194,7 @@ Because there is no universal size standard. Each brand designs around its own f
 - It is only as good as the chart behind it. When a store has no chart, honest tools say so rather than guessing confidently.
 - It should show its reasoning. If it will not tell you why, be cautious.
 
-For stores, the practical implication is that publishing accurate, product-specific size charts does more for recommendation quality than any algorithm choice. We cover that from the merchant side in [reducing returns in fashion ecommerce](/blog/reducing-returns-fashion-ecommerce), and Tryonist's merchant integrations are designed to use your charts directly; see [Tryonist for Business](/business).
+For stores, the practical implication is that publishing accurate, product-specific size charts does more for recommendation quality than any algorithm choice. We cover that from the merchant side in [reducing returns in fashion ecommerce](/blog/reducing-returns-fashion-ecommerce), and Tryonclick's merchant integrations are designed to use your charts directly; see [Tryonclick for Business](/business).
 `),
   },
   {
@@ -212,7 +212,7 @@ For stores, the practical implication is that publishing accurate, product-speci
     content: md(`
 Search the Shopify App Store for virtual try-on and you will find a growing list of apps, many of them new and with only a handful of reviews. That is not a reason to avoid the category; apparel try-on has only recently become good enough to be useful. It is a reason to evaluate carefully rather than install the first listing with a promising headline.
 
-This checklist is written for stores selling clothing. It applies to any app you are looking at, including Tryonist: our try-on button already works on Shopify with one line in your theme, and a one-click [Shopify app](/integrations/shopify) is planned.
+This checklist is written for stores selling clothing. It applies to any app you are looking at, including Tryonclick: our try-on button already works on Shopify with one line in your theme, and a one-click [Shopify app](/integrations/shopify) is planned.
 
 ## 1. Which kind of try-on is it?
 
@@ -234,7 +234,7 @@ Look for a theme app extension or app block you can position yourself, rather th
 
 This is the question Shopify's own guidance flags as unresolved, and the one your customers will ask. Find out where photos are stored, for how long, whether the vendor uses them for anything other than generating the try-on, and how a shopper deletes them. Ask whether *you* as the merchant receive the photo (you probably should not want to). The answers belong in your privacy policy.
 
-With Tryonist, the shopper's photo goes to Tryonist, not to your store's server, and the shopper sees the result and a size suggestion. The [security page](/security) explains how.
+With Tryonclick, the shopper's photo goes to Tryonclick, not to your store's server, and the shopper sees the result and a size suggestion. The [security page](/security) explains how.
 
 ## 6. Does it help with size, or only with look?
 
@@ -242,7 +242,7 @@ A generated image shows how a garment looks. It does not know which size the sho
 
 ## 7. Who has to set up a profile, and where does it live?
 
-Most apps ask the shopper to upload a photo (and sometimes measurements) in your store, and that data stays in your store. It is friction the shopper repeats everywhere they shop. A reusable fit profile, where the shopper sets up once and connects to stores they choose, removes that step; it is the model Tryonist is built around, and it changes what your integration has to collect: almost nothing.
+Most apps ask the shopper to upload a photo (and sometimes measurements) in your store, and that data stays in your store. It is friction the shopper repeats everywhere they shop. A reusable fit profile, where the shopper sets up once and connects to stores they choose, removes that step; it is the model Tryonclick is built around, and it changes what your integration has to collect: almost nothing.
 
 ## 8. Pricing model
 
@@ -259,25 +259,25 @@ Decide before launch. Sensible signals are try-on usage per product view, add-to
 3. Watch usage and return reasons for a few weeks.
 4. Expand category by category, fixing product photography as you go.
 
-If you want to try this on your own store, the [install page](/install) has the one line to copy, and the [demo store](/demo-store) shows what shoppers will see. It is free while Tryonist is in early access.
+If you want to try this on your own store, the [install page](/install) has the one line to copy, and the [demo store](/demo-store) shows what shoppers will see. It is free while Tryonclick is in early access.
 `),
   },
   {
     slug: "virtual-try-on-privacy-body-photos",
     title: "Your Body Photo and Virtual Try-On: How Fit Data Should Be Handled",
     excerpt:
-      "Virtual try-on needs a photo of you; size guidance needs your measurements. Here are the questions to ask any tool about how that data is stored, shared and deleted, and how Tryonist answers them.",
+      "Virtual try-on needs a photo of you; size guidance needs your measurements. Here are the questions to ask any tool about how that data is stored, shared and deleted, and how Tryonclick answers them.",
     category: "Product",
     tags: ["privacy", "virtual try-on", "data", "security"],
     publishedAt: "2026-09-26",
     focusKeyword: "virtual try-on privacy",
     metaTitle: "Virtual Try-On Privacy: How Your Photo Should Be Handled",
     metaDescription:
-      "Virtual try-on and size guidance use body photos and measurements. Learn what to ask about storage, sharing and deletion, and how Tryonist is designed to keep that data yours.",
+      "Virtual try-on and size guidance use body photos and measurements. Learn what to ask about storage, sharing and deletion, and how Tryonclick is designed to keep that data yours.",
     content: md(`
 Virtual try-on is only useful if you give it a photo of yourself. Size guidance is only useful if you give it your measurements. Both are personal in a way that a shipping address is not, and the tools asking for them are often new companies you have never heard of. It is reasonable to want to know what happens next.
 
-This article lists the questions worth asking any try-on or sizing tool, explains what good answers look like, and states how Tryonist is designed to answer them. Where a policy is the authoritative source, we say so; this is an explainer, not a substitute for the [Privacy Policy](/privacy).
+This article lists the questions worth asking any try-on or sizing tool, explains what good answers look like, and states how Tryonclick is designed to answer them. Where a policy is the authoritative source, we say so; this is an explainer, not a substitute for the [Privacy Policy](/privacy).
 
 ## Why this data is different
 
@@ -289,47 +289,47 @@ A photo used for try-on shows your body in fitted clothing. Measurements describ
 
 The obvious answer is “the try-on tool”. The less obvious one is whether the *store* you are shopping in also receives it. Many store-installed widgets upload your photo through the store's site, and it is not always clear where it lands.
 
-**Tryonist's answer:** the store does not receive your photo. When you use the Tryonist button on a store, your photo goes to Tryonist, which makes the image and shows it to you. Our [security page](/security) describes the flow step by step.
+**Tryonclick's answer:** the store does not receive your photo. When you use the Tryonclick button on a store, your photo goes to Tryonclick, which makes the image and shows it to you. Our [security page](/security) describes the flow step by step.
 
 ### 2. Is it used for anything other than my try-on?
 
 Photos are valuable training data for the models that power try-on. Some services reserve the right to use uploads that way. That is a choice you should get to make explicitly, not one buried in terms.
 
-**Tryonist's answer:** your photos are used to generate results for you. We do not train models on them without separate, explicit consent.
+**Tryonclick's answer:** your photos are used to generate results for you. We do not train models on them without separate, explicit consent.
 
 ### 3. How long is it kept, and can I delete it?
 
 Look for a clear retention statement and a delete control you can find without emailing support.
 
-**Tryonist's answer:** on tryonist.com and on stores, your recent try-on results are saved in your own browser and expire after 7 days. In the app, you can delete a photo, a try-on or your whole account yourself. The [privacy policy](/privacy) sets out exactly what is kept and for how long.
+**Tryonclick's answer:** on tryonclick.com and on stores, your recent try-on results are saved in your own browser and expire after 7 days. In the app, you can delete a photo, a try-on or your whole account yourself. The [privacy policy](/privacy) sets out exactly what is kept and for how long.
 
 ### 4. Can I revoke a store's access?
 
 If you connected a store once, you should be able to disconnect it later.
 
-**Tryonist's answer:** today there is nothing to disconnect. Using the Tryonist button on a store does not link your account to that store or give the store any of your data.
+**Tryonclick's answer:** today there is nothing to disconnect. Using the Tryonclick button on a store does not link your account to that store or give the store any of your data.
 
 ### 5. Is the data encrypted?
 
 In transit (while it travels) and at rest (while it is stored). This is table stakes, but it is still worth confirming.
 
-**Tryonist's answer:** all traffic uses TLS (the padlock in your browser). The [privacy policy](/privacy) describes how stored data is protected.
+**Tryonclick's answer:** all traffic uses TLS (the padlock in your browser). The [privacy policy](/privacy) describes how stored data is protected.
 
 ### 6. What do they do if something goes wrong?
 
 Every service can have a security incident. Ask whether there is a way to report a vulnerability and whether the company commits to telling you if your data is affected.
 
-**Tryonist's answer:** we publish a security contact and a responsible-disclosure process on the [security page](/security), and we do not currently claim certifications we do not hold.
+**Tryonclick's answer:** we publish a security contact and a responsible-disclosure process on the [security page](/security), and we do not currently claim certifications we do not hold.
 
 ## What a good photo policy looks like from the shopper's side
 
 - One clear photo is enough. A tool that asks for many angles or a video should explain why.
-- You should be able to use size guidance without uploading any photo at all; measurements are enough for that. Tryonist works this way.
+- You should be able to use size guidance without uploading any photo at all; measurements are enough for that. Tryonclick works this way.
 - You should never be asked for a photo of someone who has not consented.
 
 ## For stores: the questions your customers will ask you
 
-If you add try-on to your store, shoppers will ask *you* the questions above, and your privacy policy will need answers. The simplest position to defend is one where your store never holds body photos at all. That is a large part of why Tryonist separates the shopper's profile from the store integration, and why it is worth checking any app's data flow before installing it ([our Shopify checklist](/blog/virtual-try-on-for-shopify-stores) includes this).
+If you add try-on to your store, shoppers will ask *you* the questions above, and your privacy policy will need answers. The simplest position to defend is one where your store never holds body photos at all. That is a large part of why Tryonclick separates the shopper's profile from the store integration, and why it is worth checking any app's data flow before installing it ([our Shopify checklist](/blog/virtual-try-on-for-shopify-stores) includes this).
 
 ## The short version
 
@@ -423,7 +423,7 @@ A chart helps only if people see it at the moment they choose a size.
 
 Most shoppers will not get the tape measure out, even with a perfect chart. A size tool can do the comparison for them: they answer a few quick questions and get a size in your own labels.
 
-Tryonist can read your chart for exactly this. On the [install page](/install#builder), paste your chart as simple rows (the size, then the lowest and highest chest or waist number, as in the example on that page) and it becomes one extra line for your product page. Shoppers then see a size suggestion in your sizes, such as M or 32, next to a virtual try-on of the product. It is free while Tryonist is in early access, and nothing you paste on that page is sent to us.
+Tryonclick can read your chart for exactly this. On the [install page](/install#builder), paste your chart as simple rows (the size, then the lowest and highest chest or waist number, as in the example on that page) and it becomes one extra line for your product page. Shoppers then see a size suggestion in your sizes, such as M or 32, next to a virtual try-on of the product. It is free while Tryonclick is in early access, and nothing you paste on that page is sent to us.
 
 ## Common mistakes
 
@@ -488,7 +488,7 @@ The trade-off is that you rely on the service for the AI, and the button looks l
 
 ## How to add a try-on button to WooCommerce, step by step
 
-This is how to add Tryonist, which works as a one-line button. It takes about five minutes and needs no changes to your theme files.
+This is how to add Tryonclick, which works as a one-line button. It takes about five minutes and needs no changes to your theme files.
 
 1. **Get your line.** Open the [install page](/install#builder) and copy the script line. If you have a size chart, paste it there too; you get a second line that lets shoppers see a size suggestion in your own sizes.
 2. **Install a snippet plugin.** In WordPress admin go to Plugins, then Add New, and install a free code snippet plugin such as WPCode. This is safer than editing your theme, because theme updates will not remove your line.
@@ -506,7 +506,75 @@ By default the button floats in the corner of the product page. To place it righ
 
 ## What it costs
 
-Tryonist is free while it is in early access: each shopper can make ${TRYON_FREE_PER_DAY} try-ons a day on your store, and you pay nothing. Paid plans with higher limits will come later, with prices published before anyone is charged. A one-click WooCommerce plugin is also [planned](/integrations/woocommerce); until then, the line above is the way to add it. You can see exactly what shoppers get on our [demo store](/demo-store) before you add anything to your own.
+Tryonclick is free while it is in early access: each shopper can make ${TRYON_FREE_PER_DAY} try-ons a day on your store, and you pay nothing. Paid plans with higher limits will come later, with prices published before anyone is charged. A one-click WooCommerce plugin is also [planned](/integrations/woocommerce); until then, the line above is the way to add it. You can see exactly what shoppers get on our [demo store](/demo-store) before you add anything to your own.
+`),
+  },
+  {
+    slug: "how-to-find-your-clothing-size",
+    title: "How to Find Your Clothing Size: 4 Ways to Answer \"What Size Am I?\"",
+    excerpt:
+      "Four practical ways to find your clothing size for online shopping: from clothes you already own, from your measurements, from your height and weight, and from the brand's own chart.",
+    category: "Fit & Sizing",
+    tags: ["clothing size", "size guide", "online shopping", "fit"],
+    featuredImage: "/images/blog/find-your-size.svg",
+    featuredImageAlt: "Drawing of a clothing label with a question mark next to a size scale from S to XL",
+    publishedAt: "2026-12-14",
+    focusKeyword: "how to find your clothing size",
+    content: md(`
+There is no single answer to "what size am I?", because a medium in one brand can be a large in another. Your real size is a few numbers: your chest, waist, hips and leg length. Once you know them, you can find your size in any brand. Here is how to find your clothing size in four ways, from the quickest to the most accurate.
+
+> **The short answer:** measure your chest, waist and hips with a soft tape, then compare the numbers with the brand's own size chart. No tape? Measure a piece of clothing that fits you well, or start from a height and weight estimate.
+
+## 1. Start from clothes that already fit you
+
+The quickest way needs no tape measure on your body at all. Pick a top or a pair of trousers that fits the way you like, and lay it flat on a table.
+
+- **For tops:** measure straight across the chest, just below the armholes, and double it. Measure the length from the top of the shoulder to the hem.
+- **For trousers:** measure across the waistband and double it, then measure the inside leg from the crotch seam to the hem.
+
+Many brands publish a garment chart (the size of the clothes themselves) as well as a body chart. Compare your numbers with the garment chart and choose the size closest to the piece you already like. The size printed on the label of your favourite piece is a useful hint, but only for that brand. Our guide on [why clothing sizes are so inconsistent](/blog/why-clothing-sizes-vary-between-brands) explains why the same label can mean different sizes.
+
+## 2. Measure your body once
+
+Body measurements are the most reliable way to find your size, because every brand's body chart is built from them. You only need a soft tape measure and five minutes. Which numbers matter depends on what you are buying:
+
+| You are buying | Measurements that decide the size |
+|---|---|
+| Shirts, T-shirts, jackets | Chest, then shoulder width |
+| Trousers and jeans | Waist, hips, inseam |
+| Skirts | Waist and hips |
+| Dresses and jumpsuits | Bust or chest, waist and hips |
+
+Our step-by-step guide on [how to measure yourself for clothes](/blog/how-to-measure-yourself-for-clothes) shows where to place the tape for each one, and what to do if you do not have a tape measure.
+
+## 3. Get an estimate from your height and weight
+
+If you do not want to measure at all, your height, your weight and the fit you like are enough for a reasonable starting point. A height and weight estimate works out typical body measurements for someone of your build and matches them to a general size chart.
+
+It is an estimate, not a measurement. Two people with the same height and weight can have very different shapes, so treat the result as a place to start, then check it against the brand's chart before you order.
+
+You can try this on our [size recommendation page](/size-recommendation): answer four quick questions (women's or men's sizes, height, weight and the fit you like) and get a size straight away. There is no account, and your answers stay in your browser.
+
+## 4. Read the brand's own size chart and fit notes
+
+Whichever way you found your numbers, the final step is always the same: compare them with the chart for the brand, and ideally for the exact product you are buying.
+
+- **Check which chart it is.** A body chart lists the body each size is made for; a garment chart lists the size of the clothes. Our guide on [how to read a clothing size chart](/blog/how-to-read-a-size-chart) explains the difference.
+- **Read the fit notes.** Lines such as "runs small", "oversized fit" or "model is 178 cm and wears M" tell you how the brand expects it to fit.
+- **Look at reviews about fit.** Several reviewers saying "size up" is worth listening to.
+
+## What if you are between two sizes?
+
+This happens to most people, because sizes are steps and bodies are not. A few simple rules help:
+
+- **Fitted clothes:** choose the size that fits your largest measurement. A jacket that fits your chest can be taken in at the waist; one that is too tight across the chest cannot be let out.
+- **Stretchy fabrics:** knits and jersey can usually go to the smaller size.
+- **Your preference wins:** if you like room to move, take the larger size; if you like a close fit, take the smaller one.
+- **Check the returns policy** before you order, especially when trying a new brand.
+
+## How to find your clothing size faster next time
+
+Write your measurements down with the date, and add the brands and sizes that fit you well. Next time you shop, you only need to compare, not measure again. A try-on can help with the other half of the decision: our free [virtual try-on](/try-on) shows how a garment looks on a photo of you, while your measurements tell you which size to order.
 `),
   },
 ];

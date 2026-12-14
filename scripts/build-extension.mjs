@@ -1,5 +1,5 @@
 /**
- * Build the Tryonist browser extension into ./dist-extension (ready to load in Chrome
+ * Build the Tryonclick browser extension into ./dist-extension (ready to load in Chrome
  * with "Load unpacked", or to zip for the Chrome Web Store).
  *
  *   npm run build:extension
@@ -36,5 +36,5 @@ for (const size of [16, 32, 48, 128]) {
 }
 
 const manifest = JSON.parse(await readFile(path.join(out, "manifest.json"), "utf8"));
-await writeFile(path.join(out, "README.txt"), `Tryonist browser extension ${manifest.version}\n\nTo try it: open chrome://extensions, turn on "Developer mode", choose "Load unpacked" and pick this folder.\n`);
+await writeFile(path.join(out, "README.txt"), `Tryonclick browser extension ${manifest.version}\n\nTo try it: open chrome://extensions, turn on "Developer mode", choose "Load unpacked" and pick this folder.\n`);
 console.log(`Extension ${manifest.version} built in ${out}`);

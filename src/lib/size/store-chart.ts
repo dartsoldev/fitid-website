@@ -186,5 +186,5 @@ export function parseChartCsv(text: string, type: QuickCategory, unit: ChartUnit
 
 /** The line a store pastes into its product page. `<` is escaped so the JSON cannot end the script tag. */
 export function chartSnippet(chart: StoreChart): string {
-  return `<script type="application/json" data-tryonist-sizes>${JSON.stringify(chart).replace(/</g, "\\u003c")}</script>`;
+  return `<script type="application/json" data-tryonclick-sizes>${JSON.stringify(chart).replace(/</g, "\\u003c")}</script>`;
 }

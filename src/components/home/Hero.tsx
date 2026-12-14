@@ -63,7 +63,7 @@ export function Hero() {
             before you buy.
           </h1>
           <p className="rise-in mt-4 max-w-xl text-base leading-relaxed text-muted sm:mt-5 sm:text-xl" style={delay(0.16)}>
-            Upload one photo, pick a garment, and Tryonist&apos;s AI shows it on you.
+            Upload one photo, pick a garment, and Tryonclick&apos;s AI shows it on you.
             <span className="hidden sm:inline"> Add your measurements once and get size guidance for every store.</span>
           </p>
 

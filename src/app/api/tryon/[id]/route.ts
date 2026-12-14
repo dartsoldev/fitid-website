@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { HttpError, RateLimitError } from "@/lib/admin/auth/errors";
 import { rateLimiter } from "@/lib/admin/auth/rate-limit";
+import { refundCreditForJob } from "@/lib/credits";
 import { TRYON_CATEGORIES, TRYON_PHOTO_TYPES, type TryOnStatusResponse } from "@/lib/tryon/config";
 import { assertJobId, clientIp, modelFetch, tryOnError, tryOnJson, TRYON_LIMITS } from "@/lib/tryon/server";
 
@@ -39,6 +40,8 @@ export async function GET(request: NextRequest, context: { params: Promise<{ id:
         photoType: TRYON_PHOTO_TYPES.find((c) => c.value === data.garment_photo_type)?.value,
       };
     } else if (data.status === "failed") {
+      // If a credit paid for this picture, give it back (only once per job).
+      await refundCreditForJob(id);
       body = { status: "failed", error: FAILURES[data.error_code ?? ""] ?? "The try-on could not be generated. Please try again with different photos." };
     } else {
       body = { status: "processing" };

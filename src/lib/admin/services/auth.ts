@@ -87,7 +87,7 @@ export async function requestPasswordReset(email: string, meta: RequestMeta): Pr
   const { url } = await issuePasswordReset(admin._id);
   await emailTransport.send({
     to: admin.email,
-    subject: "Reset your Tryonist admin password",
+    subject: "Reset your Tryonclick admin password",
     text: `Use this link within one hour to set a new password: ${url}`,
   });
   await audit("auth.password_reset_requested", { id: admin._id, email: admin.email }, { ip: meta.ip });

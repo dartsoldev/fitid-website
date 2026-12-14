@@ -22,6 +22,8 @@ export const PERMISSIONS = {
   "seo.manage": "Manage SEO settings",
   "settings.manage": "Manage site settings",
   "audit.view": "View audit logs",
+  "inbox.view": "View contact messages and subscribers",
+  "inbox.manage": "Reply to messages and remove messages or subscribers",
 } as const;
 
 export type Permission = keyof typeof PERMISSIONS;
@@ -57,9 +59,10 @@ const managerPermissions: Permission[] = [
   "team.view",
   "seo.manage",
   "audit.view",
+  "inbox.view",
 ];
 
-const adminPermissions: Permission[] = [...managerPermissions, "team.invite", "team.edit", "team.remove", "settings.manage"];
+const adminPermissions: Permission[] = [...managerPermissions, "team.invite", "team.edit", "team.remove", "settings.manage", "inbox.manage"];
 
 export const SYSTEM_ROLES: RoleDefinition[] = [
   {
@@ -95,6 +98,7 @@ export const PERMISSION_GROUPS: { label: string; permissions: Permission[] }[] =
   { label: "Blog", permissions: ["blog.view", "blog.create", "blog.edit", "blog.publish", "blog.delete"] },
   { label: "Content", permissions: ["category.manage", "media.manage"] },
   { label: "Team", permissions: ["team.view", "team.invite", "team.edit", "team.remove"] },
+  { label: "Customers", permissions: ["inbox.view", "inbox.manage"] },
   { label: "Site", permissions: ["seo.manage", "settings.manage", "audit.view"] },
 ];
 

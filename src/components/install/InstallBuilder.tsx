@@ -4,6 +4,7 @@ import { useId, useMemo, useState } from "react";
 import { Check, Copy, FileUp } from "lucide-react";
 import type { QuickCategory } from "@/lib/size/quick-size";
 import { chartSnippet, parseChartCsv, type ChartUnit } from "@/lib/size/store-chart";
+import { track } from "@/lib/tracking/client";
 import { cn } from "@/lib/utils";
 
 const EXAMPLE_CSV = `size,chest_min,chest_max,waist_min,waist_max
@@ -33,6 +34,8 @@ export function InstallBuilder({ scriptUrl }: { scriptUrl: string }) {
   const [image, setImage] = useState("");
   const [variants, setVariants] = useState("");
   const [outfit, setOutfit] = useState("");
+  const [storeKey, setStoreKey] = useState("");
+  const keyOk = /^tk_[A-Za-z0-9_-]{20,40}$/.test(storeKey.trim());
 
   const [type, setType] = useState<QuickCategory>("tops");
   const [unit, setUnit] = useState<ChartUnit>("cm");
@@ -41,6 +44,7 @@ export function InstallBuilder({ scriptUrl }: { scriptUrl: string }) {
 
   const script = useMemo(() => {
     const parts = [`<script src="${scriptUrl}"`];
+    if (keyOk) parts.push(`data-key="${storeKey.trim()}"`);
     if (buttonText.trim()) parts.push(`data-label="${attr(buttonText.trim())}"`);
     if (/^#[0-9a-f]{6}$/i.test(color) && color.toLowerCase() !== "#243dff") parts.push(`data-color="${color}"`);
     if (target.trim()) parts.push(`data-target="${attr(target.trim())}"`);
@@ -48,7 +52,7 @@ export function InstallBuilder({ scriptUrl }: { scriptUrl: string }) {
     if (variants.trim()) parts.push(`data-variants="${attr(variants.trim())}"`);
     if (outfit.trim()) parts.push(`data-outfit="${attr(outfit.trim())}"`);
     return `${parts.join(" ")} async></script>`;
-  }, [scriptUrl, buttonText, color, target, image, variants, outfit]);
+  }, [scriptUrl, keyOk, storeKey, buttonText, color, target, image, variants, outfit]);
 
   const parsed = useMemo(() => (csv.trim() ? parseChartCsv(csv, type, unit) : null), [csv, type, unit]);
 
@@ -62,6 +66,15 @@ export function InstallBuilder({ scriptUrl }: { scriptUrl: string }) {
         <CodeBox code={script} label="Copy script line" className="mt-4" />
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <label className={`${label} sm:col-span-2`}>
+            Store key <span className="font-normal text-muted">(optional)</span>
+            <input value={storeKey} onChange={(event) => setStoreKey(event.target.value.slice(0, 60))} placeholder="tk_..." className={field} />
+            <span className="mt-1 block text-xs font-normal text-muted">
+              {storeKey.trim() && !keyOk
+                ? "That does not look like a store key. Copy it from your store dashboard."
+                : "From your store dashboard. With a key, you see how many shoppers try your products on. Without one, the button still works."}
+            </span>
+          </label>
           <label className={label}>
             Button text
             <input value={buttonText} onChange={(event) => setButtonText(event.target.value.slice(0, 30))} placeholder="See it on me" className={field} />
@@ -142,7 +155,7 @@ export function InstallBuilder({ scriptUrl }: { scriptUrl: string }) {
           <button type="button" onClick={() => setCsv(EXAMPLE_CSV)} className="text-sm font-medium text-primary-500 underline underline-offset-2">
             Fill in an example
           </button>
-          <a href={`data:text/csv;charset=utf-8,${encodeURIComponent(EXAMPLE_CSV)}`} download="tryonist-size-chart-example.csv" className="text-sm font-medium text-primary-500 underline underline-offset-2">
+          <a href={`data:text/csv;charset=utf-8,${encodeURIComponent(EXAMPLE_CSV)}`} download="tryonclick-size-chart-example.csv" className="text-sm font-medium text-primary-500 underline underline-offset-2">
             Download the example file
           </a>
         </div>
@@ -214,6 +227,7 @@ function CodeBox({ code, label: buttonLabel, className }: { code: string; label:
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(code);
+              track("install_line_copied", { what: buttonLabel });
               setCopied(true);
               setTimeout(() => setCopied(false), 2000);
             } catch {

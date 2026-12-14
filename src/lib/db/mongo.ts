@@ -103,6 +103,15 @@ export const collections = {
   media: "media",
   auditLogs: "audit_logs",
   seoSettings: "seo_settings",
+  // Website shopper accounts. Not "users": that collection belongs to the mobile app's backend
+  // (same database, different fields), so the website keeps its own.
+  users: "site_users",
+  leads: "leads",
+  userSessions: "site_user_sessions",
+  creditLedger: "credit_ledger",
+  stores: "stores",
+  usageDaily: "usage_daily",
+  billingEvents: "billing_events",
 } as const;
 
 let indexesEnsured = false;
@@ -110,7 +119,9 @@ let indexesEnsured = false;
 async function ensureIndexes(db: Db): Promise<void> {
   if (indexesEnsured) return;
   indexesEnsured = true;
-  await Promise.all([
+  // allSettled: one index that cannot be built (for example because of old data) is logged,
+  // and must never stop the whole site from reaching the database.
+  const results = await Promise.allSettled([
     db.collection(collections.admins).createIndex({ email: 1 }, { unique: true }),
     db.collection(collections.roles).createIndex({ key: 1 }, { unique: true }),
     db.collection(collections.sessions).createIndex({ tokenHash: 1 }, { unique: true }),
@@ -128,5 +139,24 @@ async function ensureIndexes(db: Db): Promise<void> {
     db.collection(collections.media).createIndex({ createdAt: -1 }),
     db.collection(collections.auditLogs).createIndex({ createdAt: -1 }),
     db.collection(collections.auditLogs).createIndex({ actorId: 1, createdAt: -1 }),
+    db.collection(collections.leads).createIndex({ kind: 1, status: 1, createdAt: -1 }),
+    db.collection(collections.leads).createIndex({ kind: 1, email: 1 }),
+    db.collection(collections.users).createIndex(
+      { googleSub: 1 },
+      { unique: true, partialFilterExpression: { googleSub: { $type: "string" } } },
+    ),
+    db.collection(collections.users).createIndex({ email: 1 }),
+    db.collection(collections.userSessions).createIndex({ tokenHash: 1 }, { unique: true }),
+    db.collection(collections.userSessions).createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+    db.collection(collections.creditLedger).createIndex({ userId: 1, createdAt: -1 }),
+    db.collection(collections.creditLedger).createIndex({ ref: 1 }, { unique: true, partialFilterExpression: { ref: { $type: "string" } } }),
+    db.collection(collections.stores).createIndex({ ownerId: 1, createdAt: -1 }),
+    db.collection(collections.stores).createIndex({ key: 1 }, { unique: true }),
+    db.collection(collections.stores).createIndex({ stripeSubscriptionId: 1 }, { sparse: true }),
+    db.collection(collections.usageDaily).createIndex({ scope: 1, day: 1 }, { unique: true }),
+    db.collection(collections.billingEvents).createIndex({ eventId: 1 }, { unique: true }),
   ]);
+  results.forEach((result, index) => {
+    if (result.status === "rejected") logger.error("db_index_failed", { index, error: result.reason });
+  });
 }

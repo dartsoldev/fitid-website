@@ -48,7 +48,7 @@ export function validatePasswordStrength(password: string): string | null {
   if (password.length > 200) return "That password is too long.";
   if (/^(.)\1+$/.test(password)) return "Choose a less repetitive password.";
   const lowered = password.toLowerCase();
-  if (["password", "tryonist", "fitid", "123456", "qwerty"].some((weak) => lowered.includes(weak))) {
+  if (["password", "tryonclick", "fitid", "123456", "qwerty"].some((weak) => lowered.includes(weak))) {
     return "Avoid common words like 'password' or the product name.";
   }
   return null;

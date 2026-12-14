@@ -152,8 +152,8 @@ export async function inviteAdmin(
   const { url, expiresAt } = await createInvitationToken(id, actor.id);
   const delivered = await emailTransport.send({
     to: input.email,
-    subject: "You've been invited to the Tryonist admin",
-    text: `${actor.name} invited you to the Tryonist admin as ${role.name}. Set your password within 72 hours: ${url}`,
+    subject: "You've been invited to the Tryonclick admin",
+    text: `${actor.name} invited you to the Tryonclick admin as ${role.name}. Set your password within 72 hours: ${url}`,
   });
   await audit("team.invite", { id: actor.id, email: actor.email }, {
     resourceType: "admin",
@@ -178,7 +178,7 @@ export async function reinviteAdmin(id: string, actor: CurrentAdmin, ip: string 
   const { url, expiresAt } = await createInvitationToken(admin._id, actor.id);
   const delivered = await emailTransport.send({
     to: admin.email,
-    subject: "Your Tryonist admin invitation",
+    subject: "Your Tryonclick admin invitation",
     text: `Set your password within 72 hours: ${url}`,
   });
   await audit("team.reinvite", { id: actor.id, email: actor.email }, {
@@ -304,7 +304,7 @@ export async function createResetLink(
   if (admin.status !== "active") throw new ValidationError("Reset links are only for active accounts.");
   const { url, expiresAt } = await issuePasswordReset(admin._id);
   const delivered = isEmailDeliveryConfigured()
-    ? await emailTransport.send({ to: admin.email, subject: "Reset your Tryonist admin password", text: `Set a new password within one hour: ${url}` })
+    ? await emailTransport.send({ to: admin.email, subject: "Reset your Tryonclick admin password", text: `Set a new password within one hour: ${url}` })
     : false;
   await audit("auth.password_reset_requested", { id: actor.id, email: actor.email }, {
     resourceType: "admin",

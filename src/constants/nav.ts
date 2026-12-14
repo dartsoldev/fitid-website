@@ -50,6 +50,7 @@ export const footerColumns: FooterColumn[] = [
       { label: "For Business", href: routes.business },
       { label: "Add to Your Store", href: routes.install },
       { label: "Demo Store", href: routes.demoStore },
+      { label: "Store Dashboard", href: routes.dashboard },
       { label: "Shopify", href: routes.shopify },
       { label: "WooCommerce", href: routes.woocommerce },
       { label: "Developers", href: routes.developers },
@@ -77,6 +78,7 @@ export const footerColumns: FooterColumn[] = [
     links: [
       { label: "Privacy", href: routes.privacy },
       { label: "Terms", href: routes.terms },
+      { label: "Refund policy", href: routes.refundPolicy },
       { label: "Delete account", href: routes.deleteAccount },
     ],
   },

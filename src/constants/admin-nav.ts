@@ -3,7 +3,7 @@ import type { Permission } from "@/lib/admin/permissions";
 export interface AdminNavItem {
   label: string;
   href: string;
-  icon: "dashboard" | "posts" | "categories" | "media" | "users" | "roles" | "settings" | "audit";
+  icon: "dashboard" | "posts" | "categories" | "media" | "users" | "roles" | "settings" | "audit" | "inbox" | "subscribers";
   /** Any of these permissions shows the item. Enforcement is server-side. */
   permissions: Permission[];
 }
@@ -11,7 +11,10 @@ export interface AdminNavItem {
 export const adminNav: { heading: string; items: AdminNavItem[] }[] = [
   {
     heading: "Overview",
-    items: [{ label: "Dashboard", href: "/admin", icon: "dashboard", permissions: ["dashboard.view"] }],
+    items: [
+      { label: "Dashboard", href: "/admin", icon: "dashboard", permissions: ["dashboard.view"] },
+      { label: "Try-on usage", href: "/admin/usage", icon: "dashboard", permissions: ["dashboard.view"] },
+    ],
   },
   {
     heading: "Content",
@@ -19,6 +22,13 @@ export const adminNav: { heading: string; items: AdminNavItem[] }[] = [
       { label: "Blog posts", href: "/admin/blogs", icon: "posts", permissions: ["blog.view"] },
       { label: "Categories", href: "/admin/categories", icon: "categories", permissions: ["category.manage", "blog.view"] },
       { label: "Media", href: "/admin/media", icon: "media", permissions: ["media.manage"] },
+    ],
+  },
+  {
+    heading: "Customers",
+    items: [
+      { label: "Inbox", href: "/admin/inbox", icon: "inbox", permissions: ["inbox.view"] },
+      { label: "Subscribers", href: "/admin/subscribers", icon: "subscribers", permissions: ["inbox.view"] },
     ],
   },
   {

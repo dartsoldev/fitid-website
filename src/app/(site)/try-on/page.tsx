@@ -37,7 +37,7 @@ export default function TryOnPage() {
       <PageHero
         eyebrow="Live demo"
         title="Try a garment on your own photo"
-        description={`Add a photo of yourself and a photo of the clothing. Tryonist's AI generates a new image with the garment on you. ${TRYON_FREE_PER_DAY} free try-ons a day, no account needed.`}
+        description={`Add a photo of yourself and a photo of the clothing. Tryonclick's AI generates a new image with the garment on you. ${TRYON_FREE_PER_DAY} free try-ons a day, no account needed.`}
         breadcrumbs={[{ name: "Try It Live", path: routes.tryOn }]}
       />
 
@@ -72,7 +72,7 @@ export default function TryOnPage() {
         <SectionHeading id="demo-tips-title" eyebrow="Best results" title="Three things that make a big difference" />
         <FeatureGrid features={tips} columns={3} className="mt-10" />
         <HonestyNote className="mt-8" title="What happens to your photos">
-          Your photos are sent to Tryonist&apos;s model server only to generate this image. The request and its result are kept
+          Your photos are sent to Tryonclick&apos;s model server only to generate this image. The request and its result are kept
           temporarily, for up to 7 days, and are not used for anything else. The result is a visualization: it shows how a
           garment may look, not whether a size fits. See our{" "}
           <a href={routes.privacy} className="text-primary-500 underline underline-offset-2">

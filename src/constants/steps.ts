@@ -1,10 +1,10 @@
 import type { Step } from "@/components/marketing/StepList";
 
-/** The five-step Tryonist flow, shared by Home and /how-it-works. */
-export const tryonistSteps: Step[] = [
+/** The five-step Tryonclick flow, shared by Home and /how-it-works. */
+export const tryonclickSteps: Step[] = [
   {
-    title: "Create your Tryonist profile",
-    description: "Set up a profile in the Tryonist app. This becomes the one fit identity you reuse everywhere.",
+    title: "Create your Tryonclick profile",
+    description: "Set up a profile in the Tryonclick app. This becomes the one fit identity you reuse everywhere.",
   },
   {
     title: "Add your fit information",
@@ -16,7 +16,7 @@ export const tryonistSteps: Step[] = [
   },
   {
     title: "Generate a virtual try-on",
-    description: "Tryonist produces an image that visualizes how the garment may look on you.",
+    description: "Tryonclick produces an image that visualizes how the garment may look on you.",
   },
   {
     title: "Review size guidance",

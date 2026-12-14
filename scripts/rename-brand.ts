@@ -12,7 +12,10 @@ loadEnv();
 const SKIP_KEYS = new Set(["_id", "slug", "canonicalUrl", "featuredImage", "ogImage", "url", "key"]);
 
 function fix(text: string): string {
-  return text.replace(/fitid\.app/g, "tryonist.com").replace(/FitID/g, "Tryonist");
+  // Old names, in order: FitID (first), Tryonist (second), now Tryonclick.
+  return text
+    .replace(/fitid\.app|tryonist\.com/g, "tryonclick.com")
+    .replace(/FitID|Tryonist/g, "Tryonclick");
 }
 
 /** Returns a $set map of dotted paths whose string value changes. */

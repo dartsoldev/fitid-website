@@ -16,13 +16,13 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "Developers: Try-On & Size Guidance API Preview",
   description:
-    "Preview of the Tryonist API: conceptual endpoints for virtual try-on and size guidance, the integration architecture and planned SDKs. Join the waitlist.",
+    "Preview of the Tryonclick API: conceptual endpoints for virtual try-on and size guidance, the integration architecture and planned SDKs. Join the waitlist.",
   path: routes.developers,
   keywords: ["virtual try-on API", "size recommendation API", "fashion tech API", "try-on SDK"],
 });
 
 const principles = [
-  { icon: KeyRound, title: "Consent-scoped tokens", description: "Shoppers grant a store access to their Tryonist profile; the store receives a scoped token, never raw photos." },
+  { icon: KeyRound, title: "Consent-scoped tokens", description: "Shoppers grant a store access to their Tryonclick profile; the store receives a scoped token, never raw photos." },
   { icon: Braces, title: "Plain JSON, REST", description: "Predictable resources, idempotent creates, and versioned paths so integrations don't break." },
   { icon: Webhook, title: "Async by design", description: "Try-on generation takes seconds. Poll the job or receive a webhook when the result is ready." },
   { icon: Blocks, title: "SDKs on the same API", description: "Platform plugins and future SDKs are thin layers over the public API — no hidden capabilities." },
@@ -33,13 +33,13 @@ Authorization: Bearer <merchant_api_key>
 Content-Type: application/json
 
 {
-  "tryonist_token": "try_scoped_token_from_shopper",
+  "tryonclick_token": "try_scoped_token_from_shopper",
   "garment": {
     "sku": "DRS-0142",
     "image_url": "https://cdn.example.com/dress-0142.jpg",
     "category": "dress"
   },
-  "webhook_url": "https://example.com/webhooks/tryonist"
+  "webhook_url": "https://example.com/webhooks/tryonclick"
 }`;
 
 const responseSnippet = `HTTP/1.1 202 Accepted
@@ -54,7 +54,7 @@ const responseSnippet = `HTTP/1.1 202 Accepted
 const sizeSnippet = `POST /v1/size-guidance
 
 {
-  "tryonist_token": "try_scoped_token_from_shopper",
+  "tryonclick_token": "try_scoped_token_from_shopper",
   "garment": { "sku": "DRS-0142", "category": "dress" },
   "size_chart_id": "chart_dresses_2026"
 }
@@ -78,7 +78,7 @@ export default function DevelopersPage() {
       <PageHero
         eyebrow="Developers"
         title="Fit as an API"
-        description="Tryonist is built API-first. Send a garment and a shopper's consented Tryonist token; receive a virtual try-on and size guidance. Platform plugins and SDKs sit on top of the same interface."
+        description="Tryonclick is built API-first. Send a garment and a shopper's consented Tryonclick token; receive a virtual try-on and size guidance. Platform plugins and SDKs sit on top of the same interface."
         breadcrumbs={[{ name: "Developers", path: routes.developers }]}
         actions={
           <>
@@ -95,14 +95,14 @@ export default function DevelopersPage() {
           id="arch-title"
           eyebrow="Architecture"
           title="How a request flows"
-          description="Your backend calls Tryonist with a scoped shopper token. Tryonist orchestrates generation and returns a result you can render on the product page."
+          description="Your backend calls Tryonclick with a scoped shopper token. Tryonclick orchestrates generation and returns a result you can render on the product page."
         />
         <div className="mt-10">
           <FlowDiagram
             label="API architecture"
             nodes={[
               { label: "Merchant", caption: "Your backend or plugin" },
-              { label: "Tryonist API", caption: "Auth, consent, orchestration", emphasis: true },
+              { label: "Tryonclick API", caption: "Auth, consent, orchestration", emphasis: true },
               { label: "Try-on provider", caption: "Generation" },
               { label: "Result", caption: "Image + size guidance" },
             ]}

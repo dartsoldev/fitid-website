@@ -45,9 +45,9 @@ export async function ensureSeoSettings(): Promise<SeoSettingsDoc> {
   if (existing) return existing;
   const doc: SeoSettingsDoc = {
     _id: "default",
-    blogTitleSuffix: "Tryonist Blog",
+    blogTitleSuffix: "Tryonclick Blog",
     blogDefaultDescription:
-      "Practical guides on fit, sizing and virtual try-on from Tryonist.",
+      "Practical guides on fit, sizing and virtual try-on from Tryonclick.",
     defaultOgImage: "",
     twitterHandle: "",
     updatedAt: new Date(),

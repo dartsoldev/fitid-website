@@ -27,6 +27,7 @@ import { SizeSummary } from "@/components/size/SizeSummary";
 import { ShareButton } from "@/components/tryon/ShareButton";
 import type { QuickCategory } from "@/lib/size/quick-size";
 import type { StoreChart } from "@/lib/size/store-chart";
+import { track } from "@/lib/tracking/client";
 import { cn } from "@/lib/utils";
 
 type Phase = "idle" | "uploading" | "processing" | "done" | "error";
@@ -78,6 +79,7 @@ export function TryOnDemo({
   moreGarments = NO_GARMENTS,
   outfitGarments = NO_GARMENTS,
   storeChart,
+  storeToken,
   onResult,
 }: {
   /** Store widget: the product image to try on. The garment picker is replaced by this image. */
@@ -88,6 +90,8 @@ export function TryOnDemo({
   outfitGarments?: readonly string[];
   /** Store widget: the store's own size chart for this product. */
   storeChart?: StoreChart | null;
+  /** Store widget: proof that this window was opened through a store's key (counts usage for the store). */
+  storeToken?: string;
   /** Called with each finished image (the store widget shows it on the product page). */
   onResult?: (image: Blob) => void;
 } = {}) {
@@ -104,6 +108,10 @@ export function TryOnDemo({
   const [look, setLook] = useState<{ blob: Blob; url: string } | null>(null);
   const [remember, setRemember] = useState(false);
   const [remaining, setRemaining] = useState<number | null>(null);
+  // Signed-in shoppers: credits left after a try-on that was paid with one.
+  const [credits, setCredits] = useState<number | null>(null);
+  // Why the last try-on could not start, when the page can help ("sign_in", "no_credits").
+  const [errorCode, setErrorCode] = useState<string | null>(null);
   const run = useRef(0);
   // Store widget: which colour is shown, which ones already have a picture, and which is being made.
   const [activeUrl, setActiveUrl] = useState(garmentUrl);
@@ -200,7 +208,7 @@ export function TryOnDemo({
     personBlob: Blob,
     garmentOf: { url?: string; blob?: Blob },
     stillWanted: () => boolean,
-    options: { extrasToken?: string; onStarted?: (remaining?: number) => void } = {},
+    options: { extrasToken?: string; onStarted?: (remaining?: number, credits?: number) => void } = {},
   ): Promise<JobResult | null> {
     const form = new FormData();
     form.append("person", personBlob, "person.jpg");
@@ -209,12 +217,22 @@ export function TryOnDemo({
     form.append("category", category);
     form.append("photoType", photoType);
     if (options.extrasToken) form.append("extrasToken", options.extrasToken);
+    else if (storeToken) form.append("storeToken", storeToken);
 
     const start = await fetch("/api/tryon", { method: "POST", body: form });
-    const started = (await start.json().catch(() => ({}))) as { id?: string; remaining?: number; extrasToken?: string; error?: string };
-    if (!start.ok || !started.id) throw new Error(started.error ?? "The try-on could not be started. Please try again.");
+    const started = (await start.json().catch(() => ({}))) as {
+      id?: string;
+      remaining?: number;
+      credits?: number;
+      extrasToken?: string;
+      error?: string;
+      code?: string;
+    };
+    if (!start.ok || !started.id) {
+      throw Object.assign(new Error(started.error ?? "The try-on could not be started. Please try again."), { code: started.code });
+    }
     if (!stillWanted()) return null;
-    options.onStarted?.(started.remaining);
+    options.onStarted?.(started.remaining, started.credits);
 
     const deadline = Date.now() + GIVE_UP_MS;
     while (Date.now() < deadline) {
@@ -276,6 +294,7 @@ export function TryOnDemo({
     setPhase("uploading");
     setElapsed(0);
     setMessage("");
+    setErrorCode(null);
     setResult(null);
 
     try {
@@ -297,8 +316,10 @@ export function TryOnDemo({
       setMaking(null);
 
       const job = await runJob(personBlob, url ? { url } : { blob: garment!.blob }, () => mine === run.current, {
-        onStarted: (left) => {
+        onStarted: (left, creditsLeft) => {
+          track("try_on_started", { paid_with: typeof creditsLeft === "number" ? "credit" : "free" });
           if (typeof left === "number") setRemaining(left);
+          setCredits(typeof creditsLeft === "number" ? creditsLeft : null);
           setPhase("processing");
         },
       });
@@ -321,6 +342,7 @@ export function TryOnDemo({
       if (mine !== run.current) return;
       setPhase("error");
       setMessage(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+      setErrorCode(typeof (error as { code?: unknown })?.code === "string" ? (error as { code: string }).code : null);
     }
   }
 
@@ -471,7 +493,9 @@ export function TryOnDemo({
             {busy ? "Generating…" : "Generate try-on"}
           </button>
           <p className="text-sm text-muted">
-            {remaining !== null
+            {credits !== null
+              ? `Paid with 1 credit. ${credits} ${credits === 1 ? "credit" : "credits"} left.`
+              : remaining !== null
               ? `${remaining} free ${remaining === 1 ? "try" : "tries"} left today.`
               : look && !garment
                 ? "Now add the next piece, for example trousers."
@@ -486,9 +510,23 @@ export function TryOnDemo({
         </div>
 
         {phase === "error" && message ? (
-          <p role="alert" className="mt-4 rounded-xl border border-error/30 bg-error/5 px-4 py-3 text-sm text-error">
-            {message}
-          </p>
+          <div role="alert" className="mt-4 rounded-xl border border-error/30 bg-error/5 px-4 py-3 text-sm text-error">
+            <p>{message}</p>
+            {errorCode === "sign_in" || errorCode === "no_credits" ? (
+              // Inside a store's page (iframe), Google sign-in must open in its own tab.
+              <a
+                href={errorCode === "sign_in" ? "/sign-in?next=/try-on" : "/account#credits"}
+                target={storeToken || garmentUrl ? "_blank" : undefined}
+                rel="noopener"
+                onClick={() => {
+                  if (errorCode === "sign_in") track("sign_in_clicked", { from: "try_on_limit" });
+                }}
+                className="mt-2 inline-flex font-semibold text-primary-500 underline underline-offset-2"
+              >
+                {errorCode === "sign_in" ? "Sign in with Google for 10 free credits" : "Get more credits"}
+              </a>
+            ) : null}
+          </div>
         ) : null}
       </div>
 
@@ -536,7 +574,7 @@ export function TryOnDemo({
             />
             <a
               href={result.url}
-              download="tryonist-try-on.jpg"
+              download="tryonclick-try-on.jpg"
               className="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-white px-4 text-[15px] font-medium text-ink hover:bg-surface"
             >
               <Download className="size-4" aria-hidden="true" />

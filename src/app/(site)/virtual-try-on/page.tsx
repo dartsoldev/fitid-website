@@ -17,7 +17,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "AI Virtual Try-On: See Clothes On You First",
   description:
-    "Tryonist's AI virtual try-on generates an image of a garment on you from your fit profile. Learn what it shows, what it can't, and how to get the best result.",
+    "Tryonclick's AI virtual try-on generates an image of a garment on you from your fit profile. Learn what it shows, what it can't, and how to get the best result.",
   path: routes.virtualTryOn,
   keywords: ["virtual try-on", "AI try on clothes", "try clothes online", "virtual fitting"],
 });
@@ -41,12 +41,12 @@ export default function VirtualTryOnPage() {
       <PageHero
         eyebrow="Virtual try-on"
         title="See clothing on you, before it ships"
-        description="Tryonist's virtual try-on uses AI to generate an image of a garment on your body from the photo in your Tryonist profile. It answers the question product photos can't: how might this look on me?"
+        description="Tryonclick's virtual try-on uses AI to generate an image of a garment on your body from the photo in your Tryonclick profile. It answers the question product photos can't: how might this look on me?"
         breadcrumbs={[{ name: "Virtual Try-On", path: routes.virtualTryOn }]}
         actions={
           <>
             <Button href={siteConfig.links.getApp} size="lg" icon={<ArrowRight className="size-4" />}>
-              Get Tryonist
+              Get Tryonclick
             </Button>
             <Button href={routes.howItWorks} variant="secondary" size="lg">
               How it works
@@ -60,7 +60,7 @@ export default function VirtualTryOnPage() {
           id="tryon-how-title"
           eyebrow="How it works"
           title="From your photo to a generated image"
-          description="You choose a garment; Tryonist combines it with your profile photo and returns a new image showing the garment on you."
+          description="You choose a garment; Tryonclick combines it with your profile photo and returns a new image showing the garment on you."
         />
         <div className="mt-10">
           <FlowDiagram
@@ -132,8 +132,8 @@ export default function VirtualTryOnPage() {
 
       <CtaBand
         title="Try it on your next purchase."
-        description="Create your Tryonist profile and generate your first virtual try-on."
-        primary={{ label: "Get Tryonist", href: siteConfig.links.getApp }}
+        description="Create your Tryonclick profile and generate your first virtual try-on."
+        primary={{ label: "Get Tryonclick", href: siteConfig.links.getApp }}
         secondary={{ label: "Size guidance", href: routes.sizeRecommendation }}
       />
     </>

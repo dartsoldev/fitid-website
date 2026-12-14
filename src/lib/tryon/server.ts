@@ -11,7 +11,7 @@ import { TRYON_FREE_PER_DAY, TRYON_MAX_SIDE, TRYON_MAX_UPLOAD_BYTES } from "./co
  * Server side of the public try-on demo.
  *
  * The browser only ever talks to this site (/api/tryon/*). These helpers
- * forward the work to the Tryonist model server with a secret key that never
+ * forward the work to the Tryonclick model server with a secret key that never
  * reaches the browser.
  */
 
@@ -168,7 +168,9 @@ export function tryOnError(error: unknown, request: NextRequest): NextResponse {
     return NextResponse.json({ error: error.message }, { status: 429, headers: { ...NO_STORE, "Retry-After": String(error.retryAfterSeconds) } });
   }
   if (error instanceof HttpError) {
-    return NextResponse.json({ error: error.message }, { status: error.status, headers: NO_STORE });
+    // A short machine-readable code lets the page offer the right button (for example "Sign in").
+    const code = typeof (error.details as { code?: unknown } | undefined)?.code === "string" ? (error.details as { code: string }).code : undefined;
+    return NextResponse.json({ error: error.message, ...(code ? { code } : {}) }, { status: error.status, headers: NO_STORE });
   }
   logger.error("tryon_unhandled", { path: request.nextUrl.pathname, error });
   return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500, headers: NO_STORE });

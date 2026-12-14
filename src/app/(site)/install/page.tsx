@@ -45,6 +45,13 @@ export default function InstallPage() {
         <div className="mt-8">
           <InstallBuilder scriptUrl={WIDGET_SCRIPT_URL} />
         </div>
+        <p className="mt-6 rounded-xl bg-surface px-4 py-3 text-[15px] text-muted">
+          Want to see how many shoppers use it? Sign in and add your store in the{" "}
+          <a href={routes.dashboard} className="font-medium text-primary-500 underline underline-offset-2">
+            store dashboard
+          </a>
+          . You get a store key and a ready line with it.
+        </p>
       </Section>
 
       <Section tone="surface" ariaLabelledBy="where-title">
@@ -81,7 +88,7 @@ export default function InstallPage() {
             visualization of how a garment may look, not a promise of fit. Size advice is an estimate.
           </HonestyNote>
           <HonestyNote title="Photos and privacy">
-            A shopper&apos;s photo is sent to Tryonist only to make their picture and is removed within 7 days. It is never
+            A shopper&apos;s photo is sent to Tryonclick only to make their picture and is removed within 7 days. It is never
             sent to your store. Your product images must be on a public https address so our server can read them.
           </HonestyNote>
         </div>

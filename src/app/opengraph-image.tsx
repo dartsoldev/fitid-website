@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/config/site";
 
-export const alt = "Tryonist — Your fit. Everywhere.";
+export const alt = "Tryonclick — Your fit. Everywhere.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -37,7 +37,7 @@ export default function OpenGraphImage() {
           <div style={{ display: "flex", fontSize: 42, fontWeight: 600, letterSpacing: -1 }}>
             <span>Try</span>
             <span style={{ color: "#243DFF" }}>on</span>
-            <span>ist</span>
+            <span>click</span>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>

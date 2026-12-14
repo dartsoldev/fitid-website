@@ -20,14 +20,14 @@ import { VirtualTryOnSection } from "@/components/home/VirtualTryOnSection";
 
 export const metadata: Metadata = {
   ...createMetadata({
-    title: "Tryonist — AI Virtual Try-On & Personalized Size Guidance",
+    title: "Tryonclick — AI Virtual Try-On & Personalized Size Guidance",
     description:
-      "Try clothes online with AI virtual try-on and get personalized size guidance from one reusable Tryonist profile. Shop new brands with fewer guesses.",
+      "Try clothes online with AI virtual try-on and get personalized size guidance from one reusable Tryonclick profile. Shop new brands with fewer guesses.",
     path: routes.home,
     keywords: ["virtual try-on", "size recommendation", "AI try on clothes", "find my size", "fit profile"],
   }),
-  // The homepage uses the full default title rather than the "%s | Tryonist" template.
-  title: { absolute: "Tryonist — AI Virtual Try-On & Personalized Size Guidance" },
+  // The homepage uses the full default title rather than the "%s | Tryonclick" template.
+  title: { absolute: "Tryonclick — AI Virtual Try-On & Personalized Size Guidance" },
 };
 
 export default function HomePage() {
@@ -49,9 +49,9 @@ export default function HomePage() {
       <CtaBand
         id="get-started"
         title="Find your fit before you buy."
-        description="Create your Tryonist profile once and use it for every try-on and size decision."
-        primary={{ label: "Get Tryonist", href: siteConfig.links.getApp }}
-        secondary={{ label: "Tryonist for Business", href: routes.business }}
+        description="Create your Tryonclick profile once and use it for every try-on and size decision."
+        primary={{ label: "Get Tryonclick", href: siteConfig.links.getApp }}
+        secondary={{ label: "Tryonclick for Business", href: routes.business }}
       />
     </>
   );

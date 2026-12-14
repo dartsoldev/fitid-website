@@ -19,7 +19,7 @@ const benefits = [
   {
     icon: RefreshCw,
     title: "Set up once, reuse everywhere",
-    description: "Your Tryonist profile travels with you across the app and, over time, supported stores.",
+    description: "Your Tryonclick profile travels with you across the app and, over time, supported stores.",
   },
   {
     icon: ShieldCheck,
@@ -35,7 +35,7 @@ export function ForShoppersSection() {
         id="shoppers-title"
         eyebrow="For shoppers"
         title="Shop new brands the way you shop the ones you already trust"
-        description="Tryonist removes the two biggest hesitations in online fashion, so trying a new store feels less like a gamble."
+        description="Tryonclick removes the two biggest hesitations in online fashion, so trying a new store feels less like a gamble."
       />
       <FeatureGrid features={benefits} columns={4} variant="surface" className="mt-12" />
       <div className="mt-8">

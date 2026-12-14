@@ -23,13 +23,13 @@ export default function WooCommerceIntegrationPage() {
     <IntegrationPage
       integration={integration}
       eyebrow="WooCommerce"
-      title="Tryonist for WooCommerce"
-      description="Add virtual try-on and size guidance to your WooCommerce product pages. Today it takes one line of code in a snippet plugin. A Tryonist WordPress plugin is planned."
+      title="Tryonclick for WooCommerce"
+      description="Add virtual try-on and size guidance to your WooCommerce product pages. Today it takes one line of code in a snippet plugin. A Tryonclick WordPress plugin is planned."
       capabilities={[
         {
           icon: Sparkles,
           title: "Try-on on product pages",
-          description: "A try-on action rendered through a shortcode or block, for shoppers with a Tryonist profile.",
+          description: "A try-on action rendered through a shortcode or block, for shoppers with a Tryonclick profile.",
         },
         {
           icon: Ruler,
@@ -50,15 +50,15 @@ export default function WooCommerceIntegrationPage() {
       flowLabel="WooCommerce integration architecture"
       flow={[
         { label: "WordPress + WooCommerce", caption: "Products, variations, charts" },
-        { label: "Tryonist plugin", caption: "Installed from admin", emphasis: true },
-        { label: "Tryonist API", caption: "Try-on + size guidance" },
+        { label: "Tryonclick plugin", caption: "Installed from admin", emphasis: true },
+        { label: "Tryonclick API", caption: "Try-on + size guidance" },
         { label: "Product page", caption: "Block or shortcode" },
       ]}
       steps={[
-        { title: "Install the plugin", body: "Upload or install Tryonist from the WordPress plugin directory and connect your API key." },
+        { title: "Install the plugin", body: "Upload or install Tryonclick from the WordPress plugin directory and connect your API key." },
         { title: "Attach size charts", body: "Assign charts to product categories or individual products." },
         { title: "Place the widgets", body: "Add the try-on and size blocks to your single product template." },
-        { title: "Shoppers connect", body: "Shoppers authorize your store with their Tryonist profile once; no measurement forms on your site." },
+        { title: "Shoppers connect", body: "Shoppers authorize your store with their Tryonclick profile once; no measurement forms on your site." },
       ]}
       audience="merchant"
       waitlistTitle="Join the WooCommerce waitlist"
@@ -68,7 +68,7 @@ export default function WooCommerceIntegrationPage() {
       worksToday={{ platform: "WooCommerce", steps: installSteps.woocommerce }}
       honesty={
         <>
-          The Tryonist WooCommerce plugin is <strong>planned</strong> and is not yet published to the WordPress plugin
+          The Tryonclick WooCommerce plugin is <strong>planned</strong> and is not yet published to the WordPress plugin
           directory. The design above is our intended approach and may change before release. The script line above works on WooCommerce today.
         </>
       }

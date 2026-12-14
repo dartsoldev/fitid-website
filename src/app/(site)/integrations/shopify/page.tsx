@@ -24,13 +24,13 @@ export default function ShopifyIntegrationPage() {
     <IntegrationPage
       integration={integration}
       eyebrow="Shopify"
-      title="Tryonist for Shopify"
+      title="Tryonclick for Shopify"
       description="Add virtual try-on and size guidance to your Shopify product pages. Today it takes one line of code in your theme. A one-click Shopify app is planned."
       capabilities={[
         {
           icon: Sparkles,
           title: "Try-on on product pages",
-          description: "A 'See it on you' action that generates a try-on image for shoppers with a Tryonist profile.",
+          description: "A 'See it on you' action that generates a try-on image for shoppers with a Tryonclick profile.",
         },
         {
           icon: Ruler,
@@ -51,15 +51,15 @@ export default function ShopifyIntegrationPage() {
       flowLabel="Shopify integration architecture"
       flow={[
         { label: "Shopify store", caption: "Products, variants, charts" },
-        { label: "Tryonist app", caption: "Installed from admin", emphasis: true },
-        { label: "Tryonist API", caption: "Try-on + size guidance" },
+        { label: "Tryonclick app", caption: "Installed from admin", emphasis: true },
+        { label: "Tryonclick API", caption: "Try-on + size guidance" },
         { label: "Product page", caption: "Widgets via theme blocks" },
       ]}
       steps={[
-        { title: "Install the app", body: "Add Tryonist from the Shopify App Store and grant the product and theme scopes it needs." },
+        { title: "Install the app", body: "Add Tryonclick from the Shopify App Store and grant the product and theme scopes it needs." },
         { title: "Connect size charts", body: "Import or map your charts to product types so guidance uses your real sizing." },
         { title: "Add the blocks", body: "Place the try-on and size widgets on your product template using theme app blocks." },
-        { title: "Shoppers connect", body: "A shopper with a Tryonist profile authorizes your store once; their profile does the rest." },
+        { title: "Shoppers connect", body: "A shopper with a Tryonclick profile authorizes your store once; their profile does the rest." },
       ]}
       reading={relatedReading.shopify}
       worksToday={{ platform: "Shopify", steps: installSteps.shopify }}
@@ -70,7 +70,7 @@ export default function ShopifyIntegrationPage() {
       contextPlaceholder="yourstore.myshopify.com"
       honesty={
         <>
-          The one-click Tryonist Shopify app is <strong>planned</strong> and is not yet listed on the Shopify App Store. Feature
+          The one-click Tryonclick Shopify app is <strong>planned</strong> and is not yet listed on the Shopify App Store. Feature
           details above describe the intended design and may change before release. The script line above works on Shopify today.
         </>
       }

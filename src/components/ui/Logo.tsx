@@ -20,11 +20,11 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ className, inverted = false }: { className?: string; inverted?: boolean }) {
   return (
-    <Link href="/" aria-label="Tryonist home" className={cn("inline-flex items-center gap-2.5 rounded-md", className)}>
+    <Link href="/" aria-label="Tryonclick home" className={cn("inline-flex items-center gap-2.5 rounded-md", className)}>
       <LogoMark className={inverted ? "text-white" : undefined} />
       <span className="flex flex-col leading-none">
         <span className={cn("text-[1.375rem] font-extrabold tracking-tight", inverted ? "text-white" : "text-ink")}>
-          Try<span className="text-primary">on</span>ist
+          Try<span className="text-primary">on</span>click
         </span>
         <span
           aria-hidden="true"

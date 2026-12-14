@@ -7,6 +7,7 @@ import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import type { NavGroup, NavItem } from "@/types/nav";
+import { AccountButton } from "@/components/auth/AccountButton";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
@@ -131,8 +132,9 @@ export function MobileNav({ productGroup, primary }: MobileNavProps) {
             Try it live
           </Button>
           <Button href={siteConfig.links.getApp} variant="secondary" size="lg" fullWidth>
-            Get Tryonist
+            Get Tryonclick
           </Button>
+          <AccountButton variant="drawer" />
         </div>
       </div>
   );

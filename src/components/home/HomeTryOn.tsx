@@ -31,7 +31,8 @@ export function HomeTryOn() {
 
   return (
     <div>
-      <fieldset>
+      {/* min-w-0: a fieldset will not shrink below its content by default, so the scrolling row would widen the page on phones. */}
+      <fieldset className="min-w-0">
         <legend className="text-sm font-semibold text-ink">1 · Pick a garment</legend>
         <div className="mt-3 flex gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]">
           {demoProducts.map((option) => (

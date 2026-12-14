@@ -1,5 +1,6 @@
 import type { PricingTier } from "@/types/product";
 import { routes } from "./routes";
+import { SIGNUP_BONUS_CREDITS } from "@/lib/credits/rules";
 import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
 
 /**
@@ -14,7 +15,7 @@ export const pricingTiers: PricingTier[] = [
     priceLabel: "Coming soon",
     priceNote: "Free tier planned",
     description:
-      "For developers exploring the Tryonist API and integrations in a sandbox environment.",
+      "For developers exploring the Tryonclick API and integrations in a sandbox environment.",
     features: [
       "Sandbox API access",
       "Limited try-on generations",
@@ -84,7 +85,7 @@ export interface PricingTodayItem {
 }
 
 /**
- * What Tryonist actually costs today, in early access. Shown on the home page
+ * What Tryonclick actually costs today, in early access. Shown on the home page
  * and at the top of the Pricing page. Keep it true: change it the day it changes.
  */
 export const pricingToday: PricingTodayItem[] = [
@@ -94,8 +95,8 @@ export const pricingToday: PricingTodayItem[] = [
     price: "Free",
     status: "now",
     points: [
-      `${TRYON_FREE_PER_DAY} free try-ons a day`,
-      "No account or card needed",
+      `${TRYON_FREE_PER_DAY} free try-ons a day, no account or card`,
+      `${SIGNUP_BONUS_CREDITS} more free credits when you sign in`,
       "Size suggestion included",
     ],
     cta: { label: "Try it now", href: `${routes.home}#try-now` },
@@ -109,6 +110,7 @@ export const pricingToday: PricingTodayItem[] = [
       "One line of code on your product pages",
       "Works on Shopify, WooCommerce and any website",
       `Each shopper gets ${TRYON_FREE_PER_DAY} free try-ons a day`,
+      "Free dashboard with your try-on numbers",
     ],
     cta: { label: "Add it to my store", href: routes.install },
   },

@@ -20,7 +20,7 @@ export function VirtualTryOnSection() {
             id="tryon-title"
             eyebrow="Virtual try-on"
             title="See it on you before it ships"
-            description="Tryonist uses AI to generate an image of a garment on your body, using your profile photo. It answers the question product photos can't: how might this look on me?"
+            description="Tryonclick uses AI to generate an image of a garment on your body, using your profile photo. It answers the question product photos can't: how might this look on me?"
           />
           <ul className="mt-8 space-y-3">
             {points.map((point) => (
