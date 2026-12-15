@@ -25,6 +25,7 @@ export const routes = {
   blog: "/blog",
   signIn: "/sign-in",
   account: "/account",
+  credits: "/credits",
   dashboard: "/dashboard",
   dashboardStore: (id: string) => `/dashboard/stores/${id}`,
   refundPolicy: "/refund-policy",

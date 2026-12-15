@@ -515,7 +515,7 @@ export function TryOnDemo({
             {errorCode === "sign_in" || errorCode === "no_credits" ? (
               // Inside a store's page (iframe), Google sign-in must open in its own tab.
               <a
-                href={errorCode === "sign_in" ? "/sign-in?next=/try-on" : "/account#credits"}
+                href={errorCode === "sign_in" ? "/sign-in?next=/try-on" : "/credits"}
                 target={storeToken || garmentUrl ? "_blank" : undefined}
                 rel="noopener"
                 onClick={() => {

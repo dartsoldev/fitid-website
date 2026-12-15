@@ -1,13 +1,19 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { CREDIT_PACKS, findPack, formatMoney, perTryOn } from "../src/lib/billing/packs";
 import {
+  accountDeletedEmail,
   cleanSubject,
   contactReceivedEmail,
   escapeHtml,
+  outOfCreditsEmail,
+  purchaseReceiptEmail,
+  storePlanEmail,
   subscriberWelcomeEmail,
   teamAlertEmail,
   teamReplyEmail,
   textToHtml,
+  welcomeEmail,
   type EmailBrand,
 } from "../src/lib/email/templates";
 
@@ -65,5 +71,61 @@ describe("email templates", () => {
     assert.ok(emails[0]!.html.includes("Thanks, Sam."));
     assert.ok(emails[3]!.html.includes("Yes, we do.") && emails[3]!.html.includes("Do you support WooCommerce?"));
     assert.ok(emails[1]!.text.includes("reply to this email"));
+  });
+});
+
+describe("account and payment emails", () => {
+  const receipt = { name: "Sam Shopper", credits: 150, amount: "$9", balance: 152, date: "December 15, 2026", reference: "ABC123" };
+  const plan = { name: "Sam", storeName: "Sam's Shop", planName: "Starter", storeUrl: `${brand.url}/dashboard/stores/1` };
+
+  it("only promises welcome credits that were really given", () => {
+    const first = welcomeEmail(brand, { name: "Sam", bonus: 10, freePerDay: 3 });
+    assert.ok(first.subject.includes("10 free credits") && first.text.includes("10 free try-on credits"));
+    const again = welcomeEmail(brand, { name: "Sam", bonus: 0, freePerDay: 3 });
+    assert.ok(!/free (try-on )?credits/.test(again.subject + again.text + again.html));
+  });
+
+  it("offers packs in the out-of-credits email only when buying is open", () => {
+    assert.ok(outOfCreditsEmail(brand, { name: "Sam", freePerDay: 3, canBuy: true }).html.includes("/credits"));
+    const closed = outOfCreditsEmail(brand, { name: "Sam", freePerDay: 3, canBuy: false });
+    assert.ok(!closed.html.includes(`${brand.url}/credits`) && !closed.text.includes(`${brand.url}/credits`));
+  });
+
+  it("puts the purchase details in the receipt", () => {
+    const email = purchaseReceiptEmail(brand, receipt);
+    for (const part of ["150", "$9", "152", "ABC123", "December 15, 2026"]) assert.ok(email.html.includes(part) && email.text.includes(part), part);
+  });
+
+  it("never puts names into an email as live HTML, and keeps subjects on one line", () => {
+    const emails = [
+      welcomeEmail(brand, { name: ATTACK, bonus: 10, freePerDay: 3 }),
+      outOfCreditsEmail(brand, { name: ATTACK, freePerDay: 3, canBuy: true }),
+      purchaseReceiptEmail(brand, { ...receipt, name: ATTACK }),
+      ...(["started", "payment_failed", "ended"] as const).map((news) => storePlanEmail(brand, { ...plan, name: ATTACK, storeName: `${ATTACK}\r\nBcc: x@example.com`, news })),
+      accountDeletedEmail(brand, { name: ATTACK }),
+    ];
+    for (const email of emails) {
+      assert.ok(!/<script|<img/i.test(email.html), email.subject);
+      assert.ok(!/[\r\n]/.test(email.subject), email.subject);
+      assert.ok(email.text.includes("DartSol LLC"));
+    }
+  });
+});
+
+describe("credit packs", () => {
+  it("are valid for Stripe, have one highlighted pack, and bigger packs cost less per picture", () => {
+    assert.equal(new Set(CREDIT_PACKS.map((p) => p.id)).size, CREDIT_PACKS.length);
+    assert.equal(CREDIT_PACKS.filter((p) => p.popular).length, 1);
+    for (const p of CREDIT_PACKS) assert.ok(Number.isInteger(p.credits) && p.credits > 0 && Number.isInteger(p.priceCents) && p.priceCents >= 50);
+    const each = CREDIT_PACKS.map((p) => p.priceCents / p.credits);
+    assert.deepEqual(each, [...each].sort((a, b) => b - a));
+  });
+  it("only finds packs on the list, and shows prices for people", () => {
+    assert.equal(findPack("popular")?.credits, 150);
+    for (const bad of ["free", "", null, undefined, { id: "popular" }]) assert.equal(findPack(bad), null);
+    assert.equal(formatMoney(900), "$9");
+    assert.equal(formatMoney(950), "$9.50");
+    assert.equal(perTryOn({ credits: 60, priceCents: 500 }), "8.4¢");
+    assert.equal(perTryOn({ credits: 150, priceCents: 900 }), "6¢");
   });
 });

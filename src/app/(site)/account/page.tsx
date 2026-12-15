@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { routes } from "@/constants/routes";
 import { createMetadata } from "@/lib/seo";
-import { billingStatus, priceLabel, readBillingConfig } from "@/lib/billing";
 import { creditHistory, creditReasonLabels, SIGNUP_BONUS_CREDITS } from "@/lib/credits";
 import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
 import { currentUser } from "@/lib/users/session";
-import { BuyCredits } from "@/components/account/BuyCredits";
 import { AccountActions } from "@/components/auth/AccountActions";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -27,8 +25,6 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
 
   const credits = Math.max(0, user.credits ?? 0);
   const history = await creditHistory(user._id, 10);
-  const billing = billingStatus();
-  const packPrice = billing.credits ? await priceLabel(readBillingConfig().creditsPrice) : "";
   const shortDate = (date: Date) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(date);
 
   const since = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", day: "numeric" }).format(user.createdAt);
@@ -64,16 +60,11 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
             You get {TRYON_FREE_PER_DAY} free try-ons every day. Credits are used only after those, one per picture. If a picture fails, its credit
             comes back. New accounts start with {SIGNUP_BONUS_CREDITS} free credits.
           </p>
-          {billing.credits ? (
-            <div className="mt-4">
-              <BuyCredits label={`Buy ${billing.creditsPerPack} credits${packPrice ? ` for ${packPrice}` : ""}`} />
-              <p className="mt-2 text-xs text-muted">
-                Paid securely with Stripe. See the <a href={routes.refundPolicy} className="underline underline-offset-2">refund policy</a>.
-              </p>
-            </div>
-          ) : (
-            <p className="mt-3 text-sm text-muted">Buying more credits will open soon.</p>
-          )}
+          <div className="mt-4">
+            <Button href={routes.credits} size="lg">
+              Get more credits
+            </Button>
+          </div>
           {history.length ? (
             <details className="mt-4">
               <summary className="cursor-pointer text-sm font-medium text-ink">Recent credit history</summary>

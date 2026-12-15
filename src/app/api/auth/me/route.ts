@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { assertSameSite, tryOnError, tryOnJson } from "@/lib/tryon/server";
 import { currentUser, deleteUserAccount, googleSignInConfigured, toPublicUser } from "@/lib/users/session";
 import { HttpError } from "@/lib/admin/auth/errors";
+import { emailAccountDeleted } from "@/lib/email/customer";
 import { logger } from "@/lib/logger";
 
 export const runtime = "nodejs";
@@ -23,6 +24,7 @@ export async function DELETE(request: NextRequest) {
     const user = await currentUser();
     if (!user) throw new HttpError(401, "You are not signed in.");
     await deleteUserAccount(user);
+    emailAccountDeleted(user);
     logger.info("user_deleted_account", { userId: String(user._id) });
     return tryOnJson({ ok: true });
   } catch (error) {

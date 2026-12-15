@@ -172,3 +172,136 @@ ${quoteBox(textToHtml(input.originalMessage))}
     text: `Hi ${hello},\n\n${input.reply.trim()}\n\n> ${input.originalMessage.trim().replace(/\n/g, "\n> ")}${footerText(brand)}`,
   };
 }
+
+/* ---------------------------------------------------------------- */
+/* Account and payment emails                                       */
+/* ---------------------------------------------------------------- */
+
+const P = (html: string) => `<p style="margin:0 0 14px 0;">${html}</p>`;
+
+/** A large number with a label under it, e.g. "10 free credits". */
+function bigNumber(value: string, label: string): string {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 18px 0;"><tr><td align="center" style="padding:20px 16px;background:#EEF1FF;border-radius:12px;"><div style="font-size:38px;line-height:1.1;font-weight:800;color:${BLUE};">${escapeHtml(value)}</div><div style="margin-top:4px;font-size:14px;color:${INK};">${escapeHtml(label)}</div></td></tr></table>`;
+}
+
+function detailRows(rows: [string, string][]): string {
+  const cells = rows
+    .map(
+      ([label, value]) =>
+        `<tr><td style="padding:10px 0;border-bottom:1px solid ${LINE};font-size:14px;color:${MUTED};">${escapeHtml(label)}</td><td align="right" style="padding:10px 0;border-bottom:1px solid ${LINE};font-size:14px;font-weight:600;color:${INK};">${escapeHtml(value)}</td></tr>`,
+    )
+    .join("");
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px 0;">${cells}</table>`;
+}
+
+/** First sign-in. `bonus` is 0 when this Google account already had its welcome credits. */
+export function welcomeEmail(brand: EmailBrand, input: { name: string; bonus: number; freePerDay: number }): BuiltEmail {
+  const hello = firstName(input.name) || "there";
+  const steps = ["Add one photo of yourself, full length and in good light.", "Add a picture of the clothes you like.", "See it on you in under a minute."];
+  const daily = `You also get ${input.freePerDay} free try-ons every day. Credits are only used after those.`;
+  return {
+    subject: cleanSubject(input.bonus > 0 ? `Welcome, ${hello}. ${input.bonus} free credits are in your account` : `Welcome back to ${brand.name}, ${hello}`),
+    html: layout(brand, {
+      preheader: input.bonus > 0 ? `${input.bonus} free try-on credits are ready to use.` : "Your account is ready.",
+      heading: `Welcome, ${hello}.`,
+      bodyHtml: `${P(`Your ${escapeHtml(brand.name)} account is ready. Now you can see clothes on yourself before you buy them.`)}
+${input.bonus > 0 ? bigNumber(String(input.bonus), "free try-on credits in your account") : ""}
+${P(escapeHtml(daily))}
+<ol style="margin:0 0 16px 0;padding-left:20px;">${steps.map((s) => `<li style="margin:0 0 6px 0;">${escapeHtml(s)}</li>`).join("")}</ol>`,
+      button: { label: "Try something on", href: `${brand.url}/try-on` },
+    }),
+    text: `Welcome, ${hello}.\n\nYour ${brand.name} account is ready.${input.bonus > 0 ? ` ${input.bonus} free try-on credits are in your account.` : ""}\n\n${daily}\n\n${steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nTry something on: ${brand.url}/try-on${footerText(brand)}`,
+  };
+}
+
+/** The balance reached zero. Only offers packs when buying is switched on. */
+export function outOfCreditsEmail(brand: EmailBrand, input: { name: string; freePerDay: number; canBuy: boolean }): BuiltEmail {
+  const hello = firstName(input.name) || "there";
+  const free = `You still get ${input.freePerDay} free try-ons every day, so you can come back tomorrow at no cost.`;
+  const buy = "Want to keep going now? Pick a credit pack. Credits do not expire while your account is open.";
+  return {
+    subject: "You've used all your try-on credits",
+    html: layout(brand, {
+      preheader: input.canBuy ? "Add more, or come back tomorrow for free try-ons." : "Come back tomorrow for free try-ons.",
+      heading: `Hi ${hello}, your credits are used up.`,
+      bodyHtml: `${bigNumber("0", "credits left")}${P(escapeHtml(free))}${input.canBuy ? P(escapeHtml(buy)) : ""}`,
+      button: input.canBuy ? { label: "Get more credits", href: `${brand.url}/credits` } : { label: "Open my account", href: `${brand.url}/account` },
+    }),
+    text: `Hi ${hello}, your try-on credits are used up.\n\n${free}${input.canBuy ? `\n\n${buy}\n${brand.url}/credits` : ""}${footerText(brand)}`,
+  };
+}
+
+export function purchaseReceiptEmail(
+  brand: EmailBrand,
+  input: { name: string; credits: number; amount: string; balance: number; date: string; reference: string },
+): BuiltEmail {
+  const hello = firstName(input.name) || "there";
+  const rows: [string, string][] = [
+    ["Item", `${input.credits} try-on credits`],
+    ["Paid", input.amount],
+    ["Date", input.date],
+    ["Reference", input.reference],
+    ["Credits you have now", String(input.balance)],
+  ];
+  const refund = "Changed your mind? You can ask for a full refund within 14 days if you have not used any credits from this pack.";
+  return {
+    subject: cleanSubject(`Your receipt: ${input.credits} ${brand.name} credits`),
+    html: layout(brand, {
+      preheader: `${input.credits} credits added. Paid ${input.amount}.`,
+      heading: `Thank you, ${hello}.`,
+      bodyHtml: `${P("Your payment went through and your credits are ready to use.")}${detailRows(rows)}
+<p style="margin:0 0 14px 0;font-size:13px;color:${MUTED};">${escapeHtml(refund)} <a href="${escapeHtml(brand.url)}/refund-policy" style="color:${MUTED};">Refund policy</a></p>`,
+      button: { label: "Use my credits", href: `${brand.url}/try-on` },
+    }),
+    text: `Thank you, ${hello}.\n\nYour payment went through and your credits are ready to use.\n\n${rows.map(([a, b]) => `${a}: ${b}`).join("\n")}\n\n${refund}\n${brand.url}/refund-policy${footerText(brand)}`,
+  };
+}
+
+export type StorePlanNews = "started" | "payment_failed" | "ended";
+
+/** To a store owner, when their monthly plan starts, a payment fails, or the plan ends. */
+export function storePlanEmail(brand: EmailBrand, input: { name: string; storeName: string; planName: string; storeUrl: string; news: StorePlanNews }): BuiltEmail {
+  const hello = firstName(input.name) || "there";
+  const copy = {
+    started: {
+      subject: `${input.storeName} is on the ${input.planName} plan`,
+      heading: `You're all set, ${hello}.`,
+      body: `${input.storeName} is now on the ${input.planName} plan. You can change or cancel it at any time from your store page.`,
+      label: "Open my store",
+    },
+    payment_failed: {
+      subject: `Payment problem for ${input.storeName}`,
+      heading: "We couldn't take your payment.",
+      body: `The latest payment for ${input.storeName} (${input.planName} plan) did not go through. The plan is still on for now. Please update your card so shoppers can keep trying on your products.`,
+      label: "Update my card",
+    },
+    ended: {
+      subject: `The plan for ${input.storeName} has ended`,
+      heading: "Your plan has ended.",
+      body: `${input.storeName} is no longer on the ${input.planName} plan and will not be charged again. Your store and its settings are saved, and you can choose a plan again whenever you like.`,
+      label: "Open my store",
+    },
+  }[input.news];
+  return {
+    subject: cleanSubject(copy.subject),
+    html: layout(brand, {
+      preheader: copy.body.slice(0, 110),
+      heading: copy.heading,
+      bodyHtml: P(escapeHtml(copy.body)),
+      button: { label: copy.label, href: input.storeUrl },
+    }),
+    text: `${copy.heading}\n\n${copy.body}\n\n${copy.label}: ${input.storeUrl}${footerText(brand)}`,
+  };
+}
+
+/** Confirms that an account was deleted, also a warning if someone else did it. */
+export function accountDeletedEmail(brand: EmailBrand, input: { name: string }): BuiltEmail {
+  const hello = firstName(input.name) || "there";
+  const body = `Your ${brand.name} website account has been deleted, along with any credits left in it.`;
+  const help = "If this wasn't you, reply to this email straight away.";
+  return {
+    subject: cleanSubject(`Your ${brand.name} account was deleted`),
+    html: layout(brand, { preheader: body, heading: `Goodbye, ${hello}.`, bodyHtml: P(escapeHtml(body)) + P(escapeHtml(help)) }),
+    text: `Goodbye, ${hello}.\n\n${body}\n\n${help}${footerText(brand)}`,
+  };
+}

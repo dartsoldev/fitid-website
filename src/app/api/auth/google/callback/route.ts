@@ -2,6 +2,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { rateLimiter } from "@/lib/admin/auth/rate-limit";
 import { grantCredits, SIGNUP_BONUS_CREDITS } from "@/lib/credits";
+import { emailWelcome } from "@/lib/email/customer";
 import { logger } from "@/lib/logger";
 import { clientIp } from "@/lib/tryon/server";
 import { GOOGLE_TOKEN_URL, parseAttemptCookie, readGoogleIdToken } from "@/lib/users/google";
@@ -69,7 +70,8 @@ export async function GET(request: NextRequest) {
     // The ref is a one-way code of the Google account, so deleting and re-joining does not repeat it.
     if (isNew) {
       const once = createHash("sha256").update(`tryonclick-signup:${user.googleSub}`).digest("hex");
-      await grantCredits(user._id, SIGNUP_BONUS_CREDITS, "signup_bonus", `signup:${once}`);
+      const granted = await grantCredits(user._id, SIGNUP_BONUS_CREDITS, "signup_bonus", `signup:${once}`);
+      emailWelcome(user, granted ? SIGNUP_BONUS_CREDITS : 0);
     }
     await createUserSession(user);
     logger.info("user_signed_in", { userId: String(user._id), isNew });

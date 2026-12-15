@@ -3,6 +3,7 @@ import { HttpError, ValidationError } from "@/lib/admin/auth/errors";
 import { rateLimiter } from "@/lib/admin/auth/rate-limit";
 import type { ObjectId } from "mongodb";
 import { blockedMessage, choosePayment, linkCreditToJob, refundCreditEntry, spendCredit } from "@/lib/credits";
+import { emailOutOfCredits } from "@/lib/email/customer";
 import { logger } from "@/lib/logger";
 import { storeForTryOn } from "@/lib/stores";
 import { TRYON_AUTO, TRYON_CATEGORIES, TRYON_FREE_PER_DAY, TRYON_PHOTO_TYPES } from "@/lib/tryon/config";
@@ -121,7 +122,10 @@ export async function POST(request: NextRequest) {
       }
       throw new HttpError(502, "The model server sent an unexpected reply.");
     }
-    if (paidWith) await linkCreditToJob(paidWith.entryId, data.id);
+    if (paidWith) {
+      await linkCreditToJob(paidWith.entryId, data.id);
+      if (creditsLeft === 0) emailOutOfCredits(paidWith.userId);
+    }
     await recordTryOn(storeId ? [ALL_SCOPE, storeScope(storeId)] : [ALL_SCOPE]);
     return tryOnJson(
       { id: data.id, remaining, credits: creditsLeft, usedCredit: Boolean(paidWith), extrasToken: isExtra ? undefined : issueExtrasToken(ip) },

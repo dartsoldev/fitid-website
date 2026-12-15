@@ -3,9 +3,11 @@ import { ObjectId } from "mongodb";
 import { HttpError } from "@/lib/admin/auth/errors";
 import { grantCredits } from "@/lib/credits";
 import { collections, getDb } from "@/lib/db/mongo";
+import { emailReceipt, emailStorePlan } from "@/lib/email/customer";
 import { logger } from "@/lib/logger";
 import { findStoreById, findStoreBySubscription, isPaidPlan, setStoreBilling, type StoreDoc } from "@/lib/stores";
 import type { UserDoc } from "@/lib/users/session";
+import { findPack } from "./packs";
 import { canSellCredits, canSellPlans, formatPrice, readBillingConfig, subscriptionKeepsPlan, toStripeForm } from "./rules";
 
 export * from "./rules";
@@ -56,21 +58,33 @@ export async function priceLabel(priceId: string): Promise<string> {
 
 export function billingStatus() {
   const config = readBillingConfig();
-  return { credits: canSellCredits(config), plans: canSellPlans(config), creditsPerPack: config.creditsPerPack };
+  return { credits: canSellCredits(config), plans: canSellPlans(config) };
 }
 
 /** A Stripe Checkout page for one pack of credits. Returns the URL to send the shopper to. */
-export async function creditsCheckout(user: UserDoc, siteOrigin: string): Promise<string> {
+export async function creditsCheckout(user: UserDoc, packId: unknown, siteOrigin: string): Promise<string> {
   const config = readBillingConfig();
   if (!canSellCredits(config)) throw new HttpError(503, "Buying credits is not open yet.");
+  // The browser only names the pack; its size and price always come from our own list.
+  const pack = findPack(packId);
+  if (!pack) throw new HttpError(400, "Choose a credit pack.");
   const session = await stripe<{ url: string }>("POST", "/checkout/sessions", {
     mode: "payment",
-    line_items: [{ price: config.creditsPrice, quantity: 1 }],
+    line_items: [
+      {
+        quantity: 1,
+        price_data: {
+          currency: "usd",
+          unit_amount: pack.priceCents,
+          product_data: { name: `${pack.credits} Tryonclick credits`, description: "One credit makes one try-on picture." },
+        },
+      },
+    ],
     customer_email: user.email,
     client_reference_id: user._id.toHexString(),
-    metadata: { kind: "credits", userId: user._id.toHexString(), credits: config.creditsPerPack },
+    metadata: { kind: "credits", userId: user._id.toHexString(), pack: pack.id, credits: pack.credits },
     success_url: `${siteOrigin}/account?bought=1#credits`,
-    cancel_url: `${siteOrigin}/account#credits`,
+    cancel_url: `${siteOrigin}/credits`,
   });
   return session.url;
 }
@@ -142,12 +156,17 @@ export async function handleStripeEvent(event: StripeEvent): Promise<"applied" |
   try {
     const object = event.data.object;
     const info = meta(object);
-    if (event.type === "checkout.session.completed") {
+    // Bank-style payments finish later: "completed" arrives unpaid, then "async_payment_succeeded".
+    if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
       if (info.kind === "credits" && object.payment_status === "paid") {
         const userId = text(info.userId);
         const credits = Number(info.credits);
         if (!/^[a-f0-9]{24}$/.test(userId) || !Number.isInteger(credits) || credits <= 0) throw new Error("bad credits metadata");
-        await grantCredits(new ObjectId(userId), credits, "purchase", `stripe:${text(object.id)}`);
+        const buyer = new ObjectId(userId);
+        const sessionId = text(object.id);
+        if (await grantCredits(buyer, credits, "purchase", `stripe:${sessionId}`)) {
+          emailReceipt({ userId: buyer, credits, amountCents: Number(object.amount_total) || 0, currency: text(object.currency) || "usd", sessionId });
+        }
         return "applied";
       }
       if (info.kind === "store_plan") {
@@ -159,6 +178,7 @@ export async function handleStripeEvent(event: StripeEvent): Promise<"applied" |
           stripeSubscriptionId: text(object.subscription),
           subscriptionStatus: "active",
         });
+        emailStorePlan(store, info.plan, "started");
         return "applied";
       }
       return "ignored";
@@ -169,6 +189,8 @@ export async function handleStripeEvent(event: StripeEvent): Promise<"applied" |
       const status = event.type === "customer.subscription.deleted" ? "canceled" : text(object.status);
       const plan = isPaidPlan(info.plan) ? info.plan : store.plan;
       await setStoreBilling(store._id, { subscriptionStatus: status, plan: subscriptionKeepsPlan(status) ? plan : "early_access" });
+      if (status === "past_due" && store.subscriptionStatus !== "past_due") emailStorePlan(store, plan, "payment_failed");
+      if (status === "canceled" && store.subscriptionStatus !== "canceled") emailStorePlan(store, plan, "ended");
       return "applied";
     }
     return "ignored";

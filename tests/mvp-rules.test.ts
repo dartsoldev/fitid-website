@@ -121,11 +121,11 @@ describe("billing: helpers", () => {
     assert.equal(formatPrice({ unit_amount: 999, currency: "usd" }), "$9.99");
     assert.equal(formatPrice({ unit_amount: 2900, currency: "usd", recurring: { interval: "month" } }), "$29/month");
   });
-  it("stays off until keys are set, and defaults the pack to 50 credits", () => {
+  it("stays off until keys are set, then needs only the two keys for credit packs", () => {
     const off = readBillingConfig({});
     assert.equal(canSellCredits(off), false);
-    assert.equal(off.creditsPerPack, 50);
-    assert.equal(canSellCredits(readBillingConfig({ STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_x", STRIPE_PRICE_CREDITS: "price_x" })), true);
+    assert.equal(canSellCredits(readBillingConfig({ STRIPE_SECRET_KEY: "sk_test_x" })), false);
+    assert.equal(canSellCredits(readBillingConfig({ STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_x" })), true);
   });
   it("keeps a paid plan only while the subscription is in good standing", () => {
     assert.ok(subscriptionKeepsPlan("active"));

@@ -4,36 +4,30 @@
  * Payments are off until these are set (in .env.local, and in Vercel for the live site):
  *   STRIPE_SECRET_KEY        sk_test_... while testing, sk_live_... for real payments
  *   STRIPE_WEBHOOK_SECRET    whsec_... from the webhook endpoint for /api/billing/webhook
- *   STRIPE_PRICE_CREDITS     a one-time price for a pack of credits
- *   STRIPE_CREDITS_PER_PACK  how many credits that pack gives (default 50)
  *   STRIPE_PRICE_STARTER     monthly price for the Starter store plan
  *   STRIPE_PRICE_GROWTH      monthly price for the Growth store plan
- * Prices and amounts are set in the Stripe dashboard; the site reads them from Stripe.
+ * Credit packs need no Stripe price: their sizes and amounts are in ./packs.ts. Store plan
+ * prices are set in the Stripe dashboard, and the site reads them from Stripe.
  */
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export interface BillingConfig {
   secretKey: string;
   webhookSecret: string;
-  creditsPrice: string;
-  creditsPerPack: number;
   starterPrice: string;
   growthPrice: string;
 }
 
 export function readBillingConfig(env: Record<string, string | undefined> = process.env): BillingConfig {
-  const pack = Number(env.STRIPE_CREDITS_PER_PACK);
   return {
     secretKey: env.STRIPE_SECRET_KEY?.trim() ?? "",
     webhookSecret: env.STRIPE_WEBHOOK_SECRET?.trim() ?? "",
-    creditsPrice: env.STRIPE_PRICE_CREDITS?.trim() ?? "",
-    creditsPerPack: Number.isInteger(pack) && pack > 0 && pack <= 10_000 ? pack : 50,
     starterPrice: env.STRIPE_PRICE_STARTER?.trim() ?? "",
     growthPrice: env.STRIPE_PRICE_GROWTH?.trim() ?? "",
   };
 }
 
-export const canSellCredits = (c: BillingConfig) => Boolean(c.secretKey && c.webhookSecret && c.creditsPrice);
+export const canSellCredits = (c: BillingConfig) => Boolean(c.secretKey && c.webhookSecret);
 export const canSellPlans = (c: BillingConfig) => Boolean(c.secretKey && c.webhookSecret && (c.starterPrice || c.growthPrice));
 
 /** Stripe wants nested form fields: { metadata: { a: 1 } } -> "metadata[a]=1". */
