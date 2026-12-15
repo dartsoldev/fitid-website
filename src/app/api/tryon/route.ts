@@ -28,9 +28,10 @@ export const maxDuration = 60;
 
 /**
  * Quality passes the model makes per image (server allows 10 to 50, its own default is 30).
- * 20 measured about 22 s instead of 30 s with no visible quality loss on our test photos.
+ * Measured 15 Dec 2026 on a T-shirt, a dress and jeans: 10 takes about 12 s in total, 20 about
+ * 20 s. Faces, logos and shape match; 10 only loses a little fine stitching and fabric texture.
  */
-const TRYON_STEPS = 20;
+const TRYON_STEPS = 10;
 
 const categories = new Set<string>([TRYON_AUTO, ...TRYON_CATEGORIES.map((c) => c.value)]);
 const photoTypes = new Set<string>([TRYON_AUTO, ...TRYON_PHOTO_TYPES.map((c) => c.value)]);

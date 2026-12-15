@@ -160,14 +160,14 @@
 /* Staggered entrance for hero copy: set --rise-delay on each element. */
 .rise-in { animation: rise-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--rise-delay, 0s); }
 
-/* Sweep over the icon while a try-on is generating. */
+/* Sweep over the shopper's photo while a try-on is generating. */
 .tryon-scan { overflow: hidden; }
 .tryon-scan::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(to bottom, transparent, rgb(36 61 255 / 0.28), transparent);
-  animation: tryon-sweep 1.6s ease-in-out infinite;
+  animation: tryon-sweep 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

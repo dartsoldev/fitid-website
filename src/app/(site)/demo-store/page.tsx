@@ -25,7 +25,7 @@ export const metadata: Metadata = createMetadata({
 const steps = [
   { title: "Open a product", description: "Pick anything in the shop below. Each product page works like a normal store page." },
   { title: "Press 'See it on me'", description: "The blue button under 'Add to bag' is the Tryonclick button. It opens a small panel on top of the page." },
-  { title: "Add one photo", description: "Use a clear photo of yourself facing the camera. In about 20 seconds the product photo is replaced by a picture of the product on you." },
+  { title: "Add one photo", description: "Use a clear photo of yourself facing the camera. In about 15 seconds the product photo is replaced by a picture of the product on you." },
 ];
 
 const scriptLine = `<script src="${WIDGET_SCRIPT_URL}"
@@ -89,7 +89,7 @@ export default function DemoStorePage() {
         <SectionHeading id="demo-steps-title" eyebrow="How to test it" title="Three steps, about a minute" />
         <StepList steps={steps} className="mt-10" />
         <HonestyNote className="mt-10" title="What to expect">
-          You get {TRYON_FREE_PER_DAY} free try-ons a day. A picture takes about 20 seconds; the first one after a quiet
+          You get {TRYON_FREE_PER_DAY} free try-ons a day. A picture takes about 15 seconds; the first one after a quiet
           period can take up to a minute. The product pictures in this shop are drawings, so results on a real store with
           real product photos look more natural. Your photo is removed within 7 days and is never sent to the store.
         </HonestyNote>

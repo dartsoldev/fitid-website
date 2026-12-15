@@ -6,6 +6,7 @@ import { SizeQuiz } from "@/components/size/SizeQuiz";
 import { TryOnDemo } from "@/components/tryon/TryOnDemo";
 import { LogoMark } from "@/components/ui/Logo";
 import { sanitizeStoreChart, type StoreChart } from "@/lib/size/store-chart";
+import { warmUpTryOn } from "@/lib/tryon/warm";
 
 /**
  * The try-on panel a store shows inside its own product page (in an iframe
@@ -43,6 +44,9 @@ export function EmbedTryOn({
     },
     [storeOrigin],
   );
+
+  // Opening this window is a clear sign a try-on is coming, so start the AI server now.
+  useEffect(() => warmUpTryOn(), []);
 
   const close = useCallback(() => post({ type: "tryonclick:close" }), [post]);
 

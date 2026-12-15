@@ -13,7 +13,7 @@ export function TryNowSection() {
       <SectionHeading
         id="try-now-title"
         eyebrow="Try it now"
-        title="See it on you in about 20 seconds"
+        title="See it on you in about 15 seconds"
         description={`Pick a garment and add one photo of yourself. ${TRYON_FREE_PER_DAY} free try-ons a day, no account and no card.`}
       />
       <div className="mt-10 rounded-2xl border border-line bg-white p-4 sm:p-6 lg:p-8">

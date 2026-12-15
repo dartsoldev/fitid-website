@@ -100,7 +100,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "How long does a picture take?",
         answer:
-          "About 20 seconds. The first picture after a quiet period can take up to a minute, because the AI server has to wake up first.",
+          "About 15 seconds. The first picture after a quiet period can take up to a minute, because the AI server has to wake up first.",
       },
       {
         question: "How real is the picture?",

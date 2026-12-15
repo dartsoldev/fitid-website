@@ -18,7 +18,7 @@ import { Section } from "@/components/ui/Section";
  */
 export const metadata: Metadata = createMetadata({
   title: "See Clothes on You Before You Buy, Free",
-  description: `Upload one photo and see a garment on you in about 20 seconds. ${TRYON_FREE_PER_DAY} free try-ons a day, no account, no card.`,
+  description: `Upload one photo and see a garment on you in about 15 seconds. ${TRYON_FREE_PER_DAY} free try-ons a day, no account, no card.`,
   path: routes.lpShoppers,
   noIndex: true,
 });
@@ -26,7 +26,7 @@ export const metadata: Metadata = createMetadata({
 const steps = [
   { icon: Shirt, title: "Pick a garment", text: "Choose one of the clothes below." },
   { icon: Camera, title: "Add your photo", text: "One clear photo, facing the camera." },
-  { icon: Sparkles, title: "See it on you", text: "Your picture is ready in about 20 seconds." },
+  { icon: Sparkles, title: "See it on you", text: "Your picture is ready in about 15 seconds." },
 ];
 
 export default function TryFreePage() {

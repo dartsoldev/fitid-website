@@ -25,9 +25,11 @@ import {
 } from "@/lib/tryon/config";
 import { SizeSummary } from "@/components/size/SizeSummary";
 import { ShareButton } from "@/components/tryon/ShareButton";
+import { TryOnWaiting } from "@/components/tryon/TryOnWaiting";
 import type { QuickCategory } from "@/lib/size/quick-size";
 import type { StoreChart } from "@/lib/size/store-chart";
 import { track } from "@/lib/tracking/client";
+import { warmUpTryOn } from "@/lib/tryon/warm";
 import { cn } from "@/lib/utils";
 
 type Phase = "idle" | "uploading" | "processing" | "done" | "error";
@@ -37,7 +39,7 @@ interface Picked {
   preview: string;
 }
 
-const POLL_MS = 1500;
+const POLL_MS = 1000;
 
 const NO_GARMENTS: readonly string[] = [];
 
@@ -192,6 +194,7 @@ export function TryOnDemo({
 
   const pick = useCallback(async (file: File | undefined, set: (value: Picked | null) => void) => {
     if (!file) return;
+    warmUpTryOn();
     try {
       const blob = await prepare(file);
       set({ blob, preview: URL.createObjectURL(blob) });
@@ -366,7 +369,8 @@ export function TryOnDemo({
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+    // The first touch means a try-on is likely, so the AI server starts while the shopper chooses.
+    <div onPointerDownCapture={warmUpTryOn} className="grid gap-6 lg:grid-cols-12 lg:gap-8">
       <div className="lg:col-span-7">
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
           <Dropzone
@@ -505,7 +509,7 @@ export function TryOnDemo({
                   : "Add both photos to continue."
                 : look
                   ? "This piece will be added to your look."
-                  : "Takes about 20 seconds. The first one can take a minute."}
+                  : "Takes about 15 seconds. The first one can take a minute."}
           </p>
         </div>
 
@@ -541,17 +545,12 @@ export function TryOnDemo({
             // eslint-disable-next-line @next/next/no-img-element -- generated per request, served by our own API route
             <img src={result.url} alt="Generated try-on: the garment shown on your photo" className="size-full object-contain" />
           ) : busy ? (
-            <div className="flex flex-col items-center gap-4 px-6 text-center">
-              <span className="tryon-scan relative flex size-20 items-center justify-center rounded-2xl bg-primary-50 text-primary-500">
-                <Shirt className="size-9" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="text-base font-semibold text-ink">{phase === "uploading" ? "Sending your photos…" : "Fitting the garment…"}</p>
-                <p className="mt-1 text-sm text-muted">
-                  {elapsed}s{elapsed > 40 ? " · waking the model up, almost there" : ""}
-                </p>
-              </div>
-            </div>
+            <TryOnWaiting
+              photo={look?.url ?? person?.preview}
+              garment={activeUrl ?? garmentUrl ?? garment?.preview}
+              sending={phase === "uploading"}
+              seconds={elapsed}
+            />
           ) : look ? (
             <>
               {/* eslint-disable-next-line @next/next/no-img-element -- the shopper's own earlier result (local blob) */}

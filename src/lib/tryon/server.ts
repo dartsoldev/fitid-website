@@ -28,6 +28,9 @@ export const TRYON_LIMITS = {
   perIp: { limit: intFromEnv("TRYON_DEMO_PER_IP_PER_DAY", isProd ? TRYON_FREE_PER_DAY : 30), windowMs: DAY_MS },
   global: { limit: intFromEnv("TRYON_DEMO_GLOBAL_PER_DAY", 200), windowMs: DAY_MS },
   pollPerIp: { limit: 900, windowMs: 10 * 60 * 1000 },
+  // Waking the GPU early (see /api/tryon/warm).
+  warmPerIp: { limit: 4, windowMs: 10 * 60 * 1000 },
+  warmGlobal: { limit: intFromEnv("TRYON_WARM_GLOBAL_PER_DAY", 100), windowMs: DAY_MS },
 } as const;
 
 /**

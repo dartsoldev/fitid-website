@@ -84,7 +84,7 @@ export default function InstallPage() {
             if you need more.
           </HonestyNote>
           <HonestyNote title="What shoppers see">
-            A picture takes about 20 seconds; the first one after a quiet period can take up to a minute. The picture is a
+            A picture takes about 15 seconds; the first one after a quiet period can take up to a minute. The picture is a
             visualization of how a garment may look, not a promise of fit. Size advice is an estimate.
           </HonestyNote>
           <HonestyNote title="Photos and privacy">
