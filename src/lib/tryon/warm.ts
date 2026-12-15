@@ -8,5 +8,5 @@ export function warmUpTryOn(): void {
   const now = Date.now();
   if (lastCall && now - lastCall < AGAIN_AFTER_MS) return;
   lastCall = now;
-  void fetch("/api/tryon/warm", { method: "POST", keepalive: true }).catch(() => undefined);
+  void fetch("/api/tryon?warm=1", { method: "POST", keepalive: true }).catch(() => undefined);
 }

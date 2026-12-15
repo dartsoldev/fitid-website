@@ -17,6 +17,7 @@ import {
   readExtrasToken,
   toGarmentUrl,
   toModelImage,
+  tryOnConfigured,
   tryOnError,
   tryOnJson,
   TRYON_EXTRAS,
@@ -37,6 +38,24 @@ const categories = new Set<string>([TRYON_AUTO, ...TRYON_CATEGORIES.map((c) => c
 const photoTypes = new Set<string>([TRYON_AUTO, ...TRYON_PHOTO_TYPES.map((c) => c.value)]);
 
 /**
+ * POST /api/tryon?warm=1: get ready before the shopper presses Generate.
+ *
+ * After a quiet time three things are cold: the AI server (30 s or more), this function, and its
+ * database connection (several seconds). The call goes through this same route on purpose, so it is
+ * this function that warms up, not another one. Waking the GPU costs money, so it is limited per
+ * visitor and per day. It is only a head start: if it fails, the try-on itself still works.
+ */
+async function warmUp(request: NextRequest) {
+  if (!tryOnConfigured()) return tryOnJson({ ok: false });
+  const mine = await rateLimiter.hit(`tryon:warm:ip:${clientIp(request)}`, TRYON_LIMITS.warmPerIp.limit, TRYON_LIMITS.warmPerIp.windowMs);
+  if (!mine.ok) return tryOnJson({ ok: false });
+  const everyone = await rateLimiter.hit("tryon:warm:global", TRYON_LIMITS.warmGlobal.limit, TRYON_LIMITS.warmGlobal.windowMs);
+  if (!everyone.ok) return tryOnJson({ ok: false });
+  const response = await modelFetch("/warm", { method: "POST", timeoutMs: 10_000 }).catch(() => null);
+  return tryOnJson({ ok: Boolean(response?.ok) });
+}
+
+/**
  * Start a try-on. Body: multipart form with `person`, then either `garment` (an image file)
  * or `garmentUrl` (a public https link, used by the store widget), and optional
  * `category`, `photoType` (default "auto").
@@ -47,6 +66,7 @@ const photoTypes = new Set<string>([TRYON_AUTO, ...TRYON_PHOTO_TYPES.map((c) => 
 export async function POST(request: NextRequest) {
   try {
     assertSameSite(request);
+    if (request.nextUrl.searchParams.has("warm")) return await warmUp(request);
 
     let form: FormData;
     try {

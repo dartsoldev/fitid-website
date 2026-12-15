@@ -73,8 +73,9 @@ async function createClient(): Promise<MongoClient> {
   const uri = await resolveUri();
   const client = new MongoClient(uri, { maxPoolSize: 10 });
   await client.connect();
-  // Not awaited: on a fresh server this would hold up the first visitor. Failures are logged inside.
-  void ensureIndexes(client.db(DB_NAME));
+  // Later, not now: about 30 index checks would compete with the first visitor's own requests
+  // on a fresh server. The indexes already exist on the live database; failures are logged inside.
+  setTimeout(() => void ensureIndexes(client.db(DB_NAME)), 10_000).unref();
   return client;
 }
 
