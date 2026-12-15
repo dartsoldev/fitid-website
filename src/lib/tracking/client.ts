@@ -1,6 +1,6 @@
 "use client";
 
-import { CONSENT_KEY, TRACKED_EVENTS, type ConsentChoice, type TrackedEvent } from "./config";
+import { CONSENT_KEY, TRACKED_EVENTS, type ConsentChoice, type TrackedEvent, type TrackingIds } from "./config";
 
 type Gtag = (...args: unknown[]) => void;
 type Fbq = ((...args: unknown[]) => void) & { callMethod?: unknown; queue?: unknown[]; loaded?: boolean; version?: string; push?: unknown };
@@ -11,7 +11,7 @@ declare global {
     gtag?: Gtag;
     fbq?: Fbq;
     _fbq?: Fbq;
-    __siteTracking?: { ga: string; pixel: string };
+    __siteTracking?: TrackingIds;
   }
 }
 
@@ -49,7 +49,7 @@ function addScript(src: string): void {
 }
 
 /** Load the tools. Only ever called after the visitor pressed Accept. */
-export function startTracking(ids: { ga: string; pixel: string }): void {
+export function startTracking(ids: TrackingIds): void {
   if (window.__siteTracking) return;
   window.__siteTracking = ids;
   if (ids.ga) {
@@ -63,6 +63,11 @@ export function startTracking(ids: { ga: string; pixel: string }): void {
     // Page views are sent by the page-change listener, so the first one is not doubled.
     window.gtag("config", ids.ga, { send_page_view: false });
     addScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ids.ga)}`);
+  }
+  if (ids.gtm) {
+    window.dataLayer = window.dataLayer ?? [];
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    addScript(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(ids.gtm)}`);
   }
   if (ids.pixel && !window.fbq) {
     // Meta's standard loader, written out instead of pasted as a minified string.
@@ -86,6 +91,7 @@ export function trackPageView(path: string): void {
   const ids = window.__siteTracking;
   if (!ids) return;
   if (ids.ga && window.gtag) window.gtag("event", "page_view", { page_path: path, page_location: window.location.href });
+  if (ids.gtm) window.dataLayer?.push({ event: "site_page_view", page_path: path });
   if (ids.pixel && window.fbq) window.fbq("track", "PageView");
 }
 
@@ -96,5 +102,7 @@ export function track(event: TrackedEvent, params: Record<string, string | numbe
   if (!ids) return;
   const names = TRACKED_EVENTS[event];
   if (ids.ga && window.gtag) window.gtag("event", names.ga, params);
+  // "site_" keeps these apart from the Analytics events, which share the same data layer.
+  if (ids.gtm) window.dataLayer?.push({ ...params, event: `site_${names.ga}` });
   if (ids.pixel && window.fbq) window.fbq(names.metaStandard ? "track" : "trackCustom", names.meta, params);
 }

@@ -19,7 +19,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer showCookieSettings={trackingOn(tracking)} />
-      {trackingOn(tracking) ? <ConsentAndTracking ga={tracking.ga} pixel={tracking.pixel} privacyHref={routes.privacy} /> : null}
+      {trackingOn(tracking) ? <ConsentAndTracking ga={tracking.ga} gtm={tracking.gtm} pixel={tracking.pixel} privacyHref={routes.privacy} /> : null}
     </>
   );
 }

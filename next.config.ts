@@ -21,15 +21,15 @@ const mediaHost = process.env.NEXT_PUBLIC_MEDIA_HOST?.trim();
  */
 const tracking = readTrackingIds();
 const trackingScripts = [
-  ...(tracking.ga ? ["https://www.googletagmanager.com"] : []),
+  ...(tracking.ga || tracking.gtm ? ["https://www.googletagmanager.com"] : []),
   ...(tracking.pixel ? ["https://connect.facebook.net"] : []),
 ];
 const trackingConnect = [
-  ...(tracking.ga ? ["https://*.google-analytics.com", "https://*.analytics.google.com", "https://www.googletagmanager.com"] : []),
+  ...(tracking.ga || tracking.gtm ? ["https://*.google-analytics.com", "https://*.analytics.google.com", "https://www.googletagmanager.com"] : []),
   ...(tracking.pixel ? ["https://www.facebook.com", "https://connect.facebook.net"] : []),
 ];
 const trackingImages = [
-  ...(tracking.ga ? ["https://*.google-analytics.com", "https://www.googletagmanager.com"] : []),
+  ...(tracking.ga || tracking.gtm ? ["https://*.google-analytics.com", "https://www.googletagmanager.com"] : []),
   ...(tracking.pixel ? ["https://www.facebook.com"] : []),
 ];
 const extra = (list: string[]) => (list.length ? ` ${list.join(" ")}` : "");

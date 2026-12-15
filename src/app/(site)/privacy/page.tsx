@@ -63,7 +63,7 @@ export default function PrivacyPage() {
               <p>
                 <strong>Cookies and visit measurement.</strong> We use cookies that the site needs to work (for
                 example to keep you signed in, and to remember your cookie choice). Only if you press
-                &ldquo;Accept&rdquo; on our cookie banner, we also use Google Analytics and the Meta Pixel to count
+                &ldquo;Accept&rdquo; on our cookie banner, we also use Google Analytics, Google Tag Manager and the Meta Pixel to count
                 visits and see which pages and ads bring people to the site. These set their own cookies and receive
                 technical data such as pages viewed, your browser, an approximate location and which ad you came from.
                 They never receive your try-on photos or measurements. If you decline, they are not loaded at all. You

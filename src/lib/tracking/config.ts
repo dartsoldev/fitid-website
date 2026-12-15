@@ -1,27 +1,33 @@
 /**
- * Visitor tracking (Google Analytics 4 and the Meta Pixel), shared by server and browser.
+ * Visitor tracking (Google Analytics 4, Google Tag Manager and the Meta Pixel), shared by server and browser.
  *
  * Off until an ID is set (in .env.local, and in Vercel for the live site):
  *   NEXT_PUBLIC_GA_ID          G-XXXXXXXXXX  (Google Analytics 4, web data stream)
+ *   NEXT_PUBLIC_GTM_ID         GTM-XXXXXXX   (Google Tag Manager, web container)
  *   NEXT_PUBLIC_META_PIXEL_ID  15-16 digits  (Meta Events Manager)
+ * Analytics already runs through NEXT_PUBLIC_GA_ID. Do not add a Google Analytics tag with the
+ * same G- ID inside Tag Manager as well, or every visit is counted twice.
  * With no ID there is no cookie banner and nothing is loaded. With an ID, nothing loads
  * until the visitor presses "Accept" on the banner.
  */
 export interface TrackingIds {
   ga: string;
+  gtm: string;
   pixel: string;
 }
 
 export function readTrackingIds(env: Record<string, string | undefined> = process.env): TrackingIds {
   const ga = env.NEXT_PUBLIC_GA_ID?.trim() ?? "";
+  const gtm = env.NEXT_PUBLIC_GTM_ID?.trim() ?? "";
   const pixel = env.NEXT_PUBLIC_META_PIXEL_ID?.trim() ?? "";
   return {
     ga: /^G-[A-Z0-9]{4,12}$/.test(ga) ? ga : "",
+    gtm: /^GTM-[A-Z0-9]{4,12}$/.test(gtm) ? gtm : "",
     pixel: /^\d{10,20}$/.test(pixel) ? pixel : "",
   };
 }
 
-export const trackingOn = (ids: TrackingIds) => Boolean(ids.ga || ids.pixel);
+export const trackingOn = (ids: TrackingIds) => Boolean(ids.ga || ids.gtm || ids.pixel);
 
 /** The events the site sends, and their names in each tool. */
 export const TRACKED_EVENTS = {

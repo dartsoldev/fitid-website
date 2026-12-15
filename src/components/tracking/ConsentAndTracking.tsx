@@ -11,7 +11,7 @@ const noChange = () => () => {};
  * The cookie banner and, only after "Accept", Google Analytics and the Meta Pixel.
  * Rendered only when at least one tracking ID is set. Accept and Decline are equal buttons.
  */
-export function ConsentAndTracking({ ga, pixel, privacyHref }: { ga: string; pixel: string; privacyHref: string }) {
+export function ConsentAndTracking({ ga, gtm, pixel, privacyHref }: { ga: string; gtm: string; pixel: string; privacyHref: string }) {
   const pathname = usePathname();
   // The saved choice lives in the browser: null on the server and before hydration.
   const stored = useSyncExternalStore(noChange, readConsent, () => null);
@@ -29,9 +29,9 @@ export function ConsentAndTracking({ ga, pixel, privacyHref }: { ga: string; pix
   // Start the tools after consent, and count each page the visitor opens.
   useEffect(() => {
     if (current !== "accepted") return;
-    startTracking({ ga, pixel });
+    startTracking({ ga, gtm, pixel });
     trackPageView(pathname);
-  }, [current, pathname, ga, pixel]);
+  }, [current, pathname, ga, gtm, pixel]);
 
   if (!mounted || (current && !reopened)) return null;
 
