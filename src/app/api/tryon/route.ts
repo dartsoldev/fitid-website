@@ -1,4 +1,4 @@
-import type { NextRequest } from "next/server";
+import { after, type NextRequest } from "next/server";
 import { HttpError, ValidationError } from "@/lib/admin/auth/errors";
 import { rateLimiter } from "@/lib/admin/auth/rate-limit";
 import type { ObjectId } from "mongodb";
@@ -127,7 +127,9 @@ export async function POST(request: NextRequest) {
       await linkCreditToJob(paidWith.entryId, data.id);
       if (creditsLeft === 0) emailOutOfCredits(paidWith.userId);
     }
-    await recordTryOn(storeId ? [ALL_SCOPE, storeScope(storeId)] : [ALL_SCOPE]);
+    // Counted after the reply is sent, so the shopper does not wait for it.
+    const scopes = storeId ? [ALL_SCOPE, storeScope(storeId)] : [ALL_SCOPE];
+    after(() => recordTryOn(scopes));
     return tryOnJson(
       { id: data.id, remaining, credits: creditsLeft, usedCredit: Boolean(paidWith), extrasToken: isExtra ? undefined : issueExtrasToken(ip) },
       202,

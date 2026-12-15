@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { HttpError, RateLimitError } from "@/lib/admin/auth/errors";
-import { rateLimiter } from "@/lib/admin/auth/rate-limit";
+import { localRateLimiter } from "@/lib/admin/auth/rate-limit";
 import { refundCreditForJob } from "@/lib/credits";
 import { TRYON_CATEGORIES, TRYON_PHOTO_TYPES, type TryOnStatusResponse } from "@/lib/tryon/config";
 import { assertJobId, clientIp, modelFetch, tryOnError, tryOnJson, TRYON_LIMITS } from "@/lib/tryon/server";
@@ -16,7 +16,7 @@ const FAILURES: Record<string, string> = {
 export async function GET(request: NextRequest, context: { params: Promise<{ id: string }> }) {
   try {
     const id = assertJobId((await context.params).id);
-    const polls = await rateLimiter.hit(`tryon:poll:${clientIp(request)}`, TRYON_LIMITS.pollPerIp.limit, TRYON_LIMITS.pollPerIp.windowMs);
+    const polls = await localRateLimiter.hit(`tryon:poll:${clientIp(request)}`, TRYON_LIMITS.pollPerIp.limit, TRYON_LIMITS.pollPerIp.windowMs);
     if (!polls.ok) throw new RateLimitError(polls.retryAfterSeconds);
 
     const response = await modelFetch(`/status/${id}`, { timeoutMs: 30_000 });

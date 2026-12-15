@@ -1,5 +1,4 @@
 import "server-only";
-import type { UpdateFilter } from "mongodb";
 import { RateLimitError } from "./errors";
 
 /**
@@ -57,6 +56,8 @@ class MemoryRateLimiter implements RateLimiter {
 interface RateLimitDoc {
   _id: string;
   stamps: Date[];
+  /** Whether the latest hit was let through. */
+  allowed?: boolean;
   updatedAt: Date;
 }
 
@@ -78,17 +79,25 @@ class MongoRateLimiter implements RateLimiter {
     const col = await this.collection();
     const now = new Date();
     const windowStart = new Date(now.getTime() - windowMs);
-    // Drop stale stamps, then read the live count.
-    const prune = { $pull: { stamps: { $lt: windowStart } }, $set: { updatedAt: now } } as UpdateFilter<RateLimitDoc>;
-    await col.updateOne({ _id: key }, prune, { upsert: true });
-    const current = await col.findOne({ _id: key }, { projection: { stamps: 1 } });
-    const stamps = current?.stamps ?? [];
-    if (stamps.length >= limit) {
+    // One atomic step: drop old stamps, decide, and add this one. A single trip to the database
+    // (it may be far from the server), and two requests at the same moment cannot both slip through.
+    const decide = [
+      { $set: { stamps: { $filter: { input: { $ifNull: ["$stamps", []] }, cond: { $gte: ["$$this", windowStart] } } }, updatedAt: now } },
+      { $set: { allowed: { $lt: [{ $size: "$stamps" }, limit] } } },
+      { $set: { stamps: { $cond: ["$allowed", { $concatArrays: ["$stamps", [now]] }, "$stamps"] } } },
+    ];
+    const run = () => col.findOneAndUpdate({ _id: key }, decide, { upsert: true, returnDocument: "after" });
+    // Two first-ever hits on one key can race to create it: the loser simply tries again.
+    const doc = await run().catch((error: { code?: number }) => {
+      if (error?.code === 11000) return run();
+      throw error;
+    });
+    const stamps = doc?.stamps ?? [];
+    if (!doc?.allowed) {
       const oldest = stamps[0]?.getTime() ?? now.getTime();
       return { ok: false, remaining: 0, retryAfterSeconds: Math.max(1, Math.ceil((oldest + windowMs - now.getTime()) / 1000)) };
     }
-    await col.updateOne({ _id: key }, { $push: { stamps: now }, $set: { updatedAt: now } });
-    return { ok: true, remaining: limit - stamps.length - 1, retryAfterSeconds: 0 };
+    return { ok: true, remaining: limit - stamps.length, retryAfterSeconds: 0 };
   }
 
   async reset(key: string): Promise<void> {
@@ -104,6 +113,12 @@ function createLimiter(): RateLimiter {
 
 const globalRef = globalThis as unknown as { __fitidRateLimiter?: RateLimiter };
 export const rateLimiter: RateLimiter = (globalRef.__fitidRateLimiter ??= createLimiter());
+
+/**
+ * Per-server limiter that never touches the database. Only for cheap, very frequent calls
+ * (checking if a picture is ready), where speed matters more than an exact shared count.
+ */
+export const localRateLimiter: RateLimiter = new MemoryRateLimiter();
 
 /** Policies applied to sensitive endpoints. */
 export const RATE_LIMITS = {
