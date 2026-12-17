@@ -6,6 +6,7 @@ import {
   cleanSubject,
   contactReceivedEmail,
   escapeHtml,
+  newSignupEmail,
   outOfCreditsEmail,
   purchaseReceiptEmail,
   storePlanEmail,
@@ -28,6 +29,17 @@ const brand: EmailBrand = {
 const ATTACK = `<script>alert("x")</script> & <img src=x onerror=1>`;
 
 describe("email templates", () => {
+  it("new sign-up alert shows who joined and whether they got the welcome credits", () => {
+    const given = newSignupEmail(brand, { name: ATTACK, email: "pat@example.com", bonus: 10, total: 3, adminUrl: "https://www.tryonclick.com/admin/customers" });
+    assert.ok(!given.html.includes("<script>"));
+    assert.match(given.text, /Welcome credits: 10 given/);
+    assert.match(given.text, /Accounts so far: 3/);
+    assert.match(given.html, /admin\/customers/);
+    const none = newSignupEmail(brand, { name: "", email: "pat@example.com", bonus: 0, total: 1, adminUrl: "https://www.tryonclick.com/admin/customers" });
+    assert.equal(none.subject, "New sign-up: pat@example.com");
+    assert.match(none.text, /had them before/);
+  });
+
   it("escapes HTML and keeps line breaks", () => {
     assert.equal(escapeHtml(`<a href="x">'&`), "&lt;a href=&quot;x&quot;&gt;&#39;&amp;");
     const html = textToHtml("one\ntwo\n\nthree");

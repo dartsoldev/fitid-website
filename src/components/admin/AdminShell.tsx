@@ -18,6 +18,7 @@ import {
   ScrollText,
   Settings,
   ShieldCheck,
+  UserRound,
   Users,
   X,
 } from "lucide-react";
@@ -37,6 +38,7 @@ const icons = {
   settings: Settings,
   audit: ScrollText,
   inbox: Inbox,
+  customers: UserRound,
   subscribers: MailPlus,
 } as const;
 

@@ -17,7 +17,10 @@ export function SizeSummary({
   quizHref,
   storeChart,
   className,
+  compact = false,
 }: {
+  /** One short line, for phones, right under the photos. */
+  compact?: boolean;
   /** Store widget: the store's own size chart for this product. Its size replaces our generic ones. */
   storeChart?: StoreChart | null;
   /** The kind of garment being tried on, when known. That size is shown large. */
@@ -49,6 +52,31 @@ export function SizeSummary({
 
   const fromStore = answers && storeChart ? recommendFromStoreChart(storeChart, answers) : null;
   const results: SizeResult[] | null = fromStore ? [fromStore] : answers ? recommendSizes(answers) : null;
+
+  if (compact) {
+    const pick = results ? (fromStore ?? results.find((result) => result.category === focus) ?? results[0]) : undefined;
+    return (
+      <a
+        href={quizHref}
+        className={cn(
+          "flex items-center gap-2 rounded-xl border border-line bg-white px-3 py-2.5 text-sm transition-colors hover:border-primary-300",
+          className,
+        )}
+      >
+        <Ruler className="size-4 shrink-0 text-primary-500" aria-hidden="true" />
+        {pick ? (
+          <span className="flex-1 text-muted">
+            Your size: <span className="font-semibold text-ink">{pick.size}</span> {pick.categoryLabel.toLowerCase()}
+          </span>
+        ) : (
+          <span className="flex-1 text-muted">
+            <span className="font-semibold text-ink">Not sure of your size?</span> Find it in 4 taps.
+          </span>
+        )}
+        <span className="shrink-0 text-xs font-medium text-primary-500">{pick ? "Change" : "Start"}</span>
+      </a>
+    );
+  }
 
   if (!results) {
     return (

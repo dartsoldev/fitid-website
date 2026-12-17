@@ -7,6 +7,16 @@
  */
 export const SIGNUP_BONUS_CREDITS = 10;
 
+/** The most an admin can add or remove in one go, so a typing slip stays small. */
+export const MAX_ADMIN_ADJUST = 1000;
+
+/** The whole number of credits typed by an admin, or null when it is not usable. */
+export function parseAdjustAmount(value: unknown): number | null {
+  if (typeof value !== "string" || !/^\d{1,4}$/.test(value.trim())) return null;
+  const amount = Number(value.trim());
+  return amount >= 1 && amount <= MAX_ADMIN_ADJUST ? amount : null;
+}
+
 export type CreditReason = "signup_bonus" | "tryon" | "refund_failed_tryon" | "purchase" | "admin_adjust";
 
 /** Plain words for the account page's history list. */

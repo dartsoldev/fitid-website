@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
-import { demoProducts, getDemoProduct } from "@/constants/demo-store";
-import { routes } from "@/constants/routes";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { ChevronLeft, ChevronRight, Upload } from "lucide-react";
+import { garments, getGarment, goesWith, type GarmentFor } from "@/constants/garments";
 import { SizeQuiz } from "@/components/size/SizeQuiz";
 import { TryOnDemo } from "@/components/tryon/TryOnDemo";
 import { cn } from "@/lib/utils";
@@ -11,70 +10,64 @@ import { cn } from "@/lib/utils";
 /** The page address never changes while the page is open. */
 const noChange = () => () => {};
 
+/** Picked instead of a garment slug when the visitor uploads their own garment photo. */
+const OWN = "own";
+
+const FILTERS: { value: GarmentFor | "all"; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "men", label: "Men" },
+  { value: "women", label: "Women" },
+];
+
 /**
- * The live demo on the home page: pick one of the demo store's garments, add
- * a photo, see it on you. The garment is sent as a link to our own picture,
+ * The live demo on the home page: pick a garment (or upload your own), add a
+ * photo, see it on you. A listed garment is sent as a link to our own picture,
  * exactly as the store widget does, so a visitor only has to add one photo.
  */
 export function HomeTryOn() {
-  const [slug, setSlug] = useState(demoProducts[0]!.slug);
+  const [slug, setSlug] = useState(garments[0]!.slug);
+  const [filter, setFilter] = useState<GarmentFor | "all">("all");
   // Links must be absolute; the page's own address is only known in the browser.
   const origin = useSyncExternalStore(noChange, () => window.location.origin, () => null);
 
-  const product = getDemoProduct(slug) ?? demoProducts[0]!;
+  const own = slug === OWN;
+  const garment = own ? null : (getGarment(slug) ?? garments[0]!);
   const absolute = (path: string) => `${origin}${path}`;
-  const [first, ...others] = product.colours;
-  const outfit = product.pairsWith.flatMap((pair) => {
-    const piece = getDemoProduct(pair)?.colours[0];
-    return piece ? [absolute(piece.image)] : [];
-  });
+  const outfit = garment ? goesWith(garment).map((piece) => absolute(piece.image)) : [];
+  const shown = useMemo(() => (filter === "all" ? garments : garments.filter((item) => item.for === filter)), [filter]);
 
   return (
     <div>
       {/* min-w-0: a fieldset will not shrink below its content by default, so the scrolling row would widen the page on phones. */}
       <fieldset className="min-w-0">
-        <legend className="text-sm font-semibold text-ink">1 · Pick a garment</legend>
-        <div className="mt-3 flex gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]">
-          {demoProducts.map((option) => (
-            <button
-              key={option.slug}
-              type="button"
-              aria-pressed={option.slug === slug}
-              onClick={() => setSlug(option.slug)}
-              className={cn(
-                "w-24 shrink-0 rounded-xl border-2 bg-white p-1.5 text-left transition-colors sm:w-28",
-                option.slug === slug ? "border-primary-500" : "border-line hover:border-primary-300",
-              )}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element -- small local product drawings */}
-              <img
-                src={option.colours[0]!.image}
-                alt=""
-                width={900}
-                height={1200}
-                loading="lazy"
-                className="aspect-[3/4] w-full rounded-lg bg-surface object-cover"
-              />
-              <span className="mt-1.5 block truncate px-0.5 text-xs font-medium text-ink sm:text-sm">{option.name}</span>
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <legend className="text-sm font-semibold text-ink">1 · Pick a garment, or upload your own</legend>
+          <div role="group" aria-label="Show garments for" className="flex gap-1 rounded-full border border-line bg-surface p-1">
+            {FILTERS.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                aria-pressed={filter === option.value}
+                onClick={() => setFilter(option.value)}
+                className={cn(
+                  "h-8 rounded-full px-3.5 text-sm font-medium transition-colors",
+                  filter === option.value ? "bg-white text-ink shadow-card" : "text-muted hover:text-ink",
+                )}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
         </div>
-        <p className="mt-2 text-sm text-muted">
-          Want to use your own garment photo?{" "}
-          <Link href={routes.tryOn} className="font-medium text-primary-500 underline underline-offset-2">
-            Try it with any photo
-          </Link>
-        </p>
+        <GarmentRow items={shown} selected={slug} onSelect={setSlug} />
       </fieldset>
 
-      <div className="mt-8">
+      <div className="mt-6">
         {origin ? (
           <TryOnDemo
-            key={product.slug}
-            garmentUrl={absolute(first!.image)}
-            moreGarments={others.map((colour) => absolute(colour.image))}
+            garmentUrl={garment ? absolute(garment.image) : undefined}
             outfitGarments={outfit}
-            storeChart={product.chart}
+            onUseOwnGarment={() => setSlug(OWN)}
           />
         ) : (
           <div className="aspect-[16/9] w-full animate-pulse rounded-2xl bg-surface" aria-hidden="true" />
@@ -87,5 +80,108 @@ export function HomeTryOn() {
         <SizeQuiz className="mt-6" />
       </div>
     </div>
+  );
+}
+
+/** A row of garments that scrolls sideways: swipe on phones, arrows on bigger screens. */
+function GarmentRow({ items, selected, onSelect }: { items: typeof garments; selected: string; onSelect: (slug: string) => void }) {
+  const row = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ start: true, end: false });
+
+  const measure = useCallback(() => {
+    const el = row.current;
+    if (!el) return;
+    setEdges({ start: el.scrollLeft < 4, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 4 });
+  }, []);
+
+  // A new filter changes the row: start at the beginning and check the arrows again.
+  useEffect(() => {
+    row.current?.scrollTo({ left: 0 });
+    measure();
+  }, [items, measure]);
+
+  useEffect(() => {
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [measure]);
+
+  // Keep the chosen tile in view, e.g. after the cross on a garment picks "Your own". Sideways only, so the page never jumps.
+  useEffect(() => {
+    const el = row.current;
+    const tile = el?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!el || !tile) return;
+    const left = tile.offsetLeft - el.offsetLeft;
+    if (left < el.scrollLeft || left + tile.offsetWidth > el.scrollLeft + el.clientWidth) {
+      el.scrollTo({ left: Math.max(0, left - 8), behavior: "smooth" });
+    }
+  }, [selected]);
+
+  const move = (direction: 1 | -1) => {
+    const el = row.current;
+    if (!el) return;
+    el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: "smooth" });
+  };
+
+  const tile = (active: boolean) =>
+    cn(
+      "w-28 shrink-0 snap-start rounded-xl border-2 bg-white p-1.5 text-left transition-colors sm:w-32",
+      active ? "border-primary-500" : "border-line hover:border-primary-300",
+    );
+
+  return (
+    <div className="relative mt-3">
+      <div
+        ref={row}
+        onScroll={measure}
+        className="flex snap-x snap-mandatory scroll-px-1 gap-3 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        <button type="button" aria-pressed={selected === OWN} onClick={() => onSelect(OWN)} className={tile(selected === OWN)}>
+          <span className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-primary-300 bg-primary-50/60 px-2 text-center text-primary-500">
+            <Upload className="size-6" aria-hidden="true" />
+            <span className="text-xs font-medium leading-snug">Any garment photo</span>
+          </span>
+          <span className="mt-1.5 block truncate px-0.5 text-xs font-medium text-ink sm:text-sm">Your own</span>
+        </button>
+        {items.map((option) => (
+          <button key={option.slug} type="button" aria-pressed={option.slug === selected} onClick={() => onSelect(option.slug)} className={tile(option.slug === selected)}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- small local product pictures */}
+            <img
+              src={option.image}
+              alt=""
+              width={768}
+              height={1024}
+              loading="lazy"
+              className="aspect-[3/4] w-full rounded-lg bg-surface object-cover"
+            />
+            <span className="mt-1.5 block truncate px-0.5 text-xs font-medium text-ink sm:text-sm">{option.name}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Arrows: hidden on touch screens, where a swipe is more natural. */}
+      <RowArrow side="left" hidden={edges.start} onClick={() => move(-1)} />
+      <RowArrow side="right" hidden={edges.end} onClick={() => move(1)} />
+    </div>
+  );
+}
+
+function RowArrow({ side, hidden, onClick }: { side: "left" | "right"; hidden: boolean; onClick: () => void }) {
+  const Icon = side === "left" ? ChevronLeft : ChevronRight;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      tabIndex={hidden ? -1 : 0}
+      aria-hidden={hidden}
+      aria-label={side === "left" ? "Show earlier garments" : "Show more garments"}
+      className={cn(
+        "absolute top-[38%] z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-ink shadow-card transition-opacity hover:bg-surface [@media(pointer:fine)]:flex",
+        side === "left" ? "-left-3" : "-right-3",
+        hidden && "pointer-events-none opacity-0",
+      )}
+    >
+      <Icon className="size-5" aria-hidden="true" />
+    </button>
   );
 }

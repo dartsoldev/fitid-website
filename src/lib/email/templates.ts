@@ -156,6 +156,29 @@ ${input.message ? quoteBox(textToHtml(input.message)) : ""}
   };
 }
 
+/** Sent to the team inbox when someone signs in with Google for the first time. */
+export function newSignupEmail(brand: EmailBrand, input: { name: string; email: string; bonus: number; total: number; adminUrl: string }): BuiltEmail {
+  const rows: [string, string][] = [
+    ["Name", input.name || "(no name)"],
+    ["Email", input.email],
+    ["Welcome credits", input.bonus > 0 ? `${input.bonus} given` : "None (this Google account had them before)"],
+    ["Accounts so far", String(input.total)],
+  ];
+  const table = rows
+    .map(([label, value]) => `<tr><td style="padding:4px 14px 4px 0;color:${MUTED};font-size:13px;white-space:nowrap;vertical-align:top;">${label}</td><td style="padding:4px 0;font-size:14px;">${escapeHtml(value)}</td></tr>`)
+    .join("");
+  return {
+    subject: cleanSubject(`New sign-up: ${input.name || input.email}`),
+    html: layout(brand, {
+      preheader: `${input.email} signed in with Google.`,
+      heading: "New sign-up",
+      bodyHtml: `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px 0;">${table}</table>`,
+      button: { label: "See all customers", href: input.adminUrl },
+    }),
+    text: `New sign-up\n\n${rows.map(([label, value]) => `${label}: ${value}`).join("\n")}\n\nSee all customers: ${input.adminUrl}${footerText(brand)}`,
+  };
+}
+
 /** A reply written by the team in the admin inbox. */
 export function teamReplyEmail(brand: EmailBrand, input: { name: string; reply: string; originalMessage: string; subject?: string }): BuiltEmail {
   const hello = firstName(input.name) || "there";

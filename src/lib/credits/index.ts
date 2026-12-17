@@ -16,6 +16,9 @@ export interface CreditLedgerDoc {
   ref?: string;
   /** Try-on job id, for "try-on" and "refund" entries. */
   jobId?: string;
+  /** "admin_adjust" only: who did it and why. Shown in the admin, never to the shopper. */
+  adminEmail?: string;
+  note?: string;
   createdAt: Date;
 }
 
@@ -94,6 +97,44 @@ export async function refundCreditEntry(entryId: ObjectId, userId: ObjectId): Pr
   } catch (error) {
     logger.error("credit_refund_failed", { entryId: entryId.toHexString(), error });
   }
+}
+
+/**
+ * An admin gives (positive) or removes (negative) credits. `ref` comes from the form, so a
+ * double click applies once. Removing more than the balance changes nothing.
+ */
+export async function adjustCredits(input: {
+  userId: ObjectId;
+  amount: number;
+  ref: string;
+  adminEmail: string;
+  note: string;
+}): Promise<"applied" | "repeat" | "not_enough"> {
+  if (!Number.isInteger(input.amount) || input.amount === 0) throw new Error("adjustCredits needs a whole number");
+  const db = await getDb();
+  const ledger = db.collection<Omit<CreditLedgerDoc, "_id">>(collections.creditLedger);
+  let entryId: ObjectId;
+  try {
+    const entry = await ledger.insertOne({
+      userId: input.userId,
+      amount: input.amount,
+      reason: "admin_adjust",
+      ref: `admin:${input.ref}`,
+      adminEmail: input.adminEmail,
+      ...(input.note ? { note: input.note } : {}),
+      createdAt: new Date(),
+    });
+    entryId = entry.insertedId;
+  } catch (error) {
+    if (isDuplicateKey(error)) return "repeat";
+    throw error;
+  }
+  const updated = await db
+    .collection<CreditHolder>(collections.users)
+    .updateOne(input.amount < 0 ? { _id: input.userId, credits: { $gte: -input.amount } } : { _id: input.userId }, { $inc: { credits: input.amount } });
+  if (updated.modifiedCount === 1) return "applied";
+  await ledger.deleteOne({ _id: entryId });
+  return "not_enough";
 }
 
 /** The latest entries for the account page. */

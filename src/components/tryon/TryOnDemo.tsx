@@ -95,6 +95,7 @@ export function TryOnDemo({
   storeChart,
   storeToken,
   onResult,
+  onUseOwnGarment,
 }: {
   /** Store widget: the product image to try on. The garment picker is replaced by this image. */
   garmentUrl?: string;
@@ -108,6 +109,8 @@ export function TryOnDemo({
   storeToken?: string;
   /** Called with each finished image (the store widget shows it on the product page). */
   onResult?: (image: Blob) => void;
+  /** Home page: a cross on the chosen garment that switches to uploading your own garment photo. */
+  onUseOwnGarment?: () => void;
 } = {}) {
   const [person, setPerson] = useState<Picked | null>(null);
   const [garment, setGarment] = useState<Picked | null>(null);
@@ -135,6 +138,22 @@ export function TryOnDemo({
   const [making, setMaking] = useState<string | null>(null);
   const extrasRun = useRef(0);
   const colours = useMemo(() => (garmentUrl && moreGarments.length > 0 ? [garmentUrl, ...moreGarments] : NO_GARMENTS), [garmentUrl, moreGarments]);
+  // Home page: another garment was picked. Keep the shopper's photo, clear the old picture.
+  const [shownFor, setShownFor] = useState(garmentUrl);
+  if (garmentUrl !== shownFor) {
+    setShownFor(garmentUrl);
+    setActiveUrl(garmentUrl);
+    setPhase("idle");
+    setResult(null);
+    setLook(null);
+    setMessage("");
+  }
+  useEffect(() => {
+    // Work still running for the old garment must not show up for the new one.
+    run.current += 1;
+    extrasRun.current += 1;
+  }, [garmentUrl]);
+  const grid = useRef<HTMLDivElement>(null);
 
   // Cancel any in-flight polling when the component goes away.
   useEffect(
@@ -311,6 +330,8 @@ export function TryOnDemo({
     const layered = Boolean(onto ?? look);
     const personBlob = onto ?? look?.blob ?? person.blob;
     setPhase("uploading");
+    // Phones: the picture is made in place of the shopper's photo, which may be scrolled away.
+    if (window.matchMedia("(max-width: 1023px)").matches) grid.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     setElapsed(0);
     setSentAfter(0);
     setMessage("");
@@ -386,6 +407,52 @@ export function TryOnDemo({
     setMessage("");
   }
 
+  // Phones show the picture in place of the shopper's photo once there is something to show.
+  const resultInTile = busy || (phase === "done" && Boolean(result)) || Boolean(look);
+
+  /** The picture, the waiting screen or the empty state. `small` is the half-width tile on phones. */
+  function resultView(small: boolean) {
+    if (phase === "done" && result) {
+      return (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element -- generated per request, served by our own API route */}
+          <img src={result.url} alt="Generated try-on: the garment shown on your photo" className="size-full object-contain" />
+          {small ? (
+            <span className="absolute bottom-2 left-2 rounded-full bg-primary-500 px-2.5 py-1 text-xs font-medium text-white shadow-card">Your try-on</span>
+          ) : null}
+        </>
+      );
+    }
+    if (busy) {
+      return (
+        <TryOnWaiting
+          photo={look?.url ?? person?.preview}
+          // The garment is already shown next to the small tile.
+          garment={small ? undefined : (activeUrl ?? garmentUrl ?? garment?.preview)}
+          compact={small}
+          sending={phase === "uploading"}
+          seconds={elapsed}
+          sentAfter={sentAfter}
+        />
+      );
+    }
+    if (look) {
+      return (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element -- the shopper's own earlier result (local blob) */}
+          <img src={look.url} alt="Your look so far" className="size-full object-contain" />
+          <span className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2.5 py-1 text-xs font-medium text-ink shadow-card">Your look so far</span>
+        </>
+      );
+    }
+    return (
+      <div className="flex flex-col items-center gap-3 px-6 text-center text-muted">
+        <Sparkles className="size-8 text-primary-300" aria-hidden="true" />
+        <p className="text-sm">Your try-on image will appear here.</p>
+      </div>
+    );
+  }
+
   /** Demo page: keep this picture and let the shopper pick one more piece to add to it. */
   function addPiece() {
     if (!result?.blob) return;
@@ -406,23 +473,44 @@ export function TryOnDemo({
       }}
       className="grid gap-6 lg:grid-cols-12 lg:gap-8">
       <div className="lg:col-span-7">
-        <div className="grid grid-cols-2 gap-3 sm:gap-4">
-          <Dropzone
-            step="1"
-            title="Your photo"
-            hint="Front-facing, good light, head to knees"
-            icon={<UserRound className="size-6" />}
-            guide
-            picked={person}
-            disabled={busy}
-            onPick={(file) => pick(file, pickPerson)}
-            onClear={() => pickPerson(null)}
-          />
+        <div ref={grid} className="grid scroll-mt-20 grid-cols-2 gap-3 sm:gap-4">
+          {/* Phones: once a try-on starts, the picture takes the place of the shopper's photo, next to the garment. */}
+          {resultInTile ? (
+            <div aria-live="polite" className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-2xl border-2 border-primary-300 bg-surface lg:hidden">
+              {resultView(true)}
+            </div>
+          ) : null}
+          <div className={cn(resultInTile && "hidden lg:block")}>
+            <Dropzone
+              step="1"
+              title="Your photo"
+              hint="Front-facing, good light, head to knees"
+              icon={<UserRound className="size-6" />}
+              guide
+              picked={person}
+              disabled={busy}
+              onPick={(file) => pick(file, pickPerson)}
+              onClear={() => pickPerson(null)}
+            />
+          </div>
           {garmentUrl ? (
             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border-2 border-line bg-white">
               {/* eslint-disable-next-line @next/next/no-img-element -- the store's own product image, any host */}
               <img src={activeUrl ?? garmentUrl} alt="The product you are trying on" referrerPolicy="no-referrer" className="size-full object-cover" />
-              <span className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2.5 py-1 text-xs font-medium text-ink shadow-card">This product</span>
+              <span className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2.5 py-1 text-xs font-medium text-ink shadow-card">
+                {onUseOwnGarment ? "Chosen garment" : "This product"}
+              </span>
+              {onUseOwnGarment && !busy ? (
+                <button
+                  type="button"
+                  onClick={onUseOwnGarment}
+                  aria-label="Remove this garment and upload your own"
+                  title="Use your own garment photo"
+                  className="absolute right-2 top-2 flex size-9 items-center justify-center rounded-full bg-white/95 text-ink shadow-card hover:bg-white"
+                >
+                  <X className="size-4" aria-hidden="true" />
+                </button>
+              ) : null}
             </div>
           ) : (
             <Dropzone
@@ -437,6 +525,8 @@ export function TryOnDemo({
             />
           )}
         </div>
+
+        <SizeSummary compact focus={SIZE_FOCUS[chosenOrDetected ?? ""]} quizHref="#quick-size" storeChart={storeChart} className="mt-3 lg:hidden" />
 
         {colours.length > 1 ? (
           <div className="mt-3 rounded-xl border border-line bg-white px-4 py-3">
@@ -572,38 +662,16 @@ export function TryOnDemo({
 
       <div className="lg:col-span-5">
         {/* The size is known at once; the image below takes a few seconds. */}
-        <SizeSummary focus={SIZE_FOCUS[chosenOrDetected ?? ""]} quizHref="#quick-size" storeChart={storeChart} className="mb-3" />
+        <SizeSummary focus={SIZE_FOCUS[chosenOrDetected ?? ""]} quizHref="#quick-size" storeChart={storeChart} className="mb-3 hidden lg:block" />
         <div
           aria-live="polite"
-          className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface"
+          className="relative hidden aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface lg:flex"
         >
-          {phase === "done" && result ? (
-            // eslint-disable-next-line @next/next/no-img-element -- generated per request, served by our own API route
-            <img src={result.url} alt="Generated try-on: the garment shown on your photo" className="size-full object-contain" />
-          ) : busy ? (
-            <TryOnWaiting
-              photo={look?.url ?? person?.preview}
-              garment={activeUrl ?? garmentUrl ?? garment?.preview}
-              sending={phase === "uploading"}
-              seconds={elapsed}
-              sentAfter={sentAfter}
-            />
-          ) : look ? (
-            <>
-              {/* eslint-disable-next-line @next/next/no-img-element -- the shopper's own earlier result (local blob) */}
-              <img src={look.url} alt="Your look so far" className="size-full object-contain" />
-              <span className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2.5 py-1 text-xs font-medium text-ink shadow-card">Your look so far</span>
-            </>
-          ) : (
-            <div className="flex flex-col items-center gap-3 px-6 text-center text-muted">
-              <Sparkles className="size-8 text-primary-300" aria-hidden="true" />
-              <p className="text-sm">Your try-on image will appear here.</p>
-            </div>
-          )}
+          {resultView(false)}
         </div>
 
         {phase === "done" && result ? (
-          <div className="mt-4 flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 lg:mt-4">
             <ShareButton
               imageUrl={result.url}
               className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary-500 px-4 text-[15px] font-medium text-white transition-colors hover:bg-primary-600"

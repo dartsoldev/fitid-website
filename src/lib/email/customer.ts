@@ -8,8 +8,9 @@ import { logger } from "@/lib/logger";
 import type { StoreDoc } from "@/lib/stores";
 import { storePlans } from "@/lib/stores";
 import type { UserDoc } from "@/lib/users/session";
-import { emailBrand, emailConfigured, sendEmail } from "./mailer";
-import { accountDeletedEmail, outOfCreditsEmail, purchaseReceiptEmail, storePlanEmail, welcomeEmail, type StorePlanNews } from "./templates";
+import { absoluteUrl } from "@/config/site";
+import { emailBrand, emailConfigured, sendEmail, teamInbox } from "./mailer";
+import { accountDeletedEmail, newSignupEmail, outOfCreditsEmail, purchaseReceiptEmail, storePlanEmail, welcomeEmail, type StorePlanNews } from "./templates";
 
 /**
  * Automatic emails to account holders. Each one is sent after the response, so a slow
@@ -36,6 +37,19 @@ async function activeUser(userId: ObjectId): Promise<UserDoc | null> {
 export function emailWelcome(user: Pick<UserDoc, "name" | "email">, bonus: number): void {
   later("welcome", async () => {
     await sendEmail({ to: user.email, purpose: "welcome", email: welcomeEmail(emailBrand(), { name: user.name, bonus }) });
+  });
+}
+
+/** Tells the team inbox (EMAIL_NOTIFY_TO) about each new account. */
+export function emailNewSignup(user: Pick<UserDoc, "name" | "email">, bonus: number): void {
+  later("new_signup_alert", async () => {
+    if (!emailConfigured()) return;
+    const total = await (await getDb()).collection(collections.users).countDocuments();
+    await sendEmail({
+      to: teamInbox(),
+      purpose: "new_signup_alert",
+      email: newSignupEmail(emailBrand(), { name: user.name, email: user.email, bonus, total, adminUrl: absoluteUrl("/admin/customers") }),
+    });
   });
 }
 

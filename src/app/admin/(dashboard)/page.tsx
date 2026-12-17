@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getCurrentAdmin, hasPermission } from "@/lib/admin/auth/current";
+import { customerStats } from "@/lib/admin/services/customers";
 import { getDashboardData } from "@/lib/admin/services/dashboard";
 import { Forbidden } from "@/components/admin/Forbidden";
 import { formatDateTime, PageHeader, Panel, StatCard, StatusPill } from "@/components/admin/primitives";
@@ -8,7 +9,8 @@ import { Button } from "@/components/ui/Button";
 export default async function AdminDashboardPage() {
   const admin = await getCurrentAdmin();
   if (!hasPermission(admin, "dashboard.view")) return <Forbidden permission="dashboard.view" />;
-  const data = await getDashboardData();
+  const canSeeCustomers = hasPermission(admin, "customers.view");
+  const [data, customers] = await Promise.all([getDashboardData(), canSeeCustomers ? customerStats() : null]);
   const canCreate = hasPermission(admin, "blog.create");
 
   return (
@@ -18,6 +20,15 @@ export default async function AdminDashboardPage() {
         description="What's happening on the Tryonclick website."
         actions={canCreate ? <Button href="/admin/blogs/new">New post</Button> : undefined}
       />
+
+      {customers ? (
+        <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <StatCard label="Customer accounts" value={customers.total} href="/admin/customers" hint={`${customers.today} new today`} />
+          <StatCard label="New this week" value={customers.week} href="/admin/customers" hint="Signed up with Google" />
+          <StatCard label="Got 10 free credits" value={customers.bonusAccounts} href="/admin/customers" />
+          <StatCard label="Credits used on try-ons" value={customers.creditsUsed} href="/admin/usage" hint={`${customers.creditsUsedWeek} in the last 7 days`} />
+        </div>
+      ) : null}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Published posts" value={data.counts.published} href="/admin/blogs?status=published" />

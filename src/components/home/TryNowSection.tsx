@@ -13,7 +13,7 @@ export function TryNowSection() {
         id="try-now-title"
         eyebrow="Try it now"
         title="See it on you in about 15 seconds"
-        description="Pick a garment and add one photo of yourself. Your first try-on is free, with no account and no card."
+        description="Pick a garment, or upload your own, and add one photo of yourself. Your first try-on is free, with no account and no card."
       />
       <div className="mt-10 rounded-2xl border border-line bg-white p-4 sm:p-6 lg:p-8">
         {tryOnConfigured() ? (
@@ -29,11 +29,7 @@ export function TryNowSection() {
         )}
       </div>
       <p className="mt-4 text-sm text-muted">
-        Your photo is used only to make your picture and is removed within 7 days. The garments here are drawings from our{" "}
-        <a href={routes.demoStore} className="text-primary-500 underline underline-offset-2">
-          demo store
-        </a>
-        . The picture shows how a garment may look, not whether a size fits.
+        Your photo is used only to make your picture and is removed within 7 days. The garments here are sample product photos made with AI, not products for sale. The picture shows how a garment may look, not whether a size fits.
       </p>
     </Section>
   );

@@ -22,6 +22,8 @@ export const PERMISSIONS = {
   "seo.manage": "Manage SEO settings",
   "settings.manage": "Manage site settings",
   "audit.view": "View audit logs",
+  "customers.view": "View customers and their credits",
+  "customers.manage": "Give or remove credits and block customers",
   "inbox.view": "View contact messages and subscribers",
   "inbox.manage": "Reply to messages and remove messages or subscribers",
 } as const;
@@ -60,9 +62,10 @@ const managerPermissions: Permission[] = [
   "seo.manage",
   "audit.view",
   "inbox.view",
+  "customers.view",
 ];
 
-const adminPermissions: Permission[] = [...managerPermissions, "team.invite", "team.edit", "team.remove", "settings.manage", "inbox.manage"];
+const adminPermissions: Permission[] = [...managerPermissions, "team.invite", "team.edit", "team.remove", "settings.manage", "inbox.manage", "customers.manage"];
 
 export const SYSTEM_ROLES: RoleDefinition[] = [
   {
@@ -98,7 +101,7 @@ export const PERMISSION_GROUPS: { label: string; permissions: Permission[] }[] =
   { label: "Blog", permissions: ["blog.view", "blog.create", "blog.edit", "blog.publish", "blog.delete"] },
   { label: "Content", permissions: ["category.manage", "media.manage"] },
   { label: "Team", permissions: ["team.view", "team.invite", "team.edit", "team.remove"] },
-  { label: "Customers", permissions: ["inbox.view", "inbox.manage"] },
+  { label: "Customers", permissions: ["customers.view", "customers.manage", "inbox.view", "inbox.manage"] },
   { label: "Site", permissions: ["seo.manage", "settings.manage", "audit.view"] },
 ];
 
