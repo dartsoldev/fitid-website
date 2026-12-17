@@ -88,7 +88,7 @@ export default function DemoStorePage() {
         <SectionHeading id="demo-steps-title" eyebrow="How to test it" title="Three steps, about a minute" />
         <StepList steps={steps} className="mt-10" />
         <HonestyNote className="mt-10" title="What to expect">
-          You get one free try-on without an account, and 10 more when you sign in. A picture takes about 15 seconds; the first one after a quiet
+          You get 2 free try-ons without an account, and 10 more when you sign in. A picture takes about 15 seconds; the first one after a quiet
           period can take up to a minute. The product pictures in this shop are drawings, so results on a real store with
           real product photos look more natural. Your photo is removed within 7 days and is never sent to the store.
         </HonestyNote>

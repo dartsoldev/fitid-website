@@ -101,7 +101,7 @@ export default function TermsPage() {
           content: (
             <ul>
               <li>
-                Everyone gets one free try-on without an account. Signed-in shoppers can use try-on credits: a welcome bonus, and packs they buy.
+                Everyone gets 2 free try-ons without an account. Signed-in shoppers can use try-on credits: a welcome bonus, and packs they buy.
                 One credit pays for one try-on picture, and is used only after the free try-on.
               </li>
               <li>If a picture paid with a credit cannot be made, the credit is returned automatically.</li>

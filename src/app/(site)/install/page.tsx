@@ -77,7 +77,7 @@ export default function InstallPage() {
         <div className="mt-8 grid gap-4">
           <HonestyNote title="Free while we are in early access">
             With a free store key (from your <a href={routes.dashboard} className="text-primary-500 underline underline-offset-2">store dashboard</a>)
-            each shopper gets {TRYON_STORE_PER_DAY} free try-ons a day on your store. Without a key they get one, then they are asked to sign in. Paid
+            each shopper gets {TRYON_STORE_PER_DAY} free try-ons a day on your store. Without a key they get 2, then they are asked to sign in. Paid
             plans with higher limits are not available yet. Write to{" "}
             <a href={`mailto:${siteConfig.contact.business}`} className="text-primary-500 underline underline-offset-2">
               {siteConfig.contact.business}

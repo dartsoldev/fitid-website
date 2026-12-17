@@ -3,6 +3,7 @@ import { HttpError, RateLimitError } from "@/lib/admin/auth/errors";
 import { localRateLimiter } from "@/lib/admin/auth/rate-limit";
 import { refundCreditForJob } from "@/lib/credits";
 import { TRYON_CATEGORIES, TRYON_PHOTO_TYPES, type TryOnStatusResponse } from "@/lib/tryon/config";
+import { readFreeTries, removeFreeTry } from "@/lib/tryon/free-tries";
 import { assertJobId, clientIp, FREE_TRY_COOKIE, FREE_TRY_COOKIE_OPTIONS, modelFetch, tryOnError, tryOnJson, TRYON_LIMITS } from "@/lib/tryon/server";
 
 export const runtime = "nodejs";
@@ -48,9 +49,12 @@ export async function GET(request: NextRequest, context: { params: Promise<{ id:
       body = { status: "processing" };
     }
     const reply = tryOnJson(body);
-    // The device's one free try-on failed: give it back.
-    if (body.status === "failed" && data.error_code !== "expired" && request.cookies.get(FREE_TRY_COOKIE)?.value === id) {
-      reply.cookies.set(FREE_TRY_COOKIE, "", { ...FREE_TRY_COOKIE_OPTIONS, maxAge: 0 });
+    // One of the device's free try-ons failed: give it back.
+    const freeUsed = readFreeTries(request.cookies.get(FREE_TRY_COOKIE)?.value);
+    if (body.status === "failed" && data.error_code !== "expired" && freeUsed.includes(id)) {
+      const rest = removeFreeTry(freeUsed, id);
+      if (rest) reply.cookies.set(FREE_TRY_COOKIE, rest, FREE_TRY_COOKIE_OPTIONS);
+      else reply.cookies.set(FREE_TRY_COOKIE, "", { ...FREE_TRY_COOKIE_OPTIONS, maxAge: 0 });
     }
     return reply;
   } catch (error) {

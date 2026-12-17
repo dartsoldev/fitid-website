@@ -22,7 +22,7 @@ export const homeFaq: FaqItem[] = [
   {
     question: "Is Tryonclick free to use?",
     answer:
-      `Yes, today it is. Your first try-on is free with no account or card, and you get ${SIGNUP_BONUS_CREDITS} more when you sign in with Google. Also, stores can add the try-on button free while we are in early access. Paid plans with higher limits will come later, and their prices will be on the Pricing page before anyone is charged.`,
+      `Yes, today it is. Your first 2 try-ons are free with no account or card, and you get ${SIGNUP_BONUS_CREDITS} more when you sign in with Google. Also, stores can add the try-on button free while we are in early access. Paid plans with higher limits will come later, and their prices will be on the Pricing page before anyone is charged.`,
   },
   {
     question: "Which stores and platforms does Tryonclick work with?",
@@ -95,7 +95,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         question: "Is it free?",
-        answer: `Your first try-on is free, with no account and no card. Sign in with Google and you get ${SIGNUP_BONUS_CREDITS} free credits. One credit makes one picture. Packs of extra credits will be on sale on your account page soon.`,
+        answer: `Your first 2 try-ons are free, with no account and no card. Sign in with Google and you get ${SIGNUP_BONUS_CREDITS} free credits. One credit makes one picture. Packs of extra credits will be on sale on your account page soon.`,
       },
       {
         question: "How long does a picture take?",

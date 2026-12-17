@@ -56,8 +56,8 @@ export default function PrivacyPage() {
                 one-way code of your Google account, so the welcome bonus is not given twice.
               </p>
               <p>
-                <strong>Your free try-on.</strong> When you use the free try-on without an account, we set one cookie that remembers it on your device
-                for a year. It holds only a reference to that picture and is not used to follow you.
+                <strong>Your free try-ons.</strong> When you use a free try-on without an account, we set one cookie that remembers it on your device
+                for a year. It holds only references to those pictures and is not used to follow you.
               </p>
               <p>
                 <strong>Store accounts.</strong> If you add a store, we keep its name, website addresses, key and plan,

@@ -19,8 +19,8 @@ const QUIET = [routes.signIn, routes.account, routes.dashboard, routes.credits, 
 
 const TEXT: Record<SignUpReason, { title: string; body: string }> = {
   invite: { title: `Get ${SIGNUP_BONUS_CREDITS} free try-ons`, body: "Make a free account and see more clothes on yourself before you buy." },
-  after_try: { title: `Like it? Get ${SIGNUP_BONUS_CREDITS} more, free`, body: "That was your free try-on. Make a free account to keep going." },
-  limit: { title: `Get ${SIGNUP_BONUS_CREDITS} more try-ons, free`, body: "You have used your free try-on. Make a free account to make this picture." },
+  after_try: { title: `Like it? Get ${SIGNUP_BONUS_CREDITS} more, free`, body: "That was your last free try-on. Make a free account to keep going." },
+  limit: { title: `Get ${SIGNUP_BONUS_CREDITS} more try-ons, free`, body: "You have used your 2 free try-ons. Make a free account to make this picture." },
 };
 
 /**

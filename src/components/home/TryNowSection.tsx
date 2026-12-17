@@ -13,7 +13,7 @@ export function TryNowSection() {
         id="try-now-title"
         eyebrow="Try it now"
         title="See it on you in about 15 seconds"
-        description="Pick a garment, or upload your own, and add one photo of yourself. Your first try-on is free, with no account and no card."
+        description="Pick a garment, or upload your own, and add one photo of yourself. Your first 2 try-ons are free, with no account and no card."
       />
       <div className="mt-10 rounded-2xl border border-line bg-white p-4 sm:p-6 lg:p-8">
         {tryOnConfigured() ? (

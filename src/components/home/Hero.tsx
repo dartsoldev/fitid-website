@@ -24,7 +24,7 @@ const promises = [
   {
     icon: Gift,
     title: "Free to try",
-    body: "Your first try-on needs no account. Sign in for 10 more, free.",
+    body: "Your first 2 try-ons need no account. Sign in for 10 more, free.",
   },
   {
     icon: Timer,

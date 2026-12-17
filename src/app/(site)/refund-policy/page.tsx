@@ -28,7 +28,7 @@ export default function RefundPolicyPage() {
           title: "1. What is free",
           content: (
             <p>
-              Everyone gets one free try-on without an account, and new accounts get {SIGNUP_BONUS_CREDITS} free credits. Stores can use the
+              Everyone gets 2 free try-ons without an account, and new accounts get {SIGNUP_BONUS_CREDITS} free credits. Stores can use the
               Tryonclick button free during early access. Nothing free is charged, so there is nothing to refund.
             </p>
           ),

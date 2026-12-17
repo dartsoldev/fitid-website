@@ -1,9 +1,9 @@
 /**
  * Credit rules, shared by the server, the pages and the tests (no server-only imports).
  *
- * Every device gets one free try-on without an account. A signed-in shopper has a
+ * Every device gets 2 free try-ons without an account. A signed-in shopper has a
  * credit balance: SIGNUP_BONUS credits when the account is made, plus any credits bought.
- * A credit is only used once the free try-on is gone, and a failed try-on gives it back.
+ * A credit is only used once the free try-ons are gone, and a failed try-on gives it back.
  */
 export const SIGNUP_BONUS_CREDITS = 10;
 
@@ -41,6 +41,6 @@ export function choosePayment(input: { freeLeft: boolean; signedIn: boolean; cre
 
 export function blockedMessage(reason: "sign_in" | "no_credits"): string {
   return reason === "sign_in"
-    ? `You have used your free try-on. Sign in with Google to get ${SIGNUP_BONUS_CREDITS} more, free.`
+    ? `You have used your 2 free try-ons. Sign in with Google to get ${SIGNUP_BONUS_CREDITS} more, free.`
     : "You have used all your credits. Get more on the credits page.";
 }

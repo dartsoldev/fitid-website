@@ -7,6 +7,7 @@ import { emailLowCredits, emailOutOfCredits } from "@/lib/email/customer";
 import { logger } from "@/lib/logger";
 import { storeForTryOn } from "@/lib/stores";
 import { TRYON_AUTO, TRYON_CATEGORIES, TRYON_PHOTO_TYPES, TRYON_STEPS } from "@/lib/tryon/config";
+import { addFreeTry, freeTriesLeft, readFreeTries } from "@/lib/tryon/free-tries";
 import { ALL_SCOPE, recordTryOn, storeScope } from "@/lib/usage";
 import { currentUser } from "@/lib/users/session";
 import {
@@ -89,8 +90,9 @@ export async function POST(request: NextRequest) {
     // A try-on paid with a credit: who paid, and the ledger entry to give back if it fails.
     let paidWith: { userId: ObjectId; entryId: ObjectId } | null = null;
     let creditsLeft: number | undefined;
-    // This device is using its one free try-on now.
+    // This device is using one of its free try-ons now (the cookie's value after this one).
     let usesGuestTry = false;
+    const freeUsed = readFreeTries(request.cookies.get(FREE_TRY_COOKIE)?.value);
     // Made through a store's key (the widget on a store's own website)?
     let storeId: string | null = null;
     if (!isExtra && form.has("storeToken")) {
@@ -109,10 +111,10 @@ export async function POST(request: NextRequest) {
         const mine = await rateLimiter.hit(`tryon:store-ip:${ip}`, TRYON_LIMITS.storeShopper.limit, TRYON_LIMITS.storeShopper.windowMs);
         free = mine.ok;
         remaining = mine.remaining;
-      } else if (!request.cookies.has(FREE_TRY_COOKIE)) {
+      } else if (freeTriesLeft(freeUsed) > 0) {
         const mine = await rateLimiter.hit(`tryon:guest-ip:${ip}`, TRYON_LIMITS.guestPerIp.limit, TRYON_LIMITS.guestPerIp.windowMs);
         free = usesGuestTry = mine.ok;
-        remaining = 0;
+        if (free) remaining = freeTriesLeft(freeUsed) - 1;
       }
       if (!free) {
         // Free try-ons are used up: a signed-in shopper can pay with a credit.
@@ -167,7 +169,7 @@ export async function POST(request: NextRequest) {
       { id: data.id, remaining, credits: creditsLeft, usedCredit: Boolean(paidWith), extrasToken: isExtra ? undefined : issueExtrasToken(ip) },
       202,
     );
-    if (usesGuestTry) reply.cookies.set(FREE_TRY_COOKIE, data.id, FREE_TRY_COOKIE_OPTIONS);
+    if (usesGuestTry) reply.cookies.set(FREE_TRY_COOKIE, addFreeTry(freeUsed, data.id), FREE_TRY_COOKIE_OPTIONS);
     // Where the wait went, in milliseconds. Visible in the browser's network tab; holds nothing private.
     reply.headers.set("Server-Timing", `images;dur=${imagesReady - started}, limits;dur=${allowed - imagesReady}, model;dur=${Date.now() - allowed}`);
     return reply;

@@ -54,7 +54,7 @@ export default async function CustomerPage({
 
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard label="Credits left" value={customer.credits} />
-        <StatCard label="Credits used" value={customer.used} hint="The free try-on without an account is not counted here" />
+        <StatCard label="Credits used" value={customer.used} hint="The free try-ons without an account are not counted here" />
         <StatCard label="Credits bought" value={customer.bought} />
       </div>
 

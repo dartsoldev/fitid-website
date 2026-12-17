@@ -14,7 +14,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "Free Virtual Try-On for Clothes Online",
   description:
-    "Try clothes on a photo of yourself with AI. Upload your photo and a garment, and see it on you in under a minute. The first one is free, no sign-up.",
+    "Try clothes on a photo of yourself with AI. Upload your photo and a garment, and see it on you in under a minute. The first 2 are free, no sign-up.",
   path: routes.tryOn,
   keywords: ["virtual try on clothes online free", "try clothes on virtually", "AI try on clothes free", "virtual try on no sign up"],
 });
@@ -36,7 +36,7 @@ export default function TryOnPage() {
       <PageHero
         eyebrow="Live demo"
         title="Try a garment on your own photo"
-        description={`Add a photo of yourself and a photo of the clothing. Tryonclick's AI generates a new image with the garment on you. Your first try-on is free, no account needed.`}
+        description={`Add a photo of yourself and a photo of the clothing. Tryonclick's AI generates a new image with the garment on you. Your first 2 try-ons are free, no account needed.`}
         breadcrumbs={[{ name: "Try It Live", path: routes.tryOn }]}
       />
 

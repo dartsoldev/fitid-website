@@ -626,7 +626,9 @@ export function TryOnDemo({
               : remaining !== null
               ? storeToken
                 ? `${remaining} free ${remaining === 1 ? "try" : "tries"} left today.`
-                : "This is your free try-on."
+                : remaining > 0
+                  ? `Free try-on. ${remaining} more free without an account.`
+                  : "That was your last free try-on."
               : look && !garment
                 ? "Now add the next piece, for example trousers."
                 : !person || !(garment || garmentUrl)

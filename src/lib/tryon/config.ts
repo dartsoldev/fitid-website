@@ -28,8 +28,8 @@ export const TRYON_MAX_SIDE = 864;
 /** Upload cap per image after browser downscaling (kept under common 4.5 MB request limits for both files together). */
 export const TRYON_MAX_UPLOAD_BYTES = 2_000_000;
 
-/** Free try-ons on this website without an account, once per device. After that: sign in. */
-export const TRYON_FREE_GUEST = 1;
+/** Free try-ons on this website without an account, per device. After that: sign in. */
+export const TRYON_FREE_GUEST = 2;
 
 /** Free try-ons a day for each shopper of a store that uses its store key. Their shoppers never have to sign in. */
 export const TRYON_STORE_PER_DAY = 3;

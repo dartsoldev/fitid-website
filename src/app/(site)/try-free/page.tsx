@@ -17,7 +17,7 @@ import { Section } from "@/components/ui/Section";
  */
 export const metadata: Metadata = createMetadata({
   title: "See Clothes on You Before You Buy, Free",
-  description: `Upload one photo and see a garment on you in about 15 seconds. Your first try-on is free: no account, no card.`,
+  description: `Upload one photo and see a garment on you in about 15 seconds. Your first 2 try-ons are free: no account, no card.`,
   path: routes.lpShoppers,
   noIndex: true,
 });
@@ -37,7 +37,7 @@ export default function TryFreePage() {
             <p className="text-sm font-semibold uppercase tracking-[0.08em] text-primary-500">Free virtual try-on</p>
             <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">See clothes on you before you buy</h1>
             <p className="mt-4 text-lg text-muted">
-              Add one photo and pick a garment. Your first try-on is free, with no account and no card.
+              Add one photo and pick a garment. Your first 2 try-ons are free, with no account and no card.
             </p>
           </div>
           <ol className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-3">

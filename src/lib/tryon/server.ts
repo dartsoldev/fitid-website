@@ -28,7 +28,8 @@ export const TRYON_LIMITS = {
   storeShopper: { limit: isProd ? TRYON_STORE_PER_DAY : 30, windowMs: DAY_MS },
   // The free try without an account is counted by a cookie on the device. Many phones share one
   // internet address, so the address only stops people who keep deleting the cookie.
-  guestPerIp: { limit: isProd ? 5 : 30, windowMs: DAY_MS },
+  // Free tries without an account from one internet address a day: room for a few devices at home.
+  guestPerIp: { limit: isProd ? 8 : 30, windowMs: DAY_MS },
   global: { limit: intFromEnv("TRYON_DEMO_GLOBAL_PER_DAY", 200), windowMs: DAY_MS },
   pollPerIp: { limit: 900, windowMs: 10 * 60 * 1000 },
   // Waking the GPU early (see warmUp in /api/tryon).

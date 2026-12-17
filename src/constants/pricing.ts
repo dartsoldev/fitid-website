@@ -95,7 +95,7 @@ export const pricingToday: PricingTodayItem[] = [
     price: "Free",
     status: "now",
     points: [
-      "First try-on free, no account or card",
+      "First 2 try-ons free, no account or card",
       `${SIGNUP_BONUS_CREDITS} more free credits when you sign in`,
       "Size suggestion included",
     ],
