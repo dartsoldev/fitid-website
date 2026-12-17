@@ -19,6 +19,7 @@ import {
   Settings,
   ShieldCheck,
   UserRound,
+  Coins,
   Users,
   X,
 } from "lucide-react";
@@ -39,6 +40,7 @@ const icons = {
   audit: ScrollText,
   inbox: Inbox,
   customers: UserRound,
+  credits: Coins,
   subscribers: MailPlus,
 } as const;
 

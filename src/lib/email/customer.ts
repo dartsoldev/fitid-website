@@ -1,7 +1,7 @@
 import "server-only";
 import type { ObjectId } from "mongodb";
 import { after } from "next/server";
-import { formatMoney } from "@/lib/billing/packs";
+import { CREDIT_PACKS, formatMoney } from "@/lib/billing/packs";
 import { canSellCredits, readBillingConfig } from "@/lib/billing/rules";
 import { collections, getDb } from "@/lib/db/mongo";
 import { logger } from "@/lib/logger";
@@ -10,7 +10,9 @@ import { storePlans } from "@/lib/stores";
 import type { UserDoc } from "@/lib/users/session";
 import { absoluteUrl } from "@/config/site";
 import { emailBrand, emailConfigured, sendEmail, teamInbox } from "./mailer";
-import { accountDeletedEmail, newSignupEmail, outOfCreditsEmail, purchaseReceiptEmail, storePlanEmail, welcomeEmail, type StorePlanNews } from "./templates";
+import { LOW_CREDITS_GAP_MS } from "./automation-rules";
+import { emailAutomationCached } from "./automation";
+import { accountDeletedEmail, lowCreditsEmail, newSignupEmail, outOfCreditsEmail, purchaseReceiptEmail, storePlanEmail, welcomeEmail, type StorePlanNews } from "./templates";
 
 /**
  * Automatic emails to account holders. Each one is sent after the response, so a slow
@@ -72,6 +74,40 @@ export function emailOutOfCredits(userId: ObjectId): void {
       to: user.email,
       purpose: "out_of_credits",
       email: outOfCreditsEmail(emailBrand(), { name: user.name, canBuy: canSellCredits(readBillingConfig()) }),
+    });
+  });
+}
+
+/**
+ * "You're running low": once a balance falls to the admin's number (Admin → Settings) or under,
+ * but not zero (that has its own email). Only while packs are on sale, at most once a week.
+ */
+export function emailLowCredits(userId: ObjectId): void {
+  later("low_credits", async () => {
+    if (!emailConfigured() || !canSellCredits(readBillingConfig())) return;
+    const settings = await emailAutomationCached();
+    if (!settings.lowCreditsOn) return;
+    const now = new Date();
+    // One atomic step: low but not empty, and not told recently. Two tabs cannot both send.
+    const user = await (await getDb()).collection<UserDoc & { lowCreditsEmailAt?: Date }>(collections.users).findOneAndUpdate(
+      {
+        _id: userId,
+        status: "active",
+        credits: { $gt: 0, $lte: settings.lowCreditsAt },
+        $or: [{ lowCreditsEmailAt: { $exists: false } }, { lowCreditsEmailAt: { $lt: new Date(now.getTime() - LOW_CREDITS_GAP_MS) } }],
+      },
+      { $set: { lowCreditsEmailAt: now } },
+    );
+    if (!user) return;
+    const cheapest = [...CREDIT_PACKS].sort((a, b) => a.priceCents - b.priceCents)[0]!;
+    await sendEmail({
+      to: user.email,
+      purpose: "low_credits",
+      email: lowCreditsEmail(emailBrand(), {
+        name: user.name,
+        credits: Math.max(0, user.credits ?? 0),
+        cheapest: { name: cheapest.name, credits: cheapest.credits, price: formatMoney(cheapest.priceCents) },
+      }),
     });
   });
 }

@@ -13,9 +13,9 @@ export interface CreditPack {
 }
 
 export const CREDIT_PACKS: readonly CreditPack[] = [
-  { id: "small", name: "Small", credits: 60, priceCents: 500, note: "Good for one shopping trip" },
-  { id: "popular", name: "Popular", credits: 150, priceCents: 900, note: "Good for a new season's wardrobe", popular: true },
-  { id: "large", name: "Large", credits: 400, priceCents: 1900, note: "Good for regular shoppers and families" },
+  { id: "starter", name: "Starter", credits: 60, priceCents: 699, note: "Good for one shopping trip" },
+  { id: "plus", name: "Plus", credits: 175, priceCents: 1499, note: "Good for a new season's wardrobe", popular: true },
+  { id: "pro", name: "Pro", credits: 400, priceCents: 2999, note: "Good for regular shoppers and families" },
 ];
 
 export function findPack(id: unknown): CreditPack | null {

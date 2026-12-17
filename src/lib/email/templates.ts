@@ -254,6 +254,23 @@ export function outOfCreditsEmail(brand: EmailBrand, input: { name: string; canB
   };
 }
 
+/** A few credits left: a friendly nudge with the cheapest pack. Only sent while packs are on sale. */
+export function lowCreditsEmail(brand: EmailBrand, input: { name: string; credits: number; cheapest: { name: string; credits: number; price: string } }): BuiltEmail {
+  const hello = firstName(input.name) || "there";
+  const left = `${input.credits} try-on ${input.credits === 1 ? "credit" : "credits"}`;
+  const offer = `Want to keep trying clothes on? The ${input.cheapest.name} pack gives you ${input.cheapest.credits} credits for ${input.cheapest.price}. Credits do not expire while your account is open.`;
+  return {
+    subject: cleanSubject(`You have ${left} left`),
+    html: layout(brand, {
+      preheader: `Top up before you run out.`,
+      heading: `Hi ${hello}, you're running low.`,
+      bodyHtml: `${bigNumber(String(input.credits), input.credits === 1 ? "credit left" : "credits left")}${P(escapeHtml(offer))}`,
+      button: { label: "Get more credits", href: `${brand.url}/credits` },
+    }),
+    text: `Hi ${hello}, you have ${left} left.\n\n${offer}\n${brand.url}/credits${footerText(brand)}`,
+  };
+}
+
 export function purchaseReceiptEmail(
   brand: EmailBrand,
   input: { name: string; credits: number; amount: string; balance: number; date: string; reference: string },

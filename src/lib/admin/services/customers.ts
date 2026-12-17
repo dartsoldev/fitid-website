@@ -1,6 +1,6 @@
 import "server-only";
 import { ObjectId, type Filter } from "mongodb";
-import { creditHistory, type CreditReason } from "@/lib/credits";
+import { creditHistory, type CreditLedgerDoc, type CreditReason } from "@/lib/credits";
 import { collections, getDb } from "@/lib/db/mongo";
 import type { UserDoc } from "@/lib/users/session";
 
@@ -58,18 +58,126 @@ async function toViews(users: UserDoc[]): Promise<CustomerView[]> {
   });
 }
 
-export async function listCustomers(query: { q: string; page: number; pageSize: number }) {
-  const col = (await getDb()).collection<UserDoc>(collections.users);
-  const filter: Filter<UserDoc> = {};
+/** Which customers the list shows. "low" uses the running-low number from Admin → Settings. */
+export type CustomerShow = "all" | "low" | "none" | "blocked";
+export const CUSTOMER_SHOW: { value: CustomerShow; label: string }[] = [
+  { value: "all", label: "Everyone" },
+  { value: "low", label: "Running low" },
+  { value: "none", label: "No credits left" },
+  { value: "blocked", label: "Blocked" },
+];
+
+export function readShow(value: unknown): CustomerShow {
+  return CUSTOMER_SHOW.some((option) => option.value === value) ? (value as CustomerShow) : "all";
+}
+
+const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+function customerFilter(query: { q: string; show?: CustomerShow; lowAt?: number }): Filter<UserDoc> {
+  const parts: Filter<UserDoc>[] = [];
   if (query.q) {
-    const rx = { $regex: query.q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" };
-    filter.$or = [{ email: rx }, { name: rx }];
+    const rx = { $regex: escapeRegex(query.q), $options: "i" };
+    parts.push({ $or: [{ email: rx }, { name: rx }] });
   }
+  if (query.show === "low") parts.push({ credits: { $gt: 0, $lte: query.lowAt ?? 5 } });
+  if (query.show === "none") parts.push({ $or: [{ credits: { $exists: false } }, { credits: { $lte: 0 } }] });
+  if (query.show === "blocked") parts.push({ status: "blocked" });
+  return parts.length === 0 ? {} : parts.length === 1 ? parts[0]! : { $and: parts };
+}
+
+export async function listCustomers(query: { q: string; page: number; pageSize: number; show?: CustomerShow; lowAt?: number }) {
+  const col = (await getDb()).collection<UserDoc>(collections.users);
+  const filter = customerFilter(query);
   const [total, users] = await Promise.all([
     col.countDocuments(filter),
     col.find(filter).sort({ createdAt: -1 }).skip((query.page - 1) * query.pageSize).limit(query.pageSize).toArray(),
   ]);
   return { items: await toViews(users), total, page: query.page, pageSize: query.pageSize, totalPages: Math.max(1, Math.ceil(total / query.pageSize)) };
+}
+
+/** Everyone matching the search, for the CSV download. Read in batches so a big list stays light. */
+export async function exportCustomers(query: { q: string; show?: CustomerShow; lowAt?: number }, limit = 50_000): Promise<CustomerView[]> {
+  const col = (await getDb()).collection<UserDoc>(collections.users);
+  const users = await col.find(customerFilter(query)).sort({ createdAt: -1 }).limit(limit).toArray();
+  const out: CustomerView[] = [];
+  for (let i = 0; i < users.length; i += 1000) out.push(...(await toViews(users.slice(i, i + 1000))));
+  return out;
+}
+
+export interface CreditEntryView {
+  id: string;
+  customerId: string;
+  name: string;
+  email: string;
+  amount: number;
+  reason: CreditReason;
+  adminEmail: string | null;
+  note: string | null;
+  createdAt: string;
+}
+
+export const CREDIT_REASONS: CreditReason[] = ["signup_bonus", "tryon", "refund_failed_tryon", "purchase", "admin_adjust"];
+
+export function readReason(value: unknown): CreditReason | "all" {
+  return CREDIT_REASONS.includes(value as CreditReason) ? (value as CreditReason) : "all";
+}
+
+/** Every credit change across all customers, newest first, with who it belongs to. */
+export async function listCreditEntries(query: { q: string; reason: CreditReason | "all"; page: number; pageSize: number }) {
+  const db = await getDb();
+  const filter: Filter<CreditLedgerDoc> = {};
+  if (query.reason !== "all") filter.reason = query.reason;
+  if (query.q) {
+    const rx = { $regex: escapeRegex(query.q), $options: "i" };
+    const ids = await db
+      .collection<UserDoc>(collections.users)
+      .find({ $or: [{ email: rx }, { name: rx }] }, { projection: { _id: 1 } })
+      .limit(500)
+      .toArray();
+    filter.userId = { $in: ids.map((u) => u._id) };
+  }
+  const ledger = db.collection<CreditLedgerDoc>(collections.creditLedger);
+  const [total, entries] = await Promise.all([
+    ledger.countDocuments(filter),
+    ledger.find(filter).sort({ createdAt: -1 }).skip((query.page - 1) * query.pageSize).limit(query.pageSize).toArray(),
+  ]);
+  return {
+    items: await withOwners(entries),
+    total,
+    page: query.page,
+    pageSize: query.pageSize,
+    totalPages: Math.max(1, Math.ceil(total / query.pageSize)),
+  };
+}
+
+async function withOwners(entries: CreditLedgerDoc[]): Promise<CreditEntryView[]> {
+  const ids = [...new Set(entries.map((e) => e.userId.toHexString()))].map((id) => new ObjectId(id));
+  const owners = new Map(
+    (await (await getDb()).collection<UserDoc>(collections.users).find({ _id: { $in: ids } }, { projection: { name: 1, email: 1 } }).toArray()).map((u) => [
+      u._id.toHexString(),
+      u,
+    ]),
+  );
+  return entries.map((e) => {
+    const owner = owners.get(e.userId.toHexString());
+    return {
+      id: e._id.toHexString(),
+      customerId: e.userId.toHexString(),
+      name: owner?.name ?? "(deleted account)",
+      email: owner?.email ?? "",
+      amount: e.amount,
+      reason: e.reason,
+      adminEmail: e.adminEmail ?? null,
+      note: e.note ?? null,
+      createdAt: e.createdAt.toISOString(),
+    };
+  });
+}
+
+/** All matching credit changes, for the CSV download. */
+export async function exportCreditEntries(query: { q: string; reason: CreditReason | "all" }, limit = 100_000): Promise<CreditEntryView[]> {
+  const first = await listCreditEntries({ ...query, page: 1, pageSize: limit });
+  return first.items;
 }
 
 export interface CustomerStats {

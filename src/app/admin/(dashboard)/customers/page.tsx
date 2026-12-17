@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCurrentAdmin, hasPermission } from "@/lib/admin/auth/current";
-import { customerStats, listCustomers } from "@/lib/admin/services/customers";
+import { CUSTOMER_SHOW, customerStats, listCustomers, readShow } from "@/lib/admin/services/customers";
+import { emailAutomationCached } from "@/lib/email/automation";
 import { Forbidden } from "@/components/admin/Forbidden";
-import { Alert, Input } from "@/components/admin/form";
+import { Alert, Input, Select } from "@/components/admin/form";
 import { EmptyState, formatDateTime, PageHeader, Pagination, StatCard, StatusPill, Table, Td, Th } from "@/components/admin/primitives";
 import { Button } from "@/components/ui/Button";
 
@@ -15,14 +16,18 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
   const raw = await searchParams;
   const q = (raw.q ?? "").trim().slice(0, 120);
   const page = Math.max(1, Number.parseInt(raw.page ?? "1", 10) || 1);
-  const [result, stats] = await Promise.all([listCustomers({ q, page, pageSize: 25 }), customerStats()]);
-  const buildHref = (p: number) => {
+  const show = readShow(raw.show);
+  const { lowCreditsAt } = await emailAutomationCached();
+  const [result, stats] = await Promise.all([listCustomers({ q, page, pageSize: 25, show, lowAt: lowCreditsAt }), customerStats()]);
+  const query = (p?: number) => {
     const params = new URLSearchParams();
     if (q) params.set("q", q);
-    if (p > 1) params.set("page", String(p));
+    if (show !== "all") params.set("show", show);
+    if (p && p > 1) params.set("page", String(p));
     const qs = params.toString();
-    return `/admin/customers${qs ? `?${qs}` : ""}`;
+    return qs ? `?${qs}` : "";
   };
+  const buildHref = (p: number) => `/admin/customers${query(p)}`;
 
   return (
     <>
@@ -40,13 +45,27 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
         </Alert>
       ) : null}
 
-      <form className="grid gap-3 rounded-xl border border-line bg-white p-4 sm:grid-cols-[1fr_auto]" role="search">
+      <form className="grid gap-3 rounded-xl border border-line bg-white p-4 sm:grid-cols-[1fr_14rem_auto]" role="search">
         <Input name="q" type="search" defaultValue={q} placeholder="Search name or email" aria-label="Search" />
-        <div className="flex gap-2">
+        <Select name="show" defaultValue={show} aria-label="Show">
+          {CUSTOMER_SHOW.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.value === "low" ? `Running low (${lowCreditsAt} or fewer)` : option.label}
+            </option>
+          ))}
+        </Select>
+        <div className="flex flex-wrap gap-2">
           <Button type="submit" variant="secondary" className="h-10">
             Search
           </Button>
-          {q ? (
+          {/* A plain link: the browser downloads the file. */}
+          <a
+            href={`/admin/customers/export${query()}`}
+            className="inline-flex h-10 items-center rounded-lg border border-line bg-white px-4 text-sm font-medium text-ink hover:bg-surface"
+          >
+            Download CSV
+          </a>
+          {q || show !== "all" ? (
             <Button href="/admin/customers" variant="ghost" className="h-10">
               Clear
             </Button>

@@ -3,7 +3,7 @@ import type { Permission } from "@/lib/admin/permissions";
 export interface AdminNavItem {
   label: string;
   href: string;
-  icon: "dashboard" | "posts" | "categories" | "media" | "users" | "roles" | "settings" | "audit" | "inbox" | "subscribers" | "customers";
+  icon: "dashboard" | "posts" | "categories" | "media" | "users" | "roles" | "settings" | "audit" | "inbox" | "subscribers" | "customers" | "credits";
   /** Any of these permissions shows the item. Enforcement is server-side. */
   permissions: Permission[];
 }
@@ -28,6 +28,7 @@ export const adminNav: { heading: string; items: AdminNavItem[] }[] = [
     heading: "Customers",
     items: [
       { label: "Customers", href: "/admin/customers", icon: "customers", permissions: ["customers.view"] },
+      { label: "Credit history", href: "/admin/credits", icon: "credits", permissions: ["customers.view"] },
       { label: "Inbox", href: "/admin/inbox", icon: "inbox", permissions: ["inbox.view"] },
       { label: "Subscribers", href: "/admin/subscribers", icon: "subscribers", permissions: ["inbox.view"] },
     ],

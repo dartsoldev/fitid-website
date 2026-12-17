@@ -3,7 +3,7 @@ import { HttpError, ValidationError } from "@/lib/admin/auth/errors";
 import { rateLimiter } from "@/lib/admin/auth/rate-limit";
 import type { ObjectId } from "mongodb";
 import { blockedMessage, choosePayment, linkCreditToJob, refundCreditEntry, spendCredit } from "@/lib/credits";
-import { emailOutOfCredits } from "@/lib/email/customer";
+import { emailLowCredits, emailOutOfCredits } from "@/lib/email/customer";
 import { logger } from "@/lib/logger";
 import { storeForTryOn } from "@/lib/stores";
 import { TRYON_AUTO, TRYON_CATEGORIES, TRYON_PHOTO_TYPES, TRYON_STEPS } from "@/lib/tryon/config";
@@ -158,6 +158,7 @@ export async function POST(request: NextRequest) {
     if (paidWith) {
       await linkCreditToJob(paidWith.entryId, data.id);
       if (creditsLeft === 0) emailOutOfCredits(paidWith.userId);
+      else emailLowCredits(paidWith.userId);
     }
     // Counted after the reply is sent, so the shopper does not wait for it.
     const scopes = storeId ? [ALL_SCOPE, storeScope(storeId)] : [ALL_SCOPE];

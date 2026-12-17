@@ -6,6 +6,7 @@ import {
   cleanSubject,
   contactReceivedEmail,
   escapeHtml,
+  lowCreditsEmail,
   newSignupEmail,
   outOfCreditsEmail,
   purchaseReceiptEmail,
@@ -103,6 +104,14 @@ describe("account and payment emails", () => {
     assert.ok(!closed.html.includes(`${brand.url}/credits`) && !closed.text.includes(`${brand.url}/credits`));
   });
 
+  it("running-low email shows the balance and the cheapest pack", () => {
+    const email = lowCreditsEmail(brand, { name: ATTACK, credits: 3, cheapest: { name: "Starter", credits: 60, price: "$6.99" } });
+    assert.equal(email.subject, "You have 3 try-on credits left");
+    for (const part of ["Starter", "60 credits", "$6.99", "/credits"]) assert.ok(email.html.includes(part) && email.text.includes(part), part);
+    assert.ok(!email.html.includes("<script>"));
+    assert.equal(lowCreditsEmail(brand, { name: "Sam", credits: 1, cheapest: { name: "Starter", credits: 60, price: "$6.99" } }).subject, "You have 1 try-on credit left");
+  });
+
   it("puts the purchase details in the receipt", () => {
     const email = purchaseReceiptEmail(brand, receipt);
     for (const part of ["150", "$9", "152", "ABC123", "December 15, 2026"]) assert.ok(email.html.includes(part) && email.text.includes(part), part);
@@ -133,8 +142,8 @@ describe("credit packs", () => {
     assert.deepEqual(each, [...each].sort((a, b) => b - a));
   });
   it("only finds packs on the list, and shows prices for people", () => {
-    assert.equal(findPack("popular")?.credits, 150);
-    for (const bad of ["free", "", null, undefined, { id: "popular" }]) assert.equal(findPack(bad), null);
+    assert.equal(findPack("plus")?.credits, 175);
+    for (const bad of ["free", "", null, undefined, { id: "plus" }, "popular"]) assert.equal(findPack(bad), null);
     assert.equal(formatMoney(900), "$9");
     assert.equal(formatMoney(950), "$9.50");
     assert.equal(perTryOn({ credits: 60, priceCents: 500 }), "8.4¢");

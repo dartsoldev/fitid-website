@@ -5,7 +5,7 @@ import { HttpError, RateLimitError, ValidationError } from "@/lib/admin/auth/err
 import { localRateLimiter, rateLimiter } from "@/lib/admin/auth/rate-limit";
 import { linkCreditToJob, refundCreditEntry, refundCreditForJob, spendCredit } from "@/lib/credits";
 import { collections, getDb } from "@/lib/db/mongo";
-import { emailOutOfCredits } from "@/lib/email/customer";
+import { emailLowCredits, emailOutOfCredits } from "@/lib/email/customer";
 import { logger } from "@/lib/logger";
 import { TRYON_STEPS } from "@/lib/tryon/config";
 import { clientIp, modelFetch, toGarmentUrl, toModelImage, TRYON_LIMITS } from "@/lib/tryon/server";
@@ -254,6 +254,7 @@ export async function startApiTryOn(caller: ApiCaller, input: StartInput, origin
   }
   await Promise.all([jobs.updateOne({ _id: job._id }, { $set: { modelJobId } }), linkCreditToJob(entryId, modelJobId)]);
   if ((user.credits ?? 0) <= 1) emailOutOfCredits(ownerId);
+  else emailLowCredits(ownerId);
   after(() => recordTryOn([ALL_SCOPE, apiScope(ownerId.toHexString())]));
   return { job: toPublicJob(job, origin), repeated: false };
 }
