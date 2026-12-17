@@ -60,9 +60,10 @@ async function safely<T>(work: () => Promise<T>, fallback: T): Promise<T> {
   }
 }
 
+/** On unless the shopper unticked it: the photo is only kept in this browser, never on our servers. */
 export function rememberPhotoEnabled(): boolean {
   try {
-    return localStorage.getItem(REMEMBER_FLAG) === "1";
+    return localStorage.getItem(REMEMBER_FLAG) !== "0";
   } catch {
     return false;
   }
@@ -70,8 +71,7 @@ export function rememberPhotoEnabled(): boolean {
 
 export function setRememberPhoto(enabled: boolean): void {
   try {
-    if (enabled) localStorage.setItem(REMEMBER_FLAG, "1");
-    else localStorage.removeItem(REMEMBER_FLAG);
+    localStorage.setItem(REMEMBER_FLAG, enabled ? "1" : "0");
   } catch {
     /* storage blocked: the choice simply does not persist */
   }

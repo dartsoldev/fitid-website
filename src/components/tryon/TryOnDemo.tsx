@@ -28,6 +28,7 @@ import { ShareButton } from "@/components/tryon/ShareButton";
 import { TryOnWaiting } from "@/components/tryon/TryOnWaiting";
 import type { QuickCategory } from "@/lib/size/quick-size";
 import type { StoreChart } from "@/lib/size/store-chart";
+import { SIGNUP_BONUS_CREDITS } from "@/lib/credits/rules";
 import { track } from "@/lib/tracking/client";
 import { warmUpTryOn } from "@/lib/tryon/warm";
 import { openSignUp, pauseSignUpInvite } from "@/lib/users/sign-up-popup";
@@ -57,6 +58,13 @@ interface JobResult {
   category?: TryOnCategory;
   photoType?: TryOnPhotoType;
   extrasToken?: string;
+  /** Free picture made without an account: it carries the tryonclick.com badge. */
+  watermark?: boolean;
+}
+
+/** "/api/tryon/<id>/image" -> "<id>", for the share link. */
+function jobIdFrom(imageUrl: string): string | undefined {
+  return /^\/api\/tryon\/([A-Za-z0-9_-]{8,80})\/image$/.exec(imageUrl)?.[1];
 }
 
 type Auto = typeof TRYON_AUTO;
@@ -122,7 +130,17 @@ export function TryOnDemo({
   const [elapsed, setElapsed] = useState(0);
   /** `elapsed` when the photos had arrived, so the waiting text can tell sending from making. */
   const [sentAfter, setSentAfter] = useState(0);
-  const [result, setResult] = useState<{ url: string; blob?: Blob; seconds?: number; instant?: boolean; seenAs?: string; category?: TryOnCategory } | null>(null);
+  const [result, setResult] = useState<{
+    url: string;
+    blob?: Blob;
+    seconds?: number;
+    instant?: boolean;
+    seenAs?: string;
+    category?: TryOnCategory;
+    /** The try-on's id, for a share link. Missing for pictures shown from this device's copy. */
+    jobId?: string;
+    watermark?: boolean;
+  } | null>(null);
   // Full outfit (demo page): the picture so far, which the next piece is added to.
   const [look, setLook] = useState<{ blob: Blob; url: string } | null>(null);
   const [remember, setRemember] = useState(false);
@@ -263,6 +281,7 @@ export function TryOnDemo({
       remaining?: number;
       credits?: number;
       extrasToken?: string;
+      watermark?: boolean;
       error?: string;
       code?: string;
     };
@@ -285,7 +304,15 @@ export function TryOnDemo({
           .then((response) => (response.ok ? response.blob() : null))
           .catch(() => null);
         if (!stillWanted()) return null;
-        return { image, imageUrl: status.imageUrl, seconds: status.seconds, category: status.category, photoType: status.photoType, extrasToken: started.extrasToken };
+        return {
+          image,
+          imageUrl: status.imageUrl,
+          seconds: status.seconds,
+          category: status.category,
+          photoType: status.photoType,
+          extrasToken: started.extrasToken,
+          watermark: started.watermark === true,
+        };
       }
       if (status.status === "failed") throw new Error(status.error ?? "The try-on could not be generated.");
     }
@@ -381,6 +408,8 @@ export function TryOnDemo({
         seconds: job.seconds,
         seenAs: category === TRYON_AUTO || photoType === TRYON_AUTO ? describe(job.category, job.photoType) : undefined,
         category: job.category,
+        jobId: jobIdFrom(job.imageUrl),
+        watermark: job.watermark,
       });
       setPhase("done");
       if (usedGuestTry) {
@@ -676,6 +705,8 @@ export function TryOnDemo({
           <div className="flex flex-wrap items-center gap-3 lg:mt-4">
             <ShareButton
               imageUrl={result.url}
+              // Inside a store's own page, the share link would send shoppers away from the store.
+              jobId={storeToken ? undefined : result.jobId}
               className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary-500 px-4 text-[15px] font-medium text-white transition-colors hover:bg-primary-600"
             />
             <a
@@ -711,6 +742,20 @@ export function TryOnDemo({
               </span>
             ) : result.seconds ? (
               <span className="text-sm text-muted">Generated in {Math.round(result.seconds)}s</span>
+            ) : null}
+            {result.watermark ? (
+              <p className="basis-full rounded-lg bg-primary-50 px-3 py-2 text-sm text-ink">
+                Free pictures carry a small tryonclick.com mark.{" "}
+                <a
+                  href={`/sign-in?next=${encodeURIComponent(typeof window === "undefined" ? "/" : window.location.pathname)}`}
+                  target={garmentUrl && !onUseOwnGarment ? "_blank" : undefined}
+                  rel="noopener"
+                  onClick={() => track("sign_in_clicked", { from: "watermark_note" })}
+                  className="font-semibold text-primary-500 underline underline-offset-2"
+                >
+                  Sign in for clean pictures and {SIGNUP_BONUS_CREDITS} free credits
+                </a>
+              </p>
             ) : null}
             {result.seenAs ? (
               <p className="basis-full text-sm text-muted">

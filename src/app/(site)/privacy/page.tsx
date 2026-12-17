@@ -57,7 +57,19 @@ export default function PrivacyPage() {
               </p>
               <p>
                 <strong>Your free try-ons.</strong> When you use a free try-on without an account, we set one cookie that remembers it on your device
-                for a year. It holds only references to those pictures and is not used to follow you.
+                for a year. It holds only references to those pictures and is not used to follow you. Pictures made this way carry a small
+                tryonclick.com mark; pictures made while signed in do not.
+              </p>
+              <p>
+                <strong>Your photo on your device.</strong> So you do not have to add it again, the try-on keeps your own photo in this
+                browser for 7 days. It stays on your device and is not sent to us for this. Untick &ldquo;Remember my photo on this
+                device&rdquo; to remove it at once.
+              </p>
+              <p>
+                <strong>Sharing a picture.</strong> Nothing is shared unless you press Share. &ldquo;Send picture&rdquo; hands the picture to
+                the app you choose on your device. A share link (WhatsApp, Facebook, email and others) opens a page with your picture that
+                anyone with the link can see. That page is hidden from search engines and stops working when the picture is removed,
+                within 7 days.
               </p>
               <p>
                 <strong>Store accounts.</strong> If you add a store, we keep its name, website addresses, key and plan,

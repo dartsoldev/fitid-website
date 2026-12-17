@@ -8,6 +8,7 @@ import { logger } from "@/lib/logger";
 import { storeForTryOn } from "@/lib/stores";
 import { TRYON_AUTO, TRYON_CATEGORIES, TRYON_PHOTO_TYPES, TRYON_STEPS } from "@/lib/tryon/config";
 import { addFreeTry, freeTriesLeft, readFreeTries } from "@/lib/tryon/free-tries";
+import { markFreeTryOn } from "@/lib/tryon/watermark";
 import { ALL_SCOPE, recordTryOn, storeScope } from "@/lib/usage";
 import { currentUser } from "@/lib/users/session";
 import {
@@ -165,8 +166,12 @@ export async function POST(request: NextRequest) {
     // Counted after the reply is sent, so the shopper does not wait for it.
     const scopes = storeId ? [ALL_SCOPE, storeScope(storeId)] : [ALL_SCOPE];
     after(() => recordTryOn(scopes));
+    // A free try-on by someone who is not signed in gets the tryonclick.com badge. Signed-in
+    // shoppers, paid pictures and store shoppers get a clean picture.
+    const watermark = usesGuestTry && !(await currentUser());
+    if (watermark) await markFreeTryOn(data.id);
     const reply = tryOnJson(
-      { id: data.id, remaining, credits: creditsLeft, usedCredit: Boolean(paidWith), extrasToken: isExtra ? undefined : issueExtrasToken(ip) },
+      { id: data.id, remaining, credits: creditsLeft, usedCredit: Boolean(paidWith), watermark, extrasToken: isExtra ? undefined : issueExtrasToken(ip) },
       202,
     );
     if (usesGuestTry) reply.cookies.set(FREE_TRY_COOKIE, addFreeTry(freeUsed, data.id), FREE_TRY_COOKIE_OPTIONS);
