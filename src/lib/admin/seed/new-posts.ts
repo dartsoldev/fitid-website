@@ -1,4 +1,4 @@
-import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
+import { TRYON_STORE_PER_DAY } from "@/lib/tryon/config";
 import { md } from "./markdown-lite";
 import type { SeedPost } from "./types";
 
@@ -506,7 +506,7 @@ By default the button floats in the corner of the product page. To place it righ
 
 ## What it costs
 
-Tryonclick is free while it is in early access: each shopper can make ${TRYON_FREE_PER_DAY} try-ons a day on your store, and you pay nothing. Paid plans with higher limits will come later, with prices published before anyone is charged. A one-click WooCommerce plugin is also [planned](/integrations/woocommerce); until then, the line above is the way to add it. You can see exactly what shoppers get on our [demo store](/demo-store) before you add anything to your own.
+Tryonclick is free while it is in early access: with a free store key, each shopper can make ${TRYON_STORE_PER_DAY} try-ons a day on your store, and you pay nothing. Paid plans with higher limits will come later, with prices published before anyone is charged. A one-click WooCommerce plugin is also [planned](/integrations/woocommerce); until then, the line above is the way to add it. You can see exactly what shoppers get on our [demo store](/demo-store) before you add anything to your own.
 `),
   },
   {

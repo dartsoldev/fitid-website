@@ -115,6 +115,8 @@ export async function signOutCurrentUser(): Promise<void> {
 export async function deleteUserAccount(user: UserDoc): Promise<void> {
   const db = await getDb();
   await db.collection(collections.userSessions).deleteMany({ userId: user._id });
+  await db.collection(collections.apiKeys).deleteMany({ ownerId: user._id });
+  await db.collection(collections.apiJobs).deleteMany({ ownerId: user._id });
   // The welcome-bonus row stays: it holds only a one-way code of the Google account, and
   // stops the same Google account from getting the bonus again by deleting and re-joining.
   await db.collection(collections.creditLedger).deleteMany({ userId: user._id, reason: { $ne: "signup_bonus" } });

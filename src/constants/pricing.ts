@@ -1,7 +1,7 @@
 import type { PricingTier } from "@/types/product";
 import { routes } from "./routes";
 import { SIGNUP_BONUS_CREDITS } from "@/lib/credits/rules";
-import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
+import { TRYON_STORE_PER_DAY } from "@/lib/tryon/config";
 
 /**
  * Pricing architecture. Prices are intentionally not set — labels are honest
@@ -12,17 +12,17 @@ export const pricingTiers: PricingTier[] = [
     id: "free",
     name: "Developer",
     audience: "Evaluation & prototyping",
-    priceLabel: "Coming soon",
-    priceNote: "Free tier planned",
+    priceLabel: "Free to test",
+    priceNote: "Live pictures use credits",
     description:
-      "For developers exploring the Tryonclick API and integrations in a sandbox environment.",
+      "For developers adding try-on and size guidance to their own site or app. Now in beta.",
     features: [
-      "Sandbox API access",
-      "Limited try-on generations",
-      "Size guidance endpoint",
-      "Community support",
+      "Free test keys with a sample picture",
+      `${SIGNUP_BONUS_CREDITS} free live pictures with a new account`,
+      "Free size API",
+      "Email support",
     ],
-    cta: { label: "Join developer waitlist", href: `${routes.developers}#waitlist` },
+    cta: { label: "Read the API guide", href: routes.developers },
   },
   {
     id: "starter",
@@ -95,7 +95,7 @@ export const pricingToday: PricingTodayItem[] = [
     price: "Free",
     status: "now",
     points: [
-      `${TRYON_FREE_PER_DAY} free try-ons a day, no account or card`,
+      "First try-on free, no account or card",
       `${SIGNUP_BONUS_CREDITS} more free credits when you sign in`,
       "Size suggestion included",
     ],
@@ -109,7 +109,7 @@ export const pricingToday: PricingTodayItem[] = [
     points: [
       "One line of code on your product pages",
       "Works on Shopify, WooCommerce and any website",
-      `Each shopper gets ${TRYON_FREE_PER_DAY} free try-ons a day`,
+      `With a store key, each shopper gets ${TRYON_STORE_PER_DAY} free try-ons a day`,
       "Free dashboard with your try-on numbers",
     ],
     cta: { label: "Add it to my store", href: routes.install },

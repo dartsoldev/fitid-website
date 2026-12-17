@@ -3,7 +3,7 @@ import { BarChart3, Check, Palette, Ruler, Sparkles } from "lucide-react";
 import { siteConfig, WIDGET_SCRIPT_URL } from "@/config/site";
 import { routes } from "@/constants/routes";
 import { createMetadata } from "@/lib/seo";
-import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
+import { TRYON_STORE_PER_DAY } from "@/lib/tryon/config";
 import { HonestyNote } from "@/components/marketing/HonestyNote";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -32,7 +32,7 @@ const included = [
   "Works on Shopify, WooCommerce and any website",
   "No app to install, nothing changes in your theme files",
   `Shoppers' photos go to ${siteConfig.name}, never to your server`,
-  `Each shopper gets ${TRYON_FREE_PER_DAY} free try-ons a day`,
+  `With a free store key, each shopper gets ${TRYON_STORE_PER_DAY} free try-ons a day`,
   "Remove it any time by deleting the line",
 ];
 

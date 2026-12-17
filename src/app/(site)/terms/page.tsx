@@ -101,8 +101,8 @@ export default function TermsPage() {
           content: (
             <ul>
               <li>
-                Everyone gets a number of free try-ons each day. Signed-in shoppers can also use try-on credits: a welcome bonus, and packs they buy.
-                One credit pays for one try-on picture, and is used only after the day&apos;s free try-ons.
+                Everyone gets one free try-on without an account. Signed-in shoppers can use try-on credits: a welcome bonus, and packs they buy.
+                One credit pays for one try-on picture, and is used only after the free try-on.
               </li>
               <li>If a picture paid with a credit cannot be made, the credit is returned automatically.</li>
               <li>Credits have no cash value, cannot be transferred, and do not expire while your account is open.</li>
@@ -130,8 +130,8 @@ export default function TermsPage() {
                 Shoppers&apos; photos go to Tryonclick, not to the store. Stores must not ask shoppers to upload photos of anyone who has not agreed.
               </li>
               <li>
-                Use of the Tryonclick API, when offered, will be governed by separate business terms provided before access is granted. Preview
-                documentation on this website is informational only.
+                The Tryonclick API is offered as a beta. Keep your API keys secret: you are responsible for what is done with them, and live pictures use
+                your credits. You may only send photos of people who have agreed to it, and you must tell them how their photo is used.
               </li>
             </ul>
           ),

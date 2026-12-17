@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight, Camera, Gift, ShieldCheck, Shirt, Sparkles, Timer } from "lucide-react";
 import { routes } from "@/constants/routes";
-import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { HeroVisual } from "./HeroVisual";
@@ -25,7 +24,7 @@ const promises = [
   {
     icon: Gift,
     title: "Free to try",
-    body: `${TRYON_FREE_PER_DAY} try-ons a day. No account, no card.`,
+    body: "Your first try-on needs no account. Sign in for 10 more, free.",
   },
   {
     icon: Timer,

@@ -195,10 +195,10 @@ function detailRows(rows: [string, string][]): string {
 }
 
 /** First sign-in. `bonus` is 0 when this Google account already had its welcome credits. */
-export function welcomeEmail(brand: EmailBrand, input: { name: string; bonus: number; freePerDay: number }): BuiltEmail {
+export function welcomeEmail(brand: EmailBrand, input: { name: string; bonus: number }): BuiltEmail {
   const hello = firstName(input.name) || "there";
   const steps = ["Add one photo of yourself, full length and in good light.", "Add a picture of the clothes you like.", "See it on you in under a minute."];
-  const daily = `You also get ${input.freePerDay} free try-ons every day. Credits are only used after those.`;
+  const daily = "One credit makes one picture. If a picture fails, the credit comes back.";
   return {
     subject: cleanSubject(input.bonus > 0 ? `Welcome, ${hello}. ${input.bonus} free credits are in your account` : `Welcome back to ${brand.name}, ${hello}`),
     html: layout(brand, {
@@ -215,14 +215,14 @@ ${P(escapeHtml(daily))}
 }
 
 /** The balance reached zero. Only offers packs when buying is switched on. */
-export function outOfCreditsEmail(brand: EmailBrand, input: { name: string; freePerDay: number; canBuy: boolean }): BuiltEmail {
+export function outOfCreditsEmail(brand: EmailBrand, input: { name: string; canBuy: boolean }): BuiltEmail {
   const hello = firstName(input.name) || "there";
-  const free = `You still get ${input.freePerDay} free try-ons every day, so you can come back tomorrow at no cost.`;
+  const free = input.canBuy ? "Thank you for trying clothes on with us." : "Thank you for trying clothes on with us. Credit packs are not on sale yet. If you would like more, just reply to this email.";
   const buy = "Want to keep going now? Pick a credit pack. Credits do not expire while your account is open.";
   return {
     subject: "You've used all your try-on credits",
     html: layout(brand, {
-      preheader: input.canBuy ? "Add more, or come back tomorrow for free try-ons." : "Come back tomorrow for free try-ons.",
+      preheader: input.canBuy ? "Add more to keep trying clothes on." : "Reply to this email if you would like more.",
       heading: `Hi ${hello}, your credits are used up.`,
       bodyHtml: `${bigNumber("0", "credits left")}${P(escapeHtml(free))}${input.canBuy ? P(escapeHtml(buy)) : ""}`,
       button: input.canBuy ? { label: "Get more credits", href: `${brand.url}/credits` } : { label: "Open my account", href: `${brand.url}/account` },

@@ -61,12 +61,12 @@ export const integrations: Integration[] = [
   },
   {
     slug: "merchant-api",
-    name: "Merchant API & SDKs",
+    name: "Developer API",
     href: routes.developers,
-    status: "in-development",
+    status: "beta",
     audience: "developers",
     summary:
-      "Programmatic access to try-on generation and size guidance for custom storefronts.",
+      "Make try-on pictures and size suggestions from your own code. Free test keys; live pictures use credits.",
   },
 ];
 

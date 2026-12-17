@@ -6,7 +6,6 @@ import { billingStatus } from "@/lib/billing";
 import { CREDIT_PACKS, formatMoney, perTryOn } from "@/lib/billing/packs";
 import { SIGNUP_BONUS_CREDITS } from "@/lib/credits/rules";
 import { createMetadata } from "@/lib/seo";
-import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
 import { currentUser } from "@/lib/users/session";
 import { cn } from "@/lib/utils";
 import { BuyCredits } from "@/components/account/BuyCredits";
@@ -45,7 +44,7 @@ export default async function CreditsPage() {
           ) : null}
           <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-5xl">Try on more clothes</h1>
           <p className="mt-4 text-lg text-muted">
-            One credit makes one picture. You also get {TRYON_FREE_PER_DAY} free try-ons every day, and those are always used first.
+            One credit makes one picture. If a picture fails, you get the credit back.
           </p>
         </div>
 

@@ -23,7 +23,7 @@ export function Header() {
         Skip to content
       </a>
       <Container className="flex h-16 items-center justify-between gap-4">
-        <div className="flex items-center gap-6 xl:gap-8">
+        <div className="flex items-center gap-3 xl:gap-8">
           <Logo />
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-1">
@@ -34,7 +34,7 @@ export function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex h-10 items-center whitespace-nowrap rounded-md px-2 text-sm xl:px-3 xl:text-[15px] font-medium text-ink/80 hover:bg-surface hover:text-ink"
+                    className="inline-flex h-10 items-center whitespace-nowrap rounded-md px-1.5 text-sm xl:px-3 xl:text-[15px] font-medium text-ink/80 hover:bg-surface hover:text-ink"
                   >
                     {item.label}
                   </Link>
@@ -57,7 +57,10 @@ export function Header() {
           </Button>
         </div>
 
-        <MobileNav productGroup={productMenu} primary={primaryNav} />
+        <div className="flex items-center gap-1 lg:hidden">
+          <AccountButton />
+          <MobileNav productGroup={productMenu} primary={primaryNav} />
+        </div>
       </Container>
     </header>
   );

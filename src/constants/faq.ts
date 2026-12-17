@@ -1,6 +1,6 @@
 import type { FaqItem } from "@/types/product";
 import { SIGNUP_BONUS_CREDITS } from "@/lib/credits/rules";
-import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
+import { TRYON_STORE_PER_DAY } from "@/lib/tryon/config";
 
 /** Homepage FAQ. Rendered visibly and mirrored into FAQPage JSON-LD. */
 export const homeFaq: FaqItem[] = [
@@ -22,7 +22,7 @@ export const homeFaq: FaqItem[] = [
   {
     question: "Is Tryonclick free to use?",
     answer:
-      `Yes, today it is. Shoppers get ${TRYON_FREE_PER_DAY} free try-ons a day with no account or card, plus ${SIGNUP_BONUS_CREDITS} free credits when they sign in with Google, and stores can add the try-on button free while we are in early access. Paid plans with higher limits will come later, and their prices will be on the Pricing page before anyone is charged.`,
+      `Yes, today it is. Your first try-on is free with no account or card, and you get ${SIGNUP_BONUS_CREDITS} more when you sign in with Google. Also, stores can add the try-on button free while we are in early access. Paid plans with higher limits will come later, and their prices will be on the Pricing page before anyone is charged.`,
   },
   {
     question: "Which stores and platforms does Tryonclick work with?",
@@ -50,7 +50,7 @@ export const pricingFaq: FaqItem[] = [
   {
     question: "Will there be a free tier?",
     answer:
-      "A free Developer tier is planned so teams can evaluate the API and integrations before committing. Its limits will be published with the rest of the pricing.",
+      "Yes, today. Shoppers get a first try-on without an account and free credits when they sign in, the store button is free in early access, and developers get free test keys plus the free credits that come with a new account.",
   },
   {
     question: "How will try-on usage be billed?",
@@ -91,11 +91,11 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         question: "Do I need an account?",
-        answer: "No. You can try clothes on without signing up and without giving an email address.",
+        answer: `Not for your first try-on. After that, sign in with Google and you get ${SIGNUP_BONUS_CREDITS} more, free. The size guide never needs an account.`,
       },
       {
         question: "Is it free?",
-        answer: `Yes. Every visitor gets ${TRYON_FREE_PER_DAY} free try-ons a day, with no account and no card. Sign in with Google and you also get ${SIGNUP_BONUS_CREDITS} free credits, used only after the day's free try-ons. Packs of extra credits will be on sale on your account page soon.`,
+        answer: `Your first try-on is free, with no account and no card. Sign in with Google and you get ${SIGNUP_BONUS_CREDITS} free credits. One credit makes one picture. Packs of extra credits will be on sale on your account page soon.`,
       },
       {
         question: "How long does a picture take?",
@@ -146,7 +146,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         question: "What does it cost?",
-        answer: `It is free while we are in early access. Each shopper gets ${TRYON_FREE_PER_DAY} free try-ons a day on your store. A free store dashboard shows how many shoppers use it. Paid plans with higher limits are not available yet, and prices will be published on the Pricing page before anything is charged.`,
+        answer: `It is free while we are in early access. With a free store key, each shopper gets ${TRYON_STORE_PER_DAY} free try-ons a day on your store. A free store dashboard shows how many shoppers use it. Paid plans with higher limits are not available yet, and prices will be published on the Pricing page before anything is charged.`,
       },
       {
         question: "Can shoppers get my own sizes?",

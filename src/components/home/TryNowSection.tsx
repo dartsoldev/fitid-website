@@ -1,4 +1,3 @@
-import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
 import { tryOnConfigured } from "@/lib/tryon/server";
 import { routes } from "@/constants/routes";
 import { HonestyNote } from "@/components/marketing/HonestyNote";
@@ -14,7 +13,7 @@ export function TryNowSection() {
         id="try-now-title"
         eyebrow="Try it now"
         title="See it on you in about 15 seconds"
-        description={`Pick a garment and add one photo of yourself. ${TRYON_FREE_PER_DAY} free try-ons a day, no account and no card.`}
+        description="Pick a garment and add one photo of yourself. Your first try-on is free, with no account and no card."
       />
       <div className="mt-10 rounded-2xl border border-line bg-white p-4 sm:p-6 lg:p-8">
         {tryOnConfigured() ? (

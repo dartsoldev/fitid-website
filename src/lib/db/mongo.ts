@@ -1,5 +1,6 @@
 import "server-only";
-import { MongoClient, type Db } from "mongodb";
+import { createHash } from "node:crypto";
+import { MongoClient, type CreateIndexesOptions, type Db, type IndexSpecification } from "mongodb";
 import path from "node:path";
 import fs from "node:fs";
 import { logger } from "@/lib/logger";
@@ -73,9 +74,8 @@ async function createClient(): Promise<MongoClient> {
   const uri = await resolveUri();
   const client = new MongoClient(uri, { maxPoolSize: 10 });
   await client.connect();
-  // Later, not now: about 30 index checks would compete with the first visitor's own requests
-  // on a fresh server. The indexes already exist on the live database; failures are logged inside.
-  setTimeout(() => void ensureIndexes(client.db(DB_NAME)), 10_000).unref();
+  // Not awaited: it must not hold up the first visitor. Errors are logged inside.
+  void ensureIndexes(client.db(DB_NAME));
   return client;
 }
 
@@ -114,51 +114,75 @@ export const collections = {
   stores: "stores",
   usageDaily: "usage_daily",
   billingEvents: "billing_events",
+  apiKeys: "api_keys",
+  apiJobs: "api_jobs",
 } as const;
 
-let indexesEnsured = false;
+/** Every index the site needs. Change this list freely: the new version is built once, by itself. */
+const INDEXES: [collection: string, keys: IndexSpecification, options?: CreateIndexesOptions][] = [
+  [collections.admins, { email: 1 }, { unique: true }],
+  [collections.roles, { key: 1 }, { unique: true }],
+  [collections.sessions, { tokenHash: 1 }, { unique: true }],
+  [collections.sessions, { expiresAt: 1 }, { expireAfterSeconds: 0 }],
+  [collections.invitations, { tokenHash: 1 }, { unique: true }],
+  [collections.invitations, { expiresAt: 1 }, { expireAfterSeconds: 0 }],
+  [collections.passwordResets, { tokenHash: 1 }, { unique: true }],
+  [collections.passwordResets, { expiresAt: 1 }, { expireAfterSeconds: 0 }],
+  [collections.blogPosts, { slug: 1 }, { unique: true }],
+  [collections.blogPosts, { status: 1, publishedAt: -1 }],
+  [collections.blogPosts, { status: 1, scheduledAt: 1 }],
+  [collections.blogPosts, { title: "text", excerpt: "text" }],
+  [collections.blogCategories, { slug: 1 }, { unique: true }],
+  [collections.blogTags, { slug: 1 }, { unique: true }],
+  [collections.media, { createdAt: -1 }],
+  [collections.auditLogs, { createdAt: -1 }],
+  [collections.auditLogs, { actorId: 1, createdAt: -1 }],
+  [collections.leads, { kind: 1, status: 1, createdAt: -1 }],
+  [collections.leads, { kind: 1, email: 1 }],
+  [collections.users, { googleSub: 1 }, { unique: true, partialFilterExpression: { googleSub: { $type: "string" } } }],
+  [collections.users, { email: 1 }],
+  [collections.userSessions, { tokenHash: 1 }, { unique: true }],
+  [collections.userSessions, { expiresAt: 1 }, { expireAfterSeconds: 0 }],
+  [collections.creditLedger, { userId: 1, createdAt: -1 }],
+  [collections.creditLedger, { ref: 1 }, { unique: true, partialFilterExpression: { ref: { $type: "string" } } }],
+  [collections.stores, { ownerId: 1, createdAt: -1 }],
+  [collections.stores, { key: 1 }, { unique: true }],
+  [collections.stores, { stripeSubscriptionId: 1 }, { sparse: true }],
+  [collections.usageDaily, { scope: 1, day: 1 }, { unique: true }],
+  [collections.billingEvents, { eventId: 1 }, { unique: true }],
+  [collections.apiKeys, { hash: 1 }, { unique: true }],
+  [collections.apiKeys, { ownerId: 1, createdAt: 1 }],
+  [collections.apiJobs, { ownerId: 1 }],
+  [collections.apiJobs, { expiresAt: 1 }, { expireAfterSeconds: 0 }],
+];
 
+interface IndexMarker {
+  _id: string;
+  version: string;
+}
+
+/**
+ * Build the indexes, but only when the list above has changed since they were last built.
+ *
+ * Every fresh server used to send all of these (more than 30 calls to a far-away database), which
+ * made the first visitor after a quiet time wait. Now it is one small lookup.
+ */
 async function ensureIndexes(db: Db): Promise<void> {
-  if (indexesEnsured) return;
-  indexesEnsured = true;
-  // allSettled: one index that cannot be built (for example because of old data) is logged,
-  // and must never stop the whole site from reaching the database.
-  const results = await Promise.allSettled([
-    db.collection(collections.admins).createIndex({ email: 1 }, { unique: true }),
-    db.collection(collections.roles).createIndex({ key: 1 }, { unique: true }),
-    db.collection(collections.sessions).createIndex({ tokenHash: 1 }, { unique: true }),
-    db.collection(collections.sessions).createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
-    db.collection(collections.invitations).createIndex({ tokenHash: 1 }, { unique: true }),
-    db.collection(collections.invitations).createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
-    db.collection(collections.passwordResets).createIndex({ tokenHash: 1 }, { unique: true }),
-    db.collection(collections.passwordResets).createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
-    db.collection(collections.blogPosts).createIndex({ slug: 1 }, { unique: true }),
-    db.collection(collections.blogPosts).createIndex({ status: 1, publishedAt: -1 }),
-    db.collection(collections.blogPosts).createIndex({ status: 1, scheduledAt: 1 }),
-    db.collection(collections.blogPosts).createIndex({ title: "text", excerpt: "text" }),
-    db.collection(collections.blogCategories).createIndex({ slug: 1 }, { unique: true }),
-    db.collection(collections.blogTags).createIndex({ slug: 1 }, { unique: true }),
-    db.collection(collections.media).createIndex({ createdAt: -1 }),
-    db.collection(collections.auditLogs).createIndex({ createdAt: -1 }),
-    db.collection(collections.auditLogs).createIndex({ actorId: 1, createdAt: -1 }),
-    db.collection(collections.leads).createIndex({ kind: 1, status: 1, createdAt: -1 }),
-    db.collection(collections.leads).createIndex({ kind: 1, email: 1 }),
-    db.collection(collections.users).createIndex(
-      { googleSub: 1 },
-      { unique: true, partialFilterExpression: { googleSub: { $type: "string" } } },
-    ),
-    db.collection(collections.users).createIndex({ email: 1 }),
-    db.collection(collections.userSessions).createIndex({ tokenHash: 1 }, { unique: true }),
-    db.collection(collections.userSessions).createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
-    db.collection(collections.creditLedger).createIndex({ userId: 1, createdAt: -1 }),
-    db.collection(collections.creditLedger).createIndex({ ref: 1 }, { unique: true, partialFilterExpression: { ref: { $type: "string" } } }),
-    db.collection(collections.stores).createIndex({ ownerId: 1, createdAt: -1 }),
-    db.collection(collections.stores).createIndex({ key: 1 }, { unique: true }),
-    db.collection(collections.stores).createIndex({ stripeSubscriptionId: 1 }, { sparse: true }),
-    db.collection(collections.usageDaily).createIndex({ scope: 1, day: 1 }, { unique: true }),
-    db.collection(collections.billingEvents).createIndex({ eventId: 1 }, { unique: true }),
-  ]);
-  results.forEach((result, index) => {
-    if (result.status === "rejected") logger.error("db_index_failed", { index, error: result.reason });
-  });
+  try {
+    const version = createHash("sha256").update(JSON.stringify(INDEXES)).digest("hex").slice(0, 16);
+    const markers = db.collection<IndexMarker>("site_meta");
+    if ((await markers.findOne({ _id: "indexes" }))?.version === version) return;
+    // allSettled: one index that cannot be built (for example because of old data) is logged,
+    // and must never stop the whole site from reaching the database.
+    const results = await Promise.allSettled(INDEXES.map(([name, keys, options]) => db.collection(name).createIndex(keys, options)));
+    results.forEach((result, index) => {
+      if (result.status === "rejected") logger.error("db_index_failed", { collection: INDEXES[index]![0], error: result.reason });
+    });
+    // After a failure there is no marker, so the next server tries again.
+    if (results.every((result) => result.status === "fulfilled")) {
+      await markers.updateOne({ _id: "indexes" }, { $set: { version } }, { upsert: true });
+    }
+  } catch (error) {
+    logger.error("db_index_failed", { error });
+  }
 }

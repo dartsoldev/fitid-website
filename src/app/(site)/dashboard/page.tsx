@@ -8,6 +8,7 @@ import { listStores, storePlans, STORE_LIMITS } from "@/lib/stores";
 import { monthUsage, storeScope } from "@/lib/usage";
 import { currentUser } from "@/lib/users/session";
 import { NewStoreForm } from "@/components/dashboard/NewStoreForm";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = createMetadata({
@@ -81,6 +82,18 @@ export default async function DashboardPage() {
               <NewStoreForm />
             </div>
           )}
+        </section>
+
+        <section aria-labelledby="api-title" className="mt-5 flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div>
+            <h2 id="api-title" className="text-lg font-semibold text-ink">
+              Are you a developer?
+            </h2>
+            <p className="mt-1 text-[15px] text-muted">Make try-ons and size suggestions from your own code.</p>
+          </div>
+          <Button href={routes.dashboardDevelopers} variant="secondary" className="shrink-0">
+            API keys
+          </Button>
         </section>
 
         <p className="mt-6 text-sm text-muted">

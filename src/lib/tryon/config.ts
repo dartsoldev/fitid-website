@@ -19,14 +19,27 @@ export type TryOnPhotoType = (typeof TRYON_PHOTO_TYPES)[number]["value"];
 /** Sent instead of a category or photo type to let the model server work it out from the garment photo. */
 export const TRYON_AUTO = "auto";
 
-/** Longest side sent to the model. Larger images are downscaled in the browser first. */
-export const TRYON_MAX_SIDE = 1536;
+/**
+ * Longest side sent to the model. The model itself shrinks every image to 864 pixels, so sending
+ * more only makes shoppers on a slow connection wait longer. Larger images are downscaled first.
+ */
+export const TRYON_MAX_SIDE = 864;
 
 /** Upload cap per image after browser downscaling (kept under common 4.5 MB request limits for both files together). */
 export const TRYON_MAX_UPLOAD_BYTES = 2_000_000;
 
-/** Free demo generations per visitor per day (per IP address). */
-export const TRYON_FREE_PER_DAY = 3;
+/** Free try-ons on this website without an account, once per device. After that: sign in. */
+export const TRYON_FREE_GUEST = 1;
+
+/** Free try-ons a day for each shopper of a store that uses its store key. Their shoppers never have to sign in. */
+export const TRYON_STORE_PER_DAY = 3;
+
+/**
+ * Quality passes the model makes per image (server allows 10 to 50, its own default is 30).
+ * Measured 15 Dec 2026 on a T-shirt, a dress and jeans: 10 takes about 12 s in total, 20 about
+ * 20 s. Faces, logos and shape match; 10 only loses a little fine stitching and fabric texture.
+ */
+export const TRYON_STEPS = 10;
 
 export type TryOnStatus = "processing" | "completed" | "failed";
 

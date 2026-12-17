@@ -2,13 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { UserRound } from "lucide-react";
+import { fetchMe, type Me } from "@/lib/users/me-client";
 import { cn } from "@/lib/utils";
-
-interface Me {
-  user: { name: string; email: string } | null;
-  signInAvailable: boolean;
-}
 
 /**
  * Header account entry. Pages stay static: the signed-in state is fetched in
@@ -19,12 +14,9 @@ export function AccountButton({ variant = "header" }: { variant?: "header" | "dr
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/auth/me", { cache: "no-store" })
-      .then((response) => (response.ok ? (response.json() as Promise<Me>) : null))
-      .then((data) => {
-        if (!cancelled && data) setMe(data);
-      })
-      .catch(() => undefined);
+    void fetchMe().then((data) => {
+      if (!cancelled && data) setMe(data);
+    });
     return () => {
       cancelled = true;
     };
@@ -37,15 +29,12 @@ export function AccountButton({ variant = "header" }: { variant?: "header" | "dr
     return (
       <Link
         href="/sign-in"
-        aria-label="Sign in"
         className={cn(
-          "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium text-ink/80 hover:bg-surface hover:text-ink",
-          drawer ? "h-12 w-full border border-line text-base" : "size-9 text-sm xl:h-9 xl:w-auto xl:px-3",
+          "inline-flex items-center justify-center whitespace-nowrap rounded-lg border border-line bg-white font-medium text-ink hover:bg-surface",
+          drawer ? "h-12 w-full text-base" : "h-10 px-3 text-sm lg:h-9",
         )}
       >
-        {/* At 1024 px the header has no room for words: an icon until xl. */}
-        {drawer ? null : <UserRound className="size-5 xl:hidden" aria-hidden="true" />}
-        <span className={drawer ? undefined : "hidden xl:inline"}>Sign in</span>
+        Sign in
       </Link>
     );
   }
@@ -63,7 +52,7 @@ export function AccountButton({ variant = "header" }: { variant?: "header" | "dr
       <span aria-hidden="true" className="flex size-7 items-center justify-center rounded-full bg-primary-500 text-xs font-semibold text-white">
         {initial}
       </span>
-      {drawer ? "My account" : <span className="hidden xl:inline">Account</span>}
+      {drawer ? "My account" : <span className="hidden 2xl:inline">Account</span>}
     </Link>
   );
 }

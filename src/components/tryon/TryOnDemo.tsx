@@ -30,6 +30,7 @@ import type { QuickCategory } from "@/lib/size/quick-size";
 import type { StoreChart } from "@/lib/size/store-chart";
 import { track } from "@/lib/tracking/client";
 import { warmUpTryOn } from "@/lib/tryon/warm";
+import { openSignUp, pauseSignUpInvite } from "@/lib/users/sign-up-popup";
 import { cn } from "@/lib/utils";
 
 type Phase = "idle" | "uploading" | "processing" | "done" | "error";
@@ -40,6 +41,12 @@ interface Picked {
 }
 
 const POLL_MS = 1000;
+
+/** Sending the photos and starting the picture: after this long the connection is not going to make it. */
+const SEND_TIMEOUT_MS = 100_000;
+
+/** How long a visitor may look at their free picture before we suggest an account. */
+const SUGGEST_ACCOUNT_AFTER_MS = 6000;
 
 const NO_GARMENTS: readonly string[] = [];
 
@@ -73,7 +80,12 @@ async function prepare(file: File): Promise<Blob> {
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
-  return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("no blob"))), "image/jpeg", 0.9));
+  const encode = (type: string, quality: number) => new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality));
+  // WebP is less than half the size of JPEG. Browsers that cannot write it (Safari) hand back a PNG instead.
+  const webp = await encode("image/webp", 0.85);
+  const blob = webp?.type === "image/webp" ? webp : await encode("image/jpeg", 0.88);
+  if (!blob) throw new Error("no blob");
+  return blob;
 }
 
 export function TryOnDemo({
@@ -105,6 +117,8 @@ export function TryOnDemo({
   const [phase, setPhase] = useState<Phase>("idle");
   const [message, setMessage] = useState("");
   const [elapsed, setElapsed] = useState(0);
+  /** `elapsed` when the photos had arrived, so the waiting text can tell sending from making. */
+  const [sentAfter, setSentAfter] = useState(0);
   const [result, setResult] = useState<{ url: string; blob?: Blob; seconds?: number; instant?: boolean; seenAs?: string; category?: TryOnCategory } | null>(null);
   // Full outfit (demo page): the picture so far, which the next piece is added to.
   const [look, setLook] = useState<{ blob: Blob; url: string } | null>(null);
@@ -222,7 +236,9 @@ export function TryOnDemo({
     if (options.extrasToken) form.append("extrasToken", options.extrasToken);
     else if (storeToken) form.append("storeToken", storeToken);
 
-    const start = await fetch("/api/tryon", { method: "POST", body: form });
+    const start = await fetch("/api/tryon", { method: "POST", body: form, signal: AbortSignal.timeout(SEND_TIMEOUT_MS) }).catch(() => {
+      throw new Error("Your photo did not reach us. Please check your internet connection and try again.");
+    });
     const started = (await start.json().catch(() => ({}))) as {
       id?: string;
       remaining?: number;
@@ -296,9 +312,13 @@ export function TryOnDemo({
     const personBlob = onto ?? look?.blob ?? person.blob;
     setPhase("uploading");
     setElapsed(0);
+    setSentAfter(0);
     setMessage("");
     setErrorCode(null);
     setResult(null);
+
+    const startedAt = Date.now();
+    let usedGuestTry = false;
 
     try {
       // Same photo, same garment, same options: show the image already made on this device.
@@ -323,6 +343,8 @@ export function TryOnDemo({
           track("try_on_started", { paid_with: typeof creditsLeft === "number" ? "credit" : "free" });
           if (typeof left === "number") setRemaining(left);
           setCredits(typeof creditsLeft === "number" ? creditsLeft : null);
+          usedGuestTry = left === 0 && typeof creditsLeft !== "number" && !storeToken;
+          setSentAfter(Math.round((Date.now() - startedAt) / 1000));
           setPhase("processing");
         },
       });
@@ -340,12 +362,19 @@ export function TryOnDemo({
         category: job.category,
       });
       setPhase("done");
+      if (usedGuestTry) {
+        setTimeout(() => {
+          if (mine === run.current) openSignUp("after_try");
+        }, SUGGEST_ACCOUNT_AFTER_MS);
+      }
       if (url && job.extrasToken && colours.length > 1 && !layered) void makeOtherColours(personBlob, job.extrasToken, url);
     } catch (error) {
       if (mine !== run.current) return;
       setPhase("error");
       setMessage(error instanceof Error ? error.message : "Something went wrong. Please try again.");
-      setErrorCode(typeof (error as { code?: unknown })?.code === "string" ? (error as { code: string }).code : null);
+      const code = (error as { code?: unknown })?.code;
+      setErrorCode(typeof code === "string" ? code : null);
+      if (code === "sign_in") openSignUp("limit");
     }
   }
 
@@ -370,7 +399,12 @@ export function TryOnDemo({
 
   return (
     // The first touch means a try-on is likely, so the AI server starts while the shopper chooses.
-    <div onPointerDownCapture={warmUpTryOn} className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+    <div
+      onPointerDownCapture={() => {
+        warmUpTryOn();
+        pauseSignUpInvite();
+      }}
+      className="grid gap-6 lg:grid-cols-12 lg:gap-8">
       <div className="lg:col-span-7">
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
           <Dropzone
@@ -500,7 +534,9 @@ export function TryOnDemo({
             {credits !== null
               ? `Paid with 1 credit. ${credits} ${credits === 1 ? "credit" : "credits"} left.`
               : remaining !== null
-              ? `${remaining} free ${remaining === 1 ? "try" : "tries"} left today.`
+              ? storeToken
+                ? `${remaining} free ${remaining === 1 ? "try" : "tries"} left today.`
+                : "This is your free try-on."
               : look && !garment
                 ? "Now add the next piece, for example trousers."
                 : !person || !(garment || garmentUrl)
@@ -550,6 +586,7 @@ export function TryOnDemo({
               garment={activeUrl ?? garmentUrl ?? garment?.preview}
               sending={phase === "uploading"}
               seconds={elapsed}
+              sentAfter={sentAfter}
             />
           ) : look ? (
             <>

@@ -33,6 +33,7 @@ export const trackingOn = (ids: TrackingIds) => Boolean(ids.ga || ids.gtm || ids
 export const TRACKED_EVENTS = {
   try_on_started: { ga: "try_on_started", meta: "TryOn", metaStandard: false },
   sign_in_clicked: { ga: "sign_in_clicked", meta: "SignInClicked", metaStandard: false },
+  sign_up_popup_shown: { ga: "sign_up_popup_shown", meta: "SignUpPopupShown", metaStandard: false },
   store_created: { ga: "store_created", meta: "Lead", metaStandard: true },
   install_line_copied: { ga: "install_line_copied", meta: "InstallLineCopied", metaStandard: false },
   begin_checkout: { ga: "begin_checkout", meta: "InitiateCheckout", metaStandard: true },

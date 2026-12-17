@@ -4,8 +4,8 @@ import { Shirt } from "lucide-react";
 import { estimateProgress, waitingText } from "@/lib/tryon/progress";
 
 /** The result box while a picture is being made: the shopper's photo being scanned, with the garment beside it. */
-export function TryOnWaiting({ photo, garment, sending, seconds }: { photo?: string; garment?: string; sending: boolean; seconds: number }) {
-  const { title, detail } = waitingText(sending, seconds);
+export function TryOnWaiting({ photo, garment, sending, seconds, sentAfter }: { photo?: string; garment?: string; sending: boolean; seconds: number; sentAfter: number }) {
+  const { title, detail } = waitingText(sending, sending ? seconds : seconds - sentAfter);
   return (
     <div className="tryon-scan relative size-full">
       {photo ? (

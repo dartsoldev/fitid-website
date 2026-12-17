@@ -3,7 +3,6 @@ import { Camera, ShieldCheck, Shirt, Sparkles } from "lucide-react";
 import { routes } from "@/constants/routes";
 import { SIGNUP_BONUS_CREDITS } from "@/lib/credits/rules";
 import { createMetadata } from "@/lib/seo";
-import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
 import { tryOnConfigured } from "@/lib/tryon/server";
 import { HomeTryOn } from "@/components/home/HomeTryOn";
 import { HonestyNote } from "@/components/marketing/HonestyNote";
@@ -18,7 +17,7 @@ import { Section } from "@/components/ui/Section";
  */
 export const metadata: Metadata = createMetadata({
   title: "See Clothes on You Before You Buy, Free",
-  description: `Upload one photo and see a garment on you in about 15 seconds. ${TRYON_FREE_PER_DAY} free try-ons a day, no account, no card.`,
+  description: `Upload one photo and see a garment on you in about 15 seconds. Your first try-on is free: no account, no card.`,
   path: routes.lpShoppers,
   noIndex: true,
 });
@@ -38,7 +37,7 @@ export default function TryFreePage() {
             <p className="text-sm font-semibold uppercase tracking-[0.08em] text-primary-500">Free virtual try-on</p>
             <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">See clothes on you before you buy</h1>
             <p className="mt-4 text-lg text-muted">
-              Add one photo and pick a garment. {TRYON_FREE_PER_DAY} free try-ons a day, no account and no card.
+              Add one photo and pick a garment. Your first try-on is free, with no account and no card.
             </p>
           </div>
           <ol className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-3">
@@ -88,7 +87,7 @@ export default function TryFreePage() {
             Want more try-ons?
           </h2>
           <p className="mt-2 text-muted">
-            Sign in with Google and get {SIGNUP_BONUS_CREDITS} more, free. They are used only after the day&apos;s free try-ons.
+            Sign in with Google and get {SIGNUP_BONUS_CREDITS} more, free. No card needed.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button href={`${routes.signIn}?next=${encodeURIComponent(routes.lpShoppers)}`} size="lg">

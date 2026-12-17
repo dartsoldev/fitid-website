@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import { routes } from "@/constants/routes";
 import { createMetadata } from "@/lib/seo";
 import { creditHistory, creditReasonLabels, SIGNUP_BONUS_CREDITS } from "@/lib/credits";
-import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
 import { currentUser } from "@/lib/users/session";
 import { AccountActions } from "@/components/auth/AccountActions";
 import { Button } from "@/components/ui/Button";
@@ -57,8 +56,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
           ) : null}
           <p className="mt-3 text-4xl font-semibold text-ink">{credits}</p>
           <p className="mt-1 text-[15px] text-muted">
-            You get {TRYON_FREE_PER_DAY} free try-ons every day. Credits are used only after those, one per picture. If a picture fails, its credit
-            comes back. New accounts start with {SIGNUP_BONUS_CREDITS} free credits.
+            One credit makes one picture. If a picture fails, its credit comes back. New accounts start with {SIGNUP_BONUS_CREDITS} free credits.
           </p>
           <div className="mt-4">
             <Button href={routes.credits} size="lg">

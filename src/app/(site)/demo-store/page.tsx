@@ -4,7 +4,6 @@ import { WIDGET_SCRIPT_URL } from "@/config/site";
 import { DEMO_STORE_NAME, DEMO_WIDGET_SETTINGS, demoProductPath, demoProducts, formatDemoPrice } from "@/constants/demo-store";
 import { routes } from "@/constants/routes";
 import { createMetadata } from "@/lib/seo";
-import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
 import { DemoStoreFrame } from "@/components/demo-store/DemoStoreFrame";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { HonestyNote } from "@/components/marketing/HonestyNote";
@@ -89,7 +88,7 @@ export default function DemoStorePage() {
         <SectionHeading id="demo-steps-title" eyebrow="How to test it" title="Three steps, about a minute" />
         <StepList steps={steps} className="mt-10" />
         <HonestyNote className="mt-10" title="What to expect">
-          You get {TRYON_FREE_PER_DAY} free try-ons a day. A picture takes about 15 seconds; the first one after a quiet
+          You get one free try-on without an account, and 10 more when you sign in. A picture takes about 15 seconds; the first one after a quiet
           period can take up to a minute. The product pictures in this shop are drawings, so results on a real store with
           real product photos look more natural. Your photo is removed within 7 days and is never sent to the store.
         </HonestyNote>

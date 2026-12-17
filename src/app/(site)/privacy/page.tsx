@@ -56,9 +56,18 @@ export default function PrivacyPage() {
                 one-way code of your Google account, so the welcome bonus is not given twice.
               </p>
               <p>
+                <strong>Your free try-on.</strong> When you use the free try-on without an account, we set one cookie that remembers it on your device
+                for a year. It holds only a reference to that picture and is not used to follow you.
+              </p>
+              <p>
                 <strong>Store accounts.</strong> If you add a store, we keep its name, website addresses, key and plan,
                 and count try-ons made through its key per day. These counts contain no shopper photos or personal
                 details.
+              </p>
+              <p>
+                <strong>API keys.</strong> If you make an API key, we keep its name, a one-way code of the key, when it was made and last used, and how
+                many pictures it made per day. For each picture we keep its status for 6 days, without the photos. Deleting your account deletes your
+                keys.
               </p>
               <p>
                 <strong>Cookies and visit measurement.</strong> We use cookies that the site needs to work (for

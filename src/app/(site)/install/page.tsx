@@ -3,7 +3,7 @@ import { siteConfig, WIDGET_SCRIPT_URL } from "@/config/site";
 import { installSteps } from "@/constants/install-steps";
 import { routes } from "@/constants/routes";
 import { createMetadata } from "@/lib/seo";
-import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
+import { TRYON_STORE_PER_DAY } from "@/lib/tryon/config";
 import { InstallBuilder } from "@/components/install/InstallBuilder";
 import { HonestyNote } from "@/components/marketing/HonestyNote";
 import { PageHero } from "@/components/marketing/PageHero";
@@ -76,8 +76,9 @@ export default function InstallPage() {
         <SectionHeading id="know-title" eyebrow="Before you start" title="What to expect today" />
         <div className="mt-8 grid gap-4">
           <HonestyNote title="Free while we are in early access">
-            Each shopper gets {TRYON_FREE_PER_DAY} free try-ons a day on your store. Paid plans with higher limits and a store
-            dashboard are not available yet. Write to{" "}
+            With a free store key (from your <a href={routes.dashboard} className="text-primary-500 underline underline-offset-2">store dashboard</a>)
+            each shopper gets {TRYON_STORE_PER_DAY} free try-ons a day on your store. Without a key they get one, then they are asked to sign in. Paid
+            plans with higher limits are not available yet. Write to{" "}
             <a href={`mailto:${siteConfig.contact.business}`} className="text-primary-500 underline underline-offset-2">
               {siteConfig.contact.business}
             </a>{" "}

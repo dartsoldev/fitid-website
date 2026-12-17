@@ -29,7 +29,7 @@ describe("credits: who pays for a try-on", () => {
     assert.deepEqual(choosePayment({ freeLeft: false, signedIn: true, credits: 0 }), { kind: "blocked", reason: "no_credits" });
   });
   it("tells visitors how many credits signing in gives", () => {
-    assert.match(blockedMessage("sign_in", 3), new RegExp(`${SIGNUP_BONUS_CREDITS} more`));
+    assert.match(blockedMessage("sign_in"), new RegExp(`${SIGNUP_BONUS_CREDITS} more`));
   });
 });
 

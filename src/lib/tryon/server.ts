@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
 import sharp from "sharp";
 import { HttpError, RateLimitError, ValidationError } from "@/lib/admin/auth/errors";
 import { logger } from "@/lib/logger";
-import { TRYON_FREE_PER_DAY, TRYON_MAX_SIDE, TRYON_MAX_UPLOAD_BYTES } from "./config";
+import { TRYON_MAX_SIDE, TRYON_MAX_UPLOAD_BYTES, TRYON_STORE_PER_DAY } from "./config";
 
 /**
  * Server side of the public try-on demo.
@@ -25,7 +25,10 @@ function intFromEnv(name: string, fallback: number): number {
 
 /** Spending guards: the model runs on a paid GPU, so the demo is capped per visitor and overall. */
 export const TRYON_LIMITS = {
-  perIp: { limit: intFromEnv("TRYON_DEMO_PER_IP_PER_DAY", isProd ? TRYON_FREE_PER_DAY : 30), windowMs: DAY_MS },
+  storeShopper: { limit: isProd ? TRYON_STORE_PER_DAY : 30, windowMs: DAY_MS },
+  // The free try without an account is counted by a cookie on the device. Many phones share one
+  // internet address, so the address only stops people who keep deleting the cookie.
+  guestPerIp: { limit: isProd ? 5 : 30, windowMs: DAY_MS },
   global: { limit: intFromEnv("TRYON_DEMO_GLOBAL_PER_DAY", 200), windowMs: DAY_MS },
   pollPerIp: { limit: 900, windowMs: 10 * 60 * 1000 },
   // Waking the GPU early (see warmUp in /api/tryon).
@@ -40,6 +43,17 @@ export const TRYON_LIMITS = {
  * with a short-lived signed token that allows only a small number of them.
  */
 export const TRYON_EXTRAS = { perTryOn: 3, windowMs: 10 * 60 * 1000 } as const;
+
+/** Set when a device has used its free try-on. Its value is the job, so a failed picture can give the try back. */
+export const FREE_TRY_COOKIE = "tryonclick_free_try";
+
+/** The button also runs inside other shops' pages (an iframe), where only a "partitioned" cookie is kept. */
+export const FREE_TRY_COOKIE_OPTIONS = {
+  httpOnly: true,
+  path: "/",
+  maxAge: 365 * 24 * 60 * 60,
+  ...(isProd ? { secure: true, sameSite: "none" as const, partitioned: true } : { sameSite: "lax" as const }),
+};
 
 function signExtra(payload: string): string {
   return createHmac("sha256", `tryon-extras:${process.env.TRYON_API_KEY ?? ""}`).update(payload).digest("base64url");

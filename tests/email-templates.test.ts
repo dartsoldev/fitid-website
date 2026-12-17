@@ -79,15 +79,15 @@ describe("account and payment emails", () => {
   const plan = { name: "Sam", storeName: "Sam's Shop", planName: "Starter", storeUrl: `${brand.url}/dashboard/stores/1` };
 
   it("only promises welcome credits that were really given", () => {
-    const first = welcomeEmail(brand, { name: "Sam", bonus: 10, freePerDay: 3 });
+    const first = welcomeEmail(brand, { name: "Sam", bonus: 10 });
     assert.ok(first.subject.includes("10 free credits") && first.text.includes("10 free try-on credits"));
-    const again = welcomeEmail(brand, { name: "Sam", bonus: 0, freePerDay: 3 });
+    const again = welcomeEmail(brand, { name: "Sam", bonus: 0 });
     assert.ok(!/free (try-on )?credits/.test(again.subject + again.text + again.html));
   });
 
   it("offers packs in the out-of-credits email only when buying is open", () => {
-    assert.ok(outOfCreditsEmail(brand, { name: "Sam", freePerDay: 3, canBuy: true }).html.includes("/credits"));
-    const closed = outOfCreditsEmail(brand, { name: "Sam", freePerDay: 3, canBuy: false });
+    assert.ok(outOfCreditsEmail(brand, { name: "Sam", canBuy: true }).html.includes("/credits"));
+    const closed = outOfCreditsEmail(brand, { name: "Sam", canBuy: false });
     assert.ok(!closed.html.includes(`${brand.url}/credits`) && !closed.text.includes(`${brand.url}/credits`));
   });
 
@@ -98,8 +98,8 @@ describe("account and payment emails", () => {
 
   it("never puts names into an email as live HTML, and keeps subjects on one line", () => {
     const emails = [
-      welcomeEmail(brand, { name: ATTACK, bonus: 10, freePerDay: 3 }),
-      outOfCreditsEmail(brand, { name: ATTACK, freePerDay: 3, canBuy: true }),
+      welcomeEmail(brand, { name: ATTACK, bonus: 10 }),
+      outOfCreditsEmail(brand, { name: ATTACK, canBuy: true }),
       purchaseReceiptEmail(brand, { ...receipt, name: ATTACK }),
       ...(["started", "payment_failed", "ended"] as const).map((news) => storePlanEmail(brand, { ...plan, name: ATTACK, storeName: `${ATTACK}\r\nBcc: x@example.com`, news })),
       accountDeletedEmail(brand, { name: ATTACK }),

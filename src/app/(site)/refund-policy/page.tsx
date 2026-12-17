@@ -3,7 +3,6 @@ import { formatAddress, siteConfig } from "@/config/site";
 import { routes } from "@/constants/routes";
 import { SIGNUP_BONUS_CREDITS } from "@/lib/credits/rules";
 import { createMetadata } from "@/lib/seo";
-import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
 import { LegalPage } from "@/components/marketing/LegalPage";
 
 export const metadata: Metadata = createMetadata({
@@ -29,7 +28,7 @@ export default function RefundPolicyPage() {
           title: "1. What is free",
           content: (
             <p>
-              Everyone gets {TRYON_FREE_PER_DAY} free try-ons a day, and new accounts get {SIGNUP_BONUS_CREDITS} free credits. Stores can use the
+              Everyone gets one free try-on without an account, and new accounts get {SIGNUP_BONUS_CREDITS} free credits. Stores can use the
               Tryonclick button free during early access. Nothing free is charged, so there is nothing to refund.
             </p>
           ),

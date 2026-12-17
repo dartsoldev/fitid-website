@@ -28,6 +28,7 @@ export const routes = {
   account: "/account",
   credits: "/credits",
   dashboard: "/dashboard",
+  dashboardDevelopers: "/dashboard/developers",
   dashboardStore: (id: string) => `/dashboard/stores/${id}`,
   refundPolicy: "/refund-policy",
   /** Ad landing pages (noindex, not in the sitemap). */

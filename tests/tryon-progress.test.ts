@@ -19,6 +19,7 @@ describe("try-on waiting screen", () => {
   });
   it("explains a slow start only when it is slow", () => {
     assert.match(waitingText(true, 1).title, /Sending/);
+    assert.match(waitingText(true, 20).detail, /internet/);
     assert.match(waitingText(false, 10).detail, /15 seconds/);
     assert.match(waitingText(false, 45).detail, /starting up/);
   });

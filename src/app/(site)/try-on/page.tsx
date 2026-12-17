@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Image as ImageIcon, Layers, UserRound } from "lucide-react";
 import { routes } from "@/constants/routes";
 import { createMetadata } from "@/lib/seo";
-import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
 import { tryOnConfigured } from "@/lib/tryon/server";
 import { FeatureGrid } from "@/components/marketing/FeatureGrid";
 import { HonestyNote } from "@/components/marketing/HonestyNote";
@@ -15,7 +14,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "Free Virtual Try-On for Clothes Online",
   description:
-    "Try clothes on a photo of yourself with AI. Upload your photo and a garment, and see it on you in under a minute. Free, no sign-up needed.",
+    "Try clothes on a photo of yourself with AI. Upload your photo and a garment, and see it on you in under a minute. The first one is free, no sign-up.",
   path: routes.tryOn,
   keywords: ["virtual try on clothes online free", "try clothes on virtually", "AI try on clothes free", "virtual try on no sign up"],
 });
@@ -37,7 +36,7 @@ export default function TryOnPage() {
       <PageHero
         eyebrow="Live demo"
         title="Try a garment on your own photo"
-        description={`Add a photo of yourself and a photo of the clothing. Tryonclick's AI generates a new image with the garment on you. ${TRYON_FREE_PER_DAY} free try-ons a day, no account needed.`}
+        description={`Add a photo of yourself and a photo of the clothing. Tryonclick's AI generates a new image with the garment on you. Your first try-on is free, no account needed.`}
         breadcrumbs={[{ name: "Try It Live", path: routes.tryOn }]}
       />
 

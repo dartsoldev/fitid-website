@@ -3,6 +3,7 @@ import { routes } from "@/constants/routes";
 import { organizationSchema, webSiteSchema } from "@/lib/schema";
 import { readTrackingIds, trackingOn } from "@/lib/tracking/config";
 import { ConsentAndTracking } from "@/components/tracking/ConsentAndTracking";
+import { SignUpPopup } from "@/components/auth/SignUpPopup";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -19,6 +20,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer showCookieSettings={trackingOn(tracking)} />
+      <SignUpPopup waitForConsent={trackingOn(tracking)} />
       {trackingOn(tracking) ? <ConsentAndTracking ga={tracking.ga} gtm={tracking.gtm} pixel={tracking.pixel} privacyHref={routes.privacy} /> : null}
     </>
   );

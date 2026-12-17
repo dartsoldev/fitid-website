@@ -1,9 +1,9 @@
 /**
  * Credit rules, shared by the server, the pages and the tests (no server-only imports).
  *
- * Everyone gets TRYON_FREE_PER_DAY free try-ons a day. A signed-in shopper also has a
+ * Every device gets one free try-on without an account. A signed-in shopper has a
  * credit balance: SIGNUP_BONUS credits when the account is made, plus any credits bought.
- * A credit is only used once the day's free try-ons are gone, and a failed try-on gives it back.
+ * A credit is only used once the free try-on is gone, and a failed try-on gives it back.
  */
 export const SIGNUP_BONUS_CREDITS = 10;
 
@@ -29,8 +29,8 @@ export function choosePayment(input: { freeLeft: boolean; signedIn: boolean; cre
   return { kind: "blocked", reason: "no_credits" };
 }
 
-export function blockedMessage(reason: "sign_in" | "no_credits", freePerDay: number): string {
+export function blockedMessage(reason: "sign_in" | "no_credits"): string {
   return reason === "sign_in"
-    ? `You have used today's ${freePerDay} free try-ons. Sign in with Google to get ${SIGNUP_BONUS_CREDITS} more, free.`
-    : "You have used today's free try-ons and your credits. Buy more credits on your account page, or come back tomorrow.";
+    ? `You have used your free try-on. Sign in with Google to get ${SIGNUP_BONUS_CREDITS} more, free.`
+    : "You have used all your credits. Get more on the credits page.";
 }

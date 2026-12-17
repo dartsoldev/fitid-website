@@ -7,7 +7,6 @@ import { collections, getDb } from "@/lib/db/mongo";
 import { logger } from "@/lib/logger";
 import type { StoreDoc } from "@/lib/stores";
 import { storePlans } from "@/lib/stores";
-import { TRYON_FREE_PER_DAY } from "@/lib/tryon/config";
 import type { UserDoc } from "@/lib/users/session";
 import { emailBrand, emailConfigured, sendEmail } from "./mailer";
 import { accountDeletedEmail, outOfCreditsEmail, purchaseReceiptEmail, storePlanEmail, welcomeEmail, type StorePlanNews } from "./templates";
@@ -36,7 +35,7 @@ async function activeUser(userId: ObjectId): Promise<UserDoc | null> {
 
 export function emailWelcome(user: Pick<UserDoc, "name" | "email">, bonus: number): void {
   later("welcome", async () => {
-    await sendEmail({ to: user.email, purpose: "welcome", email: welcomeEmail(emailBrand(), { name: user.name, bonus, freePerDay: TRYON_FREE_PER_DAY }) });
+    await sendEmail({ to: user.email, purpose: "welcome", email: welcomeEmail(emailBrand(), { name: user.name, bonus }) });
   });
 }
 
@@ -58,7 +57,7 @@ export function emailOutOfCredits(userId: ObjectId): void {
     await sendEmail({
       to: user.email,
       purpose: "out_of_credits",
-      email: outOfCreditsEmail(emailBrand(), { name: user.name, freePerDay: TRYON_FREE_PER_DAY, canBuy: canSellCredits(readBillingConfig()) }),
+      email: outOfCreditsEmail(emailBrand(), { name: user.name, canBuy: canSellCredits(readBillingConfig()) }),
     });
   });
 }

@@ -6,13 +6,13 @@ import { Badge } from "@/components/ui/Badge";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-const snippet = `POST /v1/tryons
+const snippet = `POST /api/v1/tryons
 Content-Type: application/json
-Authorization: Bearer <api_key>
+Authorization: Bearer <your key>
 
 {
-  "tryonclick_token": "try_...",
-  "garment": { "image_url": "https://.../dress.jpg", "category": "dress" }
+  "person_image": "https://your-site.com/person.jpg",
+  "garment_image": "https://your-shop.com/dress.jpg"
 }`;
 
 export function DevelopersSection() {
@@ -24,7 +24,7 @@ export function DevelopersSection() {
             id="developers-title"
             eyebrow="Developers"
             title="An API for try-on and size guidance"
-            description="Tryonclick is designed API-first. Merchants and platforms send a garment and a shopper's Tryonclick token; Tryonclick returns a try-on result and size guidance. SDKs and platform plugins sit on top of the same API."
+            description="Send a photo and a product picture, and get back a picture of that person wearing it. Another call suggests a size. Test keys are free."
           />
           <Button href={routes.developers} variant="secondary" className="mt-8" icon={<ArrowRight className="size-4" />}>
             View Developers
@@ -34,7 +34,7 @@ export function DevelopersSection() {
           <div className="overflow-hidden rounded-xl border border-line bg-ink">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2.5">
               <span className="font-mono text-xs text-white/60">request.http</span>
-              <Badge tone="warning">Preview — not yet available</Badge>
+              <Badge tone="primary">Beta</Badge>
             </div>
             <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed text-white/90 sm:p-5" tabIndex={0}>
               <code>{snippet}</code>
@@ -44,10 +44,9 @@ export function DevelopersSection() {
             <FlowDiagram
               label="API request flow"
               nodes={[
-                { label: "Merchant" },
+                { label: "Your server" },
                 { label: "Tryonclick API", emphasis: true },
-                { label: "Try-on provider" },
-                { label: "Result" },
+                { label: "Picture and size" },
               ]}
             />
           </div>
