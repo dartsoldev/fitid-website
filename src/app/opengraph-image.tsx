@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/config/site";
 
-export const alt = "Tryonclick — Your fit. Everywhere.";
+export const alt = "Tryonclick: AI virtual try-on for online clothing stores";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -42,14 +42,14 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 68, fontWeight: 600, letterSpacing: -2.5, lineHeight: 1.05, maxWidth: 1000 }}>
-            Try clothes online. Find your fit before you buy.
+            See clothes on yourself before you buy.
           </div>
           <div style={{ fontSize: 30, color: "#6B7280", maxWidth: 960, lineHeight: 1.35 }}>
-            AI virtual try-on and personalized size guidance from one reusable fit profile.
+            AI virtual try-on for online clothing stores. Works on Shopify, WooCommerce and any website.
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 24, color: "#6B7280" }}>
-          <span>{siteConfig.tagline}</span>
+          <span>One photo. Under a minute.</span>
           <span>{siteConfig.url.replace(/^https?:\/\//, "")}</span>
         </div>
       </div>

@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
 
 // Content is managed in the CMS; render on request so publishing is immediate.
+// No loading.tsx in this folder: crawlers need the real content in the first HTML.
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = createMetadata({

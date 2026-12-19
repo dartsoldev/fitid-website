@@ -1,25 +1,21 @@
 import type { Step } from "@/components/marketing/StepList";
 
-/** The five-step Tryonclick flow, shared by Home and /how-it-works. */
+/** The four-step Tryonclick flow, shared by Home and /how-it-works. Every step works today. */
 export const tryonclickSteps: Step[] = [
   {
-    title: "Create your Tryonclick profile",
-    description: "Set up a profile in the Tryonclick app. This becomes the one fit identity you reuse everywhere.",
-  },
-  {
-    title: "Add your fit information",
-    description: "Add measurements and a photo. You control what you share and can update or delete it any time.",
-  },
-  {
     title: "Choose clothing",
-    description: "Pick a garment from the app or from a supported store as integrations become available.",
+    description: "Press 'See it on me' on a store's product page, or pick any garment photo here on tryonclick.com.",
   },
   {
-    title: "Generate a virtual try-on",
-    description: "Tryonclick produces an image that visualizes how the garment may look on you.",
+    title: "Add one photo",
+    description: "Use a clear photo of yourself facing the camera. Your first 2 try-ons need no account.",
   },
   {
-    title: "Review size guidance",
-    description: "See which size is the closest match for you, with the reasoning, where size data is available.",
+    title: "See it on you",
+    description: "AI makes a picture of you wearing it, in under a minute.",
+  },
+  {
+    title: "Get a size",
+    description: "Answer four short questions. If the store added its size chart, you get one of its real sizes.",
   },
 ];

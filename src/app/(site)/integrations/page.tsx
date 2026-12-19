@@ -23,13 +23,13 @@ export default function IntegrationsPage() {
     <>
       <PageHero
         eyebrow="Integrations"
-        title="One Tryonclick profile, everywhere you shop"
-        description="Tryonclick is designed as a single fit profile that works across the app, supported online stores and your browser. This page lists every surface and its current status."
+        title="Where Tryonclick works"
+        description="The store button works today on Shopify, WooCommerce and any website, and the API is in beta. This page lists everything, with its current status."
         breadcrumbs={[{ name: "Integrations", path: routes.integrations }]}
       />
 
       <Section ariaLabelledBy="shopper-int-title">
-        <SectionHeading id="shopper-int-title" eyebrow="For shoppers" title="Where you use your Tryonclick profile" />
+        <SectionHeading id="shopper-int-title" eyebrow="For shoppers" title="Coming for shoppers" />
         <IntegrationStatusList items={shopperItems} className="mt-10" />
       </Section>
 
@@ -62,8 +62,8 @@ export default function IntegrationsPage() {
 
       <CtaBand
         title="Want Tryonclick on your store?"
-        description="Join the merchant waitlist and we'll contact you as integrations open up."
-        primary={{ label: "Join merchant waitlist", href: `${routes.business}#waitlist` }}
+        description="Add the button today with one line of code. It is free in early access."
+        primary={{ label: "Add it to my store", href: routes.install }}
         secondary={{ label: "Developer API", href: routes.developers }}
       />
     </>

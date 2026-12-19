@@ -19,12 +19,12 @@ const benefits = [
   {
     icon: RefreshCw,
     title: "Set up once, reuse everywhere",
-    description: "Your Tryonclick profile travels with you across the app and, over time, supported stores.",
+    description: "This browser can remember your photo for 7 days, so you do not add it again for each garment.",
   },
   {
     icon: ShieldCheck,
     title: "You stay in control",
-    description: "Your photos and measurements are yours. Update or delete your profile whenever you want.",
+    description: "Photos on our servers are removed within 7 days. Stores never receive your photo.",
   },
 ];
 

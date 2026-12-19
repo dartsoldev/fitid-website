@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const points = [
   "See a garment visualized on a photo of you, not on a model.",
   "Compare colors, patterns and lengths before you commit.",
-  "Generate try-ons from the app, and later from supported stores.",
+  "Use it here, or on stores that have added the button.",
 ];
 
 export function VirtualTryOnSection() {
@@ -20,7 +20,7 @@ export function VirtualTryOnSection() {
             id="tryon-title"
             eyebrow="Virtual try-on"
             title="See it on you before it ships"
-            description="Tryonclick uses AI to generate an image of a garment on your body, using your profile photo. It answers the question product photos can't: how might this look on me?"
+            description="Tryonclick uses AI to generate an image of a garment on you, using one photo you add. It answers the question product photos can't: how might this look on me?"
           />
           <ul className="mt-8 space-y-3">
             {points.map((point) => (

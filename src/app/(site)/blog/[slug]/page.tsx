@@ -11,8 +11,20 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 
-// Rendered on request: drafts never appear, scheduled posts appear on time.
-export const dynamic = "force-dynamic";
+/**
+ * Each article is built once, on its first visit, and then served ready-made. Search and AI
+ * crawlers get the whole article in the page itself, and an unknown address is a real 404.
+ * It is rebuilt after five minutes (so scheduled posts appear), and at once when the admin
+ * changes a post: every blog read carries the public-blog cache tag.
+ * Nothing is built during deployment, so a deploy never depends on the database.
+ *
+ * Do not add a loading.tsx above this page: it would send a placeholder first, and crawlers
+ * that do not run JavaScript would see only that.
+ */
+export const revalidate = 300;
+export function generateStaticParams(): { slug: string }[] {
+  return [];
+}
 
 type Props = { params: Promise<{ slug: string }> };
 

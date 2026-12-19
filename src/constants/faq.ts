@@ -7,17 +7,17 @@ export const homeFaq: FaqItem[] = [
   {
     question: "What is Tryonclick?",
     answer:
-      "Tryonclick is a reusable fit profile. You create it once with your measurements and photos, then use it to generate AI-powered virtual try-ons and receive personalized size guidance across supported stores and apps.",
+      "Tryonclick is an AI virtual try-on tool for online clothing stores. Shoppers add one photo and see a garment on themselves in under a minute, and they can get a size suggestion too. It works on Shopify, WooCommerce and any website with one line of code. It is made by DartSol LLC in Austin, Texas.",
   },
   {
     question: "How does virtual try-on work?",
     answer:
-      "You choose a garment and Tryonclick generates an image that visualizes how it may look on you, based on your Tryonclick profile. It is a visualization to help you decide, not a physical fitting — fabric drape, stretch and cut can differ from the generated image.",
+      "You add one photo of yourself and pick a garment. AI then makes a picture of you wearing it, in under a minute. It helps you decide, but it is not a fitting: fabric, stretch and cut can look different in real life.",
   },
   {
     question: "Does Tryonclick guarantee the recommended size will fit?",
     answer:
-      "No. Size guidance combines your measurements with garment information and the merchant's size chart where available. It is designed to reduce guesswork, but sizing still varies by brand, cut and personal preference. Always check the store's return policy.",
+      "No. The size suggestion is an estimate from four short questions, and from the store's own size chart when the store has added one. Sizes still vary by brand, cut and taste, so always check the store's return policy.",
   },
   {
     question: "Is Tryonclick free to use?",
@@ -32,12 +32,12 @@ export const homeFaq: FaqItem[] = [
   {
     question: "What happens to my photos and measurements?",
     answer:
-      "Your fit information is used to generate try-ons and size guidance for you. We design Tryonclick so that stores you shop with do not receive your photos, and you can delete your profile at any time. Details are in the Privacy Policy and Security pages.",
+      "Your photo is used only to make your picture, and both are removed within 7 days. Stores do not receive your photo. Your answers to the size questions stay on your device. Details are in the Privacy Policy and Security pages.",
   },
   {
     question: "Can I use Tryonclick for my online store?",
     answer:
-      "Yes. Copy one line from the Install page into your product pages and a Try it on button appears for your shoppers. It is free in early access, and you can see it working first on our demo store.",
+      "Yes. Copy one line from the Install page into your product pages and a 'See it on me' button appears for your shoppers. It is free in early access, and you can see it working first on our demo store.",
   },
 ];
 
@@ -50,7 +50,7 @@ export const pricingFaq: FaqItem[] = [
   {
     question: "Will there be a free tier?",
     answer:
-      "Yes, today. Shoppers get a first try-on without an account and free credits when they sign in, the store button is free in early access, and developers get free test keys plus the free credits that come with a new account.",
+      "Yes, today. Shoppers get 2 free try-ons without an account and free credits when they sign in, the store button is free in early access, and developers get free test keys plus the free credits that come with a new account.",
   },
   {
     question: "How will try-on usage be billed?",
@@ -91,7 +91,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         question: "Do I need an account?",
-        answer: `Not for your first try-on. After that, sign in with Google and you get ${SIGNUP_BONUS_CREDITS} more, free. The size guide never needs an account.`,
+        answer: `Not for your first 2 try-ons. After that, sign in with Google and you get ${SIGNUP_BONUS_CREDITS} more, free. The size guide never needs an account.`,
       },
       {
         question: "Is it free?",

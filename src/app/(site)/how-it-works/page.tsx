@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, Camera, Ruler, ShieldCheck, Smartphone } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { ArrowRight, Camera, Ruler, Shirt, Smartphone } from "lucide-react";
 import { routes } from "@/constants/routes";
 import { tryonclickSteps } from "@/constants/steps";
 import { createMetadata } from "@/lib/seo";
@@ -14,22 +13,22 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = createMetadata({
-  title: "How Tryonclick Works: Profile to Try-On to Size",
+  title: "How Tryonclick Works: One Photo to Try-On",
   description:
-    "A step-by-step look at how Tryonclick works: add a photo and measurements, pick clothing, see a virtual try-on and get a size suggestion.",
+    "How Tryonclick works, step by step: pick clothing, add one photo, see it on you in under a minute, and get a size from four short questions.",
   path: routes.howItWorks,
 });
 
 const needs = [
   {
     icon: Smartphone,
-    title: "The Tryonclick app",
-    description: "Your profile lives in the app. Integrations and the browser extension connect to it later.",
+    title: "A phone or computer",
+    description: "It works in your web browser. There is no app to install.",
   },
   {
     icon: Ruler,
-    title: "A few measurements",
-    description: "Chest, waist and hips are enough to start. More detail improves size guidance.",
+    title: "Your height and weight",
+    description: "Only if you want a size suggestion. No tape measure needed.",
   },
   {
     icon: Camera,
@@ -37,9 +36,9 @@ const needs = [
     description: "Front-facing, well lit, in fitted clothing. This is what virtual try-on uses.",
   },
   {
-    icon: ShieldCheck,
-    title: "Your consent",
-    description: "You decide what to add, what to share with a store, and when to delete it.",
+    icon: Shirt,
+    title: "Something to try on",
+    description: "A product on a store that uses Tryonclick, or any clear photo of a garment.",
   },
 ];
 
@@ -47,27 +46,22 @@ const detailed = [
   {
     ...tryonclickSteps[0],
     description:
-      "Download the Tryonclick app and create an account. Your Tryonclick is a single profile that you will reuse for every try-on and size decision — you never have to set it up again for a new store.",
+      "On a store that uses Tryonclick, press 'See it on me' on the product page. Here on tryonclick.com, pick a sample garment or upload a photo of any clothing you are thinking of buying.",
   },
   {
     ...tryonclickSteps[1],
     description:
-      "Add your body measurements and a photo. Measurements power size guidance; the photo powers virtual try-on. Both are optional at first, and you can update them as your body or preferences change.",
+      "Stand facing the camera in good light, with your upper body visible. Your first 2 try-ons need no account and no card. Your photo is used only to make your picture and is removed within 7 days.",
   },
   {
     ...tryonclickSteps[2],
     description:
-      "Pick a garment inside the app. As integrations launch, you will also be able to start from a product page on a supported store — through the Shopify or WooCommerce integration or the browser extension.",
+      "AI makes a picture of you wearing the garment. It is usually ready in under a minute, and slowest after a quiet period. It shows color, pattern, length and overall look. It is not a fitting, so it cannot confirm that a size will fit.",
   },
   {
     ...tryonclickSteps[3],
     description:
-      "Tryonclick generates an image of the garment on you. It is designed to show color, pattern, length and overall look. It is a visualization, not a fitting, so it cannot confirm that a size will fit.",
-  },
-  {
-    ...tryonclickSteps[4],
-    description:
-      "Where the garment has size information, Tryonclick compares it with your measurements and shows the closest size along with the reasoning. When data is missing, it tells you rather than guessing.",
+      "Answer four short questions, such as your height and weight. If the store has added its size chart, you are told one of its real sizes. If not, you get a general size. Either way it is an estimate.",
   },
 ];
 
@@ -76,13 +70,13 @@ export default function HowItWorksPage() {
     <>
       <PageHero
         eyebrow="How it works"
-        title="Set up once. Use everywhere."
-        description="Tryonclick turns your measurements and a photo into a reusable fit profile that powers virtual try-on and size guidance. Here is the whole flow, step by step."
+        title="How Tryonclick works"
+        description="Add one photo, pick a garment, and see it on you in under a minute. Here is the whole flow, step by step."
         breadcrumbs={[{ name: "How It Works", path: routes.howItWorks }]}
         actions={
           <>
-            <Button href={siteConfig.links.getApp} size="lg" icon={<ArrowRight className="size-4" />}>
-              Get Tryonclick
+            <Button href={routes.tryOn} size="lg" icon={<ArrowRight className="size-4" />}>
+              Try it free
             </Button>
             <Button href={routes.virtualTryOn} variant="secondary" size="lg">
               About virtual try-on
@@ -97,7 +91,7 @@ export default function HowItWorksPage() {
       </Section>
 
       <Section tone="surface" ariaLabelledBy="steps-title">
-        <SectionHeading id="steps-title" eyebrow="The flow" title="Five steps from profile to decision" />
+        <SectionHeading id="steps-title" eyebrow="The flow" title="Four steps, about a minute" />
         <StepList steps={detailed} layout="timeline" className="mt-12" />
       </Section>
 
@@ -120,7 +114,7 @@ export default function HowItWorksPage() {
             <p className="text-sm font-semibold uppercase tracking-[0.08em] text-primary-500">Size guidance</p>
             <p className="mt-2 text-lg font-semibold text-ink">&ldquo;Which size should I order?&rdquo;</p>
             <p className="mt-2 text-[15px] leading-relaxed text-muted">
-              Uses your measurements, garment data and the store&apos;s size chart. Advisory — brands and preferences vary.
+              Uses your answers to four questions, and the store&apos;s size chart if it has added one. It is an estimate.
             </p>
           </div>
         </div>
@@ -131,9 +125,9 @@ export default function HowItWorksPage() {
       </Section>
 
       <CtaBand
-        title="Ready to create your Tryonclick profile?"
-        description="Set up your profile in a few minutes and reuse it for every try-on."
-        primary={{ label: "Get Tryonclick", href: siteConfig.links.getApp }}
+        title="Ready to try something on?"
+        description="Your first 2 try-ons are free, with no account and no card."
+        primary={{ label: "Try it free", href: routes.tryOn }}
         secondary={{ label: "See size guidance", href: routes.sizeRecommendation }}
       />
     </>

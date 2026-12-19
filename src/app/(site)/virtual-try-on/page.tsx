@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ArrowRight, Image as ImageIcon, Layers, Palette, Ruler, Sparkles, UserRound } from "lucide-react";
-import { siteConfig } from "@/config/site";
 import { routes } from "@/constants/routes";
 import { createMetadata } from "@/lib/seo";
 import { relatedReading } from "@/constants/related-reading";
@@ -15,9 +14,9 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = createMetadata({
-  title: "AI Virtual Try-On: See Clothes On You First",
+  title: "How AI Virtual Try-On Works for Clothes",
   description:
-    "Tryonclick's AI virtual try-on generates an image of a garment on you from your fit profile. Learn what it shows, what it can't, and how to get the best result.",
+    "How AI virtual try-on puts clothes on your own photo, what the picture can show, what it can't, and how to take a photo that works.",
   path: routes.virtualTryOn,
   keywords: ["virtual try-on", "AI try on clothes", "try clothes online", "virtual fitting"],
 });
@@ -40,13 +39,13 @@ export default function VirtualTryOnPage() {
     <>
       <PageHero
         eyebrow="Virtual try-on"
-        title="See clothing on you, before it ships"
-        description="Tryonclick's virtual try-on uses AI to generate an image of a garment on your body from the photo in your Tryonclick profile. It answers the question product photos can't: how might this look on me?"
+        title="How AI virtual try-on works for clothes"
+        description="You add one photo of yourself and a photo of a garment. AI makes a new picture of you wearing it, in under a minute. It answers the question product photos can't: how might this look on me?"
         breadcrumbs={[{ name: "Virtual Try-On", path: routes.virtualTryOn }]}
         actions={
           <>
-            <Button href={siteConfig.links.getApp} size="lg" icon={<ArrowRight className="size-4" />}>
-              Get Tryonclick
+            <Button href={routes.tryOn} size="lg" icon={<ArrowRight className="size-4" />}>
+              Try it free
             </Button>
             <Button href={routes.howItWorks} variant="secondary" size="lg">
               How it works
@@ -60,14 +59,14 @@ export default function VirtualTryOnPage() {
           id="tryon-how-title"
           eyebrow="How it works"
           title="From your photo to a generated image"
-          description="You choose a garment; Tryonclick combines it with your profile photo and returns a new image showing the garment on you."
+          description="You choose a garment. Tryonclick combines it with your photo and returns a new picture showing the garment on you."
         />
         <div className="mt-10">
           <FlowDiagram
             label="Virtual try-on process"
             nodes={[
-              { label: "Your profile photo", caption: "Stored in your profile" },
-              { label: "Garment image", caption: "From the app or a store" },
+              { label: "Your photo", caption: "Removed within 7 days" },
+              { label: "Garment image", caption: "From a store, or your own" },
               { label: "AI generation", caption: "Pose-aware rendering", emphasis: true },
               { label: "Try-on image", caption: "Yours to review" },
             ]}
@@ -115,8 +114,8 @@ export default function VirtualTryOnPage() {
         <SectionHeading id="tips-title" eyebrow="Best results" title="Three things that make a big difference" />
         <FeatureGrid features={tips} columns={3} className="mt-10" />
         <HonestyNote className="mt-8" title="Your photo stays yours">
-          Your profile photo is used to generate try-ons for you. Stores you shop with do not receive it. You can replace or
-          delete it at any time from the app. See our{" "}
+          Your photo is used only to make your picture, and both are removed within 7 days. Stores you shop with do not
+          receive it. See our{" "}
           <a href={routes.privacy} className="text-primary-500 underline underline-offset-2">
             Privacy Policy
           </a>{" "}
@@ -132,8 +131,8 @@ export default function VirtualTryOnPage() {
 
       <CtaBand
         title="Try it on your next purchase."
-        description="Create your Tryonclick profile and generate your first virtual try-on."
-        primary={{ label: "Get Tryonclick", href: siteConfig.links.getApp }}
+        description="Your first 2 try-ons are free, with no account and no card."
+        primary={{ label: "Try it free", href: routes.tryOn }}
         secondary={{ label: "Size guidance", href: routes.sizeRecommendation }}
       />
     </>

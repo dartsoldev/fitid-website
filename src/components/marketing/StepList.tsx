@@ -35,7 +35,7 @@ export function StepList({ steps, layout = "grid", className }: StepListProps) {
   }
 
   return (
-    <ol className={cn("grid gap-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5", className)}>
+    <ol className={cn("grid gap-6 sm:grid-cols-2 lg:gap-5", steps.length === 3 ? "lg:grid-cols-3" : steps.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-5", className)}>
       {steps.map((step, index) => (
         <li key={step.title} className="relative rounded-xl border border-line bg-white p-5 sm:p-6">
           <span className="inline-flex size-8 items-center justify-center rounded-full bg-primary-500 text-sm font-semibold text-white">

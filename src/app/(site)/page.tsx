@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/config/site";
 import { routes } from "@/constants/routes";
 import { softwareApplicationSchema } from "@/lib/schema";
 import { createMetadata } from "@/lib/seo";
@@ -49,8 +48,8 @@ export default function HomePage() {
       <CtaBand
         id="get-started"
         title="Find your fit before you buy."
-        description="Create your Tryonclick profile once and use it for every try-on and size decision."
-        primary={{ label: "Get Tryonclick", href: siteConfig.links.getApp }}
+        description="Add one photo and see how it looks on you. Run a store? Add the button with one line of code."
+        primary={{ label: "Try it free", href: routes.tryOn }}
         secondary={{ label: "Tryonclick for Business", href: routes.business }}
       />
     </>

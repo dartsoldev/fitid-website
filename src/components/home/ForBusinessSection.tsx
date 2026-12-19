@@ -8,9 +8,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const capabilities = [
   { icon: Sparkles, label: "Virtual try-on on product pages" },
   { icon: Ruler, label: "Size recommendation from your charts" },
-  { icon: Code2, label: "Merchant API for custom storefronts" },
+  { icon: Code2, label: "API for custom storefronts (beta)" },
   { icon: Blocks, label: "Shopify & WooCommerce apps (planned)" },
-  { icon: LayoutDashboard, label: "Merchant dashboard (planned)" },
+  { icon: LayoutDashboard, label: "Free dashboard with your try-on numbers" },
 ];
 
 export function ForBusinessSection() {
@@ -22,7 +22,7 @@ export function ForBusinessSection() {
             id="business-title"
             eyebrow="For fashion businesses"
             title="Give every shopper a fitting room"
-            description="Add virtual try-on and size guidance to your store without asking shoppers to re-enter measurements. Tryonclick connects to your catalog and size charts; shoppers bring their profile."
+            description="Paste one line of code and shoppers can see your clothes on their own photo. Add your size chart and they get one of your real sizes too."
             inverted
           />
           <Button

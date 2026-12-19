@@ -10,9 +10,9 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = createMetadata({
-  title: "About Tryonclick: Our Mission and Where We Are",
+  title: "About Tryonclick and DartSol LLC",
   description:
-    "Tryonclick is building one reusable fit profile for virtual try-on and size guidance in online fashion. What we believe, where we are, and what we won't claim.",
+    "Tryonclick is an AI virtual try-on tool for online clothing stores, made by DartSol LLC in Austin, Texas. What works today, and what we won't claim.",
   path: routes.about,
 });
 
@@ -20,7 +20,7 @@ const principles = [
   {
     icon: Fingerprint,
     title: "Fit belongs to the shopper",
-    description: "Your measurements and photos are yours. A fit profile should travel with you, not be re-created for every store.",
+    description: "Your photos and sizes are yours. We use them for your picture and your size, and nothing else.",
   },
   {
     icon: Eye,
@@ -44,8 +44,8 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About"
-        title="Your fit. Everywhere."
-        description="Tryonclick exists because buying clothes online still means guessing. We're building one reusable fit profile that powers AI virtual try-on and personalized size guidance across the app, stores and the browser."
+        title="About Tryonclick"
+        description="Tryonclick is an AI virtual try-on tool for online clothing stores. Shoppers add one photo and see a garment on themselves in under a minute. It is made by DartSol LLC in Austin, Texas."
         breadcrumbs={[{ name: "About", path: routes.about }]}
       />
 
@@ -58,13 +58,13 @@ export default function AboutPage() {
             and returns that cost shoppers time and stores money.
           </p>
           <p>
-            Most attempts to fix this live inside a single store. You enter your measurements there, and they stay
-            there. Tryonclick takes a different approach: one profile, created once in the app, that any supported store or
-            browser can use with your permission.
+            Large retailers can build their own try-on tools. Small stores usually can&apos;t. Tryonclick gives them the
+            same kind of button with one line of code, and no AI account to set up.
           </p>
           <p>
-            We are early. The app is in development, the API is being built, and platform integrations are planned. We
-            publish our status honestly and will update this page as things change.
+            We are early. Working today: the try-on on this website, the store button for Shopify, WooCommerce and any
+            other website, the store dashboard, and the developer API in beta. Still to come: one-click Shopify and
+            WooCommerce apps, the mobile app and the Chrome extension.
           </p>
         </div>
       </Section>
@@ -95,10 +95,10 @@ export default function AboutPage() {
       </Section>
 
       <CtaBand
-        title="Follow along as Tryonclick ships."
-        description="Join the waitlist for the app or for merchant integrations."
-        primary={{ label: "Get Tryonclick", href: siteConfig.links.getApp }}
-        secondary={{ label: "For Business", href: routes.business }}
+        title="See it working."
+        description="Try a garment on your own photo, or see the button on a demo store."
+        primary={{ label: "Try it free", href: routes.tryOn }}
+        secondary={{ label: "See the demo store", href: routes.demoStore }}
       />
     </>
   );

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ArrowRight, GitCompare, Ruler, Shirt, Table2 } from "lucide-react";
-import { siteConfig } from "@/config/site";
 import { routes } from "@/constants/routes";
 import { createMetadata } from "@/lib/seo";
 import { relatedReading } from "@/constants/related-reading";
@@ -26,8 +25,8 @@ export const metadata: Metadata = createMetadata({
 const inputs = [
   {
     icon: Ruler,
-    title: "Your measurements",
-    description: "Chest, waist, hips, inseam and more — stored once in your Tryonclick profile. The more you add, the more garment types Tryonclick can advise on.",
+    title: "Four short questions",
+    description: "Who it is for, your height and weight, and how you like clothes to fit. Your answers stay on your device.",
   },
   {
     icon: Shirt,
@@ -56,8 +55,8 @@ export default function SizeRecommendationPage() {
         breadcrumbs={[{ name: "Size Recommendation", path: routes.sizeRecommendation }]}
         actions={
           <>
-            <Button href={siteConfig.links.getApp} size="lg" icon={<ArrowRight className="size-4" />}>
-              Get Tryonclick
+            <Button href="#quick-size-title" size="lg" icon={<ArrowRight className="size-4" />}>
+              Find my size
             </Button>
             <Button href={routes.blogPost("how-to-measure-yourself-for-clothes")} variant="secondary" size="lg">
               How to measure yourself
@@ -96,7 +95,7 @@ export default function SizeRecommendationPage() {
           <FlowDiagram
             label="Size recommendation process"
             nodes={[
-              { label: "Your Tryonclick profile", caption: "Measurements" },
+              { label: "Your answers", caption: "Four questions" },
               { label: "Garment + chart", caption: "From the merchant" },
               { label: "Comparison", caption: "Per measurement, per size", emphasis: true },
               { label: "Closest size", caption: "With reasoning" },
@@ -155,7 +154,7 @@ export default function SizeRecommendationPage() {
       <CtaBand
         title="Stop ordering two sizes to be safe."
         description="Save your measurements once and get size guidance wherever Tryonclick is supported."
-        primary={{ label: "Get Tryonclick", href: siteConfig.links.getApp }}
+        primary={{ label: "Try it free", href: routes.tryOn }}
         secondary={{ label: "For stores: add size guidance", href: routes.business }}
       />
     </>

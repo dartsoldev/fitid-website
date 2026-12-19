@@ -8,8 +8,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const inputs = [
   {
     icon: Ruler,
-    title: "Your measurements",
-    description: "Chest, waist, hips and more, saved once in your Tryonclick profile and reused everywhere.",
+    title: "Four short questions",
+    description: "Who it is for, your height and weight, and how you like clothes to fit. No tape measure.",
   },
   {
     icon: Shirt,

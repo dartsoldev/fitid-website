@@ -16,7 +16,7 @@ export function Footer({ showCookieSettings = false }: { showCookieSettings?: bo
             <Logo />
             <p className="mt-4 text-lg font-medium tracking-tight text-ink">{siteConfig.tagline}</p>
             <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted">
-              One reusable fit profile for virtual try-on and size guidance across the stores you shop.
+              AI virtual try-on and size help for online clothing stores and their shoppers.
             </p>
           </div>
 

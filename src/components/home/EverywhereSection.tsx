@@ -11,9 +11,9 @@ export function EverywhereSection() {
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading
           id="everywhere-title"
-          eyebrow="One Tryonclick profile, many stores"
-          title="Your fit profile, wherever you shop"
-          description="Tryonclick is being built as a single profile that travels with you: the mobile app first, then supported online stores through merchant integrations and a browser extension. Statuses below are current and honest."
+          eyebrow="Where it works"
+          title="Works on any store website today"
+          description="The store button works now on Shopify, WooCommerce and custom websites, and developers can use the API. The one-click apps, the mobile app and the Chrome extension are still to come. Each one shows its real status."
         />
         <Button href={routes.integrations} variant="secondary" icon={<ArrowRight className="size-4" />}>
           All integrations

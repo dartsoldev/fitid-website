@@ -30,7 +30,7 @@ export default function ShopifyIntegrationPage() {
         {
           icon: Sparkles,
           title: "Try-on on product pages",
-          description: "A 'See it on you' action that generates a try-on image for shoppers with a Tryonclick profile.",
+          description: "The 'See it on me' button as a theme block, with no code to paste.",
         },
         {
           icon: Ruler,
@@ -44,8 +44,8 @@ export default function ShopifyIntegrationPage() {
         },
         {
           icon: LayoutDashboard,
-          title: "Merchant dashboard (planned)",
-          description: "Try-on usage, guidance coverage across your catalog and basic fit insights.",
+          title: "Dashboard inside Shopify",
+          description: "The try-on numbers you can already see in your Tryonclick dashboard, inside your Shopify admin.",
         },
       ]}
       flowLabel="Shopify integration architecture"
@@ -59,7 +59,7 @@ export default function ShopifyIntegrationPage() {
         { title: "Install the app", body: "Add Tryonclick from the Shopify App Store and grant the product and theme scopes it needs." },
         { title: "Connect size charts", body: "Import or map your charts to product types so guidance uses your real sizing." },
         { title: "Add the blocks", body: "Place the try-on and size widgets on your product template using theme app blocks." },
-        { title: "Shoppers connect", body: "A shopper with a Tryonclick profile authorizes your store once; their profile does the rest." },
+        { title: "Shoppers try it on", body: "A shopper adds one photo on your product page and sees the garment on themselves. No account to start." },
       ]}
       reading={relatedReading.shopify}
       worksToday={{ platform: "Shopify", steps: installSteps.shopify }}

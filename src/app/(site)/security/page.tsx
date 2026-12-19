@@ -30,7 +30,7 @@ const practices = [
   {
     icon: KeyRound,
     title: "Consent-scoped access",
-    description: "A store can only use your Tryonclick profile after you authorize it, and only for what you authorized. Access can be revoked.",
+    description: "The store only shows the button. It never receives your photo, your picture or your answers to the size questions.",
   },
   {
     icon: Database,
@@ -40,7 +40,7 @@ const practices = [
   {
     icon: Trash2,
     title: "Deletion on request",
-    description: "You can delete your profile from the app; associated photos and derived data are removed from active systems.",
+    description: "Photos you add on the website or on a store are removed within 7 days. You can delete your account from the My account page.",
   },
   {
     icon: ShieldCheck,
@@ -72,9 +72,9 @@ export default function SecurityPage() {
         />
         <ol className="mt-8 space-y-4">
           {[
-            "Your profile photo is retrieved from encrypted storage for your request only.",
+            "Your photo is sent over an encrypted connection, for your request only.",
             "It is combined with the garment image to generate the try-on result.",
-            "The result is stored in your profile so you can review and compare it.",
+            "The photo and the picture are removed within 7 days.",
             "If a store initiated the try-on, the store receives the result image, never your original photo.",
           ].map((step, index) => (
             <li key={step} className="flex gap-4 rounded-xl border border-line bg-white p-4">

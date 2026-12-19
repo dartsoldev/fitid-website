@@ -22,8 +22,8 @@ export default function ChromeExtensionPage() {
     <IntegrationPage
       integration={integration}
       eyebrow="Chrome extension"
-      title="Your Tryonclick profile, on any supported store"
-      description="A browser extension that recognizes product pages on supported stores and lets you generate a try-on or check your size right there — using the Tryonclick profile you already set up in the app."
+      title="Virtual try-on Chrome extension (planned)"
+      description="A browser extension that recognizes product pages on supported stores and lets you see the garment on your own photo right there. It is planned and not available yet."
       capabilities={[
         {
           icon: Globe,
@@ -50,7 +50,7 @@ export default function ChromeExtensionPage() {
       flow={[
         { label: "Product page", caption: "On a supported store" },
         { label: "Tryonclick extension", caption: "Reads garment data", emphasis: true },
-        { label: "Tryonclick API", caption: "Your profile + guidance" },
+        { label: "Tryonclick API", caption: "Try-on + size" },
         { label: "Overlay", caption: "Try-on and size, in place" },
       ]}
       steps={[

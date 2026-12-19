@@ -18,9 +18,9 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = createMetadata({
-  title: "For Business: Try-On & Size Guidance for Stores",
+  title: "Virtual Try-On for Online Clothing Stores",
   description:
-    "Add AI virtual try-on and size recommendations to your fashion store. Tryonclick connects your catalog and size charts to a reusable shopper fit profile.",
+    "A try-on button and size help for small fashion stores. Works on Shopify, WooCommerce and any website. See it live before you add it.",
   path: routes.business,
   keywords: ["virtual try-on for ecommerce", "size recommendation for Shopify", "reduce fashion returns", "fit technology"],
 });
@@ -34,27 +34,27 @@ const capabilities = [
   {
     icon: Ruler,
     title: "Size guidance",
-    description: "Recommend a size from the shopper's measurements and your own size chart, with the reasoning shown.",
+    description: "Shoppers answer four short questions and get a size. Add your own chart and it is one of your real sizes.",
   },
   {
     icon: Fingerprint,
-    title: "Universal fit profile",
-    description: "Shoppers arrive with a Tryonclick profile already set up. No measurement forms on your site, no drop-off at that step.",
+    title: "One photo, no account",
+    description: "Shoppers add one photo and see the garment on themselves. They do not sign up or fill in a form to start.",
   },
   {
     icon: Code2,
     title: "APIs",
-    description: "Programmatic access to try-on and size guidance for custom storefronts and platforms.",
+    description: "Make try-on pictures and size suggestions from your own code. In beta, with free test keys.",
   },
   {
     icon: Blocks,
     title: "Integrations",
-    description: "Shopify and WooCommerce apps are planned so most stores can add Tryonclick without custom development.",
+    description: "One line of code works on Shopify, WooCommerce and any website today. One-click apps are planned.",
   },
   {
     icon: Lock,
     title: "Privacy-conscious architecture",
-    description: "Shopper photos stay with Tryonclick. Your store receives try-on results and size guidance, not personal images.",
+    description: "Shopper photos go only to Tryonclick and are removed within 7 days. Your store never receives them.",
   },
 ];
 
@@ -72,8 +72,8 @@ export default function BusinessPage() {
     <>
       <PageHero
         eyebrow="For business"
-        title="Give every shopper a fitting room"
-        description="Tryonclick adds virtual try-on and size guidance to your store, powered by a fit profile shoppers set up once and reuse everywhere. Fewer guesses at checkout, fewer fit-related returns."
+        title="Virtual try-on for online clothing stores"
+        description="Shoppers press 'See it on me' on your product page, add one photo, and see your clothes on themselves in under a minute. You add it with one line of code."
         breadcrumbs={[{ name: "For Business", path: routes.business }]}
         actions={
           <>
@@ -92,14 +92,14 @@ export default function BusinessPage() {
           id="arch-title"
           eyebrow="How it fits your store"
           title="One integration, two capabilities"
-          description="Tryonclick sits between your storefront and the shopper's profile. Your catalog and size charts go in; try-on results and size guidance come out."
+          description="The button uses the product photo already on your page. If you add your size chart, shoppers get one of your real sizes."
         />
         <div className="mt-10">
           <FlowDiagram
             label="Store integration architecture"
             nodes={[
-              { label: "Your store", caption: "Catalog + size charts" },
-              { label: "Tryonclick integration", caption: "App, plugin or API", emphasis: true },
+              { label: "Your store", caption: "Product photo + size chart" },
+              { label: "Tryonclick", caption: "One line of code or API", emphasis: true },
               { label: "Virtual try-on", caption: "Generated for the shopper" },
               { label: "Size guidance", caption: "From your chart" },
               { label: "Shopper experience", caption: "On your product page" },

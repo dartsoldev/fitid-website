@@ -30,7 +30,7 @@ export const integrations: Integration[] = [
     status: "in-development",
     audience: "shoppers",
     summary:
-      "Create your Tryonclick profile, add fit information, generate virtual try-ons and manage your profile.",
+      "Try clothes on your own photo and keep your past try-ons, in an app for your phone.",
   },
   {
     slug: "chrome-extension",
@@ -39,7 +39,7 @@ export const integrations: Integration[] = [
     status: "planned",
     audience: "shoppers",
     summary:
-      "Bring your Tryonclick profile to supported online stores while you browse, without leaving the product page.",
+      "See clothes on your own photo while you browse online stores, without leaving the product page.",
   },
   {
     slug: "shopify",

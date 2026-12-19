@@ -124,7 +124,7 @@ export default function SizeConverterPage() {
 
       <CtaBand
         title="Know your size? See how it looks."
-        description="Add one photo and see a garment on you, free for your first try-on."
+        description="Add one photo and see a garment on you, free for your first 2 try-ons."
         primary={{ label: "Try it free", href: routes.tryOn }}
         secondary={{ label: "Find my size", href: routes.sizeRecommendation }}
       />

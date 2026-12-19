@@ -29,7 +29,7 @@ export default function WooCommerceIntegrationPage() {
         {
           icon: Sparkles,
           title: "Try-on on product pages",
-          description: "A try-on action rendered through a shortcode or block, for shoppers with a Tryonclick profile.",
+          description: "The 'See it on me' button as a block or shortcode, with no code to paste.",
         },
         {
           icon: Ruler,
@@ -58,7 +58,7 @@ export default function WooCommerceIntegrationPage() {
         { title: "Install the plugin", body: "Upload or install Tryonclick from the WordPress plugin directory and connect your API key." },
         { title: "Attach size charts", body: "Assign charts to product categories or individual products." },
         { title: "Place the widgets", body: "Add the try-on and size blocks to your single product template." },
-        { title: "Shoppers connect", body: "Shoppers authorize your store with their Tryonclick profile once; no measurement forms on your site." },
+        { title: "Shoppers try it on", body: "A shopper adds one photo on your product page and sees the garment on themselves. No account to start." },
       ]}
       audience="merchant"
       waitlistTitle="Join the WooCommerce waitlist"

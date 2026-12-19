@@ -13,8 +13,8 @@ export function HowItWorksSection() {
         <SectionHeading
           id="how-title"
           eyebrow="How Tryonclick works"
-          title="One profile. Five steps. Fewer guesses."
-          description="Set up your Tryonclick profile once, then reuse it for every try-on and size decision."
+          title="One photo. Four steps. No app to install."
+          description="This is how it works today, on this website and on stores that use the button."
         />
         <Button href={routes.howItWorks} variant="secondary" icon={<ArrowRight className="size-4" />}>
           Full walkthrough
