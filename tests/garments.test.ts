@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { garments, goesWith } from "../src/constants/garments";
+import { dresses, garments, goesWith } from "../src/constants/garments";
 
 describe("home page garments", () => {
   it("every garment has its picture and a unique slug", () => {
@@ -20,5 +20,12 @@ describe("home page garments", () => {
     assert.ok(pairs.length > 0);
     assert.ok(pairs.every((p) => p.kind === "bottoms" && p.for === "men"));
     assert.deepEqual(goesWith(garments.find((g) => g.kind === "one-pieces")!), []);
+  });
+});
+
+describe("dress try-on page", () => {
+  it("offers only dresses", () => {
+    assert.ok(dresses.length >= 4);
+    assert.ok(dresses.every((g) => g.kind === "one-pieces" && g.name.endsWith("Dress")));
   });
 });

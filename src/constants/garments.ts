@@ -50,6 +50,9 @@ export const garments: Garment[] = [
   g("men-grey-joggers", "Grey Joggers", "bottoms"),
 ];
 
+/** The dresses only, for the dress try-on page. */
+export const dresses: Garment[] = garments.filter((garment) => garment.slug.endsWith("-dress"));
+
 export function getGarment(slug: string): Garment | undefined {
   return garments.find((garment) => garment.slug === slug);
 }

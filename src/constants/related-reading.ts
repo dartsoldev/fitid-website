@@ -16,6 +16,12 @@ export const relatedReading = {
     { slug: "what-is-virtual-try-on", title: "What is virtual try-on? A plain-English guide", note: "How image try-on works, step by step." },
     { slug: "virtual-try-on-privacy-body-photos", title: "How your photo should be handled", note: "Questions to ask any try-on tool about data." },
   ],
+  dresses: [
+    { slug: "how-to-measure-yourself-for-clothes", title: "How to measure yourself for clothes", note: "Chest, waist and hips, before you pick a dress size." },
+    { slug: "virtual-try-on-vs-fit-what-the-image-cant-tell-you", title: "Try-on vs fit: what the image can't tell you", note: "Why a good picture is not a size decision." },
+    { slug: "how-to-read-a-size-chart", title: "How to read a size chart correctly", note: "Body charts vs garment charts." },
+    { slug: "does-virtual-try-on-reduce-returns", title: "Does virtual try-on reduce returns?", note: "For stores: what the evidence really says." },
+  ],
   sizeRecommendation: [
     { slug: "how-size-recommendation-systems-work", title: "How size recommendation systems work", note: "Quiz, measurements or scan — the trade-offs." },
     { slug: "how-to-measure-yourself-for-clothes", title: "How to measure yourself for clothes", note: "Chest, waist, hips, inseam — done right." },

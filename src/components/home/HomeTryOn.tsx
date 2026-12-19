@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ChevronLeft, ChevronRight, Upload } from "lucide-react";
-import { garments, getGarment, goesWith, type GarmentFor } from "@/constants/garments";
+import { dresses, garments, getGarment, goesWith, type GarmentFor } from "@/constants/garments";
 import { SizeQuiz } from "@/components/size/SizeQuiz";
 import { TryOnDemo } from "@/components/tryon/TryOnDemo";
 import { cn } from "@/lib/utils";
@@ -23,26 +23,33 @@ const FILTERS: { value: GarmentFor | "all"; label: string }[] = [
  * The live demo on the home page: pick a garment (or upload your own), add a
  * photo, see it on you. A listed garment is sent as a link to our own picture,
  * exactly as the store widget does, so a visitor only has to add one photo.
+ * With `dressesOnly` (the dress page) the row holds only dresses and has no men/women filter.
  */
-export function HomeTryOn() {
-  const [slug, setSlug] = useState(garments[0]!.slug);
+export function HomeTryOn({ dressesOnly = false }: { dressesOnly?: boolean }) {
+  const items = dressesOnly ? dresses : garments;
+  const word = dressesOnly ? "dress" : "garment";
+  const [slug, setSlug] = useState(items[0]!.slug);
   const [filter, setFilter] = useState<GarmentFor | "all">("all");
   // Links must be absolute; the page's own address is only known in the browser.
   const origin = useSyncExternalStore(noChange, () => window.location.origin, () => null);
 
   const own = slug === OWN;
-  const garment = own ? null : (getGarment(slug) ?? garments[0]!);
+  const garment = own ? null : (getGarment(slug) ?? items[0]!);
   const absolute = (path: string) => `${origin}${path}`;
   const outfit = garment ? goesWith(garment).map((piece) => absolute(piece.image)) : [];
-  const shown = useMemo(() => (filter === "all" ? garments : garments.filter((item) => item.for === filter)), [filter]);
+  const shown = useMemo(() => (filter === "all" ? items : items.filter((item) => item.for === filter)), [filter, items]);
 
   return (
     <div>
       {/* min-w-0: a fieldset will not shrink below its content by default, so the scrolling row would widen the page on phones. */}
       <fieldset className="min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <legend className="text-sm font-semibold text-ink">1 · Pick a garment, or upload your own</legend>
-          <div role="group" aria-label="Show garments for" className="flex gap-1 rounded-full border border-line bg-surface p-1">
+          <legend className="text-sm font-semibold text-ink">1 · Pick a {word}, or upload your own</legend>
+          <div
+            role="group"
+            aria-label="Show garments for"
+            className={cn("flex gap-1 rounded-full border border-line bg-surface p-1", dressesOnly && "hidden")}
+          >
             {FILTERS.map((option) => (
               <button
                 key={option.value}
@@ -59,7 +66,7 @@ export function HomeTryOn() {
             ))}
           </div>
         </div>
-        <GarmentRow items={shown} selected={slug} onSelect={setSlug} />
+        <GarmentRow word={word} items={shown} selected={slug} onSelect={setSlug} />
       </fieldset>
 
       <div className="mt-6">
@@ -85,7 +92,7 @@ export function HomeTryOn() {
 }
 
 /** A row of garments that scrolls sideways: swipe on phones, arrows on bigger screens. */
-function GarmentRow({ items, selected, onSelect }: { items: typeof garments; selected: string; onSelect: (slug: string) => void }) {
+function GarmentRow({ word, items, selected, onSelect }: { word: string; items: typeof garments; selected: string; onSelect: (slug: string) => void }) {
   const row = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
 
@@ -140,7 +147,7 @@ function GarmentRow({ items, selected, onSelect }: { items: typeof garments; sel
         <button type="button" aria-pressed={selected === OWN} onClick={() => onSelect(OWN)} className={tile(selected === OWN)}>
           <span className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-primary-300 bg-primary-50/60 px-2 text-center text-primary-500">
             <Upload className="size-6" aria-hidden="true" />
-            <span className="text-xs font-medium leading-snug">Any garment photo</span>
+            <span className="text-xs font-medium leading-snug">Any {word} photo</span>
           </span>
           <span className="mt-1.5 block truncate px-0.5 text-xs font-medium text-ink sm:text-sm">Your own</span>
         </button>
