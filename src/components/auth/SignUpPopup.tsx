@@ -14,8 +14,8 @@ import { GoogleButton } from "./GoogleButton";
 
 /** Seconds on a page before the general invitation may appear. */
 const INVITE_AFTER_S = 20;
-/** Pages where an unasked popup would be in the way. */
-const QUIET = [routes.signIn, routes.account, routes.dashboard, routes.credits, routes.developers, routes.install, routes.privacy, routes.terms, routes.security, routes.refundPolicy, routes.deleteAccount, routes.contact];
+/** Pages where an unasked popup would be in the way. Blog readers come from search, so they read in peace. */
+const QUIET = [routes.signIn, routes.account, routes.dashboard, routes.credits, routes.developers, routes.install, routes.privacy, routes.terms, routes.security, routes.refundPolicy, routes.deleteAccount, routes.contact, routes.blog];
 
 const TEXT: Record<SignUpReason, { title: string; body: string }> = {
   invite: { title: `Get ${SIGNUP_BONUS_CREDITS} free try-ons`, body: "Make a free account and see more clothes on yourself before you buy." },
