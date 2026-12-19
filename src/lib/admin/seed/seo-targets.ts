@@ -92,4 +92,16 @@ export const seoTargets: Record<string, SeoTarget> = {
     metaDescription:
       "4 ways to find your clothing size for online shopping: use clothes that fit, measure once, estimate from height and weight, and read the brand's chart.",
   },
+  "how-much-does-virtual-try-on-cost": {
+    focusKeyword: "virtual try on cost",
+    metaTitle: "How Much Does Virtual Try-On Cost? (2026 Prices)",
+    metaDescription:
+      "Virtual try-on costs $15 to $60 a month for most small clothing stores. Compare 6 Shopify apps and 2 APIs at 100, 300 and 1,000 try-ons.",
+  },
+  "does-virtual-try-on-reduce-returns": {
+    focusKeyword: "does virtual try on reduce returns",
+    metaTitle: "Does Virtual Try-On Reduce Returns? The Evidence",
+    metaDescription:
+      "Is \"40% fewer returns\" true? We traced the virtual try-on numbers back to the real studies. What holds up, what doesn't, and how to test it yourself.",
+  },
 };

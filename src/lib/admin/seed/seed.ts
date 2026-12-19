@@ -8,13 +8,15 @@ import type { CategoryDoc, PostDoc } from "../types";
 import { upsertTags } from "../services/categories";
 import { legacyPosts } from "./legacy-posts";
 import { newPosts } from "./new-posts";
+import { servicePosts } from "./service-posts";
 import { seoTargets } from "./seo-targets";
 import type { SeedPost } from "./types";
 
 /**
  * Idempotent content seed: creates categories and the initial articles.
  * Existing posts (matched by slug) are left untouched so editors' changes
- * are never overwritten. Run with `npm run seed:content`.
+ * are never overwritten. Run with `npm run seed:content`, or name the slugs to
+ * add only those: `npm run seed:content -- my-new-post`.
  */
 export interface SeedSummary {
   categoriesCreated: number;
@@ -54,7 +56,7 @@ function legacyToSeed(): SeedPost[] {
     }));
 }
 
-export async function seedContent(): Promise<SeedSummary> {
+export async function seedContent(onlySlugs: string[] = []): Promise<SeedSummary> {
   await ensureSystemRoles();
   await ensureSeoSettings();
   const db = await getDb();
@@ -66,7 +68,10 @@ export async function seedContent(): Promise<SeedSummary> {
   // Articles get the time they actually go live, never an earlier date. Each one is
   // a minute apart so the blog keeps the intended order (the last one is newest).
   const seedTime = Date.now();
-  const all = [...legacyToSeed(), ...newPosts];
+  const everything = [...legacyToSeed(), ...newPosts, ...servicePosts];
+  const unknown = onlySlugs.filter((slug) => !everything.some((post) => post.slug === slug));
+  if (unknown.length) throw new Error(`No such post: ${unknown.join(", ")}`);
+  const all = onlySlugs.length ? everything.filter((post) => onlySlugs.includes(post.slug)) : everything;
   for (const [index, base] of all.entries()) {
     const post: SeedPost = { ...base, ...seoTargets[base.slug] };
     const existing = await posts.findOne({ slug: post.slug }, { projection: { _id: 1 } });
