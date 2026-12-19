@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight, BarChart3, Blocks, CalendarClock, Code2, Fingerprint, Lock, MousePointerClick, Ruler, Sparkles } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { integrations } from "@/constants/integrations";
+import { BOOK_DEMO_URL } from "@/constants/booking";
 import { routes } from "@/constants/routes";
 import { createMetadata } from "@/lib/seo";
 import { relatedReading } from "@/constants/related-reading";
@@ -170,7 +171,7 @@ export default function BusinessPage() {
               icon: CalendarClock,
               title: "Book a demo",
               text: "A short video call: we look at your store together and set up the button with you. Tell us a time that suits you.",
-              href: `${routes.contact}?topic=business#contact-form-title`,
+              href: BOOK_DEMO_URL,
               label: "Book a demo",
             },
           ].map((item) => {

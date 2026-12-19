@@ -4,31 +4,29 @@
  * Payments are off until these are set (in .env.local, and in Vercel for the live site):
  *   STRIPE_SECRET_KEY        sk_test_... while testing, sk_live_... for real payments
  *   STRIPE_WEBHOOK_SECRET    whsec_... from the webhook endpoint for /api/billing/webhook
- *   STRIPE_PRICE_STARTER     monthly price for the Starter store plan
- *   STRIPE_PRICE_GROWTH      monthly price for the Growth store plan
- * Credit packs need no Stripe price: their sizes and amounts are in ./packs.ts. Store plan
- * prices are set in the Stripe dashboard, and the site reads them from Stripe.
+ *   STORE_PLANS_OPEN=1       also sell the monthly store plans (a switch of its own, so credit
+ *                            packs can open first)
+ * Nothing has to be created in the Stripe dashboard: pack sizes and prices are in ./packs.ts,
+ * store plans in ../stores/rules.ts.
  */
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export interface BillingConfig {
   secretKey: string;
   webhookSecret: string;
-  starterPrice: string;
-  growthPrice: string;
+  plansOpen: boolean;
 }
 
 export function readBillingConfig(env: Record<string, string | undefined> = process.env): BillingConfig {
   return {
     secretKey: env.STRIPE_SECRET_KEY?.trim() ?? "",
     webhookSecret: env.STRIPE_WEBHOOK_SECRET?.trim() ?? "",
-    starterPrice: env.STRIPE_PRICE_STARTER?.trim() ?? "",
-    growthPrice: env.STRIPE_PRICE_GROWTH?.trim() ?? "",
+    plansOpen: env.STORE_PLANS_OPEN?.trim() === "1",
   };
 }
 
 export const canSellCredits = (c: BillingConfig) => Boolean(c.secretKey && c.webhookSecret);
-export const canSellPlans = (c: BillingConfig) => Boolean(c.secretKey && c.webhookSecret && (c.starterPrice || c.growthPrice));
+export const canSellPlans = (c: BillingConfig) => Boolean(c.secretKey && c.webhookSecret && c.plansOpen);
 
 /** Stripe wants nested form fields: { metadata: { a: 1 } } -> "metadata[a]=1". */
 export function toStripeForm(params: Record<string, unknown>, prefix = ""): URLSearchParams {

@@ -1,125 +1,82 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowRight, Camera, Gift, ShieldCheck, Shirt, Sparkles, Timer } from "lucide-react";
+import { CalendarDays, Check, Code2, Globe, ShoppingBag, Store } from "lucide-react";
+import { BOOK_DEMO_URL } from "@/constants/booking";
 import { routes } from "@/constants/routes";
+import { TRYON_FREE_GUEST } from "@/lib/tryon/config";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { HeroVisual } from "./HeroVisual";
 
 const delay = (seconds: number) => ({ "--rise-delay": `${seconds}s` }) as CSSProperties;
 
-const steps = [
-  { icon: Camera, label: "Add your photo" },
-  { icon: Shirt, label: "Pick a garment" },
-  { icon: Sparkles, label: "See it on you" },
+/** True today through the one-line store button (and the API, in beta). */
+const worksOn = [
+  { icon: ShoppingBag, label: "Shopify", href: routes.shopify },
+  { icon: Store, label: "WooCommerce", href: routes.woocommerce },
+  { icon: Globe, label: "Any website", href: routes.install },
+  { icon: Code2, label: "API", href: routes.developers },
 ];
 
-/** Every line here must stay true to how the demo really works. */
-const promises = [
-  {
-    icon: ShieldCheck,
-    title: "Your photos stay private",
-    body: "Used only to make your try-on, then removed within 7 days.",
-  },
-  {
-    icon: Gift,
-    title: "Free to try",
-    body: "Your first 2 try-ons need no account. Sign in for 10 more, free.",
-  },
-  {
-    icon: Timer,
-    title: "Ready in under a minute",
-    body: "Works in your phone or computer browser. Nothing to install.",
-  },
-];
+/** Every line here must stay true to how the product really works. No invented ratings or customer numbers. */
+const promises = [`First ${TRYON_FREE_GUEST} try-ons free, no account`, "No card needed", "Photos deleted within 7 days"];
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden border-b border-line bg-white">
-      {/* Background: soft brand wash + faint dot grid, both decorative */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-40 -top-40 size-[640px] rounded-full bg-primary-100/70 blur-3xl" />
-        <div className="absolute -left-48 top-40 size-[420px] rounded-full bg-primary-50 blur-3xl" />
-        <div className="bg-dot-grid absolute inset-x-0 top-0 h-[520px] opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-      </div>
-
-      <Container className="relative grid gap-10 pb-14 pt-8 sm:pt-14 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-24 lg:pt-20">
-        <div className="lg:col-span-6">
-          <p
-            className="rise-in mb-4 inline-flex items-center gap-2 rounded-full border border-primary-100 bg-white/80 px-3 py-1 text-xs font-medium text-primary-600 backdrop-blur"
-            style={delay(0)}
-          >
-            <Sparkles className="size-3.5" aria-hidden="true" />
-            AI virtual try-on and size guidance
-          </p>
+    <section aria-labelledby="hero-title" className="overflow-hidden border-b border-line bg-white">
+      <Container className="grid gap-y-9 pb-14 pt-8 sm:pt-12 lg:grid-cols-[1.02fr_1fr] lg:gap-x-14 lg:gap-y-0 lg:pb-20 lg:pt-14">
+        {/* Phones: words, then the picture, then the promises. Laptops: words and promises on the left. */}
+        <div className="lg:self-end">
+          <div className="rise-in flex flex-wrap items-center gap-2" style={delay(0)}>
+            <span className="mr-1 text-sm text-muted">Works on</span>
+            {worksOn.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-white px-3 text-sm font-medium text-ink transition-colors hover:border-ink/30"
+              >
+                <item.icon className="size-3.5 text-primary-500" aria-hidden="true" />
+                {item.label}
+              </Link>
+            ))}
+          </div>
           <h1
             id="hero-title"
-            className="rise-in text-[2.25rem] font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]"
+            className="rise-in mt-6 text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-ink text-balance sm:text-6xl lg:text-[3.75rem]"
             style={delay(0.08)}
           >
-            See it on you.{" "}
-            <span className="bg-gradient-to-r from-primary-500 to-primary-400 bg-clip-text text-transparent">Find your fit</span>{" "}
-            before you buy.
+            AI virtual <span className="whitespace-nowrap">try-on</span> for shoppers and stores.
           </h1>
-          <p className="rise-in mt-4 max-w-xl text-base leading-relaxed text-muted sm:mt-5 sm:text-xl" style={delay(0.16)}>
-            Upload one photo, pick a garment, and Tryonclick&apos;s AI shows it on you.
-            <span className="hidden sm:inline"> Add your measurements once and get size guidance for every store.</span>
+          <p className="rise-in mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl" style={delay(0.16)}>
+            Add one photo and see any outfit on yourself before you buy. Own a store? Put the same button on your product pages with one line of code.
           </p>
 
-          {/* The three steps, so a first-time visitor knows exactly what will happen */}
-          <ol className="rise-in mt-6 grid grid-cols-3 gap-2 sm:max-w-md sm:gap-3" style={delay(0.2)}>
-            {steps.map((step, index) => (
-              <li
-                key={step.label}
-                className="flex flex-col items-center gap-1.5 rounded-2xl border border-line bg-white/90 px-2 py-3 text-center"
-              >
-                <span className="relative grid size-9 place-items-center rounded-full bg-primary-50 text-primary-600">
-                  <step.icon className="size-[18px]" aria-hidden="true" />
-                  <span className="absolute -right-1.5 -top-1.5 grid size-[18px] place-items-center rounded-full bg-primary text-[10px] font-bold text-white">
-                    {index + 1}
-                  </span>
-                </span>
-                <span className="text-xs font-medium leading-tight text-ink sm:text-sm">{step.label}</span>
-              </li>
-            ))}
-          </ol>
-
-          <div className="rise-in mt-6 flex flex-col gap-3 sm:flex-row sm:items-center" style={delay(0.24)}>
-            <Button
-              href="#try-now"
-              size="lg"
-              icon={<ArrowRight className="size-4" />}
-              className="h-14 w-full text-base shadow-float sm:h-12 sm:w-auto"
-            >
-              Try it free now
+          <div className="rise-in mt-8 flex flex-col gap-3 sm:flex-row" style={delay(0.24)}>
+            <Button href="#try-now" size="lg" className="h-14 px-7 shadow-float sm:h-13">
+              Try it free
             </Button>
-            <Link
-              href={routes.howItWorks}
-              className="inline-flex h-11 items-center justify-center rounded-lg px-4 text-sm font-medium text-primary-600 underline-offset-4 hover:underline sm:h-12 sm:text-base"
-            >
-              See how it works
-            </Link>
+            <Button href={BOOK_DEMO_URL} variant="secondary" size="lg" icon={<CalendarDays className="size-4" />} iconPosition="left" className="h-14 px-6 shadow-card sm:h-13">
+              Book a store demo
+            </Button>
           </div>
+        </div>
 
-          <ul className="rise-in mt-6 divide-y divide-line rounded-2xl border border-line bg-white/90 sm:max-w-xl" style={delay(0.32)}>
-            {promises.map((item) => (
-              <li key={item.title} className="flex items-start gap-3 px-4 py-3">
-                <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-primary-50 text-primary-600">
-                  <item.icon className="size-4" aria-hidden="true" />
-                </span>
-                <span>
-                  <span className="block text-sm font-semibold text-ink">{item.title}</span>
-                  <span className="block text-sm leading-snug text-muted">{item.body}</span>
-                </span>
+        <div className="rise-in lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center" style={delay(0.2)}>
+          <HeroVisual />
+        </div>
+
+        <div className="lg:self-start lg:pt-9">
+          <ul className="rise-in flex max-w-xl flex-col gap-2 border-t border-line pt-5 text-sm text-muted sm:flex-row sm:flex-wrap sm:gap-x-6" style={delay(0.32)}>
+            {promises.map((promise) => (
+              <li key={promise} className="inline-flex items-center gap-2">
+                <Check className="size-4 shrink-0 text-success" aria-hidden="true" strokeWidth={2.5} />
+                {promise}
               </li>
             ))}
           </ul>
-          <p className="rise-in mt-4 text-xs text-muted sm:text-sm" style={delay(0.4)}>
-            Try-ons are visualizations and size guidance is advisory. Physical fit can still vary.
+          <p className="rise-in mt-3 text-xs text-muted" style={delay(0.4)}>
+            Try-ons show how clothes may look. The real fit can still vary.
           </p>
-        </div>
-        <div className="rise-in lg:col-span-6" style={delay(0.2)}>
-          <HeroVisual />
         </div>
       </Container>
     </section>

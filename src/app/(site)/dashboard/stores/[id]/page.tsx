@@ -5,9 +5,10 @@ import { ArrowLeft } from "lucide-react";
 import { WIDGET_SCRIPT_URL } from "@/config/site";
 import { routes } from "@/constants/routes";
 import { HttpError } from "@/lib/admin/auth/errors";
-import { billingStatus, priceLabel, readBillingConfig } from "@/lib/billing";
+import { billingStatus } from "@/lib/billing";
+import { formatMoney } from "@/lib/billing/packs";
 import { createMetadata } from "@/lib/seo";
-import { getOwnedStore, storePlans, toPublicStore, type StoreDoc } from "@/lib/stores";
+import { getOwnedStore, PAID_PLAN_IDS, storePlans, toPublicStore, type StoreDoc } from "@/lib/stores";
 import { dailyUsage, monthUsage, storeScope } from "@/lib/usage";
 import { currentUser } from "@/lib/users/session";
 import { StoreSettings } from "@/components/dashboard/StoreSettings";
@@ -44,19 +45,14 @@ export default async function StorePage({ params, searchParams }: PageProps<"/da
   const last7 = days.slice(-7).reduce((sum, d) => sum + d.tryOns, 0);
 
   const billing = billingStatus();
-  const config = readBillingConfig();
   const plans = storePlans();
   const offers = billing.plans
-    ? await Promise.all(
-        (
-          [
-            ["starter", config.starterPrice],
-            ["growth", config.growthPrice],
-          ] as const
-        )
-          .filter(([, price]) => price)
-          .map(async ([planId, price]) => ({ id: planId, name: plans[planId].name, price: await priceLabel(price), monthlyTryOns: plans[planId].monthlyTryOns })),
-      )
+    ? PAID_PLAN_IDS.map((planId) => ({
+        id: planId,
+        name: plans[planId].name,
+        price: `${formatMoney(plans[planId].priceCents)}/month`,
+        monthlyTryOns: plans[planId].monthlyTryOns,
+      }))
     : [];
 
   const stats = [

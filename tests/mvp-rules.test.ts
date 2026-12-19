@@ -11,9 +11,11 @@ import {
   normalizeDomain,
   originMatchesDomains,
   readStoreToken,
+  isPaidPlan,
+  PAID_PLAN_IDS,
   storePlans,
 } from "../src/lib/stores/rules";
-import { formatPrice, readBillingConfig, subscriptionKeepsPlan, toStripeForm, verifyStripeSignature, canSellCredits } from "../src/lib/billing/rules";
+import { formatPrice, readBillingConfig, subscriptionKeepsPlan, toStripeForm, verifyStripeSignature, canSellCredits, canSellPlans } from "../src/lib/billing/rules";
 
 describe("credits: who pays for a try-on", () => {
   it("uses the free try-on first, even with credits", () => {
@@ -79,6 +81,21 @@ describe("stores: keys and tokens", () => {
   it("has a free early-access plan with no store cap", () => {
     assert.equal(storePlans().early_access.monthlyTryOns, null);
     assert.equal(storePlans().early_access.paid, false);
+  });
+  it("has the three paid plans at the agreed prices, cheaper per try-on as they grow", () => {
+    const plans = storePlans();
+    const facts = PAID_PLAN_IDS.map((id) => [plans[id].priceCents, plans[id].monthlyTryOns, plans[id].extraCents]);
+    assert.deepEqual(facts, [[999, 100, 10], [1799, 300, 7], [4799, 1000, 5]]);
+    const each = PAID_PLAN_IDS.map((id) => plans[id].priceCents / plans[id].monthlyTryOns!);
+    assert.ok(each[0]! > each[1]! && each[1]! > each[2]!);
+    assert.deepEqual(PAID_PLAN_IDS.filter((id) => plans[id].popular), ["growth"]);
+    assert.ok(isPaidPlan("pro") && !isPaidPlan("early_access") && !isPaidPlan("free"));
+  });
+  it("sells store plans only when the keys and the separate switch are on", () => {
+    const keys = { STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_x" };
+    assert.equal(canSellPlans(readBillingConfig(keys)), false);
+    assert.equal(canSellPlans(readBillingConfig({ STORE_PLANS_OPEN: "1" })), false);
+    assert.equal(canSellPlans(readBillingConfig({ ...keys, STORE_PLANS_OPEN: "1" })), true);
   });
   it("names days and months in UTC", () => {
     const date = new Date("2026-12-31T23:30:00Z");

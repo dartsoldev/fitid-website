@@ -1,37 +1,44 @@
 import type { FooterColumn, NavGroup, NavItem } from "@/types/nav";
 import { routes } from "./routes";
 
-/** "Product" dropdown items (desktop) / grouped list (mobile). */
-export const productMenu: NavGroup = {
-  label: "Product",
-  items: [
-    {
-      label: "Virtual Try-On",
-      href: routes.virtualTryOn,
-      description: "See clothing on a visualization of you before you buy.",
-    },
-    {
-      label: "Size Recommendation",
-      href: routes.sizeRecommendation,
-      description: "Personalized size guidance from your fit profile.",
-    },
-    {
-      label: "Integrations",
-      href: routes.integrations,
-      description: "App, Shopify, WooCommerce and browser extension.",
-    },
-  ],
-};
-
-/** Top-level links shown after the Product menu. */
-export const primaryNav: NavItem[] = [
-  { label: "How It Works", href: routes.howItWorks },
-  { label: "For Shoppers", href: routes.forShoppers },
-  { label: "For Business", href: routes.business },
-  { label: "Developers", href: routes.developers },
-  { label: "Pricing", href: routes.pricing },
-  { label: "Blog", href: routes.blog },
+/**
+ * Header dropdowns (desktop) / grouped lists (mobile). Descriptions say what works
+ * today; keep them in step with constants/integrations.ts.
+ */
+export const headerMenus: NavGroup[] = [
+  {
+    label: "Products",
+    items: [
+      { label: "Virtual try-on", href: routes.virtualTryOn, description: "See clothes on your own photo" },
+      { label: "Size recommendation", href: routes.sizeRecommendation, description: "Your size from a few easy questions" },
+      { label: "Try-on API (beta)", href: routes.developers, description: "Build try-on into your own product" },
+      { label: "Size converter", href: routes.sizeConverter, description: "Free tool for US, UK and EU sizes" },
+    ],
+  },
+  {
+    label: "Platforms",
+    items: [
+      { label: "Any website", href: routes.install, description: "One line of code, works today" },
+      { label: "Shopify", href: routes.shopify, description: "Works with the store button. App planned" },
+      { label: "WooCommerce", href: routes.woocommerce, description: "Works with the store button. Plugin planned" },
+      { label: "All integrations", href: routes.integrations, description: "What is live and what is planned" },
+    ],
+  },
+  {
+    label: "Resources",
+    items: [
+      { label: "How it works", href: routes.howItWorks },
+      { label: "For shoppers", href: routes.forShoppers },
+      { label: "For stores", href: routes.business },
+      { label: "Live demo store", href: routes.demoStore },
+      { label: "Blog", href: routes.blog },
+      { label: "FAQ", href: routes.faq },
+    ],
+  },
 ];
+
+/** Plain link between Platforms and Resources. */
+export const pricingLink: NavItem = { label: "Pricing", href: routes.pricing };
 
 export const footerColumns: FooterColumn[] = [
   {

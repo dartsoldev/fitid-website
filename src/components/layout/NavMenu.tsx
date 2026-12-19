@@ -7,8 +7,8 @@ import { ChevronDown } from "lucide-react";
 import type { NavGroup } from "@/types/nav";
 import { cn } from "@/lib/utils";
 
-/** Accessible desktop dropdown for the "Product" group. */
-export function ProductMenu({ group }: { group: NavGroup }) {
+/** Accessible desktop dropdown for one group of header links. */
+export function NavMenu({ group }: { group: NavGroup }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
@@ -60,7 +60,7 @@ export function ProductMenu({ group }: { group: NavGroup }) {
         aria-haspopup="true"
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "inline-flex h-10 items-center gap-1 rounded-md px-2 text-sm font-medium xl:px-3 xl:text-[15px] hover:bg-surface hover:text-ink",
+          "inline-flex h-10 items-center gap-1 rounded-full px-3.5 text-[15px] font-medium hover:bg-surface hover:text-ink",
           isActive ? "text-ink" : "text-ink/80",
         )}
       >
@@ -76,7 +76,7 @@ export function ProductMenu({ group }: { group: NavGroup }) {
         role="menu"
         aria-label={group.label}
         className={cn(
-          "absolute left-0 top-full z-50 mt-2 w-80 rounded-xl border border-line bg-white p-2 shadow-float",
+          "absolute left-0 top-full z-50 mt-2 w-76 rounded-2xl border border-line bg-white p-2 shadow-float",
           open ? "block" : "hidden",
         )}
       >

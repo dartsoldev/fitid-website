@@ -9,7 +9,8 @@ import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 export const STORE_LIMITS = { storesPerOwner: 5, domainsPerStore: 5, nameMax: 60 } as const;
 
-export type StorePlanId = "early_access" | "starter" | "growth";
+export type PaidPlanId = "starter" | "growth" | "pro";
+export type StorePlanId = "early_access" | PaidPlanId;
 
 export interface StorePlan {
   id: StorePlanId;
@@ -18,27 +19,33 @@ export interface StorePlan {
   monthlyTryOns: number | null;
   /** Paid through Stripe. */
   paid: boolean;
-}
-
-function monthlyFromEnv(name: string, fallback: number): number {
-  const value = Number(process.env[name]);
-  return Number.isInteger(value) && value > 0 ? value : fallback;
+  /** US cents a month. */
+  priceCents: number;
+  /**
+   * US cents for each try-on over the allowance. Shown on the Pricing page as planned.
+   * NOT charged yet: at the allowance the store's button pauses until next month.
+   */
+  extraCents: number;
+  popular?: boolean;
 }
 
 /**
- * Plans. Early access is free with no store cap. The paid allowances are placeholders
- * until prices are decided: set STORE_STARTER_MONTHLY_TRYONS / STORE_GROWTH_MONTHLY_TRYONS.
+ * The store plans. Change a price or allowance here and the Pricing page, the store
+ * dashboard and Stripe's checkout all follow. Early access is free with no store cap.
  */
 export function storePlans(): Record<StorePlanId, StorePlan> {
   return {
-    early_access: { id: "early_access", name: "Early access (free)", monthlyTryOns: null, paid: false },
-    starter: { id: "starter", name: "Starter", monthlyTryOns: monthlyFromEnv("STORE_STARTER_MONTHLY_TRYONS", 1000), paid: true },
-    growth: { id: "growth", name: "Growth", monthlyTryOns: monthlyFromEnv("STORE_GROWTH_MONTHLY_TRYONS", 5000), paid: true },
+    early_access: { id: "early_access", name: "Early access (free)", monthlyTryOns: null, paid: false, priceCents: 0, extraCents: 0 },
+    starter: { id: "starter", name: "Starter", monthlyTryOns: 100, paid: true, priceCents: 999, extraCents: 10 },
+    growth: { id: "growth", name: "Growth", monthlyTryOns: 300, paid: true, priceCents: 1799, extraCents: 7, popular: true },
+    pro: { id: "pro", name: "Pro", monthlyTryOns: 1000, paid: true, priceCents: 4799, extraCents: 5 },
   };
 }
 
-export function isPaidPlan(value: unknown): value is "starter" | "growth" {
-  return value === "starter" || value === "growth";
+export const PAID_PLAN_IDS: readonly PaidPlanId[] = ["starter", "growth", "pro"];
+
+export function isPaidPlan(value: unknown): value is PaidPlanId {
+  return PAID_PLAN_IDS.includes(value as PaidPlanId);
 }
 
 /** A new public store key. */

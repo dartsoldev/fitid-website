@@ -5,10 +5,10 @@ import { grantCredits } from "@/lib/credits";
 import { collections, getDb } from "@/lib/db/mongo";
 import { emailReceipt, emailStorePlan } from "@/lib/email/customer";
 import { logger } from "@/lib/logger";
-import { findStoreById, findStoreBySubscription, isPaidPlan, setStoreBilling, type StoreDoc } from "@/lib/stores";
+import { findStoreById, findStoreBySubscription, isPaidPlan, setStoreBilling, storePlans, type StoreDoc } from "@/lib/stores";
 import type { UserDoc } from "@/lib/users/session";
 import { findPack } from "./packs";
-import { canSellCredits, canSellPlans, formatPrice, readBillingConfig, subscriptionKeepsPlan, toStripeForm } from "./rules";
+import { canSellCredits, canSellPlans, readBillingConfig, subscriptionKeepsPlan, toStripeForm } from "./rules";
 
 export * from "./rules";
 
@@ -31,29 +31,6 @@ async function stripe<T>(method: "GET" | "POST", path: string, params?: Record<s
     throw new HttpError(502, "The payment service did not answer as expected. Please try again.");
   }
   return data;
-}
-
-interface StripePrice {
-  id: string;
-  unit_amount: number | null;
-  currency: string;
-  recurring?: { interval: string } | null;
-}
-
-const priceCache = new Map<string, { label: string; at: number }>();
-
-/** The price as shoppers see it ("$9.99"), read from Stripe and kept for an hour. "" when unknown. */
-export async function priceLabel(priceId: string): Promise<string> {
-  if (!priceId) return "";
-  const cached = priceCache.get(priceId);
-  if (cached && Date.now() - cached.at < 60 * 60 * 1000) return cached.label;
-  try {
-    const label = formatPrice(await stripe<StripePrice>("GET", `/prices/${encodeURIComponent(priceId)}`));
-    priceCache.set(priceId, { label, at: Date.now() });
-    return label;
-  } catch {
-    return "";
-  }
 }
 
 export function billingStatus() {
@@ -93,15 +70,26 @@ export async function creditsCheckout(user: UserDoc, packId: unknown, siteOrigin
 export async function storePlanCheckout(owner: UserDoc, store: StoreDoc, plan: unknown, siteOrigin: string): Promise<string> {
   const config = readBillingConfig();
   if (!isPaidPlan(plan)) throw new HttpError(400, "Choose a plan.");
-  const price = plan === "starter" ? config.starterPrice : config.growthPrice;
-  if (!canSellPlans(config) || !price) throw new HttpError(503, "Store plans are not open yet.");
+  // The browser only names the plan; its price always comes from our own list.
+  const chosen = storePlans()[plan];
+  if (!canSellPlans(config)) throw new HttpError(503, "Store plans are not open yet.");
   if (store.stripeSubscriptionId && store.subscriptionStatus && subscriptionKeepsPlan(store.subscriptionStatus)) {
     throw new HttpError(409, "This store already has a plan. Use Manage plan to change it.");
   }
   const storeId = store._id.toHexString();
   const session = await stripe<{ url: string }>("POST", "/checkout/sessions", {
     mode: "subscription",
-    line_items: [{ price, quantity: 1 }],
+    line_items: [
+      {
+        quantity: 1,
+        price_data: {
+          currency: "usd",
+          unit_amount: chosen.priceCents,
+          recurring: { interval: "month" },
+          product_data: { name: `Tryonclick ${chosen.name} plan`, description: `${chosen.monthlyTryOns} try-ons a month for one store.` },
+        },
+      },
+    ],
     ...(store.stripeCustomerId ? { customer: store.stripeCustomerId } : { customer_email: owner.email }),
     client_reference_id: storeId,
     metadata: { kind: "store_plan", storeId, plan, ownerId: owner._id.toHexString() },

@@ -1,184 +1,84 @@
 import Image from "next/image";
-import { siteConfig } from "@/config/site";
+import { Plus, Sparkles } from "lucide-react";
 
 /**
- * Hero visual slot.
+ * Hero picture: the shopper's photo + the outfit = the try-on.
  *
- * When a real product screenshot is configured (NEXT_PUBLIC_HERO_SCREENSHOT)
- * it is rendered inside a frame. Otherwise an animated illustration shows the
- * idea: pick a garment, see it on you, get a size. It is clearly a drawing,
- * not a fake screenshot. Animations are pure CSS (see globals.css, "hv-")
- * and stop for visitors who prefer reduced motion.
+ * The large picture is a real result from our own AI server, made with the same
+ * settings visitors get. The woman in the photo does not exist (an AI photo), so no
+ * real person's picture is used, and the caption says so.
+ *
+ * It switches between two dresses: a light sweeps down and the second dress appears
+ * behind it, while the outfit card changes with it. All pure CSS and SVG (globals.css,
+ * "hl-"), and it stands still for visitors who prefer reduced motion. The first dress
+ * is always the bottom layer, so the picture is complete before anything moves.
  */
-export function HeroVisual() {
-  const screenshot = siteConfig.assets.heroScreenshot;
+const W = 576;
+const H = 842;
 
-  if (screenshot) {
-    return (
-      <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-        <div className="relative rounded-[1.75rem] border border-line bg-surface p-3 shadow-card sm:p-4">
-          <div className="relative overflow-hidden rounded-[1.25rem] border border-line bg-white">
+export function HeroVisual() {
+  return (
+    <figure className="mx-auto w-full max-w-md sm:max-w-xl lg:max-w-none">
+      <div className="hl-stage grid grid-cols-[34fr_14fr_66fr] items-center">
+        <div className="grid gap-2 sm:gap-3">
+          <InputCard label="Your photo">
+            <Image src="/hero/shopper.webp" alt="A shopper's own photo: a woman in a white top and trousers at home" fill sizes="(min-width: 1024px) 190px, 30vw" className="object-cover object-top" />
+          </InputCard>
+          <span className="mx-auto grid size-6 place-items-center text-muted" aria-hidden="true">
+            <Plus className="size-5" strokeWidth={1.75} />
+          </span>
+          <InputCard label="Any outfit">
+            <Image src="/garments/women-emerald-wrap-dress.jpg" alt="Product photo of an emerald wrap dress" fill sizes="(min-width: 1024px) 190px, 30vw" className="object-cover" />
+            <Image src="/garments/women-floral-dress.jpg" alt="" fill sizes="(min-width: 1024px) 190px, 30vw" className="hl-garment object-cover" />
+          </InputCard>
+        </div>
+
+        <Connector />
+
+        <div>
+          <div className="relative aspect-[576/842] overflow-hidden rounded-2xl bg-surface shadow-float ring-1 ring-ink/5 sm:rounded-3xl">
             <Image
-              src={screenshot}
-              alt="Tryonclick app showing a virtual try-on result and size guidance"
-              width={1080}
-              height={1350}
+              src="/hero/look-emerald.webp"
+              alt="The try-on: the same woman in the same room, now wearing the emerald wrap dress"
+              width={W}
+              height={H}
               priority
-              sizes="(min-width: 1024px) 40vw, (min-width: 640px) 28rem, 100vw"
-              className="h-auto w-full"
+              sizes="(min-width: 1024px) 360px, 58vw"
+              className="size-full object-cover"
             />
+            <Image src="/hero/look-floral.webp" alt="" width={W} height={H} sizes="(min-width: 1024px) 360px, 58vw" className="hl-look absolute inset-0 size-full object-cover" />
+            <span aria-hidden="true" className="hl-beam pointer-events-none absolute inset-x-0 top-0 h-full" />
+            <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink shadow-card sm:bottom-4 sm:left-4 sm:text-sm">
+              <Sparkles className="size-3.5 text-primary-500" aria-hidden="true" />
+              Real Tryonclick result
+            </span>
           </div>
+          <p className="mt-2 text-sm font-medium text-ink sm:mt-3">The try-on</p>
         </div>
       </div>
-    );
-  }
+      <figcaption className="mt-3 text-right text-xs text-muted">Made by our own AI. The shopper is an AI-generated person, not a customer.</figcaption>
+    </figure>
+  );
+}
 
+function InputCard({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
-      <TryOnIllustration />
+    <div>
+      <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-surface shadow-card ring-1 ring-ink/5 sm:rounded-2xl">{children}</div>
+      <p className="mt-1.5 text-xs text-muted sm:mt-2 sm:text-sm">{label}</p>
     </div>
   );
 }
 
-const SKIN = "#F1C7A7";
-const HAIR = "#1F2937";
-
-/** Small T-shirt used on the garment cards. */
-function Tee({ x, y, fill }: { x: number; y: number; fill: string }) {
+/** The two photos flow along the lines into the arrow. */
+function Connector() {
   return (
-    <path
-      transform={`translate(${x} ${y})`}
-      d="M14 6 Q30 14 46 6 L58 15 L52 27 L45 23 V54 H15 V23 L8 27 L2 15 Z"
-      fill={fill}
-    />
-  );
-}
-
-function Sparkle({ x, y, size, className }: { x: number; y: number; size: number; className: string }) {
-  return (
-    <path
-      className={className}
-      transform={`translate(${x} ${y}) scale(${size})`}
-      d="M0 -10 C1.5 -3 3 -1.5 10 0 C3 1.5 1.5 3 0 10 C-1.5 3 -3 1.5 -10 0 C-3 -1.5 -1.5 -3 0 -10 Z"
-      fill="#243DFF"
-    />
-  );
-}
-
-function TryOnIllustration() {
-  return (
-    <svg
-      viewBox="0 0 540 520"
-      className="h-auto w-full"
-      role="img"
-      aria-label="Illustration: choosing a garment, seeing it on a person, and getting a suggested size"
-    >
-      <defs>
-        <linearGradient id="hv-photo" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#EEF1FF" />
-          <stop offset="1" stopColor="#FFFFFF" />
-        </linearGradient>
-        <linearGradient id="hv-beam" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#243DFF" stopOpacity="0" />
-          <stop offset="1" stopColor="#243DFF" stopOpacity="0.28" />
-        </linearGradient>
-        <radialGradient id="hv-glow" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#AEB9FF" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#AEB9FF" stopOpacity="0" />
-        </radialGradient>
-        <filter id="hv-shadow" x="-20%" y="-20%" width="140%" height="150%">
-          <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#111827" floodOpacity="0.10" />
-        </filter>
-        <clipPath id="hv-clip">
-          <rect x="172" y="52" width="216" height="396" rx="22" />
-        </clipPath>
-      </defs>
-
-      {/* Soft glow behind everything */}
-      <circle cx="280" cy="250" r="240" fill="url(#hv-glow)" />
-
-      {/* Photo card with the person */}
-      <g className="hv-float-slow">
-        <rect x="160" y="40" width="240" height="420" rx="32" fill="#FFFFFF" stroke="#E5E7EB" filter="url(#hv-shadow)" />
-        <g clipPath="url(#hv-clip)">
-          <rect x="172" y="52" width="216" height="396" fill="url(#hv-photo)" />
-          {/* floor shadow */}
-          <ellipse cx="280" cy="446" rx="78" ry="10" fill="#CFD6FF" opacity="0.7" />
-
-          {/* arms */}
-          <rect x="197" y="226" width="17" height="96" rx="8.5" fill={SKIN} />
-          <rect x="346" y="226" width="17" height="96" rx="8.5" fill={SKIN} />
-          {/* trousers */}
-          <path d="M234 312 H326 L322 440 H290 L280 348 L270 440 H238 Z" fill="#273043" />
-          {/* neck + head */}
-          <rect x="270" y="150" width="20" height="26" rx="6" fill={SKIN} />
-          <circle cx="280" cy="128" r="30" fill={SKIN} />
-          <path d="M250 126 C248 96 312 92 310 126 C302 112 262 110 250 126 Z" fill={HAIR} />
-
-          {/* the garment being tried on: colour changes in step with the cards */}
-          <path
-            className="hv-shirt"
-            d="M232 176 Q280 198 328 176 L368 204 L352 242 L328 228 V318 Q280 328 232 318 V228 L208 242 L192 204 Z"
-            fill="#243DFF"
-          />
-          <path d="M258 180 Q280 200 302 180" fill="none" stroke="#FFFFFF" strokeOpacity="0.55" strokeWidth="3" strokeLinecap="round" />
-
-          {/* scanning beam */}
-          <g className="hv-scan">
-            <rect x="172" y="-40" width="216" height="40" fill="url(#hv-beam)" />
-            <rect x="172" y="-1.5" width="216" height="3" rx="1.5" fill="#243DFF" />
-          </g>
-        </g>
-      </g>
-
-      {/* Garment cards */}
-      <g className="hv-float">
-        {[
-          { y: 78, fill: "#243DFF", ring: "hv-pick-1" },
-          { y: 198, fill: "#F97362", ring: "hv-pick-2" },
-          { y: 318, fill: "#12A594", ring: "hv-pick-3" },
-        ].map((card) => (
-          <g key={card.y}>
-            <rect x="30" y={card.y} width="100" height="100" rx="22" fill="#FFFFFF" stroke="#E5E7EB" filter="url(#hv-shadow)" />
-            <rect className={card.ring} x="30" y={card.y} width="100" height="100" rx="22" fill="none" stroke="#243DFF" strokeWidth="3" />
-            <Tee x={50} y={card.y + 20} fill={card.fill} />
-          </g>
-        ))}
-      </g>
-
-      {/* "Ready" pill */}
-      <g className="hv-float-delay">
-        <rect x="372" y="66" width="140" height="44" rx="22" fill="#FFFFFF" stroke="#E5E7EB" filter="url(#hv-shadow)" />
-        <circle cx="396" cy="88" r="11" fill="#16A34A" />
-        <path d="M391 88.5 L394.6 92 L401.5 84.5" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        <text x="416" y="93" fontSize="14" fontWeight="600" fill="#111827">
-          Try-on ready
-        </text>
-      </g>
-
-      {/* Size card */}
-      <g className="hv-float">
-        <rect x="372" y="316" width="150" height="112" rx="22" fill="#FFFFFF" stroke="#E5E7EB" filter="url(#hv-shadow)" />
-        <text x="390" y="346" fontSize="12" fontWeight="600" fill="#6B7280" letterSpacing="0.6">
-          SUGGESTED SIZE
-        </text>
-        {["S", "M", "L"].map((size, index) => {
-          const x = 390 + index * 40;
-          const active = size === "M";
-          return (
-            <g key={size} className={active ? "hv-size" : undefined}>
-              <rect x={x} y="362" width="34" height="40" rx="10" fill={active ? "#243DFF" : "#FFFFFF"} stroke={active ? "#243DFF" : "#E5E7EB"} />
-              <text x={x + 17} y="387" fontSize="14" fontWeight="600" textAnchor="middle" fill={active ? "#FFFFFF" : "#6B7280"}>
-                {size}
-              </text>
-            </g>
-          );
-        })}
-      </g>
-
-      <Sparkle x={150} y={60} size={1.1} className="hv-twinkle" />
-      <Sparkle x={430} y={250} size={0.8} className="hv-twinkle hv-twinkle-2" />
-      <Sparkle x={130} y={458} size={0.65} className="hv-twinkle hv-twinkle-3" />
+    <svg viewBox="0 0 80 400" className="h-auto w-full overflow-visible" aria-hidden="true" focusable="false">
+      <path className="hl-flow" d="M2 96 C30 96 40 130 40 168" fill="none" stroke="#aeb9ff" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="5 8" />
+      <path className="hl-flow" d="M2 304 C30 304 40 270 40 232" fill="none" stroke="#aeb9ff" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="5 8" />
+      <circle className="hl-ring" cx="40" cy="200" r="26" fill="none" stroke="#243dff" strokeWidth="2" />
+      <circle cx="40" cy="200" r="26" fill="#111827" />
+      <path d="M30 200h19M42 192l8 8-8 8" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

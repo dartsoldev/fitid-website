@@ -8,7 +8,7 @@ import { assertSameSite, tryOnError, tryOnJson } from "@/lib/tryon/server";
 
 export const runtime = "nodejs";
 
-/** Start a monthly plan for one of my stores: { storeId, plan: "starter" | "growth" } -> { url }. */
+/** Start a monthly plan for one of my stores: { storeId, plan: "starter" | "growth" | "pro" } -> { url }. */
 export async function POST(request: NextRequest) {
   try {
     assertSameSite(request);

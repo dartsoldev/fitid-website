@@ -172,7 +172,8 @@ export default function PrivacyPage() {
               </p>
               <p>
                 <strong>Service providers.</strong> Cloud hosting, storage, email delivery, analytics and AI model
-                providers that process data on our behalf under contract, and Stripe for payments.
+                providers that process data on our behalf under contract, and Stripe for payments. If you book a demo, you give
+                your name, email and chosen time to Calendly, which passes them to us.
               </p>
               <p>
                 <strong>Legal.</strong> Where required by law, to protect our rights, or in connection with a corporate

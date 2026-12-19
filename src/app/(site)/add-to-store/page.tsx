@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BarChart3, Check, Palette, Ruler, Sparkles } from "lucide-react";
 import { siteConfig, WIDGET_SCRIPT_URL } from "@/config/site";
+import { BOOK_DEMO_URL } from "@/constants/booking";
 import { routes } from "@/constants/routes";
 import { createMetadata } from "@/lib/seo";
 import { TRYON_STORE_PER_DAY } from "@/lib/tryon/config";
@@ -117,7 +118,7 @@ export default function AddToStorePage() {
             <Button href={routes.install} size="lg">
               Get my free line
             </Button>
-            <Button href={`${routes.contact}?topic=business#contact-form-title`} variant="secondary" size="lg">
+            <Button href={BOOK_DEMO_URL} variant="secondary" size="lg">
               Book a demo
             </Button>
           </div>

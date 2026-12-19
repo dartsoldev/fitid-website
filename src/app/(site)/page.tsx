@@ -20,14 +20,14 @@ import { VirtualTryOnSection } from "@/components/home/VirtualTryOnSection";
 
 export const metadata: Metadata = {
   ...createMetadata({
-    title: "Tryonclick — AI Virtual Try-On & Personalized Size Guidance",
+    title: "AI Virtual Try-On for Clothes and Stores | Tryonclick",
     description:
-      "Try clothes online with AI virtual try-on and get personalized size guidance from one reusable Tryonclick profile. Shop new brands with fewer guesses.",
+      "See clothes on your own photo with AI virtual try-on. 2 free try-ons, no account. Stores add it to Shopify, WooCommerce or any site with one line.",
     path: routes.home,
-    keywords: ["virtual try-on", "size recommendation", "AI try on clothes", "find my size", "fit profile"],
+    keywords: ["virtual try-on", "AI virtual try-on", "virtual try-on for Shopify", "try on clothes online", "size recommendation"],
   }),
   // The homepage uses the full default title rather than the "%s | Tryonclick" template.
-  title: { absolute: "Tryonclick — AI Virtual Try-On & Personalized Size Guidance" },
+  title: { absolute: "AI Virtual Try-On for Clothes and Stores | Tryonclick" },
 };
 
 export default function HomePage() {

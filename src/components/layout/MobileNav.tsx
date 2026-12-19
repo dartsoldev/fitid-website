@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { BOOK_DEMO_URL } from "@/constants/booking";
+import { routes } from "@/constants/routes";
 import type { NavGroup, NavItem } from "@/types/nav";
 import { AccountButton } from "@/components/auth/AccountButton";
 import { Button } from "@/components/ui/Button";
@@ -13,8 +14,8 @@ import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
 
 interface MobileNavProps {
-  productGroup: NavGroup;
-  primary: NavItem[];
+  groups: NavGroup[];
+  link: NavItem;
 }
 
 /**
@@ -24,7 +25,7 @@ interface MobileNavProps {
  * The panel is portaled to <body>: the sticky header uses backdrop-filter,
  * which would otherwise become the containing block for a fixed child.
  */
-export function MobileNav({ productGroup, primary }: MobileNavProps) {
+export function MobileNav({ groups, link }: MobileNavProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
@@ -103,36 +104,31 @@ export function MobileNav({ productGroup, primary }: MobileNavProps) {
         </div>
 
         <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-4 py-4 sm:px-6">
-          <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-[0.08em] text-muted">
-            {productGroup.label}
-          </p>
-          <ul className="mb-3">
-            {productGroup.items.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={itemClass}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="my-2 border-t border-line" />
-          <ul className="mt-3">
-            {primary.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={itemClass}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {groups.map((group) => (
+            <div key={group.label} className="mb-2 border-b border-line pb-2">
+              <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-[0.08em] text-muted">{group.label}</p>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className={itemClass}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <Link href={link.href} className={itemClass}>
+            {link.label}
+          </Link>
         </nav>
 
         <div className="grid gap-2 border-t border-line p-4 sm:p-6">
-          <Button href="/try-on" size="lg" fullWidth>
-            Try it live
+          <Button href={routes.tryOn} size="lg" fullWidth>
+            Start free
           </Button>
-          <Button href={siteConfig.links.getApp} variant="secondary" size="lg" fullWidth>
-            Get Tryonclick
+          <Button href={BOOK_DEMO_URL} variant="secondary" size="lg" fullWidth>
+            Book a demo
           </Button>
           <AccountButton variant="drawer" />
         </div>

@@ -23,15 +23,3 @@ export interface FaqItem {
   answer: string;
 }
 
-export interface PricingTier {
-  id: "free" | "starter" | "growth" | "enterprise";
-  name: string;
-  audience: string;
-  /** Display string, e.g. "Coming soon" or "Contact us". Never a fake price. */
-  priceLabel: string;
-  priceNote?: string;
-  description: string;
-  features: string[];
-  cta: { label: string; href: string };
-  highlighted?: boolean;
-}

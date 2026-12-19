@@ -22,7 +22,7 @@ export const homeFaq: FaqItem[] = [
   {
     question: "Is Tryonclick free to use?",
     answer:
-      `Yes, today it is. Your first 2 try-ons are free with no account or card, and you get ${SIGNUP_BONUS_CREDITS} more when you sign in with Google. Also, stores can add the try-on button free while we are in early access. Paid plans with higher limits will come later, and their prices will be on the Pricing page before anyone is charged.`,
+      `Yes, today it is. Your first 2 try-ons are free with no account or card, and you get ${SIGNUP_BONUS_CREDITS} more when you sign in with Google. Also, stores can add the try-on button free while we are in early access. Paid store plans from $9.99 a month will open later. Their prices are on the Pricing page.`,
   },
   {
     question: "Which stores and platforms does Tryonclick work with?",
@@ -43,9 +43,9 @@ export const homeFaq: FaqItem[] = [
 
 export const pricingFaq: FaqItem[] = [
   {
-    question: "Why isn't pricing published yet?",
+    question: "Can I buy a store plan now?",
     answer:
-      "Tryonclick is still being built. We would rather publish accurate plans once usage patterns and costs are understood than invent numbers now and change them later.",
+      "Not yet. The plans are $9.99 a month for 100 try-ons, $17.99 for 300 and $47.99 for 1,000. Until they open, the store button is free in early access and nothing is charged.",
   },
   {
     question: "Will there be a free tier?",
@@ -55,7 +55,7 @@ export const pricingFaq: FaqItem[] = [
   {
     question: "How will try-on usage be billed?",
     answer:
-      "Our working model is usage-based for generated try-ons, with plan tiers that include an allowance. Final structure will be confirmed on this page.",
+      "Each plan includes a number of try-ons a month. After that, stores that switch extra try-ons on will pay for each one: $0.10 on Starter, $0.07 on Growth and $0.05 on Pro. Stores that leave it off are never charged more than their plan.",
   },
   {
     question: "Do you offer enterprise agreements?",
@@ -146,7 +146,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         question: "What does it cost?",
-        answer: `It is free while we are in early access. With a free store key, each shopper gets ${TRYON_STORE_PER_DAY} free try-ons a day on your store. A free store dashboard shows how many shoppers use it. Paid plans with higher limits are not available yet, and prices will be published on the Pricing page before anything is charged.`,
+        answer: `It is free while we are in early access. With a free store key, each shopper gets ${TRYON_STORE_PER_DAY} free try-ons a day on your store. A free store dashboard shows how many shoppers use it. Paid plans from $9.99 a month are planned but not on sale yet. Their prices are on the Pricing page.`,
       },
       {
         question: "Can shoppers get my own sizes?",

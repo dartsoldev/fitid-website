@@ -8,7 +8,7 @@ import { track } from "@/lib/tracking/client";
 import { siteApi } from "./api";
 
 interface PlanOffer {
-  id: "starter" | "growth";
+  id: "starter" | "growth" | "pro";
   name: string;
   price: string;
   monthlyTryOns: number | null;
