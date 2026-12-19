@@ -68,6 +68,7 @@ export function HomeTryOn() {
             garmentUrl={garment ? absolute(garment.image) : undefined}
             outfitGarments={outfit}
             onUseOwnGarment={() => setSlug(OWN)}
+            startEarly
           />
         ) : (
           <div className="aspect-[16/9] w-full animate-pulse rounded-2xl bg-surface" aria-hidden="true" />

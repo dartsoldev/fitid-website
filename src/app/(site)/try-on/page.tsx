@@ -45,7 +45,7 @@ export default function TryOnPage() {
           Virtual try-on demo
         </h2>
         {available ? (
-          <TryOnDemo />
+          <TryOnDemo startEarly />
         ) : (
           <HonestyNote title="The live demo is offline right now">
             The model server is not connected to this site at the moment. Please check back soon, or read{" "}

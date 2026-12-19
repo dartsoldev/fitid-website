@@ -118,6 +118,8 @@ export const collections = {
   apiJobs: "api_jobs",
   // Free try-ons made without an account: their pictures get the tryonclick.com badge.
   tryonMarks: "tryon_marks",
+  // Pictures started before the click, one slot per visitor (lib/tryon/early.ts).
+  tryonEarly: "tryon_early",
 } as const;
 
 /** Every index the site needs. Change this list freely: the new version is built once, by itself. */
@@ -157,6 +159,8 @@ const INDEXES: [collection: string, keys: IndexSpecification, options?: CreateIn
   [collections.apiJobs, { ownerId: 1 }],
   [collections.apiJobs, { expiresAt: 1 }, { expireAfterSeconds: 0 }],
   [collections.tryonMarks, { expiresAt: 1 }, { expireAfterSeconds: 0 }],
+  [collections.tryonEarly, { expiresAt: 1 }, { expireAfterSeconds: 0 }],
+  [collections.tryonEarly, { ticketHash: 1 }, { unique: true, partialFilterExpression: { ticketHash: { $type: "string" } } }],
 ];
 
 interface IndexMarker {

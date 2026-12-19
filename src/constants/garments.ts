@@ -54,6 +54,16 @@ export function getGarment(slug: string): Garment | undefined {
   return garments.find((garment) => garment.slug === slug);
 }
 
+/**
+ * What one of our own garment pictures shows, from its link, so the AI server does not have to
+ * work it out (about a second). Null for every other picture. All of ours show the garment alone.
+ */
+export function knownGarment(url: string | undefined): { category: GarmentKind; photoType: "flat-lay" } | null {
+  const slug = url ? /\/garments\/([a-z-]+)\.jpg$/.exec(url)?.[1] : undefined;
+  const garment = slug ? getGarment(slug) : undefined;
+  return garment ? { category: garment.kind, photoType: "flat-lay" } : null;
+}
+
 /** Pieces that go with a garment: bottoms for a top, tops for a bottom, for the same wearer. */
 export function goesWith(garment: Garment, limit = 3): Garment[] {
   if (garment.kind === "one-pieces") return [];

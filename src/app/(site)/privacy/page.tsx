@@ -66,6 +66,13 @@ export default function PrivacyPage() {
                 device&rdquo; to remove it at once.
               </p>
               <p>
+                <strong>Pictures started early.</strong> On tryonclick.com, after you add a photo or pick a garment, we may send your photo and the
+                garment to our AI server before you press the button, so you wait less. At most one such picture waits for you at a time. It is
+                not shown to anyone, it is removed within 7 days like every other picture, and it uses no free try or credit unless you ask
+                for it. A photo remembered on your device is not sent just because you open the page. Inside other stores, your photo is
+                sent only when you press the button.
+              </p>
+              <p>
                 <strong>Sharing a picture.</strong> Nothing is shared unless you press Share. &ldquo;Send picture&rdquo; hands the picture to
                 the app you choose on your device. A share link (WhatsApp, Facebook, email and others) opens a page with your picture that
                 anyone with the link can see. That page is hidden from search engines and stops working when the picture is removed,

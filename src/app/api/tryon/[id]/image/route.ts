@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { HttpError } from "@/lib/admin/auth/errors";
 import { assertJobId, modelFetch, tryOnError } from "@/lib/tryon/server";
-import { addWatermark, needsWatermark } from "@/lib/tryon/watermark";
+import { addWatermark, lighter, needsWatermark } from "@/lib/tryon/watermark";
 
 export const runtime = "nodejs";
 
@@ -10,9 +10,10 @@ export async function GET(request: NextRequest, context: { params: Promise<{ id:
   try {
     const id = assertJobId((await context.params).id);
     const [response, watermark] = await Promise.all([modelFetch(`/result/${id}`, { timeoutMs: 30_000 }), needsWatermark(id)]);
-    if (!response.ok || !response.body) throw new HttpError(404, "Image not found.");
-    const body = watermark ? new Uint8Array(await addWatermark(Buffer.from(await response.arrayBuffer()))) : response.body;
-    return new Response(body, {
+    if (!response.ok) throw new HttpError(404, "Image not found.");
+    const original = Buffer.from(await response.arrayBuffer());
+    const image = watermark ? await addWatermark(original) : await lighter(original);
+    return new Response(new Uint8Array(image), {
       status: 200,
       headers: {
         "Content-Type": "image/jpeg",

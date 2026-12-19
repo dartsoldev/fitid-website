@@ -28,7 +28,9 @@ import { ShareButton } from "@/components/tryon/ShareButton";
 import { TryOnWaiting } from "@/components/tryon/TryOnWaiting";
 import type { QuickCategory } from "@/lib/size/quick-size";
 import type { StoreChart } from "@/lib/size/store-chart";
+import { knownGarment } from "@/constants/garments";
 import { SIGNUP_BONUS_CREDITS } from "@/lib/credits/rules";
+import { EARLY_REST_MS, pollDelay } from "@/lib/tryon/early-rules";
 import { track } from "@/lib/tracking/client";
 import { warmUpTryOn } from "@/lib/tryon/warm";
 import { openSignUp, pauseSignUpInvite } from "@/lib/users/sign-up-popup";
@@ -41,8 +43,6 @@ interface Picked {
   preview: string;
 }
 
-const POLL_MS = 1000;
-
 /** Sending the photos and starting the picture: after this long the connection is not going to make it. */
 const SEND_TIMEOUT_MS = 100_000;
 
@@ -50,6 +50,12 @@ const SEND_TIMEOUT_MS = 100_000;
 const SUGGEST_ACCOUNT_AFTER_MS = 6000;
 
 const NO_GARMENTS: readonly string[] = [];
+
+/** A garment as it is sent: a link, or the shopper's own picture of it. */
+interface GarmentOf {
+  url?: string;
+  blob?: Blob;
+}
 
 interface JobResult {
   image: Blob | null;
@@ -104,6 +110,7 @@ export function TryOnDemo({
   storeToken,
   onResult,
   onUseOwnGarment,
+  startEarly = false,
 }: {
   /** Store widget: the product image to try on. The garment picker is replaced by this image. */
   garmentUrl?: string;
@@ -119,6 +126,11 @@ export function TryOnDemo({
   onResult?: (image: Blob) => void;
   /** Home page: a cross on the chosen garment that switches to uploading your own garment photo. */
   onUseOwnGarment?: () => void;
+  /**
+   * Our own pages: start the picture while the shopper is still looking (lib/tryon/early-rules.ts).
+   * Off inside stores, where the photo is only sent when the button is pressed.
+   */
+  startEarly?: boolean;
 } = {}) {
   const [person, setPerson] = useState<Picked | null>(null);
   const [garment, setGarment] = useState<Picked | null>(null);
@@ -158,8 +170,13 @@ export function TryOnDemo({
   const colours = useMemo(() => (garmentUrl && moreGarments.length > 0 ? [garmentUrl, ...moreGarments] : NO_GARMENTS), [garmentUrl, moreGarments]);
   // Home page: another garment was picked. Keep the shopper's photo, clear the old picture.
   const [shownFor, setShownFor] = useState(garmentUrl);
+  // The shopper added a photo or picked a garment on this visit. Until then nothing is sent early,
+  // so a remembered photo never leaves the device just because the page was opened.
+  const [chose, setChose] = useState(false);
+  const early = useRef<{ key: string; ticket: Promise<string | null> } | null>(null);
   if (garmentUrl !== shownFor) {
     setShownFor(garmentUrl);
+    setChose(true);
     setActiveUrl(garmentUrl);
     setPhase("idle");
     setResult(null);
@@ -191,7 +208,7 @@ export function TryOnDemo({
       const found = new Set<string>();
       if (person) {
         for (const url of colours) {
-          const key = await tryOnKey(person.blob, new Blob([url]), `${category}|${photoType}`);
+          const key = await pictureKey(person.blob, { url }, category, photoType);
           if (key && (await loadResult(key))) found.add(url);
         }
       }
@@ -207,7 +224,7 @@ export function TryOnDemo({
 
   const busy = phase === "uploading" || phase === "processing";
   // The shopper's own choice wins; otherwise what the model detected for the last image.
-  const chosenOrDetected = category !== TRYON_AUTO ? category : result?.category;
+  const chosenOrDetected = category !== TRYON_AUTO ? category : (result?.category ?? knownGarment(activeUrl ?? garmentUrl)?.category);
 
   // Bring back the visitor's own photo if they asked this browser to remember it.
   useEffect(() => {
@@ -249,6 +266,7 @@ export function TryOnDemo({
     try {
       const blob = await prepare(file);
       set({ blob, preview: URL.createObjectURL(blob) });
+      setChose(true);
       setMessage("");
       setPhase((current) => (current === "error" ? "idle" : current));
     } catch {
@@ -257,43 +275,79 @@ export function TryOnDemo({
     }
   }, []);
 
+  // Start the picture quietly once the shopper rests on a photo and a garment. Pressing Generate
+  // then only has to hand in the ticket. Any problem here is ignored: the button works without it.
+  const restingUrl = activeUrl ?? garmentUrl;
+  useEffect(() => {
+    if (!startEarly || storeToken || !chose || phase !== "idle" || look || !person || !(garment || restingUrl)) return;
+    const garmentOf: GarmentOf = restingUrl ? { url: restingUrl } : { blob: garment!.blob };
+    const timer = setTimeout(async () => {
+      const key = await pictureKey(person.blob, garmentOf, category, photoType);
+      if (!key || early.current?.key === key || (await loadResult(key))) return;
+      const ask = async (): Promise<string | null> => {
+        const may = await fetch("/api/tryon?early=check", { method: "POST" });
+        if (!may.ok || !((await may.json()) as { ok?: boolean }).ok) return null;
+        const reply = await fetch("/api/tryon?early=start", {
+          method: "POST",
+          body: tryOnForm(person.blob, garmentOf, category, photoType),
+          signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+        });
+        return reply.ok ? (((await reply.json()) as { ticket?: string | null }).ticket ?? null) : null;
+      };
+      early.current = { key, ticket: ask().catch(() => null) };
+    }, EARLY_REST_MS);
+    return () => clearTimeout(timer);
+  }, [startEarly, storeToken, chose, phase, look, person, garment, restingUrl, category, photoType]);
+
   /** Start one try-on on the server and wait for its image. Returns null when it is no longer wanted. */
   async function runJob(
     personBlob: Blob,
-    garmentOf: { url?: string; blob?: Blob },
+    garmentOf: GarmentOf,
     stillWanted: () => boolean,
-    options: { extrasToken?: string; onStarted?: (remaining?: number, credits?: number) => void } = {},
+    options: { extrasToken?: string; earlyTicket?: string | null; onStarted?: (remaining?: number, credits?: number) => void } = {},
   ): Promise<JobResult | null> {
-    const form = new FormData();
-    form.append("person", personBlob, "person.jpg");
-    if (garmentOf.url) form.append("garmentUrl", garmentOf.url);
-    else if (garmentOf.blob) form.append("garment", garmentOf.blob, "garment.jpg");
-    form.append("category", category);
-    form.append("photoType", photoType);
-    if (options.extrasToken) form.append("extrasToken", options.extrasToken);
-    else if (storeToken) form.append("storeToken", storeToken);
+    const send = (body: FormData) =>
+      fetch("/api/tryon", { method: "POST", body, signal: AbortSignal.timeout(SEND_TIMEOUT_MS) }).catch(() => {
+        throw new Error("Your photo did not reach us. Please check your internet connection and try again.");
+      });
+    const read = async (response: Response) =>
+      (await response.json().catch(() => ({}))) as {
+        id?: string;
+        remaining?: number;
+        credits?: number;
+        extrasToken?: string;
+        watermark?: boolean;
+        error?: string;
+        code?: string;
+      };
 
-    const start = await fetch("/api/tryon", { method: "POST", body: form, signal: AbortSignal.timeout(SEND_TIMEOUT_MS) }).catch(() => {
-      throw new Error("Your photo did not reach us. Please check your internet connection and try again.");
-    });
-    const started = (await start.json().catch(() => ({}))) as {
-      id?: string;
-      remaining?: number;
-      credits?: number;
-      extrasToken?: string;
-      watermark?: boolean;
-      error?: string;
-      code?: string;
-    };
+    let start: Response | null = null;
+    let started: Awaited<ReturnType<typeof read>> = {};
+    if (options.earlyTicket) {
+      const form = new FormData();
+      form.append("earlyTicket", options.earlyTicket);
+      start = await send(form);
+      started = await read(start);
+      if (started.code === "early_gone") start = null; // too old or already used: make it the normal way
+    }
+    const wasEarly = start !== null;
+    if (!start) {
+      const form = tryOnForm(personBlob, garmentOf, category, photoType);
+      if (options.extrasToken) form.append("extrasToken", options.extrasToken);
+      else if (storeToken) form.append("storeToken", storeToken);
+      start = await send(form);
+      started = await read(start);
+    }
     if (!start.ok || !started.id) {
       throw Object.assign(new Error(started.error ?? "The try-on could not be started. Please try again."), { code: started.code });
     }
     if (!stillWanted()) return null;
     options.onStarted?.(started.remaining, started.credits);
 
-    const deadline = Date.now() + GIVE_UP_MS;
-    while (Date.now() < deadline) {
-      await new Promise((resolve) => setTimeout(resolve, POLL_MS));
+    const asked = Date.now();
+    while (Date.now() < asked + GIVE_UP_MS) {
+      // A picture started early may be ready already, so the first question is asked at once.
+      await new Promise((resolve) => setTimeout(resolve, wasEarly ? (Date.now() - asked < 300 ? 0 : 400) : pollDelay(Date.now() - asked)));
       if (!stillWanted()) return null;
       const poll = await fetch(`/api/tryon/${started.id}`, { cache: "no-store" }).catch(() => null);
       if (!poll || poll.status >= 500 || poll.status === 429) continue; // brief hiccup: keep waiting
@@ -326,7 +380,7 @@ export function TryOnDemo({
     try {
       for (const url of colours) {
         if (url === doneUrl) continue;
-        const key = await tryOnKey(personBlob, new Blob([url]), `${category}|${photoType}`);
+        const key = await pictureKey(personBlob, { url }, category, photoType);
         if (!wanted()) return;
         if (!key) return; // nowhere to keep the picture
         if (!(await loadResult(key))) {
@@ -370,8 +424,8 @@ export function TryOnDemo({
 
     try {
       // Same photo, same garment, same options: show the image already made on this device.
-      const garmentBlob = url ? new Blob([url]) : garment!.blob;
-      const key = await tryOnKey(personBlob, garmentBlob, `${category}|${photoType}`);
+      const garmentOf: GarmentOf = url ? { url } : { blob: garment!.blob };
+      const key = await pictureKey(personBlob, garmentOf, category, photoType);
       const saved = key ? await loadResult(key) : null;
       if (mine !== run.current) return;
       if (saved) {
@@ -386,7 +440,15 @@ export function TryOnDemo({
       extrasRun.current += 1;
       setMaking(null);
 
-      const job = await runJob(personBlob, url ? { url } : { blob: garment!.blob }, () => mine === run.current, {
+      // Started while the shopper was looking? Its ticket may still be on its way: wait for it,
+      // because the photos are already being sent with it.
+      const waiting = !layered && key && early.current?.key === key ? early.current.ticket : null;
+      const earlyTicket = waiting ? await waiting : null;
+      early.current = null; // a ticket works once
+      if (mine !== run.current) return;
+
+      const job = await runJob(personBlob, garmentOf, () => mine === run.current, {
+        earlyTicket,
         onStarted: (left, creditsLeft) => {
           track("try_on_started", { paid_with: typeof creditsLeft === "number" ? "credit" : "free" });
           if (typeof left === "number") setRemaining(left);
@@ -406,7 +468,7 @@ export function TryOnDemo({
         url: job.image ? URL.createObjectURL(job.image) : job.imageUrl,
         blob: job.image ?? undefined,
         seconds: job.seconds,
-        seenAs: category === TRYON_AUTO || photoType === TRYON_AUTO ? describe(job.category, job.photoType) : undefined,
+        seenAs: !knownGarment(url) && (category === TRYON_AUTO || photoType === TRYON_AUTO) ? describe(job.category, job.photoType) : undefined,
         category: job.category,
         jobId: jobIdFrom(job.imageUrl),
         watermark: job.watermark,
@@ -670,6 +732,15 @@ export function TryOnDemo({
           </p>
         </div>
 
+        {startEarly && !storeToken && phase === "idle" ? (
+          <p className="mt-3 text-xs text-muted">
+            To save you time, we may send your photo and start the picture before you press the button. It uses no free try or credit until you do.{" "}
+            <a href="/privacy" className="underline underline-offset-2 hover:text-ink">
+              Privacy
+            </a>
+          </p>
+        ) : null}
+
         {phase === "error" && message ? (
           <div role="alert" className="mt-4 rounded-xl border border-error/30 bg-error/5 px-4 py-3 text-sm text-error">
             <p>{message}</p>
@@ -796,6 +867,22 @@ export function TryOnDemo({
     </div>
   );
 }
+
+/** The form the server reads. For our own garments we already know what they are, so the AI need not check. */
+function tryOnForm(person: Blob, garmentOf: GarmentOf, category: string, photoType: string): FormData {
+  const known = knownGarment(garmentOf.url);
+  const form = new FormData();
+  form.append("person", person, "person.jpg");
+  if (garmentOf.url) form.append("garmentUrl", garmentOf.url);
+  else if (garmentOf.blob) form.append("garment", garmentOf.blob, "garment.jpg");
+  form.append("category", category === TRYON_AUTO && known ? known.category : category);
+  form.append("photoType", photoType === TRYON_AUTO && known ? known.photoType : photoType);
+  return form;
+}
+
+/** The same photo, garment and options always give the same key (also for pictures saved on this device). */
+const pictureKey = (person: Blob, garmentOf: GarmentOf, category: string, photoType: string) =>
+  tryOnKey(person, garmentOf.url ? new Blob([garmentOf.url]) : garmentOf.blob!, `${category}|${photoType}`);
 
 /** Plain words for what the model decided, e.g. "a top worn by a person". */
 function describe(category?: TryOnCategory, photoType?: TryOnPhotoType): string | undefined {

@@ -35,11 +35,13 @@ export const TRYON_FREE_GUEST = 2;
 export const TRYON_STORE_PER_DAY = 3;
 
 /**
- * Quality passes the model makes per image (server allows 10 to 50, its own default is 30).
+ * Quality passes the model makes per image (server allows 8 to 50, its own default is 30).
  * Measured 15 Dec 2026 on a T-shirt, a dress and jeans: 10 takes about 12 s in total, 20 about
  * 20 s. Faces, logos and shape match; 10 only loses a little fine stitching and fabric texture.
+ * 19 Dec 2026, 12 photo and garment pairs side by side: 8 looks the same as 10 and saves 2 s.
+ * The AI server must allow the number before the website asks for it.
  */
-export const TRYON_STEPS = 10;
+export const TRYON_STEPS = 8;
 
 export type TryOnStatus = "processing" | "completed" | "failed";
 

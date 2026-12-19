@@ -7,6 +7,7 @@ import { emailLowCredits, emailOutOfCredits } from "@/lib/email/customer";
 import { logger } from "@/lib/logger";
 import { storeForTryOn } from "@/lib/stores";
 import { TRYON_AUTO, TRYON_CATEGORIES, TRYON_PHOTO_TYPES, TRYON_STEPS } from "@/lib/tryon/config";
+import { earlyVisitor, EARLY_STARTED_SCOPE, EARLY_USED_SCOPE, markBusy, returnEarly, startEarly, takeEarly } from "@/lib/tryon/early";
 import { addFreeTry, freeTriesLeft, readFreeTries } from "@/lib/tryon/free-tries";
 import { markFreeTryOn } from "@/lib/tryon/watermark";
 import { ALL_SCOPE, recordTryOn, storeScope } from "@/lib/usage";
@@ -52,6 +53,62 @@ async function warmUp(request: NextRequest) {
   return tryOnJson({ ok: Boolean(response?.ok) });
 }
 
+interface ModelRequest {
+  person: string;
+  garment: string;
+  category: string;
+  photoType: string;
+}
+
+/** The two pictures and the options, checked and made ready for the model server. */
+async function readModelRequest(form: FormData): Promise<ModelRequest> {
+  const category = String(form.get("category") ?? TRYON_AUTO);
+  const photoType = String(form.get("photoType") ?? TRYON_AUTO);
+  if (!categories.has(category) || !photoTypes.has(photoType)) throw new ValidationError("Choose a garment type.");
+  const [person, garment] = await Promise.all([
+    toModelImage(form.get("person"), "your photo"),
+    form.has("garmentUrl") ? toGarmentUrl(form.get("garmentUrl")) : toModelImage(form.get("garment"), "the garment photo"),
+  ]);
+  return { person, garment, category, photoType };
+}
+
+const askModel = ({ person, garment, category, photoType }: ModelRequest) =>
+  modelFetch("/run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ person_image: person, garment_image: garment, category, garment_photo_type: photoType, num_timesteps: TRYON_STEPS }),
+  });
+
+async function readForm(request: NextRequest): Promise<FormData> {
+  try {
+    return await request.formData();
+  } catch {
+    throw new ValidationError("Send the two images as a form upload.");
+  }
+}
+
+/**
+ * POST /api/tryon?early=check: may this visitor have a picture started before the click? -> { ok }
+ * POST /api/tryon?early=start: start it (same form as a try-on) -> { ticket } or { ticket: null }
+ *
+ * Nothing is paid here and the picture cannot be seen. Pressing Generate sends the ticket to the
+ * normal route below, which takes the free try or credit. A "no" is never an error: the shopper
+ * simply gets a normal try-on.
+ */
+async function early(request: NextRequest, step: string | null) {
+  const visitor = await earlyVisitor(request);
+  if (step === "check") return tryOnJson({ ok: Boolean(visitor) });
+  if (!visitor) return tryOnJson({ ticket: null });
+  const input = await readModelRequest(await readForm(request));
+  const ticket = await startEarly(visitor, async () => {
+    const response = await askModel(input);
+    const data = response.ok ? ((await response.json().catch(() => ({}))) as { id?: unknown }) : {};
+    return typeof data.id === "string" ? data.id : null;
+  });
+  if (ticket) after(() => recordTryOn([EARLY_STARTED_SCOPE]));
+  return tryOnJson({ ticket });
+}
+
 /**
  * Start a try-on. Body: multipart form with `person`, then either `garment` (an image file)
  * or `garmentUrl` (a public https link, used by the store widget), and optional
@@ -59,28 +116,30 @@ async function warmUp(request: NextRequest) {
  *
  * With `extrasToken` (from an earlier reply) the request is one of the widget's background
  * "other colours" pictures: it does not use a free try, but only a few are allowed per token.
+ *
+ * With `earlyTicket` (and no pictures) the picture has already been started: see early() above.
+ * It is paid for here like any other. Error code "early_gone" means: send the pictures instead.
  */
 export async function POST(request: NextRequest) {
+  // Handed in, but not paid for yet: if anything below refuses the try-on, the ticket is given back.
+  let heldTicket: string | null = null;
   try {
     assertSameSite(request);
     if (request.nextUrl.searchParams.has("warm")) return await warmUp(request);
+    if (request.nextUrl.searchParams.has("early")) return await early(request, request.nextUrl.searchParams.get("early"));
 
     const started = Date.now();
-    let form: FormData;
-    try {
-      form = await request.formData();
-    } catch {
-      throw new ValidationError("Send the two images as a form upload.");
+    const form = await readForm(request);
+    let earlyJob: string | null = null;
+    let input: ModelRequest | null = null;
+    if (form.has("earlyTicket")) {
+      // Early pictures are for our own pages only, never a store's or the "other colours".
+      earlyJob = form.has("storeToken") || form.has("extrasToken") ? null : await takeEarly(form.get("earlyTicket"));
+      if (!earlyJob) throw new HttpError(409, "Please try again.", { code: "early_gone" });
+      heldTicket = String(form.get("earlyTicket"));
+    } else {
+      input = await readModelRequest(form);
     }
-
-    const category = String(form.get("category") ?? TRYON_AUTO);
-    const photoType = String(form.get("photoType") ?? TRYON_AUTO);
-    if (!categories.has(category) || !photoTypes.has(photoType)) throw new ValidationError("Choose a garment type.");
-
-    const [person, garment] = await Promise.all([
-      toModelImage(form.get("person"), "your photo"),
-      form.has("garmentUrl") ? toGarmentUrl(form.get("garmentUrl")) : toModelImage(form.get("garment"), "the garment photo"),
-    ]);
 
     const imagesReady = Date.now();
 
@@ -144,41 +203,44 @@ export async function POST(request: NextRequest) {
     }
 
     const allowed = Date.now();
-    const response = await modelFetch("/run", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ person_image: person, garment_image: garment, category, garment_photo_type: photoType, num_timesteps: TRYON_STEPS }),
-    });
-    const data = response.ok ? ((await response.json().catch(() => ({}))) as { id?: unknown }) : {};
-    if (!response.ok || typeof data.id !== "string") {
-      if (paidWith) await refundCreditEntry(paidWith.entryId, paidWith.userId);
-      if (!response.ok) {
-        logger.error("tryon_submit_failed", { status: response.status });
-        throw new HttpError(502, "The model server could not start this try-on. Please try again.");
+    let jobId = earlyJob;
+    if (input) {
+      const response = await askModel(input);
+      const data = response.ok ? ((await response.json().catch(() => ({}))) as { id?: unknown }) : {};
+      if (!response.ok || typeof data.id !== "string") {
+        if (paidWith) await refundCreditEntry(paidWith.entryId, paidWith.userId);
+        if (!response.ok) {
+          logger.error("tryon_submit_failed", { status: response.status });
+          throw new HttpError(502, "The model server could not start this try-on. Please try again.");
+        }
+        throw new HttpError(502, "The model server sent an unexpected reply.");
       }
-      throw new HttpError(502, "The model server sent an unexpected reply.");
+      jobId = data.id;
     }
+    if (!jobId) throw new HttpError(502, "The model server sent an unexpected reply.");
+    heldTicket = null; // paid for: it stays used
     if (paidWith) {
-      await linkCreditToJob(paidWith.entryId, data.id);
+      await linkCreditToJob(paidWith.entryId, jobId);
       if (creditsLeft === 0) emailOutOfCredits(paidWith.userId);
       else emailLowCredits(paidWith.userId);
     }
     // Counted after the reply is sent, so the shopper does not wait for it.
     const scopes = storeId ? [ALL_SCOPE, storeScope(storeId)] : [ALL_SCOPE];
-    after(() => recordTryOn(scopes));
+    after(() => Promise.all([recordTryOn(earlyJob ? [...scopes, EARLY_USED_SCOPE] : scopes), earlyJob ? null : markBusy().catch(() => undefined)]));
     // A free try-on by someone who is not signed in gets the tryonclick.com badge. Signed-in
     // shoppers, paid pictures and store shoppers get a clean picture.
     const watermark = usesGuestTry && !(await currentUser());
-    if (watermark) await markFreeTryOn(data.id);
+    if (watermark) await markFreeTryOn(jobId);
     const reply = tryOnJson(
-      { id: data.id, remaining, credits: creditsLeft, usedCredit: Boolean(paidWith), watermark, extrasToken: isExtra ? undefined : issueExtrasToken(ip) },
+      { id: jobId, remaining, credits: creditsLeft, usedCredit: Boolean(paidWith), watermark, extrasToken: isExtra ? undefined : issueExtrasToken(ip) },
       202,
     );
-    if (usesGuestTry) reply.cookies.set(FREE_TRY_COOKIE, addFreeTry(freeUsed, data.id), FREE_TRY_COOKIE_OPTIONS);
+    if (usesGuestTry) reply.cookies.set(FREE_TRY_COOKIE, addFreeTry(freeUsed, jobId), FREE_TRY_COOKIE_OPTIONS);
     // Where the wait went, in milliseconds. Visible in the browser's network tab; holds nothing private.
     reply.headers.set("Server-Timing", `images;dur=${imagesReady - started}, limits;dur=${allowed - imagesReady}, model;dur=${Date.now() - allowed}`);
     return reply;
   } catch (error) {
+    if (heldTicket) await returnEarly(heldTicket).catch(() => undefined);
     return tryOnError(error, request);
   }
 }

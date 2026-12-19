@@ -30,6 +30,14 @@ export async function needsWatermark(jobId: string): Promise<boolean> {
   return (await (await getDb()).collection<MarkDoc>(collections.tryonMarks).countDocuments({ _id: jobId }, { limit: 1 })) > 0;
 }
 
+/** Small enough for slow connections, and still clean on faces, prints and fabric. */
+const OUTPUT = { quality: 84, mozjpeg: true } as const;
+
+/** The same picture in a smaller file. If that fails, the original is better than nothing. */
+export async function lighter(image: Buffer): Promise<Buffer> {
+  return sharp(image).jpeg(OUTPUT).toBuffer().catch(() => image);
+}
+
 let badge: Buffer | null = null;
 
 /** The picture with the badge in the bottom-right corner, about a third of its width. */
@@ -43,6 +51,6 @@ export async function addWatermark(image: Buffer): Promise<Buffer> {
   const margin = Math.round(width * 0.03);
   return picture
     .composite([{ input: sized, left: Math.max(0, width - badgeWidth - margin), top: Math.max(0, height - badgeHeight - margin) }])
-    .jpeg({ quality: 90 })
+    .jpeg(OUTPUT)
     .toBuffer();
 }
