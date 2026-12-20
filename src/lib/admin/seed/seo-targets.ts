@@ -104,4 +104,10 @@ export const seoTargets: Record<string, SeoTarget> = {
     metaDescription:
       "Is \"40% fewer returns\" true? We traced the virtual try-on numbers back to the real studies. What holds up, what doesn't, and how to test it yourself.",
   },
+  "virtual-try-on-clothes-no-sign-up": {
+    focusKeyword: "virtual try on clothes no sign up",
+    metaTitle: "Virtual Try-On Clothes: No Sign Up, Free Tools",
+    metaDescription:
+      "Try clothes on your own photo free, with no account. 5 tools that need no sign up, their limits and watermarks, and how to get a good picture first time.",
+  },
 };

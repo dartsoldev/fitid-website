@@ -65,7 +65,7 @@ export function ArticleView({ post, related, url, preview = false }: ArticleView
           </figure>
         ) : null}
 
-        <div className="mx-auto mt-10 grid max-w-5xl gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {showToc ? (
             <div className="lg:order-2 lg:col-span-3">
               <div className="lg:sticky lg:top-24">

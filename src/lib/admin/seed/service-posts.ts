@@ -2,7 +2,7 @@ import { md } from "./markdown-lite";
 import type { SeedPost } from "./types";
 
 /**
- * Articles for clothing stores that are choosing a try-on service.
+ * Articles about virtual try-on, for clothing stores and for shoppers.
  * The order and the full page list live in FYP/Tryonclick-100-Pages.xlsx.
  * Every price and number here was read on the source's own page on the date given
  * in the text. When you change one, check the source again and change the date.
@@ -236,6 +236,118 @@ The evidence is better here. In the 2018 field experiments, shoppers who were of
 It can be. If try-on brings a few extra orders a month, it may pay for itself without changing returns at all. Our [cost guide](/blog/how-much-does-virtual-try-on-cost) shows how to work that out.
 
 Want to judge the quality yourself? Open a product in our [demo store](/demo-store) and try it on your own photo.
+`),
+  },
+  {
+    slug: "virtual-try-on-clothes-no-sign-up",
+    title: "Virtual Try-On With No Sign Up: How to Try Clothes on Free",
+    excerpt:
+      "Which tools let you try clothes on your own photo without an account, what each one gives you for free, and how to get a good picture on the first try.",
+    category: "Virtual Try-On",
+    tags: ["virtual try-on", "free tools", "shoppers", "privacy"],
+    featuredImage: "/images/blog/try-on-no-sign-up.svg",
+    featuredImageAlt: "Drawing of a crossed-out sign-up form next to a picture of a person wearing a blue T-shirt",
+    publishedAt: "2026-12-20",
+    focusKeyword: "virtual try on clothes no sign up",
+    content: md(`
+Yes, you can do a virtual try on of clothes with no sign up. Open a tool that allows guests, add a photo of yourself, add a photo of the clothing, and wait for the picture. Tryonclick, Magic Hour, Krea, Appointo and WaveSpeed all say you can start without an account. Google's try-on needs you to be signed in.
+
+> **The short answer:** for a quick test on a phone, use any guest tool in the table below. For the most privacy, use one that runs on your own computer. If you want help with the size too, pick a tool that gives size advice, because a picture cannot tell you whether clothes fit.
+
+We make one of these tools, [Tryonclick](/try-on), and it does not have the biggest free allowance here. The facts about the others come from their own pages, read on 20 December 2026. We have not tested their picture quality, so we do not rank it.
+
+## Free try-on tools that need no account
+
+| Tool | Free without an account | Watermark | What it says about your photo |
+|---|---|---|---|
+| [Tryonclick](/try-on) | 2 try-ons | Small tryonclick.com mark | Removed within 7 days |
+| [Magic Hour](https://magichour.ai/products/virtual-try-on) | 3 a day, shared by people on the same network | None | No time given on that page |
+| [Krea](https://www.krea.ai/apps/edit/change-clothes) | Says unlimited | Not stated | Not stated on that page |
+| [Appointo](https://www.appointo.me/ai-tools/ai-clothes-changer) | Says free, no limit given | None | Says photos are not saved |
+| [WaveSpeed Local](https://wavespeed.ai/free-tools/local-virtual-try-on) | No daily limit | None | Never leaves your computer |
+
+All five let you use your own photo and your own picture of the clothing. Free limits change often, so check the page before you rely on one.
+
+**WaveSpeed Local works differently.** It makes the picture on your own computer. It does not work on phones or tablets, it needs a graphics card with about 4 GB of memory, and the first run downloads about 740 MB.
+
+## Well-known tools that do ask for an account
+
+- **Google Shopping.** The "Try it on" button is free, but [Google's help page](https://support.google.com/googleshopping/answer/16253678?hl=en) says you must be logged in, be at least 18, have Search Services History turned on, and be in one of 18 listed countries. The US is on the list.
+- **Try-on in Chrome.** You must be [signed into Chrome](https://support.google.com/chrome/answer/18507944?hl=en) and be 18 or older. School and work accounts do not qualify.
+- **Fotor.** Its [try-on page](https://www.fotor.com/features/virtual-try-on-clothes/) gives free credits when you sign up.
+
+If you already use a Google account, Google's tool is a good choice for clothes listed on Google Shopping. The tools in the first table suit you better when the item is from a small shop or a screenshot.
+
+## How to try clothes on free, step by step
+
+This is how it works on Tryonclick. Other guest tools are similar.
+
+1. **Open the [try-on page](/try-on).** There is nothing to install.
+2. **Add a photo of yourself.** You can take a new one or choose one from your phone.
+3. **Add a photo of the clothing.** Save the product picture from the store, or take a screenshot and crop it to the item.
+4. **Press the button and wait.** The picture is usually ready in under a minute.
+5. **Save the picture if you like it.** It is removed within 7 days.
+
+You can do this twice without an account. After that, signing in with Google gives you 10 more free try-ons, and no card is needed. Pictures made while signed in have no mark on them.
+
+No clothing photo ready? Pick something from our [demo store](/demo-store), or start with one of the [sample dresses](/virtual-try-on-dresses).
+
+## Make your free tries count
+
+With only two or three free pictures, the photo matters more than the tool.
+
+- **Stand facing the camera,** with your arms slightly away from your sides.
+- **Show enough of your body.** For a top, go from your head to your hips. For pants or a dress, show your whole body down to the shoes.
+- **Use daylight or a bright room.** Dark and blurry photos give poor results.
+- **Wear something close to your body.** A big coat or hoodie hides your shape, so the tool has to guess it.
+- **Choose a clear clothing photo.** One item, seen from the front, with nothing covering it.
+- **Start with the item you are least sure about.** Do not spend a free try on a plain T-shirt you already know suits you.
+
+## Is it safe to upload your photo without an account?
+
+No account means the tool does not ask for your name or email. It does **not** mean the tool gets no data. Unless it runs on your own device, your photo is still sent to a server.
+
+Look for three answers before you upload:
+
+1. **How long is the photo kept?** A number of days is better than "we respect your privacy".
+2. **Is it used to train AI?**
+3. **Who else can see it?** Check whether your pictures go in a public gallery.
+
+Here are our own answers. Tryonclick removes photos within 7 days and does not use them to train AI. We do not show your picture to anyone unless you share it. To save you time, our try-on page may send your photo and the clothing to our server as soon as you have added both, before you press the button. The details are in our [privacy policy](/privacy).
+
+With any tool, use only your own photo, or one you have permission to use. Our guide to [photo safety in virtual try-on](/blog/virtual-try-on-privacy-body-photos) has the full list of questions.
+
+## What a free try-on can't tell you
+
+A try-on picture answers "does this style suit me?" It does not answer "will this size fit me?" The AI has not measured you or the clothing, so a medium and a large can look the same in the picture.
+
+Before you buy:
+
+- [Measure yourself](/blog/how-to-measure-yourself-for-clothes) once and save the numbers.
+- Compare them with the store's own [size chart](/blog/how-to-read-a-size-chart).
+- Or answer a few quick questions on our [size page](/size-recommendation) to get a suggestion.
+
+Small details can also be wrong, such as printed text, buttons and the exact color. Trust the store's product photos for those. See [is virtual try-on accurate](/blog/virtual-try-on-vs-fit-what-the-image-cant-tell-you) for more examples.
+
+## Common questions
+
+### Can I try on clothes virtually for free without an app?
+
+Yes. Every tool in the first table runs in a web browser, so there is no app to install. Only WaveSpeed Local says it does not work on phones and tablets.
+
+### Why do most try-on sites ask you to sign up?
+
+Each picture is made on a powerful computer, and the site pays for it. An account lets the site count how many you have used. It also gives the site your email address for marketing.
+
+### Can I use a screenshot of clothes from any store?
+
+Usually, yes. Crop it so only the clothing shows, and avoid pictures with text or other items on top.
+
+### Is there a free try-on with no watermark and no sign up?
+
+Magic Hour, Appointo and WaveSpeed Local say their guest pictures have no watermark. Tryonclick adds a small mark to guest pictures and none once you sign in.
+
+Ready to see it on yourself? [Try your first outfit now](/try-on). Your first two pictures are free, with no account.
 `),
   },
 ];
