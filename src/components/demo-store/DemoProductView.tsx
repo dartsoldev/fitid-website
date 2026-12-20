@@ -66,7 +66,7 @@ export function DemoProductView({ product, pairs }: { product: DemoProduct; pair
 
           <fieldset className="mt-6">
             <legend className="text-sm font-semibold text-ink">
-              Colour: <span className="font-normal text-muted">{colour.name}</span>
+              Color: <span className="font-normal text-muted">{colour.name}</span>
             </legend>
             <div className="mt-3 flex flex-wrap gap-3">
               {product.colours.map((option, index) => (

@@ -5,15 +5,49 @@ import { getIntegration } from "@/constants/integrations";
 import { installSteps } from "@/constants/install-steps";
 import { routes } from "@/constants/routes";
 import { createMetadata } from "@/lib/seo";
+import type { FaqItem } from "@/types/product";
 import { IntegrationPage } from "@/components/marketing/IntegrationPage";
 
 export const metadata: Metadata = createMetadata({
-  title: "WooCommerce Virtual Try-On in One Line of Code",
+  title: "WooCommerce Virtual Try-On, No AI Key Needed",
   description:
-    "Add an AI virtual try-on button to your WooCommerce product pages today with one line of code. Free in early access. A WordPress plugin is planned.",
+    "Add AI virtual try-on to your WooCommerce product pages with one line of code. No Google or AI key to buy. Free in early access.",
   path: routes.woocommerce,
-  keywords: ["WooCommerce virtual try-on", "WooCommerce size recommendation plugin", "WordPress fit plugin"],
+  keywords: ["virtual try on WooCommerce", "virtual try on WordPress", "WooCommerce virtual fitting room"],
 });
+
+const faq: FaqItem[] = [
+  {
+    question: "Do I need a Google or AI key?",
+    answer:
+      "No. Some try-on plugins ask you to open an AI account and paste in your own key. With Tryonclick the pictures are made on our side, so there is no AI account or key for you to manage.",
+  },
+  {
+    question: "Is there a WordPress plugin?",
+    answer:
+      "Not yet. It is planned. Today you paste one line with a free snippet plugin such as WPCode, so you do not edit any theme files.",
+  },
+  {
+    question: "Does it work with my theme?",
+    answer:
+      "It should work with any theme that shows a normal product photo, because the button is added by the script and not by the theme. If it picks the wrong photo, you can tell it which one to use. Open a product page after you turn it on, and check it on your phone too.",
+  },
+  {
+    question: "Can I change where the button goes and how it looks?",
+    answer:
+      "Yes. On the install page you can choose the button's text, color and place. If you do not choose a place, it floats in the corner of the product page.",
+  },
+  {
+    question: "Will it slow my store down?",
+    answer:
+      "It should not. The script is small (about 5 KB when it is sent to the browser) and it loads without holding up your page. The try-on panel loads only when a shopper presses the button.",
+  },
+  {
+    question: "Do I get my shoppers' photos?",
+    answer:
+      "No. A shopper's photo goes to Tryonclick only to make their picture, and it is removed within 7 days. It is never sent to your store.",
+  },
+];
 
 export default function WooCommerceIntegrationPage() {
   const integration = getIntegration("woocommerce");
@@ -23,8 +57,12 @@ export default function WooCommerceIntegrationPage() {
     <IntegrationPage
       integration={integration}
       eyebrow="WooCommerce"
-      title="Tryonclick for WooCommerce"
-      description="Add virtual try-on and size guidance to your WooCommerce product pages. Today it takes one line of code in a snippet plugin. A Tryonclick WordPress plugin is planned."
+      title={
+        <>
+          Virtual <span className="whitespace-nowrap">try-on</span> for WooCommerce and WordPress
+        </>
+      }
+      description="Let shoppers see your clothes on their own photo, on your product page. Add it today with one line of code. You do not need a Google or AI key, and it is free in early access."
       capabilities={[
         {
           icon: Sparkles,
@@ -47,29 +85,27 @@ export default function WooCommerceIntegrationPage() {
           description: "Designed to work with standard WooCommerce templates and block themes.",
         },
       ]}
-      flowLabel="WooCommerce integration architecture"
-      flow={[
-        { label: "WordPress + WooCommerce", caption: "Products, variations, charts" },
-        { label: "Tryonclick plugin", caption: "Installed from admin", emphasis: true },
-        { label: "Tryonclick API", caption: "Try-on + size guidance" },
-        { label: "Product page", caption: "Block or shortcode" },
-      ]}
-      steps={[
-        { title: "Install the plugin", body: "Upload or install Tryonclick from the WordPress plugin directory and connect your API key." },
-        { title: "Attach size charts", body: "Assign charts to product categories or individual products." },
-        { title: "Place the widgets", body: "Add the try-on and size blocks to your single product template." },
-        { title: "Shoppers try it on", body: "A shopper adds one photo on your product page and sees the garment on themselves. No account to start." },
-      ]}
       audience="merchant"
       waitlistTitle="Join the WooCommerce waitlist"
       waitlistDescription="Tell us your store URL and we'll reach out when the plugin approaches beta."
       contextLabel="Store URL"
       contextPlaceholder="https://yourstore.com"
-      worksToday={{ platform: "WooCommerce", steps: installSteps.woocommerce }}
+      worksToday={{
+        platform: "WooCommerce",
+        plannedName: "plugin",
+        steps: installSteps.woocommerce,
+        screenshots: {
+          page: { src: "/images/integrations/woocommerce-button.webp", width: 1554, height: 1182, alt: "A hoodie product page with size buttons, an Add to bag button and a blue See it on me button below it" },
+          panel: { src: "/images/integrations/woocommerce-panel.webp", width: 780, height: 1448, alt: "The try-on panel on a phone: a box to add your photo next to the hoodie, and a link to find your size" },
+        },
+        comparison:
+          "The line already gives shoppers the try-on button and the size help. The planned WordPress plugin will do the same, with less work for you. You can start with the line now and change later.",
+        faq,
+      }}
       honesty={
         <>
           The Tryonclick WooCommerce plugin is <strong>planned</strong> and is not yet published to the WordPress plugin
-          directory. The design above is our intended approach and may change before release. The script line above works on WooCommerce today.
+          directory. The features above are our intended design and may change before release. The script line above works on WooCommerce today.
         </>
       }
     />

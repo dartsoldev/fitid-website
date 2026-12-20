@@ -621,7 +621,7 @@ export function TryOnDemo({
 
         {colours.length > 1 ? (
           <div className="mt-3 rounded-xl border border-line bg-white px-4 py-3">
-            <p className="text-sm font-semibold text-ink">Other colours</p>
+            <p className="text-sm font-semibold text-ink">Other colors</p>
             <ul className="mt-2 flex flex-wrap gap-2.5">
               {colours.map((url, index) => {
                 const active = url === (activeUrl ?? garmentUrl);
@@ -631,7 +631,7 @@ export function TryOnDemo({
                       type="button"
                       disabled={busy || !person}
                       aria-pressed={active}
-                      aria-label={`Colour ${index + 1}${ready.has(url) ? ", ready" : making === url ? ", being made" : ""}`}
+                      aria-label={`Color ${index + 1}${ready.has(url) ? ", ready" : making === url ? ", being made" : ""}`}
                       onClick={() => {
                         setActiveUrl(url);
                         void generate(url);
@@ -661,8 +661,8 @@ export function TryOnDemo({
               {!person
                 ? "Add your photo first."
                 : making
-                  ? "Getting the other colours ready for you…"
-                  : "A tick means that colour is ready and shows at once."}
+                  ? "Getting the other colors ready for you…"
+                  : "A tick means that color is ready and shows at once."}
             </p>
           </div>
         ) : null}

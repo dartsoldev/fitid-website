@@ -82,13 +82,13 @@ export function InstallBuilder({ scriptUrl }: { scriptUrl: string }) {
           <label className={label}>
             Button colour
             <span className="mt-1.5 flex items-center gap-3">
-              <input type="color" value={color} onChange={(event) => setColor(event.target.value)} aria-label="Button colour" className="h-11 w-14 cursor-pointer rounded-lg border border-line bg-white p-1" />
+              <input type="color" value={color} onChange={(event) => setColor(event.target.value)} aria-label="Button color" className="h-11 w-14 cursor-pointer rounded-lg border border-line bg-white p-1" />
               <span className="text-sm font-normal text-muted">{color}</span>
             </span>
           </label>
           <SelectorField title="Put the button after" hint="For example your Add to cart button. Empty = a floating button in the corner." placeholder="#add-to-cart" value={target} onChange={setTarget} />
           <SelectorField title="Product photo" hint="Empty = found automatically (the largest photo on the page)." placeholder=".product__media img" value={image} onChange={setImage} />
-          <SelectorField title="Other colours" hint="Pictures of the same product in other colours. Shoppers can switch at once." placeholder=".swatch img" value={variants} onChange={setVariants} />
+          <SelectorField title="Other colors" hint="Pictures of the same product in other colors. Shoppers can switch at once." placeholder=".swatch img" value={variants} onChange={setVariants} />
           <SelectorField title="Wear it with" hint="Pictures of products that go with this one. Shoppers can add them to the same picture." placeholder=".related img" value={outfit} onChange={setOutfit} />
         </div>
         <p className="mt-3 text-sm text-muted">

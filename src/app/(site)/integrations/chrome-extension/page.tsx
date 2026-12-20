@@ -46,19 +46,21 @@ export default function ChromeExtensionPage() {
           description: "The extension only reads the product page you're on and never uploads your browsing history.",
         },
       ]}
-      flowLabel="Browser extension architecture"
-      flow={[
-        { label: "Product page", caption: "On a supported store" },
-        { label: "Tryonclick extension", caption: "Reads garment data", emphasis: true },
-        { label: "Tryonclick API", caption: "Try-on + size" },
-        { label: "Overlay", caption: "Try-on and size, in place" },
-      ]}
-      steps={[
-        { title: "Install the extension", body: "Add Tryonclick from the Chrome Web Store and sign in with your Tryonclick account." },
-        { title: "Browse as usual", body: "The extension stays quiet until it recognizes a supported product page." },
-        { title: "Tap the Tryonclick button", body: "Generate a try-on or view size guidance without leaving the page." },
-        { title: "Decide and buy", body: "Add to cart on the store as normal. Tryonclick never handles your payment." },
-      ]}
+      design={{
+        flowLabel: "Browser extension architecture",
+        flow: [
+          { label: "Product page", caption: "On a supported store" },
+          { label: "Tryonclick extension", caption: "Reads garment data", emphasis: true },
+          { label: "Tryonclick API", caption: "Try-on + size" },
+          { label: "Overlay", caption: "Try-on and size, in place" },
+        ],
+        steps: [
+          { title: "Install the extension", body: "Add Tryonclick from the Chrome Web Store and sign in with your Tryonclick account." },
+          { title: "Browse as usual", body: "The extension stays quiet until it recognizes a supported product page." },
+          { title: "Tap the Tryonclick button", body: "Generate a try-on or view size guidance without leaving the page." },
+          { title: "Decide and buy", body: "Add to cart on the store as normal. Tryonclick never handles your payment." },
+        ],
+      }}
       audience="shopper"
       waitlistTitle="Get notified about the extension"
       waitlistDescription="Leave your email and we'll tell you when the Chrome extension enters beta."

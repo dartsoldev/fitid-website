@@ -72,7 +72,7 @@ export default function DemoStorePage() {
                   />
                   <span className="mt-3 block text-base font-medium text-ink group-hover:underline">{product.name}</span>
                   <span className="mt-0.5 block text-[15px] text-muted">{formatDemoPrice(product.price)}</span>
-                  <span className="mt-2 flex gap-1.5" aria-label={`${product.colours.length} ${product.colours.length === 1 ? "colour" : "colours"}`}>
+                  <span className="mt-2 flex gap-1.5" aria-label={`${product.colours.length} ${product.colours.length === 1 ? "color" : "colors"}`}>
                     {product.colours.map((colour) => (
                       <span key={colour.name} className="size-4 rounded-full border border-black/10" style={{ backgroundColor: colour.hex }} />
                     ))}
@@ -99,7 +99,7 @@ export default function DemoStorePage() {
           id="demo-line-title"
           eyebrow="For store owners"
           title="This is everything the shop added"
-          description="One script line on the product page. It says where the button goes, where the other colours are, and which products go with this one."
+          description="One script line on the product page. It says where the button goes, where the other colors are, and which products go with this one."
         />
         <pre className="mt-8 overflow-x-auto rounded-xl bg-ink p-5 text-[13px] leading-relaxed text-white sm:text-sm">
           <code>{scriptLine}</code>
