@@ -212,6 +212,10 @@ export default function VirtualDressingRoomPage() {
           <a href={routes.blogPost("how-to-make-a-size-chart-for-your-clothing-brand")} className={link}>
             your own size chart
           </a>
+          . You can make one with our free{" "}
+          <a href={routes.sizeChartGenerator} className={link}>
+            size chart generator
+          </a>
           . Shoppers then get one of your real sizes as a suggestion, next to the picture.
         </p>
       </Section>

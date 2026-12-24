@@ -28,6 +28,12 @@ export const relatedReading = {
     { slug: "does-virtual-try-on-reduce-returns", title: "Does virtual try-on reduce returns?", note: "What the studies really show." },
     { slug: "how-to-make-a-size-chart-for-your-clothing-brand", title: "How to make a size chart", note: "Six steps, with a free template." },
   ],
+  sizeCharts: [
+    { slug: "how-to-make-a-size-chart-for-your-clothing-brand", title: "How to make a size chart", note: "Measure your samples and turn them into sizes." },
+    { slug: "how-to-read-a-size-chart", title: "How to read a size chart", note: "See your chart the way a shopper does." },
+    { slug: "why-clothing-sizes-vary-between-brands", title: "Why sizes vary between brands", note: "Why you should not copy another brand's chart." },
+    { slug: "reducing-returns-fashion-ecommerce", title: "How to reduce clothing returns", note: "What to fix after your size chart." },
+  ],
   sizeRecommendation: [
     { slug: "how-size-recommendation-systems-work", title: "How size recommendation systems work", note: "Quiz, measurements or scan — the trade-offs." },
     { slug: "how-to-measure-yourself-for-clothes", title: "How to measure yourself for clothes", note: "Chest, waist, hips, inseam — done right." },

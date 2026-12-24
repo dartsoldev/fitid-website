@@ -13,6 +13,7 @@ export const headerMenus: NavGroup[] = [
       { label: "Size recommendation", href: routes.sizeRecommendation, description: "Your size from a few easy questions" },
       { label: "Try-on API (beta)", href: routes.developers, description: "Build try-on into your own product" },
       { label: "Size converter", href: routes.sizeConverter, description: "Free tool for US, UK and EU sizes" },
+      { label: "Size chart generator", href: routes.sizeChartGenerator, description: "Free tool to make a chart for your store" },
     ],
   },
   {
@@ -50,6 +51,7 @@ export const footerColumns: FooterColumn[] = [
       { label: "Try On Dresses", href: routes.dressTryOn },
       { label: "Size Recommendation", href: routes.sizeRecommendation },
       { label: "Size Converter", href: routes.sizeConverter },
+      { label: "Size Chart Generator", href: routes.sizeChartGenerator },
       { label: "For Shoppers", href: routes.forShoppers },
     ],
   },
