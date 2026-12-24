@@ -350,4 +350,118 @@ Magic Hour, Appointo and WaveSpeed Local say their guest pictures have no waterm
 Ready to see it on yourself? [Try your first outfit now](/try-on). Your first two pictures are free, with no account.
 `),
   },
+  {
+    slug: "google-doppl-alternative",
+    title: "Google Doppl Alternatives for Trying On Clothes (2026)",
+    excerpt:
+      "Google closed the Doppl app on April 30, 2026. Here is what replaces it, sorted by what you used it for: screenshots, videos, a phone app or shopping on Google.",
+    category: "Virtual Try-On",
+    tags: ["Google Doppl", "virtual try-on", "apps", "shoppers"],
+    featuredImage: "/images/blog/google-doppl-alternative.svg",
+    featuredImageAlt: "Drawing of a closed phone app with an arrow to a new phone that shows a person in a blue T-shirt",
+    publishedAt: "2026-12-24",
+    focusKeyword: "google doppl alternative",
+    content: md(`
+The best Google Doppl alternative depends on what you used Doppl for. To try on clothes you find while shopping on Google, use Google's own "Try it on" button. To try on any outfit from a photo or screenshot, use a web tool such as Tryonclick, Magic Hour or Krea. If you want an app or a short video, look at the phone apps below.
+
+> **The short answer:** Doppl is gone. Google closed the app on April 30, 2026. No single tool copies all of it, so pick the one that does the part you miss.
+
+We make one of these tools, [Tryonclick](/try-on), so keep that in mind. Facts about the others come from their own websites and App Store pages, read between December 20 and 24, 2026. We have not compared their picture quality, so this is not a ranking.
+
+## What happened to Google Doppl?
+
+Google launched [Doppl in June 2025](https://blog.google/innovation-and-ai/models-and-research/google-labs/doppl/) as a test app for iPhone and Android in the US. You added a photo of yourself, then a photo or screenshot of an outfit. Doppl made a picture of you wearing it and could turn it into a short video.
+
+In March 2026, [Google Labs announced on X](https://x.com/GoogleLabs/status/2036188820128071786) that the app would shut down. The closing date was [April 30, 2026](https://jetstream.blog/en/google-doppl-shut-down-end-of-april-2026/). Google said its try-on would continue on product listings and image results across Google.
+
+So if you see an app called Doppl in a store today, it is not a working Google app. Check who made it before you give it a photo.
+
+## Doppl alternatives compared
+
+| Tool | Where it runs | Any clothing photo or screenshot? | Free to start |
+|---|---|---|---|
+| [Google "Try it on"](https://support.google.com/googleshopping/answer/16253678?hl=en) | Google Search and Shopping | No, only items with the button | Yes, needs a Google account |
+| [Tryonclick](/try-on) | Web browser | Yes | 2 try-ons, no account |
+| [Magic Hour](https://magichour.ai/products/virtual-try-on) | Web browser | Yes | 3 a day, no account |
+| [Krea](https://www.krea.ai/apps/edit/change-clothes) | Web browser | Yes | Says free, no account |
+| [FitRoom](https://apps.apple.com/us/app/fitroom-virtual-tryon-clothes/id6739701827) | iPhone, Android, web | Yes | Free download, paid plans |
+| [My Fitting Room](https://apps.apple.com/us/app/my-fitting-room/id6743954773) | iPhone | Yes | Free download, paid plans |
+| [TryAnyOutfit](https://apps.apple.com/us/app/tryanyoutfit-virtual-try-on/id6762193744) | iPhone | Yes, you can import clothes | Free download, paid credits |
+
+## Pick by what you used Doppl for
+
+### "I took screenshots of outfits and tried them on"
+
+This was Doppl's best trick, and Google's own replacement does not do it. The "Try it on" button only works on items that have it.
+
+Use a tool that accepts any clothing picture. With [Tryonclick](/try-on), you add your photo, then the screenshot, and the picture is usually ready in under a minute. There is nothing to install. Your first 2 are free with no account, and signing in with Google gives you 10 more.
+
+Magic Hour and Krea also work this way. We compared their free limits and watermarks in [virtual try-on with no sign up](/blog/virtual-try-on-clothes-no-sign-up).
+
+### "I shopped for clothes on Google"
+
+Stay with Google. Its help page says you can try on **tops, bottoms and dresses** in 18 countries, including the US. You must be signed in, be at least 18, and have Search Services History turned on.
+
+It does not support underwear, swimwear or accessories, and sponsored products do not have the button.
+
+### "I liked the moving video"
+
+Most web tools make a still picture, and Tryonclick does too. We do not make videos.
+
+TryAnyOutfit's App Store page says it can turn a try-on into a 5-second video. Remember that a video looks more real, but the movement is invented by AI. It does not show how the fabric really moves.
+
+### "I want an app on my phone"
+
+FitRoom is on both iPhone and Android. My Fitting Room and TryAnyOutfit are on iPhone.
+
+Read the price before you start a trial. The App Store lists FitRoom at $4.99 a week or $29.99 to $39.99 a year, and My Fitting Room at $9.99 a week or up to $59.99 a year. A weekly plan sounds small, but $4.99 a week is about **$260 a year**. If you only try on a few things a month, a web tool may cost you much less.
+
+### "I run a store and shoppers used Doppl"
+
+Doppl never had a tool for stores. If you sell clothes online, you can put try-on on your own product pages instead. See [virtual dressing room for online stores](/virtual-dressing-room).
+
+## How to move from Doppl in two minutes
+
+1. **Find your full-length photo.** The one you used in Doppl will probably work well. Good light, plain background, arms a little away from your body.
+2. **Find an outfit screenshot.** Crop it so only one outfit shows, with no text on top.
+3. **Test one hard item.** A pattern or a long dress shows you quickly how good a tool is.
+4. **Use the same two photos in two tools** and compare. Look at the face, the hands and the edges of the clothing.
+5. **Save the pictures you like.** Doppl's end is a good reminder: do not leave your only copy in an app.
+
+## Check these before you upload a photo
+
+- **How long is your photo kept?** Tryonclick removes photos within 7 days. Google saves your photo so you can use it again, and you can delete it at any time.
+- **Is it used to train AI?** We do not use yours for that. If a tool does not say, assume you do not know.
+- **Is there a real company behind it?** Look for a name, a privacy page and a way to contact them.
+- **Whose photo is it?** Use only your own, or one you have permission to use.
+
+There is a longer list in our guide to [photo safety in virtual try-on](/blog/virtual-try-on-privacy-body-photos).
+
+## What none of them can do
+
+Doppl did not know your size, and neither does any picture made from a photo. A medium and an extra large can look the same on screen. Google says this too: its image does not guarantee the fit.
+
+Use the picture to decide if you like the style. Then compare your measurements with the store's size chart, or answer a few questions on our [size page](/size-recommendation). More on this in [is virtual try-on accurate](/blog/virtual-try-on-vs-fit-what-the-image-cant-tell-you).
+
+## Common questions
+
+### Is Google Doppl still available?
+
+No. Google shut the app down on April 30, 2026. Google's try-on now lives in Google Search and Google Shopping.
+
+### Can I get my old Doppl looks back?
+
+We found no way to do it. Google asked people to download their looks before the app closed, and the help page about that now opens Google's general help page. Check your phone's photo gallery, because saved pictures may still be there.
+
+### What is the closest free alternative to Doppl?
+
+For trying on screenshots, the closest are web tools that take any clothing photo, such as Tryonclick, Magic Hour and Krea. For shopping, it is Google's "Try it on" button.
+
+### Does any Doppl alternative work outside the US?
+
+Yes. Google's try-on works in 18 countries. Tryonclick runs in a web browser, so there is no app store or country list.
+
+Have a screenshot ready? [Try it on now](/try-on). Your first two pictures are free, with no account.
+`),
+  },
 ];

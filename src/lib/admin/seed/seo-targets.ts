@@ -110,4 +110,10 @@ export const seoTargets: Record<string, SeoTarget> = {
     metaDescription:
       "Try clothes on your own photo free, with no account. 5 tools that need no sign up, their limits and watermarks, and how to get a good picture first time.",
   },
+  "google-doppl-alternative": {
+    focusKeyword: "google doppl alternative",
+    metaTitle: "Google Doppl Alternative: 7 Tools That Still Work",
+    metaDescription:
+      "Google shut down Doppl on April 30, 2026. Compare 7 ways to try on clothes now, including any screenshot, short videos, free limits and app prices.",
+  },
 };

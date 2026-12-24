@@ -22,6 +22,12 @@ export const relatedReading = {
     { slug: "how-to-read-a-size-chart", title: "How to read a size chart correctly", note: "Body charts vs garment charts." },
     { slug: "does-virtual-try-on-reduce-returns", title: "Does virtual try-on reduce returns?", note: "For stores: what the evidence really says." },
   ],
+  dressingRoom: [
+    { slug: "what-is-a-virtual-fitting-room", title: "What is a virtual fitting room?", note: "AR, 3D avatars and AI try-on compared." },
+    { slug: "how-much-does-virtual-try-on-cost", title: "How much does virtual try-on cost?", note: "Real 2026 prices at 100, 300 and 1,000 try-ons." },
+    { slug: "does-virtual-try-on-reduce-returns", title: "Does virtual try-on reduce returns?", note: "What the studies really show." },
+    { slug: "how-to-make-a-size-chart-for-your-clothing-brand", title: "How to make a size chart", note: "Six steps, with a free template." },
+  ],
   sizeRecommendation: [
     { slug: "how-size-recommendation-systems-work", title: "How size recommendation systems work", note: "Quiz, measurements or scan — the trade-offs." },
     { slug: "how-to-measure-yourself-for-clothes", title: "How to measure yourself for clothes", note: "Chest, waist, hips, inseam — done right." },
@@ -42,6 +48,7 @@ export const relatedReading = {
     { slug: "how-to-measure-yourself-for-clothes", title: "How to measure yourself for clothes", note: "Five minutes with a tape measure." },
     { slug: "virtual-try-on-vs-fit-what-the-image-cant-tell-you", title: "Try-on vs fit", note: "Use the image for look, measurements for size." },
     { slug: "virtual-try-on-privacy-body-photos", title: "Your photo and virtual try-on", note: "What happens to your data, plainly." },
+    { slug: "virtual-try-on-clothes-no-sign-up", title: "Try clothes on with no sign up", note: "Free tools that need no account, compared." },
   ],
 } satisfies Record<string, ReadingLink[]>;
 

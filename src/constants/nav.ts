@@ -57,6 +57,7 @@ export const footerColumns: FooterColumn[] = [
     heading: "Business",
     links: [
       { label: "For Business", href: routes.business },
+      { label: "Virtual Dressing Room", href: routes.dressingRoom },
       { label: "Add to Your Store", href: routes.install },
       { label: "Demo Store", href: routes.demoStore },
       { label: "Store Dashboard", href: routes.dashboard },
