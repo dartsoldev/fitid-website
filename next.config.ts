@@ -90,7 +90,8 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      { source: "/((?!embed$).*)", headers: securityHeaders },
+      // /embed and /shopify (the page inside the Shopify admin) set their own framing rules.
+      { source: "/((?!embed$|shopify$).*)", headers: securityHeaders },
       { source: "/embed", headers: [...embedHeaders, ...noIndex] },
       { source: "/admin/:path*", headers: noIndex },
       { source: "/api/:path*", headers: noIndex },

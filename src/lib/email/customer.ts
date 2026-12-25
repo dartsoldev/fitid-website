@@ -132,8 +132,11 @@ export function emailReceipt(input: { userId: ObjectId; credits: number; amountC
 }
 
 export function emailStorePlan(store: StoreDoc, plan: StoreDoc["plan"], news: StorePlanNews): void {
+  // Shopify stores have no Tryonclick account; Shopify itself tells the owner about plan changes.
+  const ownerId = store.ownerId;
+  if (!ownerId) return;
   later(`store_plan_${news}`, async () => {
-    const owner = await activeUser(store.ownerId);
+    const owner = await activeUser(ownerId);
     if (!owner) return;
     const brand = emailBrand();
     await sendEmail({

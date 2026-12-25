@@ -152,6 +152,7 @@ const INDEXES: [collection: string, keys: IndexSpecification, options?: CreateIn
   [collections.stores, { ownerId: 1, createdAt: -1 }],
   [collections.stores, { key: 1 }, { unique: true }],
   [collections.stores, { stripeSubscriptionId: 1 }, { sparse: true }],
+  [collections.stores, { shopifyShop: 1 }, { unique: true, partialFilterExpression: { shopifyShop: { $type: "string" } } }],
   [collections.usageDaily, { scope: 1, day: 1 }, { unique: true }],
   [collections.billingEvents, { eventId: 1 }, { unique: true }],
   [collections.apiKeys, { hash: 1 }, { unique: true }],

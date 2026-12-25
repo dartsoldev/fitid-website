@@ -19,7 +19,10 @@ export * from "./rules";
 
 export interface StoreDoc {
   _id: ObjectId;
-  ownerId: ObjectId;
+  /** The Tryonclick account that owns it. Stores made by the Shopify app have none: the shop manages them. */
+  ownerId?: ObjectId;
+  /** Set for stores made by the Shopify app: "shop-name.myshopify.com". */
+  shopifyShop?: string;
   name: string;
   domains: string[];
   key: string;
@@ -187,6 +190,58 @@ export async function storeForTryOn(token: unknown): Promise<{ store: StoreDoc }
 export async function findStoreById(id: string): Promise<StoreDoc | null> {
   if (!/^[a-f0-9]{24}$/.test(id)) return null;
   return (await storesCollection()).findOne({ _id: new ObjectId(id) });
+}
+
+/**
+ * The Shopify app: the shop's store, made the first time the owner opens the app and kept up to
+ * date (name, addresses) each time after. Opening the app again after a reinstall turns it back on.
+ */
+export async function upsertShopifyStore(shop: string, input: { name: string; domains: string[] }): Promise<StoreDoc> {
+  const col = await storesCollection();
+  const domains: string[] = [];
+  for (const item of input.domains) {
+    const domain = normalizeDomain(item);
+    if (domain && !domains.includes(domain) && domains.length < STORE_LIMITS.domainsPerStore) domains.push(domain);
+  }
+  if (!domains.length) throw new ValidationError("This shop has no usable web address.");
+  const name = input.name.trim().replace(/\s+/g, " ").slice(0, STORE_LIMITS.nameMax) || shop;
+  const now = new Date();
+  const existing = await col.findOne({ shopifyShop: shop });
+  if (existing) {
+    const set = { name, domains, status: "active" as const, updatedAt: now };
+    await col.updateOne({ _id: existing._id }, { $set: set });
+    return { ...existing, ...set };
+  }
+  const doc: Omit<StoreDoc, "_id"> = {
+    shopifyShop: shop,
+    name,
+    domains,
+    key: newStoreKey(),
+    plan: "early_access",
+    status: "active",
+    createdAt: now,
+    updatedAt: now,
+  };
+  const result = await col.insertOne(doc as StoreDoc);
+  return { ...doc, _id: result.insertedId };
+}
+
+export async function findShopifyStore(shop: string): Promise<StoreDoc | null> {
+  return (await storesCollection()).findOne({ shopifyShop: shop });
+}
+
+/** The app was removed: the button stops at once. The store is kept until Shopify asks us to delete the shop's data. */
+export async function pauseShopifyStore(shop: string): Promise<void> {
+  await (await storesCollection()).updateOne({ shopifyShop: shop }, { $set: { status: "paused", updatedAt: new Date() } });
+}
+
+/** Shopify's "shop/redact" message, 48 hours after the app is removed: delete the store and its try-on counts. */
+export async function deleteShopifyStore(shop: string): Promise<void> {
+  const col = await storesCollection();
+  const store = await col.findOne({ shopifyShop: shop });
+  if (!store) return;
+  await col.deleteOne({ _id: store._id });
+  await (await getDb()).collection(collections.usageDaily).deleteMany({ scope: storeScope(store._id.toHexString()) });
 }
 
 /** For the Stripe webhook. */
