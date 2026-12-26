@@ -116,4 +116,10 @@ export const seoTargets: Record<string, SeoTarget> = {
     metaDescription:
       "Google shut down Doppl on April 30, 2026. Compare 7 ways to try on clothes now, including any screenshot, short videos, free limits and app prices.",
   },
+  "how-to-try-on-clothes-with-google": {
+    focusKeyword: "how to try on clothes with google",
+    metaTitle: "How to Try On Clothes With Google (2026 Guide)",
+    metaDescription:
+      "Use Google's free 'Try it on' button in Search, with a selfie or in Chrome. Exact steps, best photo, how to delete it, and fixes if the button is missing.",
+  },
 };

@@ -464,4 +464,161 @@ Yes. Google's try-on works in 18 countries. Tryonclick runs in a web browser, so
 Have a screenshot ready? [Try it on now](/try-on). Your first two pictures are free, with no account.
 `),
   },
+  {
+    slug: "how-to-try-on-clothes-with-google",
+    title: "How to Try On Clothes With Google: Step by Step",
+    excerpt:
+      "Google can show clothes on your own photo, for free. Here are the exact steps in Search and in Chrome, the settings you need, and what to do when the button is missing.",
+    category: "Virtual Try-On",
+    tags: ["Google try-on", "virtual try-on", "shoppers", "how to"],
+    featuredImage: "/images/blog/google-try-on.svg",
+    featuredImageAlt: "Drawing of a search page with a T-shirt and a button, and an arrow to a person wearing the same T-shirt",
+    publishedAt: "2026-12-26",
+    focusKeyword: "how to try on clothes with google",
+    content: md(`
+To try on clothes with Google, sign in to your Google account and search for a top, bottom or dress. Open a product, click **Try it on**, and add a photo of yourself. Google then makes a picture of you wearing the item, and you can save or share it.
+
+> **The short answer:** search, open a product, click "Try it on", add your photo. No button? The item is an ad, the product type is not supported, or a setting in your account is off. The fixes are below.
+
+We make our own try-on tool, [Tryonclick](/try-on), so you know where we stand. The steps here come from Google's help pages and blog, read on December 26, 2026. Google says its settings are changing, so a name on your screen may be a little different.
+
+## Three ways to try on clothes with Google
+
+| | Search, Shopping and Images | Selfie try-on | Chrome |
+|---|---|---|---|
+| Best for | Clothes you find on Google | No full-length photo | Clothes on a store's own website |
+| Photo | Full body | Selfie | Full body |
+| Where | 18 countries | US only | Not every region or store |
+| Where to start | "Try it on" on a product | g.co/shop/tryon | Gemini icon, or right-click the picture |
+
+## Before you start
+
+Google's [help page](https://support.google.com/googleshopping/answer/16253678?hl=en) asks for all of these:
+
+- You are **signed in** to your Google account.
+- You are **18 or older**.
+- **Search Services History** and **Search Services Personalization** are turned on in your account.
+- You are in a **supported country**: Argentina, Australia, Brazil, Canada, Chile, Colombia, Hong Kong, India, Indonesia, Japan, Malaysia, Mexico, New Zealand, Philippines, Singapore, South Korea, the UK or the US.
+
+These history settings let Google save and use your search activity. If you do not want that, Google's try-on is not for you, and a tool that needs no account is a better choice.
+
+## How to try on clothes in Google Search
+
+1. **Search for one item.** Be exact: "green linen shirt" works better than "summer clothes".
+2. **Click a product or its picture.** Skip the ones marked "Sponsored", because ads do not have the button.
+3. **Click "Try it on".** If you do not see it, that item cannot be tried on. Pick another one.
+4. **Add your photo.** Google saves it, so you do this only once.
+5. **Look at the result, then save or share it.** Your past pictures are in the "Recently tried" row at the bottom.
+
+The same steps work in Google Shopping and Google Images, on a phone or a computer.
+
+### What you can try on
+
+Google's help page lists **tops, bottoms and dresses**. It says no to underwear, swimwear and accessories.
+
+Shoes are less clear. [Google's own guide](https://blog.google/products-and-platforms/products/shopping/how-to-use-google-shopping-try-it-on/) says you can try them on, but the help page does not list them. Look for the button on the shoe you want.
+
+## How to use a selfie instead (US only)
+
+No full-length photo? In the US, [Google can build one from a selfie](https://blog.google/products-and-platforms/products/shopping/studio-quality-digital-try-on/).
+
+1. Go to **g.co/shop/tryon** and sign in.
+2. Upload a selfie.
+3. Choose your usual clothing size.
+4. Pick the picture that looks most like you. It becomes your default try-on photo.
+
+Remember that AI made the body in this picture. It is a guess from your face and the size you chose. A real full-length photo tells you more about how an outfit suits you.
+
+## How to try on clothes in Chrome
+
+This one works on the websites of some stores, not only on Google. [Google's Chrome help](https://support.google.com/chrome/answer/18507944) gives these steps for a computer:
+
+1. Update Chrome and sign in to it.
+2. Open a clothing item on a store's website. You must be on the page of one product.
+3. Click the **Gemini icon with "Try it on"** in the address bar. You can also right-click the product picture and choose "Try it on".
+4. Add a full-body photo if Chrome asks for one.
+
+Chrome needs two more settings than Search: **Web & App Activity** and **Make Search and Browsing Better**. It does not work with a work or school account.
+
+## Which photo works best
+
+**Do this**
+
+- Show your whole body, from head to toe.
+- Stand straight, with your hands out of your pockets.
+- Wear clothes that fit closely. A big hoodie hides your shape, and the result suffers.
+- Use good light and a plain background.
+
+**Avoid this**
+
+- Other people in the photo
+- Sitting or crouching
+- A phone held too close, or a photo taken from far away
+- Photos of children, which Google does not want uploaded
+
+## "Try it on" is not showing? Check these
+
+Go down the list in order. The first ones are the quickest to check.
+
+1. **Is it an ad?** "Sponsored" products never have the button.
+2. **Is it a top, bottom or dress?** Other types may not work.
+3. **Are you signed in** to the right account? A work or school account does not work in Chrome.
+4. **Are the history settings on?** See "Before you start" above.
+5. **Are you in one of the 18 countries?**
+6. **Try a different item.** Many products do not have it, even from the same store.
+
+**Is the photo refused?** Use a brighter, sharper photo that shows your whole body. **Does the picture look wrong?** In Chrome, open the menu at the top right of the picture and choose "Regenerate". In Search, try a different photo or item.
+
+## How to delete your photo from Google
+
+Google keeps your photo until you remove it.
+
+- **In Search:** click the camera icon at the top right of the try-on screen, then **Delete original photo**. Delete finished pictures from the "Recently tried" row.
+- **For Chrome:** open google.com/saves, then **All Saves**, then **Try on photos**. Remove the photo there.
+
+Google says it does not use your Search try-on photo to train AI and does not share it with other companies. It also says that people may review some results to check quality, with your account details removed.
+
+## What Google's try-on cannot do
+
+**It does not know your size.** Google says the picture does not guarantee the fit. A medium and a large can look the same on screen, so check the store's [size chart](/blog/how-to-read-a-size-chart) before you order.
+
+**It cannot use your own screenshot.** In Search, you can only try on products that have the button. An outfit from Instagram or a small shop may not be there.
+
+## Try on clothes Google does not support
+
+If the button is missing, use a tool that accepts any clothing picture:
+
+1. Take a screenshot of the item, or save its picture.
+2. Open [Tryonclick](/try-on) in your browser.
+3. Add your photo and the clothing picture.
+
+The result is usually ready in under a minute. Your first 2 are free with no account, and signing in with Google gives you 10 more. Your photos are removed within 7 days. The free pictures without an account have a small tryonclick.com mark.
+
+We are not the only choice. See [free tools with no sign up](/blog/virtual-try-on-clothes-no-sign-up), or [what replaced Google Doppl](/blog/google-doppl-alternative) if you came from that app.
+
+## Common questions
+
+### Is Google's virtual try-on free?
+
+Yes. We found no price on Google's pages. They do not say if there is a daily limit.
+
+### Can I try on clothes with Google on my phone?
+
+Yes. Sign in to Google in your phone's browser and follow the Search steps. Google's Chrome steps are written for a computer.
+
+### Can I use a photo of someone else?
+
+Only with their permission, says Google. Do not upload photos of children.
+
+### Is it the same as Google Doppl?
+
+No. Doppl was a separate test app, and Google closed it on April 30, 2026. The "Try it on" button is part of Google Search and Shopping.
+
+### Will the clothes fit like they do in the picture?
+
+Not always. The picture shows style and color. For size, compare your own measurements with the store's chart. Our [measuring guide](/blog/how-to-measure-yourself-for-clothes) takes five minutes.
+
+Found something without the button? [Try it on with Tryonclick](/try-on).
+`),
+  },
 ];

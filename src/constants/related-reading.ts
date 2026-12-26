@@ -51,6 +51,7 @@ export const relatedReading = {
     { slug: "what-is-a-virtual-fitting-room", title: "What is a virtual fitting room?", note: "Which try-on technology suits apparel." },
   ],
   forShoppers: [
+    { slug: "how-to-try-on-clothes-with-google", title: "How to try on clothes with Google", note: "Exact steps, and what to do when the button is missing." },
     { slug: "how-to-measure-yourself-for-clothes", title: "How to measure yourself for clothes", note: "Five minutes with a tape measure." },
     { slug: "virtual-try-on-vs-fit-what-the-image-cant-tell-you", title: "Try-on vs fit", note: "Use the image for look, measurements for size." },
     { slug: "virtual-try-on-privacy-body-photos", title: "Your photo and virtual try-on", note: "What happens to your data, plainly." },
