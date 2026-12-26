@@ -83,6 +83,8 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["mongodb", "mongodb-memory-server", "sharp"],
   // Local data (embedded MongoDB, uploads) must never be traced into the server bundle.
   outputFileTracingExcludes: { "*": [".data/**", "node_modules/mongodb-memory-server/**", "node_modules/.cache/**"] },
+  // The share pictures (/og) read these files while drawing.
+  outputFileTracingIncludes: { "/og/**": ["./src/assets/fonts/*.ttf", "./public/images/blog/*.svg", "./public/hero/*.webp"] },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [320, 360, 390, 430, 640, 768, 820, 1024, 1280, 1440, 1920],

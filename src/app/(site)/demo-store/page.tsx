@@ -16,7 +16,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = createMetadata({
   title: "Demo Store: See Virtual Try-On on a Product Page",
   description:
-    "A sample online shop with the Tryonclick button on every product page. Open a product, press 'See it on me', add one photo and see the result. No account needed.",
+    "A sample online shop with the Tryonclick button on every product page. Open a product, press 'See it on me', add one photo and see the result. No account.",
   path: routes.demoStore,
   keywords: ["virtual try-on demo store", "virtual try-on example", "try-on widget demo", "see it on me button"],
 });

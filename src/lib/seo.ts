@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { absoluteUrl, siteConfig } from "@/config/site";
+import { shareImagePath } from "@/constants/share-cards";
 
 interface CreateMetadataOptions {
   title: string;
   description: string;
   /** Path beginning with "/" — used for canonical + og:url */
   path: string;
-  /** Absolute or site-relative image URL. Defaults to the site OG image. */
+  /** Absolute or site-relative image URL. Defaults to the page's own share card. */
   image?: string;
   imageAlt?: string;
   type?: "website" | "article";
@@ -38,7 +39,9 @@ export function createMetadata({
   article,
 }: CreateMetadataOptions): Metadata {
   const url = absoluteUrl(path);
-  const ogImage = absoluteUrl(image ?? siteConfig.ogImagePath);
+  const ogImage = absoluteUrl(image ?? shareImagePath(path));
+  // The size is only known for our own cards. A wrong size makes some apps crop or skip the picture.
+  const size = image ? {} : { width: 1200, height: 630, type: "image/jpeg" };
 
   return {
     title,
@@ -52,7 +55,7 @@ export function createMetadata({
       description,
       siteName: siteConfig.name,
       locale: siteConfig.locale,
-      images: [{ url: ogImage, width: 1200, height: 630, alt: imageAlt ?? title }],
+      images: [{ url: ogImage, ...size, alt: imageAlt ?? title }],
       ...(type === "article" && article
         ? {
             publishedTime: article.publishedTime,

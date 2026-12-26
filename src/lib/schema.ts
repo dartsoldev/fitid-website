@@ -1,4 +1,5 @@
 import { absoluteUrl, siteConfig } from "@/config/site";
+import { shareImagePath } from "@/constants/share-cards";
 import type { FaqItem } from "@/types";
 
 /** Minimal article shape needed for structured data (matches PublicPost). */
@@ -107,7 +108,7 @@ export function articleSchema(post: ArticleLike, path: string): JsonLd {
     "@type": "Article",
     headline: post.title,
     description: post.description,
-    ...(post.image ? { image: [absoluteUrl(post.image.src)] } : {}),
+    image: [absoluteUrl(shareImagePath(path))],
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     author: {

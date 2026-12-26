@@ -1,0 +1,61 @@
+import { routes } from "@/constants/routes";
+
+/**
+ * The picture people see when a page's link is sent on WhatsApp, Facebook, X, LinkedIn...
+ * One card for each public page: a short headline and one or two pictures from /public.
+ * Blog posts do not need an entry: their card is made from the title and the article's drawing.
+ */
+export interface ShareCard {
+  headline: string;
+  label: string;
+  /** Two photos stand side by side ("before" and "after"); one picture fills the panel. */
+  art: readonly [string] | readonly [string, string];
+}
+
+const BEFORE = "/hero/shopper.webp";
+const looks = [BEFORE, "/hero/look-emerald.webp"] as const;
+const floral = [BEFORE, "/hero/look-floral.webp"] as const;
+const dress = ["/garments/women-floral-dress.jpg", "/hero/look-floral.webp"] as const;
+const garment = ["/garments/women-emerald-wrap-dress.jpg", "/hero/look-emerald.webp"] as const;
+const drawing = (name: string) => [`/images/blog/${name}.svg`] as const;
+
+export const shareCards: Record<string, ShareCard> = {
+  [routes.home]: { headline: "See clothes on yourself before you buy", label: "AI virtual try-on", art: looks },
+  [routes.howItWorks]: { headline: "One photo in. The outfit on you.", label: "How it works", art: garment },
+  [routes.virtualTryOn]: { headline: "Virtual try-on for clothes, on your own photo", label: "Virtual try-on", art: garment },
+  [routes.tryOn]: { headline: "Try clothes on your photo, free", label: "2 free, no account", art: floral },
+  [routes.dressTryOn]: { headline: "See the dress on you first", label: "Dress try-on", art: dress },
+  [routes.dressingRoom]: { headline: "A virtual dressing room for your store", label: "For online stores", art: dress },
+  [routes.sizeRecommendation]: { headline: "Find the right size before you order", label: "Size help", art: drawing("read-size-chart") },
+  [routes.sizeConverter]: { headline: "US, UK and EU clothing size converter", label: "Free tool", art: drawing("sizes-vary") },
+  [routes.sizeChartGenerator]: { headline: "Make a clothing size chart in minutes", label: "Free tool", art: drawing("make-size-chart") },
+  [routes.forShoppers]: { headline: "Try it on before you buy it", label: "For shoppers", art: looks },
+  [routes.business]: { headline: "Let shoppers see your clothes on themselves", label: "For online stores", art: garment },
+  [routes.developers]: { headline: "Add virtual try-on with one line of code", label: "For developers", art: garment },
+  [routes.integrations]: { headline: "Virtual try-on for Shopify, WooCommerce and any site", label: "Integrations", art: garment },
+  [routes.install]: { headline: "Add a try-on button to your store", label: "Free in early access", art: garment },
+  [routes.demoStore]: { headline: "Test the try-on button in our demo store", label: "Live demo", art: ["/demo-store/dress-terracotta.jpg", "/demo-store/tee-navy.jpg"] },
+  [routes.shopify]: { headline: "Virtual try-on for your Shopify store", label: "Shopify", art: dress },
+  [routes.woocommerce]: { headline: "Virtual try-on for your WooCommerce store", label: "WooCommerce", art: dress },
+  [routes.chromeExtension]: { headline: "Try on clothes from any shop in Chrome", label: "Chrome extension", art: floral },
+  [routes.pricing]: { headline: "Simple pricing for virtual try-on", label: "Pricing", art: garment },
+  [routes.faq]: { headline: "Your virtual try-on questions, answered", label: "Help", art: looks },
+  [routes.about]: { headline: "Why we built Tryonclick", label: "About us", art: looks },
+  [routes.contact]: { headline: "Talk to the Tryonclick team", label: "Contact", art: looks },
+  [routes.security]: { headline: "How we keep your photo safe", label: "Security", art: looks },
+  [routes.privacy]: { headline: "Privacy policy", label: "Legal", art: looks },
+  [routes.deleteAccount]: { headline: "Delete your account", label: "Help", art: looks },
+  [routes.terms]: { headline: "Terms of service", label: "Legal", art: looks },
+  [routes.refundPolicy]: { headline: "Refund policy", label: "Legal", art: looks },
+  [routes.blog]: { headline: "Virtual try-on and clothing size guides", label: "Blog", art: floral },
+  [routes.lpShoppers]: { headline: "Try clothes on your photo, free", label: "2 free, no account", art: floral },
+  [routes.lpStores]: { headline: "Add a try-on button to your store", label: "Free in early access", art: garment },
+};
+
+const BLOG = `${routes.blog}/`;
+
+/** Address of a page's share picture. Pages without their own card use the home page's. */
+export function shareImagePath(path: string): string {
+  const own = path !== routes.home && (path in shareCards || path.startsWith(BLOG));
+  return own ? `/og${path}.jpg` : "/og/home.jpg";
+}

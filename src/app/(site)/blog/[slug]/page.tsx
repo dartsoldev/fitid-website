@@ -37,7 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = routes.blogPost(post.slug);
   const title = post.seo.metaTitle || post.title;
   const description = post.seo.metaDescription || post.description || settings.blogDefaultDescription;
-  const ogImage = post.social.ogImage || post.image?.src || settings.defaultOgImage || `${path}/opengraph-image`;
+  // The article's own drawing is an SVG, which WhatsApp and Facebook do not show. Without a
+  // picture chosen in the admin, the page uses its share card (/og/blog/<slug>.jpg).
+  const ogImage = post.social.ogImage || settings.defaultOgImage || undefined;
 
   const metadata = createMetadata({
     title,
@@ -45,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path,
     type: "article",
     image: ogImage,
-    imageAlt: post.image?.alt || post.title,
+    imageAlt: post.title,
     keywords: post.tags,
     noIndex: post.seo.noindex,
     article: {
