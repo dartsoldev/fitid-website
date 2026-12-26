@@ -49,6 +49,7 @@ export const footerColumns: FooterColumn[] = [
       { label: "Try It Live", href: routes.tryOn },
       { label: "Virtual Try-On", href: routes.virtualTryOn },
       { label: "Try On Dresses", href: routes.dressTryOn },
+      { label: "AI Clothes Changer", href: routes.clothesChanger },
       { label: "Size Recommendation", href: routes.sizeRecommendation },
       { label: "Size Converter", href: routes.sizeConverter },
       { label: "Size Chart Generator", href: routes.sizeChartGenerator },

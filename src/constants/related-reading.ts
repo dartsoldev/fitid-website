@@ -22,6 +22,12 @@ export const relatedReading = {
     { slug: "how-to-read-a-size-chart", title: "How to read a size chart correctly", note: "Body charts vs garment charts." },
     { slug: "does-virtual-try-on-reduce-returns", title: "Does virtual try-on reduce returns?", note: "For stores: what the evidence really says." },
   ],
+  clothesChanger: [
+    { slug: "what-is-virtual-try-on", title: "What is virtual try-on?", note: "How AI puts new clothes on a photo, step by step." },
+    { slug: "virtual-try-on-clothes-no-sign-up", title: "Try clothes on with no sign up", note: "Free tools that need no account, compared." },
+    { slug: "what-size-am-i-based-on-height-and-weight", title: "What size am I?", note: "Size tables by height and weight." },
+    { slug: "virtual-try-on-privacy-body-photos", title: "Your photo and virtual try-on", note: "Questions to ask before you upload a photo." },
+  ],
   dressingRoom: [
     { slug: "what-is-a-virtual-fitting-room", title: "What is a virtual fitting room?", note: "AR, 3D avatars and AI try-on compared." },
     { slug: "how-much-does-virtual-try-on-cost", title: "How much does virtual try-on cost?", note: "Real 2026 prices at 100, 300 and 1,000 try-ons." },
@@ -35,6 +41,7 @@ export const relatedReading = {
     { slug: "reducing-returns-fashion-ecommerce", title: "How to reduce clothing returns", note: "What to fix after your size chart." },
   ],
   sizeRecommendation: [
+    { slug: "what-size-am-i-based-on-height-and-weight", title: "What size am I based on height and weight?", note: "Tables for women's and men's tops." },
     { slug: "how-size-recommendation-systems-work", title: "How size recommendation systems work", note: "Quiz, measurements or scan — the trade-offs." },
     { slug: "how-to-measure-yourself-for-clothes", title: "How to measure yourself for clothes", note: "Chest, waist, hips, inseam — done right." },
     { slug: "why-clothing-sizes-vary-between-brands", title: "Why sizes vary between brands", note: "Ease, grading and label drift explained." },

@@ -26,6 +26,7 @@ export const shareCards: Record<string, ShareCard> = {
   [routes.tryOn]: { headline: "Try clothes on your photo, free", label: "2 free, no account", art: floral },
   [routes.dressTryOn]: { headline: "See the dress on you first", label: "Dress try-on", art: dress },
   [routes.dressingRoom]: { headline: "A virtual dressing room for your store", label: "For online stores", art: dress },
+  [routes.clothesChanger]: { headline: "Change your outfit in a photo", label: "AI clothes changer", art: looks },
   [routes.sizeRecommendation]: { headline: "Find the right size before you order", label: "Size help", art: drawing("read-size-chart") },
   [routes.sizeConverter]: { headline: "US, UK and EU clothing size converter", label: "Free tool", art: drawing("sizes-vary") },
   [routes.sizeChartGenerator]: { headline: "Make a clothing size chart in minutes", label: "Free tool", art: drawing("make-size-chart") },

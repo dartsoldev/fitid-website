@@ -51,6 +51,7 @@ export const siteConfig = {
   legal: {
     /** The registered company that operates Tryonclick. */
     entityName: "DartSol LLC",
+    entityUrl: "https://www.dartsol.com",
     address: {
       street: "5900 Balcones Dr, Ste 39512",
       city: "Austin",

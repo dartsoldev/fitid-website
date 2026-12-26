@@ -621,4 +621,136 @@ Not always. The picture shows style and color. For size, compare your own measur
 Found something without the button? [Try it on with Tryonclick](/try-on).
 `),
   },
+  {
+    slug: "what-size-am-i-based-on-height-and-weight",
+    title: "What Size Am I Based on Height and Weight? Charts for Women and Men",
+    excerpt:
+      "Find your height and weight in the chart and see your likely top size, from XS to XXL. Plus how we made the charts, when they are wrong, and how to check your size in two minutes.",
+    category: "Fit & Sizing",
+    tags: ["clothing size", "height and weight", "size chart", "shoppers"],
+    featuredImage: "/images/blog/height-weight-size.svg",
+    featuredImageAlt: "Drawing of a person on a scale next to a height ruler, with an arrow to the sizes S, M and L and M chosen",
+    publishedAt: "2026-12-26",
+    focusKeyword: "what size am i based on height and weight",
+    content: md(`
+Your height and weight can tell you your likely clothing size, but not your exact one. For example, a woman who is 5'4" and 140 pounds is likely a **medium** in tops. A man who is 5'10" and 170 pounds is likely a **medium** too. Find your own numbers in the charts below.
+
+> **The short answer:** use the chart to get close, then measure your chest to be sure. Two people with the same height and weight can wear different sizes, because weight does not show where your body is wider.
+
+Want it done for you? Our free [size quiz](/size-recommendation) asks four quick questions. No tape measure and no account.
+
+## Women's top size by height and weight
+
+Find your weight on the left and your height at the top. "S or M" means you are close to the line between the two.
+
+| Weight | 5'0" | 5'2" | 5'4" | 5'6" | 5'8" | 5'10" |
+|---|---|---|---|---|---|---|
+| 110 lb | S | XS or S | XS or S | XS | XS | XS |
+| 120 lb | S or M | S | S | XS or S | XS or S | XS |
+| 130 lb | M | S or M | S | S | S | XS or S |
+| 140 lb | M or L | M | M | S or M | S | S |
+| 150 lb | L | L | M or L | M | S or M | S or M |
+| 160 lb | L or XL | L | L | M or L | M | M |
+| 170 lb | XL | XL | L | L | M or L | M |
+| 180 lb | XL or XXL | XL | XL | L or XL | L | L |
+| 190 lb | XXL | XL or XXL | XL | XL | L or XL | L |
+| 200 lb | XXL | XXL | XL or XXL | XL | XL | L or XL |
+
+## Men's top size by height and weight
+
+| Weight | 5'6" | 5'8" | 5'10" | 6'0" | 6'2" | 6'4" |
+|---|---|---|---|---|---|---|
+| 140 lb | S or M | S or M | S | S | S | XS or S |
+| 150 lb | M | M | S or M | S or M | S | S |
+| 160 lb | M | M | M | M | S or M | S or M |
+| 170 lb | L | M or L | M | M | M | M |
+| 180 lb | L | L | M or L | M | M | M |
+| 190 lb | L or XL | L | L | M or L | M or L | M |
+| 200 lb | XL | L or XL | L | L | L | M or L |
+| 210 lb | XL | XL | L or XL | L | L | L |
+| 220 lb | XL | XL | XL | XL | L or XL | L |
+| 230 lb | XXL | XL | XL | XL | XL | L or XL |
+| 240 lb | XXL | XXL | XL | XL | XL | XL |
+
+Taller than 6'2"? Look for "tall" sizes. A normal shirt can fit your chest and still be too short.
+
+## How we made these charts
+
+We want you to know what these numbers are, so you can decide how much to trust them.
+
+1. **We estimated the chest.** Our size tool has a simple formula that turns height and weight into a typical chest size.
+2. **We matched it to a real chart.** We used Nike's US charts for [women's tops](https://www.nike.com/size-fit/womens-tops-alpha) and [men's tops](https://www.nike.com/size-fit/mens_tops_alpha), read on December 26, 2026.
+3. **We marked the close calls.** If the estimate was within half an inch of the next size, the chart shows both.
+
+This is an estimate, not a study of real shoppers. We are Tryonclick, and we make size and try-on tools for online stores.
+
+### Why there is no chart for pants
+
+We checked our formula against [CDC averages for US adults](https://www.cdc.gov/nchs/fastats/body-measurements.htm). For the average man, our waist estimate was within an inch of the CDC number. For the average woman, it was about 3 inches too low.
+
+That is more than one full size, so we left pants out. For jeans and pants, measure your waist and hips instead.
+
+## Why height and weight are not enough
+
+- **Shape.** One person carries weight at the hips, another at the stomach. The scale shows the same number.
+- **Muscle.** Broad shoulders and a big chest can move you up a size with no extra fat.
+- **Brand.** Every brand draws its own lines between sizes. You can be a medium in one store and a large in the next. See [why clothing sizes vary](/blog/why-clothing-sizes-vary-between-brands).
+- **Style.** An "oversized" shirt is made big. If you size up as well, it may be huge.
+
+## Check your size in two minutes
+
+A soft tape measure is best. No tape? Use a string and a ruler.
+
+1. Wrap the tape around the fullest part of your chest. Keep it level, and do not pull it tight.
+2. Write the number down in inches.
+3. Find it in the brand's size chart. These are Nike's numbers:
+
+| Size | Women's chest | Men's chest |
+|---|---|---|
+| XS | 29.5 to 32.5 in | 31.5 to 35 in |
+| S | 32.5 to 35.5 in | 35 to 37.5 in |
+| M | 35.5 to 38 in | 37.5 to 41 in |
+| L | 38 to 41 in | 41 to 44 in |
+| XL | 41 to 44.5 in | 44 to 48.5 in |
+| XXL | 44.5 to 48.5 in | 48.5 to 53.5 in |
+
+A women's medium and a men's medium are not the same, so make sure you read the right column. Our [measuring guide](/blog/how-to-measure-yourself-for-clothes) also covers waist, hips and legs.
+
+## What if you are between two sizes?
+
+- **You like a close fit:** take the smaller size.
+- **You like room to move:** take the larger size.
+- **Chest and waist give different sizes:** for a top, go with your chest. For pants, go with your hips or waist, whichever is tighter.
+- **The fabric does not stretch:** the larger size is safer.
+- **It is a gift:** choose the larger size and keep the receipt.
+
+## Size is one half. Look is the other.
+
+The right size can still be the wrong style. Before you order, you can see the item on your own photo with our [free try-on](/try-on). It shows how the clothes may look on you. It does not check the fit, so use it together with your measurements.
+
+## Common questions
+
+### What size am I if I am 5'4" and 140 pounds?
+
+In women's tops, usually a medium. Our estimate for the chest is about 36 inches, which is a medium in Nike's chart. In a brand that cuts bigger, you may be a small.
+
+### What size am I if I am 5'10" and 180 pounds?
+
+In men's tops, between medium and large. Our estimate for the chest is about 41 inches, right on the line. Take the medium for a close fit and the large for more room.
+
+### Is a size calculator accurate?
+
+It is a good first guess. A calculator that uses only height and weight cannot see your shape. One that also uses your chest, waist and hips is much better.
+
+### Does my dress size depend on my weight?
+
+Partly. A dress has to fit your chest, waist and hips at the same time, so your measurements matter more than your weight.
+
+### Which size should I buy if I have no tape measure?
+
+Take a shirt that fits you well, lay it flat and measure across the chest just under the arms. Double that number. Compare it with the garment measurements, if the store shows them. Do not compare it with a body chart, because clothes are cut bigger than the body.
+
+Still not sure? [Take the free size quiz](/size-recommendation).
+`),
+  },
 ];

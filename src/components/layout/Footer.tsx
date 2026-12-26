@@ -48,6 +48,16 @@ export function Footer({ showCookieSettings = false }: { showCookieSettings?: bo
             <p>
               © {year} {siteConfig.name}, a product of {siteConfig.legal.entityName}. All rights reserved.
             </p>
+            <p className="mt-1">
+              Made with{" "}
+              <span aria-hidden="true" className="text-primary-500">
+                ♥
+              </span>
+              <span className="sr-only">love</span> by{" "}
+              <a href={siteConfig.legal.entityUrl} className="font-medium text-ink underline underline-offset-2 hover:text-primary-500">
+                DartSol
+              </a>
+            </p>
             <address className="mt-1 text-xs not-italic">{formatAddress()}</address>
           </div>
           <div className="flex flex-col gap-1 sm:items-end">

@@ -122,4 +122,10 @@ export const seoTargets: Record<string, SeoTarget> = {
     metaDescription:
       "Use Google's free 'Try it on' button in Search, with a selfie or in Chrome. Exact steps, best photo, how to delete it, and fixes if the button is missing.",
   },
+  "what-size-am-i-based-on-height-and-weight": {
+    focusKeyword: "what size am i based on height and weight",
+    metaTitle: "What Size Am I Based on Height and Weight? Charts",
+    metaDescription:
+      "Find your clothing size from your height and weight. Charts for women's and men's tops from XS to XXL, how accurate they are, and how to check your size.",
+  },
 };
