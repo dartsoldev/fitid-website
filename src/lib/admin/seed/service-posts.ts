@@ -686,9 +686,11 @@ This is an estimate, not a study of real shoppers. We are Tryonclick, and we mak
 
 ### Why there is no chart for pants
 
-We checked our formula against [CDC averages for US adults](https://www.cdc.gov/nchs/fastats/body-measurements.htm). For the average man, our waist estimate was within an inch of the CDC number. For the average woman, it was about 3 inches too low.
+Height and weight say less about your waist than about your chest. Two women with the same numbers can have waists that are inches apart.
 
-That is more than one full size, so we left pants out. For jeans and pants, measure your waist and hips instead.
+We also could not check our waist estimate well. The [CDC averages for US adults](https://www.cdc.gov/nchs/fastats/body-measurements.htm) are measured at the top of the hip bone. Clothing charts use the narrowest part of your waist, which is smaller. So the two numbers cannot be compared directly.
+
+Our size quiz does give a first guess for pants. For jeans and pants you plan to keep, measure your waist and hips.
 
 ## Why height and weight are not enough
 

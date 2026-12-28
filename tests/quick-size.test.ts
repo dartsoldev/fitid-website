@@ -38,15 +38,20 @@ describe("recommendSizes", () => {
   });
 
   it("never returns a smaller size for a heavier person", () => {
-    const order = ["XS", "S", "M", "L", "XL"];
-    let last = 0;
-    for (let kg = 45; kg <= 130; kg += 5) {
-      const top = recommendSizes({ sex: "male", heightCm: 178, weightKg: kg, fit: "regular" })[0]!;
-      const at = order.indexOf(top.size);
-      assert.ok(at >= last, `${kg} kg gave ${top.size}`);
-      last = at;
+    const order = ["XS", "S", "M", "L", "XL", "XXL"];
+    for (const sex of ["female", "male"] as const) {
+      for (let heightCm = 145; heightCm <= 205; heightCm += 5) {
+        const last: Record<string, number> = {};
+        for (let kg = 35; kg <= 200; kg += 1) {
+          for (const result of recommendSizes({ sex, heightCm, weightKg: kg, fit: "regular" })) {
+            const at = order.indexOf(result.size);
+            assert.ok(at >= (last[result.category] ?? 0), `${sex} ${heightCm} cm ${kg} kg gave ${result.size}`);
+            last[result.category] = at;
+          }
+        }
+        assert.ok(Object.values(last).every((at) => at === order.length - 1));
+      }
     }
-    assert.equal(last, order.length - 1);
   });
 
   it("uses the fit preference only when between two sizes", () => {
@@ -75,7 +80,24 @@ describe("recommendSizes", () => {
     const small = recommendSizes({ sex: "female", heightCm: 140, weightKg: 35, fit: "snug" });
     const large = recommendSizes({ sex: "male", heightCm: 210, weightKg: 200, fit: "relaxed" });
     assert.ok(small.every((r) => r.size === "XS"));
-    assert.ok(large.every((r) => r.size === "XL"));
+    assert.ok(large.every((r) => r.size === "XXL" && /may need a bigger one/.test(r.reason)));
+  });
+
+  it("uses separate charts for women and men, and agrees with the height and weight article", () => {
+    const top = (sex: "female" | "male", feet: number, inches: number, lb: number) =>
+      recommendSizes({ sex, heightCm: feetInchesToCm(feet, inches), weightKg: lbToKg(lb), fit: "regular" })[0]!;
+    assert.equal(top("female", 5, 4, 140).size, "M");
+    assert.equal(top("female", 5, 4, 120).size, "S");
+    assert.equal(top("female", 5, 6, 170).size, "L");
+    assert.equal(top("female", 5, 2, 200).size, "XXL");
+    assert.equal(top("male", 5, 10, 170).size, "M");
+    assert.equal(top("male", 6, 0, 200).size, "L");
+    assert.deepEqual(top("male", 5, 10, 180).between, { snugger: "M", looser: "L" });
+  });
+
+  it("does not tell a larger woman that XL is her size when it is too small", () => {
+    const bottoms = recommendSizes({ sex: "female", heightCm: 163, weightKg: 100, fit: "regular" })[1]!;
+    assert.equal(bottoms.size, "XXL");
   });
 
   it("uses plain words only", () => {
@@ -83,7 +105,7 @@ describe("recommendSizes", () => {
       for (let kg = 40; kg <= 140; kg += 4) {
         for (const result of recommendSizes({ sex, heightCm: 170, weightKg: kg, fit: "regular" })) {
           assert.doesNotMatch(result.reason, /bra|band|cup|bust|bmi/i);
-          assert.match(result.sizeLabel, /^(Extra small|Small|Medium|Large|Extra large)$/);
+          assert.match(result.sizeLabel, /^(Extra small|Small|Medium|Large|Extra large|Double extra large)$/);
         }
       }
     }

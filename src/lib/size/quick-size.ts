@@ -1,9 +1,9 @@
 /**
  * Quick size: a size suggestion from a few easy answers, no tape measure.
  *
- * Pure functions, shared by the browser quiz and the tests. The numbers mirror
- * the mobile backend (backend/app/services/body_estimator.py and the generic
- * charts in backend/app/models/size_chart.py) so the app and the site agree.
+ * Pure functions, shared by the browser quiz and the tests. The body formula
+ * mirrors the mobile backend (backend/app/services/body_estimator.py). The
+ * general charts below do not: the backend still has one chart for everyone.
  *
  * This is a transparent approximation, not a learned model:
  *
@@ -68,40 +68,40 @@ interface ChartRow {
   max: number;
 }
 
-/** Generic charts, keyed on the measurement that matters most for that kind of garment. */
-const CHARTS: Record<QuickCategory, { label: string; area: "chest" | "waist"; rows: ChartRow[] }> = {
-  tops: {
-    label: "Tops",
-    area: "chest",
-    rows: [
-      { size: "XS", min: 78, max: 86 },
-      { size: "S", min: 86, max: 94 },
-      { size: "M", min: 94, max: 102 },
-      { size: "L", min: 102, max: 110 },
-      { size: "XL", min: 110, max: 118 },
-    ],
+/**
+ * General charts, one set for women and one for men, keyed on the measurement
+ * that matters most for that kind of garment. Each number is the body size in
+ * cm where a size starts; the last one is where the chart ends.
+ *
+ * The lines follow Nike's US alpha charts (nike.com/size-fit, read 2026-12-26),
+ * rounded to 0.5 cm. They are the same charts our height and weight article uses.
+ *
+ * Do not raise the women's waist estimate to match the CDC average (98.4 cm).
+ * CDC puts the tape at the top of the hip bone. Size charts mean the narrowest
+ * part, which is several cm smaller, most of all in women.
+ */
+const SIZE_LETTERS = ["XS", "S", "M", "L", "XL", "XXL"] as const;
+
+const chartRows = (...lines: [number, number, number, number, number, number, number]): ChartRow[] =>
+  SIZE_LETTERS.map((size, index) => ({ size, min: lines[index]!, max: lines[index + 1]! }));
+
+const CATEGORIES: Record<QuickCategory, { label: string; area: "chest" | "waist" }> = {
+  tops: { label: "Tops", area: "chest" },
+  bottoms: { label: "Bottoms", area: "waist" },
+  dresses: { label: "Dresses", area: "chest" },
+};
+
+const WOMENS_CHEST = chartRows(75, 82.5, 90, 96.5, 104, 113, 123);
+
+const CHARTS: Record<Sex, Partial<Record<QuickCategory, ChartRow[]>>> = {
+  female: {
+    tops: WOMENS_CHEST,
+    bottoms: chartRows(59.5, 66, 73.5, 80, 87.5, 98, 108),
+    dresses: WOMENS_CHEST,
   },
-  bottoms: {
-    label: "Bottoms",
-    area: "waist",
-    rows: [
-      { size: "XS", min: 62, max: 70 },
-      { size: "S", min: 70, max: 78 },
-      { size: "M", min: 78, max: 86 },
-      { size: "L", min: 86, max: 94 },
-      { size: "XL", min: 94, max: 102 },
-    ],
-  },
-  dresses: {
-    label: "Dresses",
-    area: "chest",
-    rows: [
-      { size: "XS", min: 78, max: 84 },
-      { size: "S", min: 84, max: 90 },
-      { size: "M", min: 90, max: 96 },
-      { size: "L", min: 96, max: 104 },
-      { size: "XL", min: 104, max: 112 },
-    ],
+  male: {
+    tops: chartRows(80, 89, 95.5, 104, 112, 123, 136),
+    bottoms: chartRows(65, 73.5, 81.5, 89, 96.5, 109, 120.5),
   },
 };
 
@@ -111,6 +111,7 @@ const SIZE_WORDS: Record<string, string> = {
   M: "Medium",
   L: "Large",
   XL: "Extra large",
+  XXL: "Double extra large",
 };
 
 const FIT_WORDS: Record<FitPreference, string> = {
@@ -165,17 +166,25 @@ export function pickSize(
   return { size, sizeLabel: label, between, reason };
 }
 
-function recommendFor(category: QuickCategory, body: EstimatedBody, fit: FitPreference): SizeResult {
-  const chart = CHARTS[category];
-  const value = chart.area === "chest" ? body.chestCm : body.waistCm;
-  return { category, categoryLabel: chart.label, ...pickSize(chart.rows, value, fit, chart.area) };
+function recommendFor(category: QuickCategory, rows: ChartRow[], body: EstimatedBody, fit: FitPreference): SizeResult {
+  const { label, area } = CATEGORIES[category];
+  const value = area === "chest" ? body.chestCm : body.waistCm;
+  const result: SizeResult = { category, categoryLabel: label, ...pickSize(rows, value, fit, area) };
+  if (value >= rows[rows.length - 1]!.max) {
+    // Past the end of the chart: say so instead of promising that the last size fits.
+    result.reason = `${result.sizeLabel} is the biggest size on our general chart, and you may need a bigger one. Check the store's own chart.`;
+  }
+  return result;
 }
 
 /** One result per kind of garment. Dresses are only shown for women. */
 export function recommendSizes(answers: SizeAnswers): SizeResult[] {
   const body = estimateBody(answers);
-  const categories: QuickCategory[] = answers.sex === "female" ? ["tops", "bottoms", "dresses"] : ["tops", "bottoms"];
-  return categories.map((category) => recommendFor(category, body, answers.fit));
+  const categories: QuickCategory[] = ["tops", "bottoms", "dresses"];
+  return categories.flatMap((category) => {
+    const rows = CHARTS[answers.sex][category];
+    return rows ? [recommendFor(category, rows, body, answers.fit)] : [];
+  });
 }
 
 /* ---------- units ---------- */
