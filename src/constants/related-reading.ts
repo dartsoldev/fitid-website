@@ -40,6 +40,12 @@ export const relatedReading = {
     { slug: "why-clothing-sizes-vary-between-brands", title: "Why sizes vary between brands", note: "Why you should not copy another brand's chart." },
     { slug: "reducing-returns-fashion-ecommerce", title: "How to reduce clothing returns", note: "What to fix after your size chart." },
   ],
+  bodyShape: [
+    { slug: "how-to-measure-yourself-for-clothes", title: "How to measure yourself for clothes", note: "Chest, waist and hips, step by step." },
+    { slug: "what-size-am-i-based-on-height-and-weight", title: "What size am I based on height and weight?", note: "Tables for women's and men's tops." },
+    { slug: "how-to-read-a-size-chart", title: "How to read a size chart", note: "Match your numbers to the right size." },
+    { slug: "why-clothing-sizes-vary-between-brands", title: "Why sizes vary between brands", note: "Why the same letter fits differently." },
+  ],
   sizeRecommendation: [
     { slug: "what-size-am-i-based-on-height-and-weight", title: "What size am I based on height and weight?", note: "Tables for women's and men's tops." },
     { slug: "how-size-recommendation-systems-work", title: "How size recommendation systems work", note: "Quiz, measurements or scan — the trade-offs." },

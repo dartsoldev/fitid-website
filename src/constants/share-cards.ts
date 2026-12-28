@@ -30,6 +30,7 @@ export const shareCards: Record<string, ShareCard> = {
   [routes.sizeRecommendation]: { headline: "Find the right size before you order", label: "Size help", art: drawing("read-size-chart") },
   [routes.sizeConverter]: { headline: "US, UK and EU clothing size converter", label: "Free tool", art: drawing("sizes-vary") },
   [routes.sizeChartGenerator]: { headline: "Make a clothing size chart in minutes", label: "Free tool", art: drawing("make-size-chart") },
+  [routes.bodyShapeCalculator]: { headline: "What is your body shape?", label: "Free calculator", art: drawing("body-shapes") },
   [routes.forShoppers]: { headline: "Try it on before you buy it", label: "For shoppers", art: looks },
   [routes.business]: { headline: "Let shoppers see your clothes on themselves", label: "For online stores", art: garment },
   [routes.developers]: { headline: "Add virtual try-on with one line of code", label: "For developers", art: garment },

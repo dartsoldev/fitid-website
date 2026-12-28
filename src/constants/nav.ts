@@ -14,6 +14,7 @@ export const headerMenus: NavGroup[] = [
       { label: "Try-on API (beta)", href: routes.developers, description: "Build try-on into your own product" },
       { label: "Size converter", href: routes.sizeConverter, description: "Free tool for US, UK and EU sizes" },
       { label: "Size chart generator", href: routes.sizeChartGenerator, description: "Free tool to make a chart for your store" },
+      { label: "Body shape calculator", href: routes.bodyShapeCalculator, description: "Free tool: chest, waist and hips" },
     ],
   },
   {
@@ -53,6 +54,7 @@ export const footerColumns: FooterColumn[] = [
       { label: "Size Recommendation", href: routes.sizeRecommendation },
       { label: "Size Converter", href: routes.sizeConverter },
       { label: "Size Chart Generator", href: routes.sizeChartGenerator },
+      { label: "Body Shape Calculator", href: routes.bodyShapeCalculator },
       { label: "For Shoppers", href: routes.forShoppers },
     ],
   },

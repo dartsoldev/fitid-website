@@ -145,6 +145,10 @@ export default function SizeRecommendationPage() {
           <a href={routes.blogPost("how-to-read-a-size-chart")} className="text-primary-500 underline underline-offset-2">
             How to read a size chart correctly
           </a>
+          . Curious about your proportions? Use the{" "}
+          <a href={routes.bodyShapeCalculator} className="text-primary-500 underline underline-offset-2">
+            body shape calculator
+          </a>
           .
         </p>
       </Section>

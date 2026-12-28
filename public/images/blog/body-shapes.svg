@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="">
+  <rect width="1200" height="675" fill="#F3F5FF"/>
+  <g fill="none" stroke="#CFD6FF" stroke-width="1"><path d="M0 112h1200M0 224h1200M0 337h1200M0 450h1200M0 562h1200M200 0v675M400 0v675M600 0v675M800 0v675M1000 0v675"/></g>
+  <path d="M186.2 145.4H233.8V176.0Q237.2 193.0 322.2 210.0C322.2 278.0 305.2 288.2 305.2 342.6S322.2 410.6 322.2 458.2Q322.2 505.8 301.8 536.4H118.2Q97.8 505.8 97.8 458.2C97.8 410.6 114.8 397.0 114.8 342.6S97.8 278.0 97.8 210.0Q182.8 193.0 186.2 176.0Z" fill="#ffffff" stroke="#AEB9FF" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M114.8 342.6H305.2" stroke="#AEB9FF" stroke-width="5" stroke-dasharray="14 10"/>
+  <path d="M576.2 145.4H623.8V176.0Q627.2 193.0 715.6 210.0C715.6 278.0 668.0 288.2 668.0 342.6S715.6 410.6 715.6 458.2Q715.6 505.8 695.2 536.4H504.8Q484.4 505.8 484.4 458.2C484.4 410.6 532.0 397.0 532.0 342.6S484.4 278.0 484.4 210.0Q572.8 193.0 576.2 176.0Z" fill="#243DFF" stroke="#AEB9FF" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M532.0 342.6H668.0" stroke="#ffffff" stroke-width="5" stroke-dasharray="14 10"/>
+  <path d="M966.2 145.4H1013.8V176.0Q1017.2 193.0 1085.2 210.0C1085.2 278.0 1075.0 288.2 1075.0 342.6S1115.8 410.6 1115.8 458.2Q1115.8 505.8 1095.4 536.4H884.6Q864.2 505.8 864.2 458.2C864.2 410.6 905.0 397.0 905.0 342.6S894.8 278.0 894.8 210.0Q962.8 193.0 966.2 176.0Z" fill="#ffffff" stroke="#AEB9FF" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M905.0 342.6H1075.0" stroke="#AEB9FF" stroke-width="5" stroke-dasharray="14 10"/>
+</svg>
