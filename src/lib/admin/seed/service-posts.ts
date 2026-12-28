@@ -755,4 +755,154 @@ Take a shirt that fits you well, lay it flat and measure across the chest just u
 Still not sure? [Take the free size quiz](/size-recommendation).
 `),
   },
+  {
+    slug: "best-virtual-try-on-clothes-app",
+    title: "Best Virtual Try-On Clothes App: 10 Compared by Price and Privacy",
+    excerpt:
+      "Ten iPhone apps that show clothes on you, compared by rating, real yearly cost and privacy label. Plus which ones work on Android, and when you do not need an app at all.",
+    category: "Virtual Try-On",
+    tags: ["virtual try-on", "apps", "price comparison", "shoppers"],
+    featuredImage: "/images/blog/best-try-on-apps.svg",
+    featuredImageAlt: "Drawing of three phones side by side, with a person in a blue T-shirt on the middle one",
+    publishedAt: "2026-12-28",
+    focusKeyword: "best virtual try on clothes app",
+    content: md(`
+The best virtual try on clothes app for you depends on what you want to try on. For your own closet, start with **Alta**: it has the highest rating in our list, and its App Store page shows nothing to buy. For screenshots from any store, look at **My Fitting Room** or **ButtonUp**. If you only want to test one or two items, you may not need an app at all.
+
+> **The short answer:** check the price before the pictures. Several of these apps charge by the week. A plan of $4.99 a week costs about $260 a year.
+
+We make [Tryonclick](/try-on), a try-on tool that runs in the browser. It is not an app, so it is not in the table. We have **not** tested the picture quality of these apps, so we do not rank them by it. What you see here comes from their own App Store pages and websites, read on December 28, 2026.
+
+## 10 virtual try-on apps compared
+
+We listed iPhone apps that say they show clothes on you and had at least 100 US ratings. We may have missed some.
+
+| App | US rating | Best for | Prices on the App Store |
+|---|---|---|---|
+| [Alta Daily](https://apps.apple.com/us/app/alta-daily-digital-ai-closet/id6481705400) | 4.9 (24,612) | Your own closet | None listed |
+| [ButtonUp](https://apps.apple.com/us/app/buttonup/id6753327738) | 4.8 (793) | Screenshots | Pro, $7.99 to $39.99 |
+| [dreamfits](https://apps.apple.com/us/app/dreamfits-try-on-any-clothes/id6744468259) | 4.8 (443) | Any clothing photo | $6.99 a week after a 3-day trial |
+| [Gensmo](https://apps.apple.com/us/app/gensmo-ai-stylist-try-on/id6636520663) | 4.7 (1,774) | Finding clothes to buy | Credits, 10 for $5 |
+| [Clothona](https://apps.apple.com/us/app/clothona-ai-clothes-changer/id6464028672) | 4.7 (214) | Trying new styles | $4.99 a week or $59.99 a year |
+| [Fits](https://apps.apple.com/us/app/fits-outfit-planner-closet/id6447482321) | 4.6 (6,146) | Planning outfits | Pro from $9.99, 5 credits for $1.99 |
+| [My Fitting Room](https://apps.apple.com/us/app/my-fitting-room/id6743954773) | 4.6 (426) | Screenshots | $9.99 a week or up to $59.99 a year |
+| [FitRoom](https://apps.apple.com/us/app/fitroom-virtual-tryon-clothes/id6739701827) | 4.6 (257) | Shoppers and small sellers | $4.99 a week or $29.99 to $39.99 a year |
+| [Dressly](https://apps.apple.com/us/app/dressly-capsule-wardrobe-plan/id6738174180) | 4.4 (34,291) | Style advice and colors | $7.99 to $11.99 a week |
+| [Doji](https://apps.apple.com/us/app/doji-try-on-designer-fashion/id6737292650) | 4.2 (194) | Designer fashion | None listed |
+
+All ten are free to download. That does not mean the try-on is free. A star rating also covers the whole app, so a closet app can score high for its closet and not for its try-on.
+
+## Which app fits what you need?
+
+### Try on clothes you already own
+
+**Alta, Fits or Dressly.** These are closet apps first. You add photos of your clothes, and the app suggests outfits. The try-on is one feature among many.
+
+Alta shows the outfit on an avatar that looks like you. Its website says it is free to use, but we found no try-on limit written there. Fits says unlimited items are free, and it sells AI credits separately.
+
+These apps ask for more work at the start, because you have to add your clothes. They pay off if you plan outfits every week.
+
+### Try on a screenshot from any store
+
+**My Fitting Room, ButtonUp or dreamfits.** You add a photo of yourself, then a picture of the clothing.
+
+Read the free part closely. ButtonUp says its free version lets you look at styles and your gallery, while Pro unlocks try-ons from your camera roll. dreamfits gives a 3-day trial, then charges $6.99 a week for 50 pictures.
+
+### Discover and shop
+
+**Gensmo or Doji.** Both mix try-on with shopping. Gensmo says it can also animate a look and dress two people in one picture. Doji makes an AI likeness from a few photos and has a browser extension.
+
+### Sell clothes
+
+**FitRoom** says it is for sellers too, with models for product pictures. If you want shoppers to see your clothes on *themselves*, you need a button on your own store instead. See [virtual dressing room for online stores](/virtual-dressing-room).
+
+## What a weekly plan really costs
+
+Weekly prices look small. Multiply by 52 before you agree.
+
+| Weekly price | If you keep it for a year |
+|---|---|
+| $4.99 | About $260 |
+| $6.99 | About $363 |
+| $9.99 | About $520 |
+| $11.99 | About $623 |
+
+The same app is often far cheaper by the year. FitRoom lists $4.99 a week, but $29.99 to $39.99 for a whole year.
+
+Starting a free trial? It usually turns into a paid plan by itself. On an iPhone, open **Settings, tap your name, then Subscriptions**, and cancel at least 24 hours before the trial ends.
+
+## What the privacy labels say
+
+You are giving these apps a photo of your body, so this matters as much as the price. Every App Store page has an **App Privacy** part, filled in by the app maker. Apple says it does not check it.
+
+| App | Data used to track you in other apps? | Photos on the label? |
+|---|---|---|
+| Alta Daily | No | Yes, linked to you |
+| ButtonUp | No | Yes, linked to you |
+| Doji | No | Yes, linked to you |
+| Gensmo | No | Yes, not linked to you |
+| Clothona | Yes | Yes, linked to you |
+| Dressly | Yes | Yes, linked to you |
+| Fits | Yes | Yes, linked to you |
+| dreamfits | Yes | Not listed |
+| FitRoom | Yes | Not listed |
+
+We could not read the label for My Fitting Room. "Not listed" does not prove anything is wrong. It means the label does not answer the question, so read the privacy policy or ask before you upload.
+
+Look for how long photos are kept and whether they train AI. Our guide to [photo safety in virtual try-on](/blog/virtual-try-on-privacy-body-photos) has the full list of questions.
+
+## Virtual try-on apps for Android
+
+Two of the ten link to Google Play from their own websites:
+
+- [FitRoom](https://play.google.com/store/apps/details?id=com.silverai.fitroom.virtualtryon)
+- [Fits](https://play.google.com/store/apps/details?id=de.lhenne.fits)
+
+Gensmo's website shows a Google Play badge too. For the others we did not find an Android version on the pages we read. Before you install one, check that the maker's name matches, because many try-on apps have nearly the same name.
+
+A browser tool avoids the problem, since it works on any phone.
+
+## When you do not need an app
+
+- **You want to test one or two items.** A browser tool is quicker. [Tryonclick](/try-on) gives you 2 try-ons with no account, and 10 more after you sign in with Google. There is no app and no weekly plan. We compared more of these in [try clothes on with no sign up](/blog/virtual-try-on-clothes-no-sign-up).
+- **You shop on Google.** Google's own "Try it on" button is free. Here is [how to try on clothes with Google](/blog/how-to-try-on-clothes-with-google).
+- **You were looking for Doppl.** Google closed it in April 2026. See the [Google Doppl alternatives](/blog/google-doppl-alternative).
+
+An app is the better choice if you want a saved closet, outfit planning or daily use. Tryonclick does not do those things.
+
+## How to test an app in five minutes
+
+1. **Use a photo you know.** Stand facing the camera in good light, with your arms a little away from your body.
+2. **Try on something you own.** This is the best test. You already know how it really looks on you.
+3. **Then try something hard.** A pattern, a long dress or a loose jacket shows the weak spots.
+4. **Check the face and hands.** If they changed, do not trust the rest of the picture.
+5. **Decide before the trial ends.** Would you use it next week? If not, cancel now.
+
+## What no app can tell you
+
+A try-on picture shows style, not size. The app has not measured you or the clothes, so a medium and a large can look the same. More on this in [is virtual try-on accurate](/blog/virtual-try-on-vs-fit-what-the-image-cant-tell-you).
+
+For the size, compare your measurements with the store's chart, or take our free [size quiz](/size-recommendation).
+
+## Common questions
+
+### What is the best free virtual try-on app for clothes?
+
+Of the ten here, Alta and Doji list nothing to buy on the App Store. Both are more than a simple try-on tool. If you want a quick picture without installing anything, a browser tool with free tries is easier.
+
+### Is there an app that lets you try on clothes using your own photo?
+
+Yes. My Fitting Room, ButtonUp, dreamfits and FitRoom all say they work from your photo. Alta and Doji build an avatar or likeness of you first.
+
+### Are virtual try-on apps safe?
+
+It depends on the app. Read the App Privacy part, check who made it, and use only your own photo. Do not upload a photo of a friend or a child.
+
+### Do virtual try-on apps show the right size?
+
+No. They show how the clothes may look. Use your measurements and the size chart for the size.
+
+Want to try it before you install anything? [See an outfit on your own photo](/try-on). The first two are free, with no account.
+`),
+  },
 ];

@@ -23,6 +23,7 @@ export const relatedReading = {
     { slug: "does-virtual-try-on-reduce-returns", title: "Does virtual try-on reduce returns?", note: "For stores: what the evidence really says." },
   ],
   clothesChanger: [
+    { slug: "best-virtual-try-on-clothes-app", title: "Best virtual try-on apps", note: "10 apps compared by price and privacy." },
     { slug: "what-is-virtual-try-on", title: "What is virtual try-on?", note: "How AI puts new clothes on a photo, step by step." },
     { slug: "virtual-try-on-clothes-no-sign-up", title: "Try clothes on with no sign up", note: "Free tools that need no account, compared." },
     { slug: "what-size-am-i-based-on-height-and-weight", title: "What size am I?", note: "Size tables by height and weight." },
@@ -64,6 +65,7 @@ export const relatedReading = {
     { slug: "what-is-a-virtual-fitting-room", title: "What is a virtual fitting room?", note: "Which try-on technology suits apparel." },
   ],
   forShoppers: [
+    { slug: "best-virtual-try-on-clothes-app", title: "Best virtual try-on apps", note: "10 apps compared by price and privacy." },
     { slug: "how-to-try-on-clothes-with-google", title: "How to try on clothes with Google", note: "Exact steps, and what to do when the button is missing." },
     { slug: "how-to-measure-yourself-for-clothes", title: "How to measure yourself for clothes", note: "Five minutes with a tape measure." },
     { slug: "virtual-try-on-vs-fit-what-the-image-cant-tell-you", title: "Try-on vs fit", note: "Use the image for look, measurements for size." },

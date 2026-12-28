@@ -128,4 +128,10 @@ export const seoTargets: Record<string, SeoTarget> = {
     metaDescription:
       "Find your clothing size from your height and weight. Charts for women's and men's tops from XS to XXL, how accurate they are, and how to check your size.",
   },
+  "best-virtual-try-on-clothes-app": {
+    focusKeyword: "best virtual try on clothes app",
+    metaTitle: "Best Virtual Try-On Clothes App: 10 Compared",
+    metaDescription:
+      "10 apps that show clothes on you, compared by rating, yearly cost and privacy label. Which work on Android, what is free, and when you need no app.",
+  },
 };
