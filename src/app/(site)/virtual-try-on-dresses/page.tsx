@@ -216,6 +216,13 @@ export default function DressTryOnPage() {
             </tbody>
           </table>
         </div>
+        <p className="mt-4 text-[15px] text-muted">
+          Looking for a gown?{" "}
+          <a href={routes.weddingTryOn} className="text-primary-500 underline underline-offset-2">
+            Try on wedding dresses
+          </a>{" "}
+          with your own photo.
+        </p>
       </Section>
 
       <Section ariaLabelledBy="fit-title" containerSize="narrow">
