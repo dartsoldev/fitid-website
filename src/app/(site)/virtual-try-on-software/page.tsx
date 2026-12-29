@@ -145,7 +145,11 @@ export default function VirtualTryOnSoftwarePage() {
           <a href={routes.compareGenlook} className={link}>
             GenLook vs Tryonclick
           </a>{" "}
-          in detail.
+          in detail. Have a developer? Read about{" "}
+          <a href={routes.compareFashn} className={link}>
+            FASHN AI pricing
+          </a>
+          .
         </p>
       </Section>
 

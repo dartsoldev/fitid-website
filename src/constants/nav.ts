@@ -69,6 +69,7 @@ export const footerColumns: FooterColumn[] = [
       { label: "Virtual Dressing Room", href: routes.dressingRoom },
       { label: "Return Rate Calculator", href: routes.returnRateCalculator },
       { label: "GenLook Alternative", href: routes.compareGenlook },
+      { label: "FASHN AI Pricing", href: routes.compareFashn },
       { label: "Add to Your Store", href: routes.install },
       { label: "Demo Store", href: routes.demoStore },
       { label: "Store Dashboard", href: routes.dashboard },
