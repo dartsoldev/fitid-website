@@ -140,4 +140,10 @@ export const seoTargets: Record<string, SeoTarget> = {
     metaDescription:
       "10 apps that show clothes on you, compared by rating, yearly cost and privacy label. Which work on Android, what is free, and when you need no app.",
   },
+  "best-virtual-try-on-app-for-shopify": {
+    focusKeyword: "best virtual try on app for shopify",
+    metaTitle: "Best Virtual Try-On App for Shopify (2027)",
+    metaDescription:
+      "8 Shopify try-on apps compared: GenLook, Antla, AI Frame and more. Real cost at 100, 300 and 1,000 try-ons, reviews, size help and the best pick for you.",
+  },
 };

@@ -36,6 +36,7 @@ export const relatedReading = {
     { slug: "how-to-make-a-size-chart-for-your-clothing-brand", title: "How to make a size chart", note: "Six steps, with a free template." },
   ],
   software: [
+    { slug: "best-virtual-try-on-app-for-shopify", title: "Best virtual try-on app for Shopify", note: "8 apps compared by real monthly cost." },
     { slug: "how-much-does-virtual-try-on-cost", title: "How much does virtual try-on cost?", note: "Real 2026 prices at 100, 300 and 1,000 try-ons." },
     { slug: "virtual-try-on-for-shopify-stores", title: "Virtual try-on for Shopify stores", note: "A checklist before you install any app." },
     { slug: "does-virtual-try-on-reduce-returns", title: "Does virtual try-on reduce returns?", note: "What the studies really show." },
@@ -74,6 +75,7 @@ export const relatedReading = {
     { slug: "virtual-try-on-privacy-body-photos", title: "How shopper photos should be handled", note: "The questions your customers will ask you." },
   ],
   shopify: [
+    { slug: "best-virtual-try-on-app-for-shopify", title: "Best virtual try-on app for Shopify", note: "8 apps compared by real monthly cost." },
     { slug: "virtual-try-on-for-shopify-stores", title: "Virtual try-on for Shopify stores", note: "What to check before installing an app." },
     { slug: "what-is-a-virtual-fitting-room", title: "What is a virtual fitting room?", note: "Which try-on technology suits apparel." },
   ],

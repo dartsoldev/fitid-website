@@ -26,6 +26,7 @@ export const shareCards: Record<string, ShareCard> = {
   [routes.tryOn]: { headline: "Try clothes on your photo, free", label: "2 free, no account", art: floral },
   [routes.dressTryOn]: { headline: "See the dress on you first", label: "Dress try-on", art: dress },
   [routes.dressingRoom]: { headline: "A virtual dressing room for your store", label: "For online stores", art: dress },
+  [routes.tryClothesOnline]: { headline: "Try on clothes online before you buy", label: "Free try-on", art: floral },
   [routes.clothesChanger]: { headline: "Change your outfit in a photo", label: "AI clothes changer", art: looks },
   [routes.weddingTryOn]: { headline: "See the wedding dress on you first", label: "Bridal try-on", art: drawing("bridal-try-on") },
   [routes.formalTryOn]: { headline: "See the formal dress on you first", label: "Formal and prom", art: drawing("formal-dress-try-on") },
