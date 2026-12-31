@@ -149,7 +149,11 @@ export default function VirtualTryOnSoftwarePage() {
           <a href={routes.compareAntla} className={link}>
             Antla vs Tryonclick
           </a>{" "}
-          in detail. Have a developer? Read about{" "}
+          in detail. On WordPress? See{" "}
+          <a href={routes.wordpressPlugin} className={link}>
+            8 try-on plugins for WordPress
+          </a>
+          . Have a developer? Read about{" "}
           <a href={routes.compareFashn} className={link}>
             FASHN AI pricing
           </a>

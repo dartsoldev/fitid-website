@@ -79,6 +79,7 @@ export const footerColumns: FooterColumn[] = [
       { label: "Store Dashboard", href: routes.dashboard },
       { label: "Shopify", href: routes.shopify },
       { label: "WooCommerce", href: routes.woocommerce },
+      { label: "WordPress Try-On Plugins", href: routes.wordpressPlugin },
       { label: "Developers", href: routes.developers },
     ],
   },

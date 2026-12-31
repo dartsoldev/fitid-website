@@ -32,6 +32,7 @@ export const shareCards: Record<string, ShareCard> = {
   [routes.formalTryOn]: { headline: "See the formal dress on you first", label: "Formal and prom", art: drawing("formal-dress-try-on") },
   [routes.tryOnSoftware]: { headline: "Virtual try-on software for clothing stores", label: "For online stores", art: garment },
   [routes.compareGenlook]: { headline: "GenLook vs Tryonclick: prices and features", label: "Compare", art: drawing("try-on-cost") },
+  [routes.wordpressPlugin]: { headline: "8 WordPress try-on plugins compared", label: "WordPress", art: drawing("wordpress-try-on-plugin") },
   [routes.compareAntla]: { headline: "Antla vs Tryonclick: prices and features", label: "Compare", art: drawing("best-shopify-try-on-apps") },
   [routes.compareFittingRoomMirror]: { headline: "Virtual fitting room vs AR mirror", label: "Compare", art: drawing("virtual-try-on-guide") },
   [routes.compareFashn]: { headline: "FASHN AI pricing in plain words", label: "Compare", art: drawing("try-on-cost") },

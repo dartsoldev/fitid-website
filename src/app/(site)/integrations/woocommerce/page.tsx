@@ -106,6 +106,11 @@ export default function WooCommerceIntegrationPage() {
         <>
           The Tryonclick WooCommerce plugin is <strong>planned</strong> and is not yet published to the WordPress plugin
           directory. The features above are our intended design and may change before release. The script line above works on WooCommerce today.
+          Want a plugin now? See{" "}
+          <a href={routes.wordpressPlugin} className="text-primary-500 underline underline-offset-2">
+            8 WordPress try-on plugins compared
+          </a>
+          .
         </>
       }
     />
