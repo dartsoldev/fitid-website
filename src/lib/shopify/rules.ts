@@ -10,6 +10,7 @@
  * - Shopify tells /api/shopify/webhooks when the app is removed and when shop data must be deleted.
  */
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { PAID_PLAN_IDS, storePlans, type PaidPlanId } from "@/lib/stores/rules";
 
 /** The Admin API version this app talks to. Keep it the same as in shopify.app.toml. */
 export const SHOPIFY_API_VERSION = "2026-10";
@@ -87,4 +88,34 @@ export function verifySessionToken(token: unknown, apiKey: string, secret: strin
 /** The page /shopify may only be shown inside this shop's Shopify admin. */
 export function adminFrameAncestors(shop: string | null): string {
   return shop ? `https://${shop} https://admin.shopify.com` : "https://admin.shopify.com";
+}
+
+/**
+ * Shopify Billing. Paid plans in the Shopify App Store must be charged through Shopify, which adds
+ * them to the shop's own Shopify bill. Same three plans and prices as on tryonclick.com/pricing.
+ * The subscription's name is how we know which plan it is, so do not rename these once live.
+ */
+export function shopifyPlanName(plan: PaidPlanId): string {
+  return `Tryonclick ${storePlans()[plan].name}`;
+}
+
+export interface ShopifySubscription {
+  id: string;
+  name: string;
+  status: string;
+}
+
+/** The paid plan behind the shop's active subscription, or null when it has none (the free plan). */
+export function planFromSubscriptions(subscriptions: ShopifySubscription[]): { plan: PaidPlanId; subscription: ShopifySubscription } | null {
+  for (const subscription of subscriptions) {
+    if (subscription.status !== "ACTIVE") continue;
+    const plan = PAID_PLAN_IDS.find((id) => shopifyPlanName(id) === subscription.name);
+    if (plan) return { plan, subscription };
+  }
+  return null;
+}
+
+/** Where Shopify sends the owner after they approve (or decline) a plan: back into the app. */
+export function billingReturnUrl(shop: string, apiKey: string): string {
+  return `https://${shop}/admin/apps/${apiKey}`;
 }

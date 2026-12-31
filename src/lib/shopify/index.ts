@@ -1,9 +1,9 @@
 import "server-only";
 import { HttpError } from "@/lib/admin/auth/errors";
 import { logger } from "@/lib/logger";
-import { storePlans, toPublicStore, upsertShopifyStore, type PublicStore } from "@/lib/stores";
+import { findShopifyStore, isPaidPlan, PAID_PLAN_IDS, setShopifyPlan, storePlans, toPublicStore, upsertShopifyStore, type PaidPlanId, type PublicStore, type StorePlanId } from "@/lib/stores";
 import { monthUsage, storeScope } from "@/lib/usage";
-import { KEY_METAFIELD, SHOPIFY_API_VERSION, verifySessionToken, type SessionClaims } from "./rules";
+import { billingReturnUrl, KEY_METAFIELD, planFromSubscriptions, SHOPIFY_API_VERSION, shopifyPlanName, verifySessionToken, type SessionClaims, type ShopifySubscription } from "./rules";
 
 export * from "./rules";
 
@@ -82,16 +82,25 @@ async function adminGraphql<T>(shop: string, token: string, query: string, varia
 
 const SHOP_QUERY = `query TryonclickShop {
   shop { name myshopifyDomain primaryDomain { host } }
-  currentAppInstallation { id }
+  currentAppInstallation { id activeSubscriptions { id name status } }
 }`;
 
 const SET_KEY = `mutation TryonclickKey($metafields: [MetafieldsSetInput!]!) {
   metafieldsSet(metafields: $metafields) { userErrors { field message } }
 }`;
 
+export interface ShopifyPlanOption {
+  id: StorePlanId;
+  name: string;
+  priceCents: number;
+  monthlyTryOns: number | null;
+  current: boolean;
+}
+
 export interface ShopifyAppState {
   shop: string;
   store: PublicStore;
+  plans: ShopifyPlanOption[];
   tryOnsThisMonth: number;
   monthlyTryOns: number | null;
   /** Opens the theme editor on a product page with our block ready to add. */
@@ -107,10 +116,17 @@ export async function linkShop(sessionToken: string, claims: SessionClaims): Pro
   const token = await accessToken(shop, sessionToken);
   const info = await adminGraphql<{
     shop: { name: string; myshopifyDomain: string; primaryDomain: { host: string } | null };
-    currentAppInstallation: { id: string };
+    currentAppInstallation: { id: string; activeSubscriptions: ShopifySubscription[] };
   }>(shop, token, SHOP_QUERY);
   const domains = [info.shop.primaryDomain?.host, info.shop.myshopifyDomain, shop].filter((item): item is string => Boolean(item));
-  const store = await upsertShopifyStore(shop, { name: info.shop.name, domains });
+  let store = await upsertShopifyStore(shop, { name: info.shop.name, domains });
+  // Shopify's bill is the truth: a paid plan only while its subscription is active.
+  const paid = planFromSubscriptions(info.currentAppInstallation.activeSubscriptions ?? []);
+  const plan: StorePlanId = paid ? paid.plan : "early_access";
+  if (store.plan !== plan || store.shopifySubscriptionId !== paid?.subscription.id) {
+    await setShopifyPlan(shop, { plan, subscriptionId: paid?.subscription.id ?? null, status: paid ? "active" : null });
+    store = { ...store, plan, shopifySubscriptionId: paid?.subscription.id };
+  }
   const saved = await adminGraphql<{ metafieldsSet: { userErrors: { field: string[]; message: string }[] } }>(shop, token, SET_KEY, {
     metafields: [{ ownerId: info.currentAppInstallation.id, namespace: KEY_METAFIELD.namespace, key: KEY_METAFIELD.key, type: "single_line_text_field", value: store.key }],
   });
@@ -118,12 +134,98 @@ export async function linkShop(sessionToken: string, claims: SessionClaims): Pro
     logger.warn("shopify_key_not_saved", { shop, errors: saved.metafieldsSet.userErrors });
     throw new HttpError(502, "We could not give your theme its key. Please reload the page.");
   }
-  const plan = storePlans()[store.plan] ?? storePlans().early_access;
+  const plans = storePlans();
+  const current = plans[store.plan] ?? plans.early_access;
   return {
     shop,
     store: toPublicStore(store),
+    plans: (["early_access", ...PAID_PLAN_IDS] as StorePlanId[]).map((id) => ({
+      id,
+      name: plans[id].name,
+      priceCents: plans[id].priceCents,
+      monthlyTryOns: plans[id].monthlyTryOns,
+      current: id === store.plan,
+    })),
     tryOnsThisMonth: await monthUsage(storeScope(store._id.toHexString())),
-    monthlyTryOns: plan.monthlyTryOns,
+    monthlyTryOns: current.monthlyTryOns,
     themeEditorUrl: `https://${shop}/admin/themes/current/editor?template=product&addAppBlockId=${encodeURIComponent(`${requireConfig().apiKey}/try-on-button`)}&target=mainSection`,
   };
+}
+
+/**
+ * Test charges cost nothing and are needed on development stores and during Shopify's review.
+ * Set SHOPIFY_BILLING_TEST=false in Vercel only when the app is approved and real shops pay.
+ */
+function testCharges(): boolean {
+  return process.env.SHOPIFY_BILLING_TEST?.trim().toLowerCase() !== "false";
+}
+
+const CREATE_SUBSCRIPTION = `mutation TryonclickPlan($name: String!, $returnUrl: URL!, $test: Boolean, $lineItems: [AppSubscriptionLineItemInput!]!) {
+  appSubscriptionCreate(name: $name, returnUrl: $returnUrl, test: $test, lineItems: $lineItems) {
+    confirmationUrl
+    userErrors { field message }
+  }
+}`;
+
+const CANCEL_SUBSCRIPTION = `mutation TryonclickCancel($id: ID!) {
+  appSubscriptionCancel(id: $id) { userErrors { field message } }
+}`;
+
+const ACTIVE_SUBSCRIPTIONS = `query TryonclickSubscriptions { currentAppInstallation { activeSubscriptions { id name status } } }`;
+
+/**
+ * Change plan. A paid plan returns Shopify's approval page: the owner approves the charge there, and
+ * Shopify sends them back to the app, which then reads the new subscription. Choosing the free plan
+ * cancels the paid subscription at once (Shopify credits the unused days to the shop).
+ */
+export async function changePlan(sessionToken: string, claims: SessionClaims, plan: unknown): Promise<{ confirmationUrl: string | null }> {
+  const { shop } = claims;
+  if (plan !== "early_access" && !isPaidPlan(plan)) throw new HttpError(400, "Unknown plan.");
+  const token = await accessToken(shop, sessionToken);
+  const active = await adminGraphql<{ currentAppInstallation: { activeSubscriptions: ShopifySubscription[] } }>(shop, token, ACTIVE_SUBSCRIPTIONS);
+  const paid = planFromSubscriptions(active.currentAppInstallation.activeSubscriptions ?? []);
+
+  if (plan === "early_access") {
+    if (paid) {
+      const result = await adminGraphql<{ appSubscriptionCancel: { userErrors: { message: string }[] } }>(shop, token, CANCEL_SUBSCRIPTION, { id: paid.subscription.id });
+      if (result.appSubscriptionCancel.userErrors.length) {
+        logger.warn("shopify_cancel_failed", { shop, errors: result.appSubscriptionCancel.userErrors });
+        throw new HttpError(502, "Shopify did not cancel the plan. Please try again.");
+      }
+    }
+    await setShopifyPlan(shop, { plan: "early_access", subscriptionId: null, status: null });
+    return { confirmationUrl: null };
+  }
+
+  const chosen: PaidPlanId = plan;
+  if (paid?.plan === chosen) return { confirmationUrl: null };
+  const price = storePlans()[chosen].priceCents / 100;
+  // A new subscription replaces the old one once the owner approves it.
+  const result = await adminGraphql<{ appSubscriptionCreate: { confirmationUrl: string | null; userErrors: { message: string }[] } }>(shop, token, CREATE_SUBSCRIPTION, {
+    name: shopifyPlanName(chosen),
+    returnUrl: billingReturnUrl(shop, requireConfig().apiKey),
+    test: testCharges(),
+    lineItems: [{ plan: { appRecurringPricingDetails: { price: { amount: price.toFixed(2), currencyCode: "USD" }, interval: "EVERY_30_DAYS" } } }],
+  });
+  const created = result.appSubscriptionCreate;
+  if (created.userErrors.length || !created.confirmationUrl) {
+    logger.warn("shopify_subscription_failed", { shop, errors: created.userErrors });
+    throw new HttpError(502, "Shopify did not start the plan. Please try again.");
+  }
+  return { confirmationUrl: created.confirmationUrl };
+}
+
+/** The "app_subscriptions/update" message: keep the store's plan in step even if the owner never reopens the app. */
+export async function applySubscriptionUpdate(shop: string, payload: unknown): Promise<void> {
+  const sub = (payload as { app_subscription?: { admin_graphql_api_id?: unknown; name?: unknown; status?: unknown } } | null)?.app_subscription;
+  if (!sub || typeof sub.admin_graphql_api_id !== "string" || typeof sub.name !== "string" || typeof sub.status !== "string") return;
+  const update = { id: sub.admin_graphql_api_id, name: sub.name, status: sub.status.toUpperCase() };
+  const paid = planFromSubscriptions([update]);
+  if (paid) {
+    await setShopifyPlan(shop, { plan: paid.plan, subscriptionId: update.id, status: "active" });
+    return;
+  }
+  // Only a change to the subscription we hold can end the paid plan (an old, replaced one cannot).
+  const store = await findShopifyStore(shop);
+  if (store?.shopifySubscriptionId === update.id) await setShopifyPlan(shop, { plan: "early_access", subscriptionId: null, status: null });
 }

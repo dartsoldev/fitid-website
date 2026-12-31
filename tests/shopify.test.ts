@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
-import { adminFrameAncestors, cleanShopDomain, verifySessionToken, verifyWebhook } from "../src/lib/shopify/rules";
+import { adminFrameAncestors, billingReturnUrl, cleanShopDomain, planFromSubscriptions, shopifyPlanName, verifySessionToken, verifyWebhook } from "../src/lib/shopify/rules";
 
 const KEY = "test-client-id";
 const SECRET = "test-client-secret";
@@ -75,5 +75,32 @@ describe("Shopify webhook signature", () => {
     assert.equal(verifyWebhook(body, signature, "other-secret"), false);
     assert.equal(verifyWebhook(body, null, SECRET), false);
     assert.equal(verifyWebhook(body, signature, ""), false);
+  });
+});
+
+describe("Shopify Billing plans", () => {
+  it("names each paid plan after the website's plans", () => {
+    assert.equal(shopifyPlanName("starter"), "Tryonclick Starter");
+    assert.equal(shopifyPlanName("growth"), "Tryonclick Growth");
+    assert.equal(shopifyPlanName("pro"), "Tryonclick Pro");
+  });
+
+  it("finds the plan of the active subscription only", () => {
+    const found = planFromSubscriptions([
+      { id: "gid://shopify/AppSubscription/1", name: "Tryonclick Starter", status: "CANCELLED" },
+      { id: "gid://shopify/AppSubscription/2", name: "Tryonclick Growth", status: "ACTIVE" },
+    ]);
+    assert.equal(found?.plan, "growth");
+    assert.equal(found?.subscription.id, "gid://shopify/AppSubscription/2");
+  });
+
+  it("means the free plan when nothing is active or the name is not ours", () => {
+    assert.equal(planFromSubscriptions([]), null);
+    assert.equal(planFromSubscriptions([{ id: "1", name: "Tryonclick Pro", status: "PENDING" }]), null);
+    assert.equal(planFromSubscriptions([{ id: "1", name: "Other App Gold", status: "ACTIVE" }]), null);
+  });
+
+  it("sends the owner back into the app after approving", () => {
+    assert.equal(billingReturnUrl("cool-shirts.myshopify.com", "abc123"), "https://cool-shirts.myshopify.com/admin/apps/abc123");
   });
 });

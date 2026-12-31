@@ -23,6 +23,8 @@ export interface StoreDoc {
   ownerId?: ObjectId;
   /** Set for stores made by the Shopify app: "shop-name.myshopify.com". */
   shopifyShop?: string;
+  /** The Shopify Billing subscription behind a paid plan (Shopify stores only). */
+  shopifySubscriptionId?: string;
   name: string;
   domains: string[];
   key: string;
@@ -228,6 +230,20 @@ export async function upsertShopifyStore(shop: string, input: { name: string; do
 
 export async function findShopifyStore(shop: string): Promise<StoreDoc | null> {
   return (await storesCollection()).findOne({ shopifyShop: shop });
+}
+
+/**
+ * Shopify Billing decides the plan of a Shopify store: a paid plan while its subscription is active,
+ * otherwise the free plan. Called on each visit to the app and when Shopify reports a change.
+ */
+export async function setShopifyPlan(shop: string, input: { plan: StorePlanId; subscriptionId: string | null; status: string | null }): Promise<void> {
+  const set: Partial<StoreDoc> = { plan: input.plan, updatedAt: new Date() };
+  const unset: Record<string, ""> = {};
+  if (input.subscriptionId) set.shopifySubscriptionId = input.subscriptionId;
+  else unset.shopifySubscriptionId = "";
+  if (input.status) set.subscriptionStatus = input.status;
+  else unset.subscriptionStatus = "";
+  await (await storesCollection()).updateOne({ shopifyShop: shop }, { $set: set, ...(Object.keys(unset).length ? { $unset: unset } : {}) });
 }
 
 /** The app was removed: the button stops at once. The store is kept until Shopify asks us to delete the shop's data. */

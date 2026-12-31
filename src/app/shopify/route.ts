@@ -64,6 +64,13 @@ function page(apiKey: string): string {
   .badge { display: inline-block; border-radius: 8px; padding: 1px 8px; font-size: 12px; font-weight: 600; background: #cdfee1; color: #0c5132; }
   .badge.off { background: #ffe0db; color: #8e1f0b; }
   .error { color: #8e1f0b; }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 8px; }
+  .plan { border: 1px solid #e3e3e3; border-radius: 10px; padding: 12px; }
+  .plan.current { border-color: #303030; box-shadow: inset 0 0 0 1px #303030; }
+  .plan b { display: block; font-size: 15px; }
+  .plan .price { font-size: 18px; font-weight: 700; margin: 4px 0; }
+  .plan .button { margin-top: 8px; width: 100%; }
+  .plan .button[disabled] { background: #e3e3e3; color: #616161; cursor: default; }
   a { color: #005bd3; }
   code { background: #f1f1f1; border-radius: 4px; padding: 1px 5px; font-size: 13px; }
 </style>
@@ -80,6 +87,12 @@ function page(apiKey: string): string {
         <div class="stat"><span class="muted">Try-ons this month</span><b id="used">0</b></div>
         <div class="stat"><span class="muted">Plan</span><b id="plan">Free</b></div>
       </div>
+    </div>
+    <div class="card">
+      <h2>Plan</h2>
+      <p class="muted">Paid plans are added to your Shopify bill every 30 days. You can change or cancel at any time here.</p>
+      <div id="plans" class="plans"></div>
+      <p id="plan-error" class="error" hidden></p>
     </div>
     <div class="card">
       <h2>Add the button to your product page</h2>
@@ -113,27 +126,78 @@ function page(apiKey: string): string {
     fail("Please open Tryonclick from your Shopify admin (Apps > Tryonclick).");
     return;
   }
-  window.shopify.idToken().then(function (token) {
-    return fetch("/api/shopify/session", { method: "POST", headers: { Authorization: "Bearer " + token } });
-  }).then(function (response) {
-    return response.json().then(function (data) {
-      if (!response.ok) throw new Error(data && data.error ? data.error : "Something went wrong. Please reload the page.");
-      return data;
+  function call(path, body) {
+    return window.shopify.idToken().then(function (token) {
+      return fetch(path, {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify(body || {}),
+      });
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (!response.ok) throw new Error(data && data.error ? data.error : "Something went wrong. Please reload the page.");
+        return data;
+      });
     });
-  }).then(function (data) {
+  }
+  function money(cents) { return cents ? "$" + (cents / 100).toFixed(2) + " / 30 days" : "Free"; }
+  function showPlans(plans) {
+    var box = document.getElementById("plans");
+    var planError = document.getElementById("plan-error");
+    box.innerHTML = "";
+    plans.forEach(function (plan) {
+      var card = document.createElement("div");
+      card.className = "plan" + (plan.current ? " current" : "");
+      var name = document.createElement("b");
+      name.textContent = plan.name;
+      var price = document.createElement("div");
+      price.className = "price";
+      price.textContent = money(plan.priceCents);
+      var limit = document.createElement("div");
+      limit.className = "muted";
+      limit.textContent = plan.monthlyTryOns ? plan.monthlyTryOns + " try-ons a month" : "No monthly cap while in early access";
+      var button = document.createElement("button");
+      button.className = "button";
+      button.type = "button";
+      button.textContent = plan.current ? "Your plan" : plan.priceCents ? "Choose " + plan.name : "Switch to free";
+      button.disabled = plan.current;
+      button.addEventListener("click", function () {
+        if (!plan.priceCents && !window.confirm("Cancel your paid plan and switch to the free plan?")) return;
+        button.disabled = true;
+        button.textContent = "One moment…";
+        planError.hidden = true;
+        call("/api/shopify/billing", { plan: plan.id }).then(function (result) {
+          // Shopify's own page asks the owner to approve the charge, then sends them back here.
+          if (result.confirmationUrl) window.open(result.confirmationUrl, "_top");
+          else load();
+        }).catch(function (error) {
+          planError.textContent = error.message;
+          planError.hidden = false;
+          load();
+        });
+      });
+      card.appendChild(name);
+      card.appendChild(price);
+      card.appendChild(limit);
+      card.appendChild(button);
+      box.appendChild(card);
+    });
+  }
+  function load() { return call("/api/shopify/session").then(show).catch(function (error) { fail(error && error.message ? error.message : "Something went wrong. Please reload the page."); }); }
+  function show(data) {
     statusBox.hidden = true;
     document.getElementById("app").hidden = false;
     document.getElementById("used").textContent = String(data.tryOnsThisMonth) + (data.monthlyTryOns ? " of " + data.monthlyTryOns : "");
     document.getElementById("plan").textContent = data.store.planName;
     document.getElementById("editor").href = data.themeEditorUrl;
+    showPlans(data.plans || []);
     if (data.store.status !== "active") {
       var badge = document.getElementById("badge");
       badge.textContent = "Paused";
       badge.className = "badge off";
     }
-  }).catch(function (error) {
-    fail(error && error.message ? error.message : "Something went wrong. Please reload the page.");
-  });
+  }
+  load();
 })();
 </script>
 </body>
