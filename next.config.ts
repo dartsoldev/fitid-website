@@ -80,7 +80,7 @@ const embedHeaders = [
  * components/tools/FaceShapeDetector.tsx) and its model from Google's public file server.
  * 'wasm-unsafe-eval' lets the browser run that engine; it does not allow eval of text.
  */
-const FACE_TOOL_PATHS = ["tools/face-shape-detector"];
+const FACE_TOOL_PATHS = ["tools/face-shape-detector", "tools/glasses-try-on"];
 const faceCsp = csp
   .replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net")
   .replace("connect-src 'self'", "connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com");

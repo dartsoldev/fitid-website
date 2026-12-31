@@ -89,8 +89,8 @@ export default function PrivacyPage() {
                 keys.
               </p>
               <p>
-                <strong>Face tools.</strong> The face shape detector measures your photo inside your browser. The photo
-                is not sent to us and is not saved. The first time you use it, your browser downloads the face-tracking
+                <strong>Face tools.</strong> The face shape detector and the glasses try-on work on your photo inside your browser. The photo
+                is not sent to us and is not saved. The first time you use one, your browser downloads the face-tracking
                 files from Google and jsDelivr, which, like any website you load a file from, see your IP address.
               </p>
               <p>
