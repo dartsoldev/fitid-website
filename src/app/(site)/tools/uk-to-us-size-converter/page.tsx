@@ -91,7 +91,11 @@ export default function UkToUsSizesPage() {
         <SizeConverter start={{ kind: "women", region: "uk", size: "14" }} />
         <HonestyNote className="mt-6" title="Use it as a starting point">
           These are the usual equivalents. Brands do not all follow them, and some differ by a whole size, so check the brand&apos;s own chart. This page
-          is for clothes, not shoes.
+          is for clothes, not shoes. Going the other way? Use the{" "}
+          <a href={routes.usToUkSizes} className={link}>
+            US to UK size converter
+          </a>
+          .
         </HonestyNote>
       </Section>
 

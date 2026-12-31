@@ -65,6 +65,23 @@ export default function SizeConverterPage() {
           </a>{" "}
           gives you an estimate.
         </HonestyNote>
+        <nav aria-label="Size converters for one direction" className="mt-6">
+          <p className="text-sm font-semibold text-ink">Converting in one direction?</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {[
+              { label: "UK to US sizes", href: routes.ukToUsSizes },
+              { label: "US to UK sizes", href: routes.usToUkSizes },
+              { label: "UK to EU sizes", href: routes.ukToEuSizes },
+              { label: "EU to US sizes", href: routes.euToUsSizes },
+            ].map((item) => (
+              <li key={item.href}>
+                <a href={item.href} className="inline-flex h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-medium text-ink hover:border-primary-300 hover:text-primary-500">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </Section>
 
       <Section tone="surface" ariaLabelledBy="charts-title">
