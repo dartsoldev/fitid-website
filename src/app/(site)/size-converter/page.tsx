@@ -76,6 +76,7 @@ export default function SizeConverterPage() {
               { label: "Jeans sizes", href: routes.jeansSizes },
               { label: "cm to inches", href: routes.cmToInches },
               { label: "Dress size calculator", href: routes.dressSizeCalculator },
+              { label: "Shirt size calculator", href: routes.shirtSizeCalculator },
               { label: "Men's sizes", href: routes.mensSizes },
             ].map((item) => (
               <li key={item.href}>
