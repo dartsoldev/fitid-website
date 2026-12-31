@@ -134,6 +134,12 @@ export const seoTargets: Record<string, SeoTarget> = {
     metaDescription:
       "Use Google's free 'Try it on' button in Search, with a selfie or in Chrome. Exact steps, best photo, how to delete it, and fixes if the button is missing.",
   },
+  "mens-shirt-size-by-height-and-weight": {
+    focusKeyword: "men's shirt size by height and weight",
+    metaTitle: "Men's Shirt Size by Height and Weight Chart",
+    metaDescription:
+      "Find your shirt size from your height and weight. Men's charts from S to 3XL, answers for 180, 200, 250 and 300 pounds, and when to buy a tall size.",
+  },
   "what-dress-size-am-i-based-on-height-and-weight": {
     focusKeyword: "what dress size am i based on height and weight",
     metaTitle: "What Dress Size Am I? Height and Weight Chart",

@@ -931,6 +931,160 @@ Found something without the button? [Try it on with Tryonclick](/try-on).
 `),
   },
   {
+    slug: "mens-shirt-size-by-height-and-weight",
+    title: "Men's Shirt Size by Height and Weight: S to 3XL Chart",
+    excerpt:
+      "Find your height and see which weights usually wear S, M, L, XL and XXL. Plus answers for 180, 200, 250 and 300 pounds, when to buy a tall size, and how to check with one measurement.",
+    category: "Fit & Sizing",
+    tags: ["men's shirt size", "height and weight", "size chart", "shoppers"],
+    featuredImage: "/images/blog/mens-shirt-size-height-weight.svg",
+    featuredImageAlt: "Drawing of a shirt next to a height ruler, with a line across the chest and the sizes M, L and XL with L chosen",
+    publishedAt: "2027-01-01",
+    focusKeyword: "men's shirt size by height and weight",
+    content: md(`
+A man who is 5'10" and 170 pounds usually wears a **medium** shirt. At 5'10" and 200 pounds, it is usually a **large**. At 6'0" and 230 pounds, it is usually an **XL**. Find your own height in the chart below.
+
+> **The short answer:** find your height, then the box with your weight. If you are within about 5 pounds of the next box, both sizes can fit. One chest measurement will settle it.
+
+Want an answer for your exact numbers? Use our free [size calculator by height and weight](/tools/size-calculator-height-weight).
+
+## Men's shirt size chart by height
+
+Find your height on the left. Each box shows the weights, in pounds, that usually wear that size.
+
+| Height | S | M | L | XL | XXL |
+|---|---|---|---|---|---|
+| 5'6" | 120–⁠140 | 140–⁠165 | 165–⁠190 | 190–⁠225 | 225–⁠265 |
+| 5'7" | 120–⁠140 | 140–⁠170 | 170–⁠195 | 195–⁠230 | 230–⁠270 |
+| 5'8" | 125–⁠145 | 145–⁠175 | 175–⁠200 | 200–⁠235 | 235–⁠280 |
+| 5'9" | 125–⁠145 | 145–⁠175 | 175–⁠205 | 205–⁠240 | 240–⁠285 |
+| 5'10" | 125–⁠150 | 150–⁠180 | 180–⁠205 | 205–⁠245 | 245–⁠290 |
+| 5'11" | 130–⁠150 | 150–⁠185 | 185–⁠210 | 210–⁠250 | 250–⁠300 |
+| 6'0" | 130–⁠155 | 155–⁠190 | 190–⁠215 | 215–⁠260 | 260–⁠305 |
+| 6'1" | 135–⁠155 | 155–⁠190 | 190–⁠220 | 220–⁠265 | 265–⁠310 |
+| 6'2" | 135–⁠160 | 160–⁠195 | 195–⁠225 | 225–⁠270 | 270–⁠320 |
+| 6'3" | 135–⁠160 | 160–⁠200 | 200–⁠230 | 230–⁠275 | 275–⁠325 |
+| 6'4" | 140–⁠165 | 165–⁠200 | 200–⁠235 | 235–⁠280 | 280–⁠330 |
+
+Below the S column, look at XS. Above the XXL column, look at 3XL.
+
+## Men's shirt size chart by weight
+
+The same chart the other way around, with more sizes. "M or L" means you are close to the line between the two.
+
+| Weight | 5'4" | 5'6" | 5'8" | 5'10" | 6'0" | 6'2" | 6'4" | 6'6" |
+|---|---|---|---|---|---|---|---|---|
+| 130 lb | S or M | S | S | XS or S | XS or S | XS or S | XS | XS |
+| 140 lb | M | S or M | S or M | S | S | S | XS or S | XS or S |
+| 150 lb | M | M | M | S or M | S or M | S | S | S |
+| 160 lb | M or L | M | M | M | M | S or M | S or M | S |
+| 170 lb | L | L | M or L | M | M | M | M | S or M |
+| 180 lb | L or XL | L | L | M or L | M | M | M | M |
+| 190 lb | XL | L or XL | L | L | M or L | M or L | M | M |
+| 200 lb | XL | XL | L or XL | L | L | L | M or L | M |
+| 210 lb | XL | XL | XL | L or XL | L | L | L | M or L |
+| 220 lb | XXL | XL | XL | XL | XL | L or XL | L | L |
+| 230 lb | XXL | XXL | XL | XL | XL | XL | L or XL | L |
+| 240 lb | XXL | XXL | XXL | XL | XL | XL | XL | L or XL |
+| 250 lb | XXL or 3XL | XXL | XXL | XL or XXL | XL | XL | XL | XL |
+| 260 lb | 3XL | XXL | XXL | XXL | XL or XXL | XL | XL | XL |
+| 270 lb | 3XL | 3XL | XXL | XXL | XXL | XL or XXL | XL | XL |
+| 280 lb | 3XL | 3XL | XXL or 3XL | XXL | XXL | XXL | XL or XXL | XL |
+
+Both charts are for T-shirts, polos, sweatshirts and casual shirts with letter sizes.
+
+## Do you need a tall size?
+
+Weight changes the width of a shirt. Height changes the length. Many shirts fit a tall man in the chest and still end too high.
+
+In Nike's chart, regular sizes are for men from 5'7" to 6'0". Tall sizes are for men from 6'0" to 6'5". The chest is the same, but the body is **1.75 inches longer**, and the sleeves change too.
+
+- **Under 5'7":** a regular shirt may be long. Look for "short" sizes or a shorter cut.
+- **5'7" to 6'0":** regular sizes should be fine.
+- **Over 6'0":** try a tall size first, such as "L Tall" or "LT".
+
+Do not buy a bigger size only to get more length. The shoulders and the body will be too wide.
+
+## Check with one measurement
+
+Your chest decides your shirt size. It takes one minute.
+
+1. Wrap a soft tape around the fullest part of your chest, under your arms.
+2. Keep it level and let your arms hang down. Do not pull it tight.
+3. Find the number here. These are Nike's sizes:
+
+| Size | Chest | Waist |
+|---|---|---|
+| S | 35 to 37.5 in | 29 to 32 in |
+| M | 37.5 to 41 in | 32 to 35 in |
+| L | 41 to 44 in | 35 to 38 in |
+| XL | 44 to 48.5 in | 38 to 43 in |
+| XXL | 48.5 to 53.5 in | 43 to 47.5 in |
+| 3XL | 53.5 to 58 in | 47.5 to 52.5 in |
+
+Source: [Nike men's tops chart](https://www.nike.com/size-fit/mens_tops_alpha), read on January 1, 2027.
+
+If your waist needs a bigger size than your chest, go with your waist. The shirt has to close over your stomach too.
+
+## When the chart is wrong for you
+
+- **You lift weights.** A big chest and wide shoulders can move you up a size.
+- **You carry weight at your stomach.** Your chest may say L while your waist says XL.
+- **The shirt is slim fit.** Slim shirts are cut closer. Many men go one size up.
+- **The shirt is oversized.** It is already made big, so take your normal size.
+- **The brand is different.** Every brand draws its own lines. Here is [why sizes vary between brands](/blog/why-clothing-sizes-vary-between-brands).
+
+## What about dress shirts?
+
+Many dress shirts do not use S, M and L. They use two numbers, such as **15.5 / 34**. The first is your neck and the second is your sleeve, both in inches.
+
+Height and weight cannot tell you those numbers well, so please measure:
+
+- **Neck:** put the tape where the collar sits. Keep one finger between the tape and your skin.
+- **Sleeve:** measure from the middle of the back of your neck, over your shoulder, to your wrist.
+
+## How we made these charts
+
+1. **We estimated the chest.** Our size tool has a simple formula that turns height and weight into a typical chest size.
+2. **We matched it to Nike's chart** for men's tops, the one you see above.
+3. **We rounded.** Weights in the first chart are rounded to the nearest 5 pounds. In the second chart, we show two sizes when the estimate is within half an inch of the line.
+
+This is an estimate, not a study of real shoppers. It is less exact for very light and very heavy men. We are Tryonclick, and we make size and try-on tools for online stores.
+
+## See the shirt on you first
+
+The right size can still be the wrong shirt. Before you order, you can [see it on your own photo](/try-on). The first 2 pictures are free, with no account. It shows the look, not the fit, so use it together with your chest size.
+
+## Common questions
+
+### What size shirt does a 200 pound man wear?
+
+It depends on height. At 5'8" it is an L or XL, from 5'10" to 6'2" an L, and at 6'4" an M or L.
+
+### What size shirt should a 180 pound man wear?
+
+At 5'8" usually an L, at 5'10" an M or L, and at 6'0" or taller an M.
+
+### What size shirt does a 250 pound man wear?
+
+At 5'8" usually an XXL, at 5'10" an XL or XXL, and from 6'0" to 6'6" an XL.
+
+### What size shirt does a 300 pound man wear?
+
+At 5'10" usually a 3XL. At 6'0" it is an XXL or 3XL, and at 6'2" an XXL. Measure your chest to be sure, because our estimate is less exact at this weight.
+
+### What size shirt should a 6 foot man wear?
+
+Height alone cannot tell you. At 6'0", an M is usual from about 155 to 190 pounds, an L up to 215, and an XL up to 260.
+
+### Is a men's medium the same as a women's large?
+
+Almost, in the chest. In Nike's charts a men's medium is 37.5 to 41 inches and a women's large is 38 to 41 inches. The shoulders, length and sleeves are different.
+
+Buying from another country? Our [men's size converter](/tools/mens-size-converter) changes US, UK and EU sizes. For women's charts, see [what size am I based on height and weight](/blog/what-size-am-i-based-on-height-and-weight).
+`),
+  },
+  {
     slug: "what-dress-size-am-i-based-on-height-and-weight",
     title: "What Dress Size Am I Based on Height and Weight? US Chart",
     excerpt:
