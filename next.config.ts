@@ -74,6 +74,18 @@ const embedHeaders = [
   ...(isProd ? [{ key: "Content-Security-Policy", value: embedCsp }] : []),
 ];
 
+/**
+ * The face tools track a face inside the visitor's browser, so the photo is never uploaded.
+ * Only their pages may load the tracker: its engine from jsDelivr (version pinned in
+ * components/tools/FaceShapeDetector.tsx) and its model from Google's public file server.
+ * 'wasm-unsafe-eval' lets the browser run that engine; it does not allow eval of text.
+ */
+const FACE_TOOL_PATHS = ["tools/face-shape-detector"];
+const faceCsp = csp
+  .replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net")
+  .replace("connect-src 'self'", "connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com");
+const faceHeaders = securityHeaders.map((header) => (header.key === "Content-Security-Policy" ? { ...header, value: faceCsp } : header));
+
 const noIndex = [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }];
 
 const nextConfig: NextConfig = {
@@ -93,7 +105,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       // /embed and /shopify (the page inside the Shopify admin) set their own framing rules.
-      { source: "/((?!embed$|shopify$).*)", headers: securityHeaders },
+      { source: `/((?!embed$|shopify$|${FACE_TOOL_PATHS.map((path) => `${path}$`).join("|")}).*)`, headers: securityHeaders },
+      ...FACE_TOOL_PATHS.map((path) => ({ source: `/${path}`, headers: faceHeaders })),
       { source: "/embed", headers: [...embedHeaders, ...noIndex] },
       { source: "/admin/:path*", headers: noIndex },
       { source: "/api/:path*", headers: noIndex },

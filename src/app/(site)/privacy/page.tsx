@@ -89,6 +89,11 @@ export default function PrivacyPage() {
                 keys.
               </p>
               <p>
+                <strong>Face tools.</strong> The face shape detector measures your photo inside your browser. The photo
+                is not sent to us and is not saved. The first time you use it, your browser downloads the face-tracking
+                files from Google and jsDelivr, which, like any website you load a file from, see your IP address.
+              </p>
+              <p>
                 <strong>Cookies and visit measurement.</strong> We use cookies that the site needs to work (for
                 example to keep you signed in, and to remember your cookie choice). Only if you press
                 &ldquo;Accept&rdquo; on our cookie banner, we also use Google Analytics, Google Tag Manager and the Meta Pixel to count
