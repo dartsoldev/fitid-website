@@ -931,6 +931,129 @@ Found something without the button? [Try it on with Tryonclick](/try-on).
 `),
   },
   {
+    slug: "what-dress-size-am-i-based-on-height-and-weight",
+    title: "What Dress Size Am I Based on Height and Weight? US Chart",
+    excerpt:
+      "Find your height and weight in the chart and see your likely US dress size, from 0 to 24. Plus S, M and L in numbers, wedding dress sizes, and how to check before you order.",
+    category: "Fit & Sizing",
+    tags: ["dress size", "height and weight", "size chart", "shoppers"],
+    featuredImage: "/images/blog/dress-size-height-weight.svg",
+    featuredImageAlt: "Drawing of a dress between a height ruler and a scale, with an arrow to the sizes 6, 8 and 10 and 8 chosen",
+    publishedAt: "2027-01-01",
+    focusKeyword: "what dress size am i based on height and weight",
+    content: md(`
+Your height and weight can give you a good first guess at your dress size. For example, a woman who is 5'4" and 140 pounds is likely a **US size 8 or 10**. At 5'6" and 150 pounds, it is likely a **10**. Find your own numbers in the chart below.
+
+> **The short answer:** use the chart to get close, then measure your chest, waist and hips. A dress has to fit all three, so two women with the same weight can wear different sizes.
+
+Want an answer for your exact numbers? Use our free [size calculator by height and weight](/tools/size-calculator-height-weight). It gives you a letter size for dresses, tops and pants.
+
+## Dress size chart by height and weight (US)
+
+Find your weight on the left and your height at the top. "8 or 10" means you are close to the line, or your chest and hips may need different sizes.
+
+| Weight | 5'0" | 5'2" | 5'4" | 5'6" | 5'8" | 5'10" |
+|---|---|---|---|---|---|---|
+| 110 lb | 4 | 2 or 4 | 0 or 2 | 0 or 2 | 0 or 2 | 0 or 2 |
+| 120 lb | 6 or 8 | 4 or 6 | 4 | 2 or 4 | 0 or 2 | 0 or 2 |
+| 130 lb | 10 | 8 | 6 | 4 or 6 | 4 | 2 or 4 |
+| 140 lb | 12 | 10 | 8 or 10 | 6 or 8 | 6 | 4 or 6 |
+| 150 lb | 14 | 12 | 10 or 12 | 10 | 8 or 10 | 6 or 8 |
+| 160 lb | 16 | 14 | 12 or 14 | 12 | 10 or 12 | 8 or 10 |
+| 170 lb | 16 or 18 | 16 | 14 or 16 | 14 | 12 | 10 or 12 |
+| 180 lb | 18 or 20 | 16 or 18 | 16 | 14 or 16 | 14 | 12 or 14 |
+| 190 lb | 20 or 22 | 18 or 20 | 18 | 16 | 14 or 16 | 14 |
+| 200 lb | 22 or 24 | 20 or 22 | 18 or 20 | 18 | 16 or 18 | 14 or 16 |
+| 210 lb | 24+ | 22 or 24 | 20 or 22 | 18 or 20 | 18 | 16 or 18 |
+
+These are regular US women's sizes, not junior or plus sizes with a W. Shorter than 5'4"? Look at petite dresses too. The size number can be the same, but the length and waist sit higher.
+
+## What are S, M and L in dress sizes?
+
+Many dresses online come only in letters. This is how Nike turns US numbers into letters. Other brands can be one step different.
+
+| Letter | US size | Chest | Waist | Hips |
+|---|---|---|---|---|
+| XS | 0 to 2 | 29.5 to 32.5 in | 23.5 to 26 in | 33 to 35.5 in |
+| S | 4 to 6 | 32.5 to 35.5 in | 26 to 29 in | 35.5 to 38.5 in |
+| M | 8 to 10 | 35.5 to 38 in | 29 to 31.5 in | 38.5 to 41 in |
+| L | 12 to 14 | 38 to 41 in | 31.5 to 34.5 in | 41 to 44 in |
+| XL | 16 to 18 | 41 to 44.5 in | 34.5 to 38.5 in | 44 to 47 in |
+| XXL | 20 to 22 | 44.5 to 48.5 in | 38.5 to 42.5 in | 47 to 50 in |
+
+Source: [Nike women's skirt and dress chart](https://www.nike.com/size-fit/womens-skirt-dress), read on January 1, 2027.
+
+## Which number matters most for your dress?
+
+It depends on the shape of the dress. Choose the size for the part where the dress is tight.
+
+- **Loose at the bottom (A-line, wrap, skater):** go by your chest. The skirt has room for your hips.
+- **Tight all the way (bodycon, pencil):** go by your biggest number, usually the hips.
+- **Straight or shift:** check chest and hips, because there is no waist to help.
+- **Stretchy knit:** if you are between two sizes, the smaller one often works.
+- **Satin, linen or anything that does not stretch:** take the larger one. A tailor can make a dress smaller much more easily than bigger.
+
+## What about a wedding dress?
+
+Do not use this chart to order a wedding dress. Bridal brands often use their own, older charts, so the number on the label can be bigger than the dress size you usually wear. That is normal, and it says nothing about your body.
+
+Ask the shop for its own chart, and let them measure you. If you want to see a style on yourself first, try our [wedding dress try-on](/virtual-wedding-dress-try-on).
+
+## How we made this chart
+
+We want you to know what these numbers are, so you can decide how much to trust them.
+
+1. **We estimated chest and hips.** Our size tool has a simple formula that turns height and weight into typical body measurements.
+2. **We matched them to real dress charts.** For sizes 4 to 18 we used the US sizes in the [Lands' End dress chart](https://www.landsend.co.uk/Dresses/co/size-chart-women-dresses.html). For the smallest and largest sizes we used Nike's chart. We read both on January 1, 2027.
+3. **We showed both sizes when they differ.** If your estimated chest and hips point to different sizes, you see the two.
+
+This is an estimate, not a study of real shoppers. It is less exact for very low and very high weights, and it does not work during pregnancy. We are Tryonclick, and we make size and try-on tools for online stores.
+
+## Check your dress size in two minutes
+
+You need a soft tape measure. A string and a ruler also work.
+
+1. **Chest:** wrap the tape around the fullest part. Keep it level and not tight.
+2. **Waist:** find the narrowest part, usually just above your belly button.
+3. **Hips:** stand with your feet together and measure the widest part.
+4. **Compare all three** with the store's own chart. If they give different sizes, use the list above.
+
+Our [measuring guide](/blog/how-to-measure-yourself-for-clothes) has more help. Buying from the UK or Europe? Use the [size converter](/size-converter), because a US 8 is not a UK 8.
+
+## The right size can still be the wrong dress
+
+A dress can fit and still not look like you hoped. Before you order, you can [see the dress on your own photo](/virtual-try-on-dresses). The first 2 pictures are free, with no account. It shows the look, not the fit, so use it together with your measurements.
+
+## Common questions
+
+### What dress size is 150 pounds?
+
+It depends on your height. At 5'2" it is likely a US 12, at 5'6" a 10, and at 5'10" a 6 or 8.
+
+### What dress size is 180 pounds?
+
+At 5'2" it is likely a US 16 or 18, at 5'6" a 14 or 16, and at 5'10" a 12 or 14.
+
+### What dress size is 200 pounds?
+
+At 5'4" it is likely a US 18 or 20, at 5'6" an 18, and at 5'8" a 16 or 18.
+
+### Is a size 8 a medium or a small?
+
+In Nike's chart, a US 8 is a medium. Some brands call it a small, so look at the inches and not only at the letter.
+
+### Why is my dress size different from my jeans size?
+
+Jeans go by your waist and hips. A dress also has to fit your chest and the length of your upper body. So it is common to wear two different numbers.
+
+### I am between two dress sizes. Which one should I buy?
+
+Take the larger one if the fabric does not stretch, or if the dress is tight at your hips. Take the smaller one for a stretchy knit or a loose shape.
+
+Not sure about the rest of your clothes? See [what size am I based on height and weight](/blog/what-size-am-i-based-on-height-and-weight) for tops, for women and men.
+`),
+  },
+  {
     slug: "what-size-am-i-based-on-height-and-weight",
     title: "What Size Am I Based on Height and Weight? Charts for Women and Men",
     excerpt:

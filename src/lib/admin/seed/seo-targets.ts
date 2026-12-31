@@ -134,6 +134,12 @@ export const seoTargets: Record<string, SeoTarget> = {
     metaDescription:
       "Use Google's free 'Try it on' button in Search, with a selfie or in Chrome. Exact steps, best photo, how to delete it, and fixes if the button is missing.",
   },
+  "what-dress-size-am-i-based-on-height-and-weight": {
+    focusKeyword: "what dress size am i based on height and weight",
+    metaTitle: "What Dress Size Am I? Height and Weight Chart",
+    metaDescription:
+      "Find your US dress size from your height and weight. One chart from size 0 to 24, S, M and L in numbers, and quick answers for 150, 180 and 200 pounds.",
+  },
   "what-size-am-i-based-on-height-and-weight": {
     focusKeyword: "what size am i based on height and weight",
     metaTitle: "What Size Am I Based on Height and Weight? Charts",
