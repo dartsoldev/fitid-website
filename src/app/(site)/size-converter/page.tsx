@@ -73,6 +73,7 @@ export default function SizeConverterPage() {
               { label: "US to UK sizes", href: routes.usToUkSizes },
               { label: "UK to EU sizes", href: routes.ukToEuSizes },
               { label: "EU to US sizes", href: routes.euToUsSizes },
+              { label: "Men's sizes", href: routes.mensSizes },
             ].map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="inline-flex h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-medium text-ink hover:border-primary-300 hover:text-primary-500">
