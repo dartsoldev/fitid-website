@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — AI Virtual Try-On & Personalized Size Guidance`,
+    default: `${siteConfig.name} - AI Virtual Try-On for Clothing Stores`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,

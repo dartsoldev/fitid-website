@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { DevelopersSection } from "@/components/home/DevelopersSection";
 import { EverywhereSection } from "@/components/home/EverywhereSection";
+import { ExploreSection } from "@/components/home/ExploreSection";
 import { FaqSection } from "@/components/home/FaqSection";
 import { ForBusinessSection } from "@/components/home/ForBusinessSection";
 import { ForShoppersSection } from "@/components/home/ForShoppersSection";
@@ -17,16 +18,19 @@ import { SizeGuidanceSection } from "@/components/home/SizeGuidanceSection";
 import { TryNowSection } from "@/components/home/TryNowSection";
 import { VirtualTryOnSection } from "@/components/home/VirtualTryOnSection";
 
+/** The brand comes first here, so a search for the name shows it first. */
+const HOME_TITLE = "Tryonclick - AI Virtual Try-On for Clothing Stores";
+
 export const metadata: Metadata = {
   ...createMetadata({
-    title: "AI Virtual Try-On for Clothes and Stores | Tryonclick",
+    title: HOME_TITLE,
     description:
-      "See clothes on your own photo with AI virtual try-on. 2 free try-ons, no account. Stores add it to Shopify, WooCommerce or any site with one line.",
+      "AI virtual try-on for clothing stores on Shopify, WooCommerce and any website. Shoppers add one photo and see your clothes on themselves. Free to try.",
     path: routes.home,
     keywords: ["virtual try-on", "AI virtual try-on", "virtual try-on for Shopify", "try on clothes online", "size recommendation"],
   }),
   // The homepage uses the full default title rather than the "%s | Tryonclick" template.
-  title: { absolute: "AI Virtual Try-On for Clothes and Stores | Tryonclick" },
+  title: { absolute: HOME_TITLE },
 };
 
 export default function HomePage() {
@@ -45,6 +49,7 @@ export default function HomePage() {
       <DevelopersSection />
       <PricingSummarySection />
       <FaqSection />
+      <ExploreSection />
       <CtaBand
         id="get-started"
         title="Find your fit before you buy."

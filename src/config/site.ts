@@ -47,6 +47,11 @@ export const siteConfig = {
   assets: {
     heroScreenshot: process.env.NEXT_PUBLIC_HERO_SCREENSHOT ?? "",
   },
+  /**
+   * Public pages that are officially about Tryonclick, for search engines ("sameAs").
+   * Add the LinkedIn, Instagram and Facebook addresses here once they exist.
+   */
+  profiles: ["https://www.dartsol.com/products/tryonclick"],
   /** Honest, public product status labels used across the site. */
   legal: {
     /** The registered company that operates Tryonclick. */

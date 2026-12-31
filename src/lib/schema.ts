@@ -30,8 +30,14 @@ export function organizationSchema(): JsonLd {
     "@type": "Organization",
     "@id": ORG_ID,
     name: siteConfig.name,
-    legalName: siteConfig.legal.entityName,
+    alternateName: "Tryonclick by DartSol",
     url: siteConfig.url,
+    sameAs: [...siteConfig.profiles],
+    parentOrganization: {
+      "@type": "Organization",
+      name: siteConfig.legal.entityName,
+      url: siteConfig.legal.entityUrl,
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.legal.address.street,
@@ -66,6 +72,7 @@ export function webSiteSchema(): JsonLd {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     name: siteConfig.name,
+    alternateName: ["Tryonclick by DartSol", "tryonclick.com"],
     url: siteConfig.url,
     publisher: { "@id": ORG_ID },
     inLanguage: "en",

@@ -18,7 +18,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = createMetadata({
-  title: "Virtual Try-On for Online Clothing Stores",
+  title: "Virtual Try-On for Stores: Button and Size Help",
   description:
     "A try-on button and size help for small fashion stores. Works on Shopify, WooCommerce and any website. See it live before you add it.",
   path: routes.business,
