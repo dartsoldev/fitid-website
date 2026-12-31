@@ -77,3 +77,16 @@ export function convertTable(kind: ConvertKind): ConvertTable {
 export function convertSize(kind: ConvertKind, region: Region, size: string): Partial<Record<Region, string>> | null {
   return convertTable(kind).rows.find((row) => row[region] === size) ?? null;
 }
+
+/**
+ * Double sizes for women's clothing, such as "UK 12-14": two neighbouring sizes sold as one.
+ * Each entry gives the same pair in both regions, for example { from: "12-14", to: "8-10" }.
+ */
+export function doubleSizes(from: Region, to: Region): { from: string; to: string }[] {
+  const rows = convertTable("women").rows;
+  const pairs: { from: string; to: string }[] = [];
+  for (let i = 0; i + 1 < rows.length; i += 2) {
+    pairs.push({ from: `${rows[i]![from]}-${rows[i + 1]![from]}`, to: `${rows[i]![to]}-${rows[i + 1]![to]}` });
+  }
+  return pairs;
+}

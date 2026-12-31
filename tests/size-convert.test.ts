@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { convertSize, convertTables } from "../src/lib/size/convert";
+import { convertSize, convertTables, doubleSizes } from "../src/lib/size/convert";
 
 describe("size converter", () => {
   it("matches the published charts", () => {
@@ -20,5 +20,11 @@ describe("size converter", () => {
         assert.ok(sizes.every(Boolean), `${table.kind} ${region}`);
         assert.equal(new Set(sizes).size, sizes.length, `${table.kind} ${region}`);
       }
+  });
+  it("converts double sizes such as UK 12-14", () => {
+    const pairs = doubleSizes("uk", "us");
+    assert.deepEqual(pairs.find((pair) => pair.from === "12-14"), { from: "12-14", to: "8-10" });
+    assert.deepEqual(pairs.find((pair) => pair.from === "8-10"), { from: "8-10", to: "4-6" });
+    assert.deepEqual(doubleSizes("us", "uk").find((pair) => pair.from === "12-14"), { from: "12-14", to: "16-18" });
   });
 });

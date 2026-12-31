@@ -5,12 +5,15 @@ import { convertSize, convertTable, convertTables, regionLabels, type ConvertKin
 
 const field = "mt-1.5 h-12 w-full rounded-lg border border-line bg-white px-3 text-base text-ink focus:border-primary-500";
 
-/** Pick a type, a country and a size; see the same size everywhere else. Nothing leaves the browser. */
-export function SizeConverter() {
+/**
+ * Pick a type, a country and a size; see the same size everywhere else. Nothing leaves the browser.
+ * `start` sets what is chosen when the page opens (for pages about one direction, such as UK to US).
+ */
+export function SizeConverter({ start }: { start?: { kind?: ConvertKind; region?: Region; size?: string } } = {}) {
   const id = useId();
-  const [kind, setKind] = useState<ConvertKind>("women");
-  const [region, setRegion] = useState<Region>("us");
-  const [size, setSize] = useState("6");
+  const [kind, setKind] = useState<ConvertKind>(start?.kind ?? "women");
+  const [region, setRegion] = useState<Region>(start?.region ?? "us");
+  const [size, setSize] = useState(start?.size ?? "6");
 
   const table = convertTable(kind);
   const row = convertSize(kind, region, size) ?? table.rows[0]!;
