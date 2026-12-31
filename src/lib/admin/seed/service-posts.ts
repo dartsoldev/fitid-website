@@ -931,6 +931,154 @@ Found something without the button? [Try it on with Tryonclick](/try-on).
 `),
   },
   {
+    slug: "prom-dress-trends-2027",
+    title: "Prom Dress Trends 2027: The Styles and Colors to Know",
+    excerpt:
+      "We compared five 2027 prom reports to see which trends they agree on. Corsets, slits, sparkle and full skirts, the colors that keep coming up, and the dates to buy and alter your dress.",
+    category: "Virtual Try-On",
+    tags: ["prom", "dress trends", "2027", "shoppers"],
+    featuredImage: "/images/blog/prom-dress-trends-2027.svg",
+    featuredImageAlt: "Drawing of a full corset prom dress and a fitted dress with a slit, next to six color dots",
+    publishedAt: "2027-01-01",
+    focusKeyword: "prom dress trends 2027",
+    content: md(`
+The biggest prom dress trends for 2027 are **corset tops, high slits, sparkle and full skirts**. For color, black, red, gold, pink and lilac are in every report we read. Light blue and aqua are strong too, and chocolate brown is the new one to watch.
+
+> **The short answer:** if you want one safe 2027 dress, choose a corset top in a color that suits your face. Buy it about 10 weeks before prom, so there is time to change the fit.
+
+Already found a dress online? [See it on your own photo](/virtual-try-on-formal-dresses) before you pay.
+
+## Which trends do the reports agree on?
+
+Many trend lists come from one shop that wants to sell its own dresses. So we compared five: one designer's runway report, the same designer's look at its full collection, two dress shops, and one prom guide.
+
+| Trend | Named in | What it looks like |
+|---|---|---|
+| High slit | 5 of 5 | A long skirt, open on one leg |
+| Beads, sequins, crystals | 5 of 5 | Sparkle all over, or only on top |
+| Corset top | 4 of 5 | Fitted, with lines or lacing |
+| Ball gown or overskirt | 4 of 5 | A big skirt, sometimes one you can take off |
+| Fitted gown | 4 of 5 | Close to the body from top to bottom |
+| Strapless | 4 of 5 | No straps, straight or heart shaped |
+| Drop waist | 4 of 5 | The skirt starts lower, at the hips |
+| Open back or cut-outs | 4 of 5 | Simple in front, a surprise behind |
+| Short dress, two-piece or pantsuit | 4 of 5 | Easier to dance in |
+| Bows | 3 of 5 | One big bow, often on satin |
+
+Two of the five come from the same designer, Sherri Hill. So "5 of 5" is a strong sign, not proof.
+
+## How common is each style, really?
+
+Sherri Hill also counted the styles in its new collection. About two in three have a slit, and about six in ten are strapless. About four in ten have a corset top, and about half are fitted gowns. [Read the full count here](https://www.sherrihill.com/blogs/news/prom-dress-trends).
+
+That is one brand, not every store. But it shows what you will meet when you start shopping.
+
+## The prom colors of 2027
+
+| Color | Why it is on the list |
+|---|---|
+| Black | About three in four new Sherri Hill styles come in it |
+| Light blue | About two in three new styles come in it |
+| Red | About half of the new styles, and in all five reports |
+| Gold and silver | Gold is in all five reports |
+| Pink and fuchsia | In all five reports |
+| Lilac and orchid | In all five reports, and one guide says it is rising |
+| Emerald | In all five reports |
+| Aqua | In all five, but one guide says to wait and see |
+| Chocolate brown | One guide calls it the new black |
+
+Aqua is also close to Pantone's color of the year. You can hold it under your own face with our free [Aqua Splash color tool](/color-of-the-year-2027).
+
+### What color prom dress should I wear?
+
+Forget rules like "blondes wear blue". Do this instead:
+
+1. Stand near a window, in daylight.
+2. Hold a shirt or towel in the color under your chin.
+3. Look at your face, not at the color. Do your eyes and skin look bright, or tired?
+4. Try one light color, one dark color and one bright color. One of them will usually win.
+
+Also ask what color the group is wearing, if you want photos that match.
+
+## Trends you can skip
+
+The guide from [Promsie](https://www.promsie.com/articles/prom-2027-dress-trends) puts these on its "wait" list, because it is not clear that they will last:
+
+- Colors that fade from one to another (ombre)
+- Leopard print and polka dots
+- Feathers and big jewels
+
+If you love one of them, wear it. Prom is one night, and it is your night.
+
+## When should you buy your prom dress?
+
+Jovani, a dress designer, says to buy **8 to 10 weeks before prom**, have the first fitting 4 to 6 weeks before, and pick the dress up about 2 weeks before. We put the earliest of those dates into a table for three Saturdays:
+
+| Your prom | Buy by | First fitting | Pick up |
+|---|---|---|---|
+| April 24 | February 13 | March 13 | April 10 |
+| May 15 | March 6 | April 3 | May 1 |
+| June 5 | March 27 | April 24 | May 22 |
+
+Is your prom on another day? Count back 10, 6 and 2 weeks. Popular sizes can sell out by late winter, so January and February give you the most choice. A dress made to order needs more time, so ask the shop for a delivery date in writing.
+
+Source: [Jovani on alterations](https://www.jovani.com/blog/prom/prom-dress-alterations/) and [Jovani on when to buy](https://www.jovani.com/blog/prom/when-to-buy-a-prom-dress/).
+
+## How much does a prom dress cost in 2027?
+
+We did not find a recent US survey with a fair average, so be careful with any website that gives you one exact number. These are prices we could check:
+
+- **Designer dress:** Promsie lists Sherri Hill's suggested prices as $399 to $1,999.
+- **Shorter hem:** about $40 to $100, and more when the skirt has many layers.
+- **Taking in the sides:** about $30 to $55.
+- **Changing the straps:** about $20 to $50.
+
+The alteration prices are from Jovani's article. Add them to the dress price before you decide. To spend less, look at rental, second-hand dresses and last year's styles.
+
+## Before you order online
+
+1. **Read your school's dress rules.** Some schools limit slits, open backs and cut-outs. All three are big trends this year.
+2. **Measure yourself.** Prom dresses often use their own size chart. Start with our [dress size chart by height and weight](/blog/what-dress-size-am-i-based-on-height-and-weight), then [measure your chest, waist and hips](/blog/how-to-measure-yourself-for-clothes).
+3. **Check the return rules.** Some shops do not take back formal dresses, or only for a few days.
+4. **Look for real photos.** Reviews with photos show the true color and fabric.
+5. **Sit, walk and dance in it.** A big skirt or a tight one can feel very different after three hours.
+
+## See the dress on you first
+
+A dress can look perfect on a model and wrong on you, or the other way around. With Tryonclick you add a photo of yourself and a photo of the dress, and see them together in under a minute. The first 2 pictures are free, with no account.
+
+It shows the look, not the fit. Small beads and see-through parts may not look exactly right. Tryonclick is not for children under 16. If you are under 18, ask a parent before you upload a photo.
+
+[Try a prom dress on your photo](/virtual-try-on-formal-dresses).
+
+## Common questions
+
+### What prom dress style is most popular in 2027?
+
+High slits and sparkle are in all five reports we compared. Corset tops, ball gowns and fitted gowns are in four of them.
+
+### What color is in for prom 2027?
+
+Black, red, gold, pink, lilac, emerald and aqua are in all five reports. Light blue is very common in the new Sherri Hill collection.
+
+### When is prom in 2027?
+
+Every school chooses its own date. Jovani says proms run from March to June. Ask your school before you order, because the date decides everything else.
+
+### Can you wear a short dress to prom?
+
+Yes, at most schools. Short dresses, two-pieces and pantsuits are in four of the five reports. Check your invitation and your school's rules first.
+
+### Is it too late to buy a prom dress in March?
+
+Usually not. If your prom is in May, early March is still on time. If it is in April, choose a dress that is in stock and book the tailor the same day.
+
+## How we made this list
+
+On January 1, 2027 we read five reports: Sherri Hill's [runway trends](https://www.sherrihill.com/pages/spring-2027-trends) and [collection count](https://www.sherrihill.com/blogs/news/prom-dress-trends), [Terry Costa](https://www.terrycosta.com/blogs/blog/prom-trends-and-faqs), [Promsie](https://www.promsie.com/articles/prom-2027-dress-trends) and [Nora's Bridal Boutique](https://norasbridalboutiqueny.com/blogs/news/prom-2027-dress-trends-the-styles-westchester-girls-are-falling-for). We counted how many name each trend. Four of them come from companies that sell dresses, and Promsie earns money from shop links. We are Tryonclick. We make a try-on tool, and we do not sell dresses.
+`),
+  },
+  {
     slug: "mens-shirt-size-by-height-and-weight",
     title: "Men's Shirt Size by Height and Weight: S to 3XL Chart",
     excerpt:

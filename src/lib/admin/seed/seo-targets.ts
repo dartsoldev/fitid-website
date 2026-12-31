@@ -134,6 +134,12 @@ export const seoTargets: Record<string, SeoTarget> = {
     metaDescription:
       "Use Google's free 'Try it on' button in Search, with a selfie or in Chrome. Exact steps, best photo, how to delete it, and fixes if the button is missing.",
   },
+  "prom-dress-trends-2027": {
+    focusKeyword: "prom dress trends 2027",
+    metaTitle: "Prom Dress Trends 2027: Styles and Colors",
+    metaDescription:
+      "The prom dress trends of 2027, from five reports compared. See the top styles and colors, what to skip, and the date to buy your dress for your prom.",
+  },
   "mens-shirt-size-by-height-and-weight": {
     focusKeyword: "men's shirt size by height and weight",
     metaTitle: "Men's Shirt Size by Height and Weight Chart",
