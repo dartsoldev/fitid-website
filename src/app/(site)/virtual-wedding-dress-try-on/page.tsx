@@ -158,8 +158,8 @@ export default function VirtualWeddingDressTryOnPage() {
             body shape calculator
           </a>
           . For guests and parties, see{" "}
-          <a href={routes.dressTryOn} className={link}>
-            try-on for all dresses
+          <a href={routes.formalTryOn} className={link}>
+            try-on for formal dresses
           </a>
           .
         </p>

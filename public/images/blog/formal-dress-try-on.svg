@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="">
+  <rect width="1200" height="675" fill="#F3F5FF"/>
+  <g fill="none" stroke="#CFD6FF" stroke-width="1"><path d="M0 112h1200M0 224h1200M0 337h1200M0 450h1200M0 562h1200M200 0v675M400 0v675M600 0v675M800 0v675M1000 0v675"/></g>
+  <rect x="440" y="60" width="320" height="555" rx="40" fill="#ffffff" stroke="#243DFF" stroke-width="7"/>
+  <circle cx="600" cy="145" r="36" fill="#E7EBFF" stroke="#AEB9FF" stroke-width="4"/>
+  <path d="M572 205l28 22 28-22 14 76-14 40q26 110 34 244H538q8-134 34-244l-14-40z" fill="#243DFF" stroke="#243DFF" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M574 322h52M626 400q12 80 14 160" fill="none" stroke="#AEB9FF" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#ffffff" stroke="#AEB9FF" stroke-width="5" stroke-linejoin="round">
+    <path d="M262 215h66l10 66-12 24 62 150H202l62-150-12-24z"/>
+    <path d="M872 215h66l10 66-12 24 18 210H856l18-210-12-24z"/>
+  </g>
+  <path d="M270 545l18 18 36-40M880 560h50" fill="none" stroke="#243DFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

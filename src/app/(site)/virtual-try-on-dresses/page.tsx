@@ -84,7 +84,7 @@ const faq: FaqItem[] = [
   {
     question: "Will the picture show if the dress fits me?",
     answer:
-      "No. It shows how the dress may look on you: color, neckline, shape and rough length. It cannot show if the zip will close or if the bust is tight. For that, compare your bust, waist and hips with the store's size chart.",
+      "No. It shows how the dress may look on you: color, neckline, shape and rough length. It cannot show if the zip will close or if the chest is tight. For that, compare your chest, waist and hips with the store's size chart.",
   },
   {
     question: "Can I use it for prom, bridesmaid or wedding dresses?",
@@ -189,7 +189,7 @@ export default function DressTryOnPage() {
         />
         <ol className="mt-8 list-decimal space-y-3 pl-5 text-[15px] leading-relaxed text-muted marker:font-semibold marker:text-ink sm:text-base">
           <li>Find the dress length on the store&apos;s page. It is usually measured from the top of the shoulder down to the hem.</li>
-          <li>Hold a tape measure at the top of your own shoulder and let it hang down the front, over your bust.</li>
+          <li>Hold a tape measure at the top of your own shoulder and let it hang down the front, over your chest.</li>
           <li>Find the store&apos;s number on the tape. That is about where the dress will end on you.</li>
         </ol>
         <p className="mt-4 text-[15px] leading-relaxed text-muted sm:text-base">
@@ -221,6 +221,10 @@ export default function DressTryOnPage() {
           <a href={routes.weddingTryOn} className="text-primary-500 underline underline-offset-2">
             Try on wedding dresses
           </a>{" "}
+          or{" "}
+          <a href={routes.formalTryOn} className="text-primary-500 underline underline-offset-2">
+            formal and prom dresses
+          </a>{" "}
           with your own photo.
         </p>
       </Section>
@@ -233,8 +237,8 @@ export default function DressTryOnPage() {
             feels when you walk and sit. It can also get small things wrong, such as a button, a seam or the exact edge of a print.
           </p>
           <p>
-            So choose the size on its own. Measure your bust, waist and hips and compare them with the store&apos;s size chart. If you are between
-            two sizes, go by the part where the dress is tightest: usually the bust or waist for A-line and wrap dresses, and the hips for straight
+            So choose the size on its own. Measure your chest, waist and hips and compare them with the store&apos;s size chart. If you are between
+            two sizes, go by the part where the dress is tightest: usually the chest or waist for A-line and wrap dresses, and the hips for straight
             ones. Our{" "}
             <a href={routes.sizeRecommendation} className={link}>
               size guidance
