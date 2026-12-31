@@ -44,6 +44,7 @@ export const shareCards: Record<string, ShareCard> = {
   [routes.compareFittingRoomMirror]: { headline: "Virtual fitting room vs AR mirror", label: "Compare", art: drawing("virtual-try-on-guide") },
   [routes.compareFashn]: { headline: "FASHN AI pricing in plain words", label: "Compare", art: drawing("try-on-cost") },
   [routes.sizeRecommendation]: { headline: "Find the right size before you order", label: "Size help", art: drawing("read-size-chart") },
+  [routes.dressSizeCalculator]: { headline: "Dress size calculator: US, UK and EU", label: "Free tool", art: drawing("find-your-size") },
   [routes.cmToInches]: { headline: "cm to inches for clothing sizes", label: "Free tool", art: drawing("measure-yourself") },
   [routes.jeansSizes]: { headline: "Jeans size converter: what size is a 28?", label: "Free tool", art: drawing("sizes-vary") },
   [routes.mensSizes]: { headline: "Men's size converter: US, UK and EU", label: "Free tool", art: drawing("sizes-vary") },
