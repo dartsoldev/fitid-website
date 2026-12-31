@@ -42,6 +42,7 @@ export const relatedReading = {
     { slug: "virtual-try-on-privacy-body-photos", title: "How shopper photos should be handled", note: "The questions your customers will ask you." },
   ],
   returns: [
+    { slug: "average-ecommerce-return-rate", title: "Average ecommerce return rate by category", note: "Real numbers with sources, and how to compare yours." },
     { slug: "reducing-returns-fashion-ecommerce", title: "How to reduce clothing returns", note: "Practical steps, starting with fit." },
     { slug: "does-virtual-try-on-reduce-returns", title: "Does virtual try-on reduce returns?", note: "What the studies really show." },
     { slug: "how-to-make-a-size-chart-for-your-clothing-brand", title: "How to make a size chart", note: "Six steps, with a free template." },

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { relatedReading } from "@/constants/related-reading";
 import { routes } from "@/constants/routes";
@@ -105,7 +106,7 @@ export default function ReturnRateCalculatorPage() {
       <Section ariaLabelledBy="average-title" containerSize="narrow">
         <SectionHeading id="average-title" eyebrow="Compare" title="Average return rates you can check" description="Many websites copy return numbers without a source. These three come with one." />
         <CompareTable className="mt-8" caption="Average return rates" head={["Who", "Return rate", "Source"]} rows={averages} />
-        <p className="mt-4 text-sm text-muted">The Coresight report was sponsored by a company that sells body scanning, so treat it as a guide.</p>
+        <p className="mt-4 text-sm text-muted">The Coresight report was sponsored by a company that sells body scanning, so treat it as a guide. For shoes, electronics, beauty and more, see{" "}<Link className={link} href="/blog/average-ecommerce-return-rate">average return rates by category</Link>.</p>
       </Section>
 
       <Section tone="surface" ariaLabelledBy="mistakes-title">

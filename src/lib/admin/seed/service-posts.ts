@@ -239,6 +239,153 @@ Want to judge the quality yourself? Open a product in our [demo store](/demo-sto
 `),
   },
   {
+    slug: "average-ecommerce-return-rate",
+    title: "Average Ecommerce Return Rate by Category, With Sources",
+    excerpt:
+      "Return rates for clothing, shoes, electronics, beauty and more, each with its source. Plus why one site says 14% and another says 31%, and which one to compare your store with.",
+    category: "For Merchants",
+    tags: ["returns", "return rate", "research", "merchants"],
+    featuredImage: "/images/blog/average-return-rate.svg",
+    featuredImageAlt: "Drawing of a bar chart with a T-shirt above the tallest bar and a return arrow",
+    publishedAt: "2026-12-31",
+    focusKeyword: "average ecommerce return rate",
+    content: md(`
+The average ecommerce return rate in the US is about **19.3% of online sales**, according to the [National Retail Federation](https://nrf.com/media-center/press-releases/consumers-expected-to-return-nearly-850-billion-in-merchandise-in-2025) (NRF). That is its estimate for 2025, and we did not find a newer full-year number from them. Clothing is the category people send back most. Home goods and beauty come back far less.
+
+> **The short answer:** for a US clothing store, published averages run from about 14% to 31%. The gap is that wide because each source counts returns in a different way. Compare your store only with a number that is counted the way you count.
+
+We read every number below at its source on December 31, 2026. We make [Tryonclick](/business), a try-on tool for clothing stores, so returns matter to us. None of these numbers are ours.
+
+## Average return rate by category
+
+Two sources publish a rate for many categories. They do not agree, and that is useful to know.
+
+| Category | ECDB, worldwide | Loop, Shopify stores |
+|---|---|---|
+| Clothing | 24.2% | 14.5% |
+| Swimwear | Not listed | 21.6% |
+| Shoes | 16.0% | 15.9% |
+| Underwear | Not listed | 13.4% |
+| Bags and accessories | 12.9% | 7.4% |
+| Jewelry | Not listed | 9.8% |
+| Electronics | 9.0% | 13.3% |
+| Beauty and care | 5.6% | 3.4% |
+| Furniture and home | 5.2% | 1.8% |
+| DIY | 9.4% | Not listed |
+| Groceries | 6.7% | Not listed |
+| Hobby and leisure | 4.5% | Not listed |
+
+**Where they come from:**
+
+- [ECDB](https://ecdb.com/blog/e-commerce-return-rate-by-category/5252) is a company that sells online shopping data. It published these in September 2026. The article does not say exactly how a return is counted.
+- [Loop](https://info.loopreturns.com/hubfs/2024%20Winter%20Benchmark%20Report.pdf) is a returns app for Shopify. It used 22 million returns from more than 4,000 stores, from January to October 2024. It counts the **dollar value** sent back, then adjusts it for returns made outside its app.
+
+Loop's stores all use a returns app, so they may not look like a small new shop.
+
+## Average return rate for online clothing stores
+
+| Who | Return rate | What is counted |
+|---|---|---|
+| [Loop](https://info.loopreturns.com/hubfs/2024%20Winter%20Benchmark%20Report.pdf), 2024 | 14.5% | Dollar value, Shopify stores |
+| [Coresight Research](https://coresight.com/research/the-true-cost-of-apparel-returns-alarming-return-rates-require-loss-minimization-solutions/), 2023 | 24.4% | Orders, from a survey of 100 US brands and retailers |
+| [ECDB](https://ecdb.com/blog/e-commerce-return-rate-by-category/5252), 2026 | 31.2% | Orders, US shoppers |
+| [Zalando](https://corporate.zalando.com/en/about-us/what-we-do/returns-zalando) | About 50% | Items, one large store in Europe |
+
+The Coresight report was paid for by a body-scanning company, so keep that in mind.
+
+### Which clothes come back most?
+
+In the Coresight survey, stores said pants, shirts, dresses and jackets come back more often than suits, skirts and underwear. In Loop's data, swimwear had the highest rate of all.
+
+You may see "dresses 38%, basics 12%" on other websites. We followed that one back, and the page does not name the study behind it. We would not plan with it.
+
+## Why do the numbers disagree so much?
+
+Because "return rate" can mean three different things. Here is one example store.
+
+It sells 100 orders. Each order has two items at $50 each. Then 30 customers send back one item.
+
+| How you count | The sum | Return rate |
+|---|---|---|
+| By order | 30 of 100 orders | 30% |
+| By item | 30 of 200 items | 15% |
+| By dollar value | $1,500 of $10,000 | 15% |
+
+It is the same store in the same month, and one number is double the other. This is probably part of the reason why Loop's clothing rate is so much lower than ECDB's US one.
+
+### Share of shoppers is not a return rate
+
+Some articles mix in a fourth number: how many **people** returned something in the past year. ECDB publishes [that as well](https://ecdb.com/blog/behind-every-return-how-demographics-and-categories-shape-online-returns/5278), for US shoppers.
+
+| Category | Buyers who sent something back in 12 months |
+|---|---|
+| Fashion | 34.8% |
+| Groceries | 28.4% |
+| Beauty and care | 24.7% |
+| Electronics | 23.5% |
+| Furniture and home | 16.5% |
+| Hobby and leisure | 13.0% |
+| DIY | 6.8% |
+
+These are usually higher than the rates above. A person who buys ten things and returns one counts as a "yes" here. If a page says 23% of electronics are returned, check whether it means people or products.
+
+### A mix-up to watch for
+
+We saw Loop's clothing return rate quoted as 23.2%. In Loop's report, 23.2% is the share of return money that stores **kept** through exchanges and store credit. The return rate in the same report is 14.5%.
+
+## What is a good return rate?
+
+There is no single good number. Your own number last season is a better guide than any average. Three questions help more:
+
+1. **Is it going down?** Compare the same season each year, because holiday orders behave differently.
+2. **Which products are far above your own average?** A few items often cause a big part of the problem.
+3. **What does a return cost you?** A 25% rate on $200 dresses is a different problem from 25% on $20 T-shirts.
+
+Our free [return rate calculator](/tools/return-rate-calculator) gives you your rate and the monthly cost in about a minute.
+
+## How to compare your store fairly
+
+1. **Pick one way to count and keep it.** By order is the easiest for a small store.
+2. **Use a month that is finished.** If customers have 30 days to return, wait until those days have passed.
+3. **Split it by product type.** Shoes and T-shirts should not share one average.
+4. **Write down the reason for each return.** The rate tells you how big the problem is. The reason tells you what to fix.
+
+## What brings the rate down?
+
+In the Coresight survey, 53% of clothing companies named size or fit as the top reason for returns. Color came next with 16%, then damage with 10%. So work in this order:
+
+- **Size first.** Add a clear chart to every product page. You can make one with our free [size chart generator](/tools/size-chart-generator).
+- **Then the look.** Use true-color photos, and let shoppers [see the clothes on themselves](/virtual-try-on-software) before they buy.
+- **Then packing and delivery,** for items that arrive damaged.
+
+A try-on picture shows the look, not the exact fit. We checked the studies in [does virtual try-on reduce returns?](/blog/does-virtual-try-on-reduce-returns), and the evidence is mixed. For the full list of steps, see [how to reduce clothing returns](/blog/reducing-returns-fashion-ecommerce).
+
+## Common questions
+
+### What is the average return rate for online shopping?
+
+About 19.3% of online sales in the US, by the NRF's estimate for 2025. For all shopping, online and in stores together, it is 15.8%.
+
+### What is the average return rate for clothing?
+
+Between about 14% of dollar value and 31% of orders in the US, depending on the source and how it counts. A survey of 100 US clothing companies in 2023 put it at 24.4% of orders.
+
+### Which products are returned least?
+
+Home goods had the lowest rate in Loop's data, at 1.8%. Hobby and leisure had the lowest in ECDB's, at 4.5%.
+
+### Is a 30% return rate bad for a clothing store?
+
+Not always. Counted by order, it is close to ECDB's 31.2% average for US clothing. Counted by dollar value, it is about double Loop's 14.5%. Check how you count first.
+
+### How do I work out my return rate?
+
+Divide returned orders by all orders, then multiply by 100. If 45 of 300 orders came back, your rate is 15%.
+
+Want to help shoppers see the look before they buy? Try it yourself in our [demo store](/demo-store), then [add it to your store](/add-to-store) free during early access.
+`),
+  },
+  {
     slug: "virtual-try-on-clothes-no-sign-up",
     title: "Virtual Try-On With No Sign Up: How to Try Clothes on Free",
     excerpt:

@@ -104,6 +104,12 @@ export const seoTargets: Record<string, SeoTarget> = {
     metaDescription:
       "Is \"40% fewer returns\" true? We traced the virtual try-on numbers back to the real studies. What holds up, what doesn't, and how to test it yourself.",
   },
+  "average-ecommerce-return-rate": {
+    focusKeyword: "average ecommerce return rate",
+    metaTitle: "Average Ecommerce Return Rate by Category (2026)",
+    metaDescription:
+      "The average ecommerce return rate is about 19% in the US. See clothing, shoes, electronics and beauty by category, with sources, and why numbers disagree.",
+  },
   "virtual-try-on-clothes-no-sign-up": {
     focusKeyword: "virtual try on clothes no sign up",
     metaTitle: "Virtual Try-On Clothes: No Sign Up, Free Tools",
