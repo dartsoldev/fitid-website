@@ -73,6 +73,7 @@ export const footerColumns: FooterColumn[] = [
       { label: "GenLook Alternative", href: routes.compareGenlook },
       { label: "Antla Alternative", href: routes.compareAntla },
       { label: "FASHN AI Pricing", href: routes.compareFashn },
+      { label: "Fitting Room vs AR Mirror", href: routes.compareFittingRoomMirror },
       { label: "Add to Your Store", href: routes.install },
       { label: "Demo Store", href: routes.demoStore },
       { label: "Store Dashboard", href: routes.dashboard },
