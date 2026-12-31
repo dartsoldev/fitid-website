@@ -386,6 +386,168 @@ Want to help shoppers see the look before they buy? Try it yourself in our [demo
 `),
   },
   {
+    slug: "best-size-chart-app-for-shopify",
+    title: "Best Size Chart App for Shopify: 6 Compared by Real Cost",
+    excerpt:
+      "Kiwi, MP, BF, Jotly and two smaller apps, compared by what 3, 10 and unlimited size charts really cost. Plus the free way to do it with no app, and what to do if ESC stopped working.",
+    category: "For Merchants",
+    tags: ["size chart", "Shopify", "price comparison", "merchants"],
+    featuredImage: "/images/blog/best-size-chart-apps.svg",
+    featuredImageAlt: "Drawing of a size chart with one row marked in blue, next to a T-shirt with a measuring line across the chest",
+    publishedAt: "2026-12-31",
+    focusKeyword: "best size chart app for shopify",
+    content: md(`
+The best size chart app for Shopify depends on how many charts you need. For up to 10 charts, **BF Size Chart** costs the least of the well-reviewed apps, at $2.99 a month. For unlimited charts, **Jotly** is the cheapest of them at $6.99. If you also want the app to suggest a size, start with **MP Size Chart**, which lists size suggestions on its free plan.
+
+> **The short answer:** if you need three charts or fewer, pay nothing. Four of these apps have a free plan with three charts and at least 80 reviews. Many Shopify stores do not need an app at all, and we show that way below.
+
+Everything here comes from each app's own Shopify App Store page, read on December 31, 2026. We compared the listings. We did **not** install and test the apps. We make [Tryonclick](/business), a try-on tool for clothing stores. It is not a size chart app, so it is not in the ranking.
+
+## 6 Shopify size chart apps compared
+
+| App | Rating | Free plan | In the store since |
+|---|---|---|---|
+| [Kiwi Size Chart](https://apps.shopify.com/kiwi-sizing) | 4.7 (1,257) | 3 charts, with Kiwi's mark | 2018 |
+| [MP Size Chart](https://apps.shopify.com/avada-size-chart) | 5.0 (871) | 3 charts | 2020 |
+| [BF Size Chart](https://apps.shopify.com/best-fit-size-charts-size-guides) | 4.7 (134) | 3 charts, no mark | 2018 |
+| [Jotly](https://apps.shopify.com/size-chart-guide-by-jotly) | 5.0 (86) | 3 charts, no mark | 2024 |
+| [Image Size Chart Advanced](https://apps.shopify.com/image-size-chart) | 5.0 (6) | 7-day trial only | 2020 |
+| [Storely](https://apps.shopify.com/storely-size) | 5.0 (2) | 3 charts, with Storely's mark | 2026 |
+
+MP, BF and Jotly also carry Shopify's "Built for Shopify" badge. Shopify gives it to apps that meet its own standards for speed and design.
+
+## What each app really costs
+
+The free plans look the same. The difference starts at your fourth chart.
+
+| App | Up to 10 charts | Up to 20 charts | Unlimited charts |
+|---|---|---|---|
+| BF Size Chart | $2.99 | $5.99 | $11.99 |
+| Jotly | $6.99 | $6.99 | $6.99 |
+| MP Size Chart | $6.95 | $12.95 | $12.95 |
+| Kiwi Size Chart | $7.99 | $14.99 + order fee | $26.99 + order fee |
+| Storely | $12.99 | $12.99 | $12.99 |
+
+These are monthly prices in US dollars. Image Size Chart Advanced has one plan at $1.99 a month. It shows a picture of your chart, and its page does not give a limit.
+
+### Watch the order fee on Kiwi
+
+Kiwi's two bigger plans add a fee that grows with your orders. These totals are from [Kiwi's price page](https://www.kiwisizing.com/pricing):
+
+| Your orders in a month | Plus plan, total | Ultimate plan, total |
+|---|---|---|
+| Under 100 | $14.99 | $26.99 |
+| 100 to 500 | $19.99 | $36.99 |
+| 500 to 2,000 | $34.99 | $66.99 |
+| 2,000 to 6,000 | $74.99 | $146.99 |
+
+The first month has no order fee, so your second bill can be higher than your first. The $7.99 plan has no order fee.
+
+## The best app for each kind of store
+
+### BF Size Chart: the lowest price for a few charts
+
+BF gives you three charts free with no mark on them. Then it is $2.99 for up to 10 and $5.99 for up to 100. Charts switch between inches and centimeters.
+
+- **Good for:** a small clothing store that only needs clear tables.
+- **Check first:** its page does not mention size suggestions.
+
+### Jotly: the lowest price for many charts
+
+Jotly's first paid plan already has unlimited charts. The free plan has 123 templates and lets you add videos and pictures.
+
+- **Good for:** stores with many brands or product types.
+- **Check first:** translated charts start on the $12.99 plan. Its page does not mention size suggestions either.
+
+### MP Size Chart: charts and size suggestions together
+
+MP lists AI size suggestions on every plan, including the free one. It works in 20 languages and can also make a full size guide page. You may know it by an older name, because the web address still says Avada.
+
+- **Good for:** stores that want a chart now and size help as well.
+- **Check first:** how many suggestions you get. The listing says up to 800 on the $6.95 plan and 2,000 on the $12.95 plan. It gives no number for the free plan.
+
+### Kiwi: the most reviews
+
+Kiwi has the longest list of reviews by far. It imports charts from pictures and spreadsheets, and its size recommender starts on the $14.99 plan.
+
+- **Good for:** stores that want an app used by many others, with under 100 orders a month.
+- **Check first:** the order fee above. In December 2026, two long-time customers wrote in [its reviews](https://apps.shopify.com/kiwi-sizing/reviews) that their old yearly plan had ended and the new price was much higher. Kiwi replied that it should have explained the change more clearly.
+
+### Image Size Chart Advanced and Storely
+
+**Image Size Chart Advanced** is for you if your chart is already a picture. But text in a picture is hard to read on a phone, and Google cannot read it as well as a real table.
+
+**Storely** is new, with two reviews. Its $19.99 plan suggests a size to each shopper, with 3,000 suggestions a month included.
+
+## Did ESC Size Charts stop working?
+
+[ESC Size Charts](https://apps.shopify.com/sizeguide) has been in the App Store since 2016, and it was still listed when we checked. But between June and October 2026, five store owners wrote in [its reviews](https://apps.shopify.com/sizeguide/reviews?sort_by=newest) that it had stopped working or that support did not answer. We cannot say what happened. If you use it, do this today:
+
+1. **Open one product page on your phone** and check that the chart still shows.
+2. **Save your charts.** Copy each table into a spreadsheet, or take a clear picture of it.
+3. **Move to another app or to the free way below.** Kiwi and MP both say they move charts from another app for free.
+4. **Remove the old app** only after the new chart is live.
+
+## How to add a size chart to Shopify without an app
+
+Shopify's free Dawn theme has a "Pop-up" block for product pages. It adds a small link, and the link opens any page you choose. Many other themes have something close to it.
+
+1. **Make your chart.** Our free [size chart generator](/tools/size-chart-generator) makes one in inches and centimeters. Copy the HTML.
+2. **Create a page** called "Size guide" in your Shopify admin. Switch the text box to its HTML view, paste, and save.
+3. **Open the theme editor** and go to your product page.
+4. **Add a block** in the product information part and choose **Pop-up**.
+5. **Write the link text,** such as "Size guide", then pick your page and save.
+6. **Check it on your phone.**
+
+**Do you need a different chart for each product?** Shopify lets you connect that block to a page [saved on each product](https://shopify.dev/docs/storefronts/themes/architecture/settings/dynamic-sources), using a custom field called a metafield. It takes longer to set up, but it costs nothing. If that sounds like too much work, this is the moment when an app is worth a few dollars.
+
+## Do you need an app or not?
+
+| Your store | What to do |
+|---|---|
+| One size chart for everything | No app. Use a page and the Pop-up block |
+| 2 or 3 charts | A free plan from BF or Jotly |
+| 4 to 10 charts | BF at $2.99 |
+| More than 10 charts | BF at $5.99 or Jotly at $6.99 |
+| Shoppers often ask "what size am I?" | MP, or a tool that suggests a size |
+
+## A size chart is only half the answer
+
+A chart helps shoppers who know their measurements. Many do not. Size or fit is also the top reason for clothing returns: 53% of US clothing companies said so in a [2023 survey](https://coresight.com/research/the-true-cost-of-apparel-returns-alarming-return-rates-require-loss-minimization-solutions/), which was sponsored by a body-scanning company.
+
+Two things help after the chart is in place:
+
+- **Correct numbers.** The best app cannot fix a bad chart. Our guide on [how to make a size chart](/blog/how-to-make-a-size-chart-for-your-clothing-brand) shows how to measure your samples.
+- **A suggestion and a picture.** Tryonclick asks the shopper a few short questions, suggests a size from your own chart and shows the clothes on their photo. You can keep any size chart app next to it. It is free for stores during early access, and you add it with [one line of code](/install).
+
+Size advice is an estimate, so keep the chart on the page as well. You can check what wrong sizes cost you with our [return rate calculator](/tools/return-rate-calculator).
+
+## Common questions
+
+### What is the best free size chart app for Shopify?
+
+BF and Jotly both give you three charts with no mark on them. MP also gives you three and lists size suggestions. Kiwi's free plan has three charts too, but shows Kiwi's mark.
+
+### Does Shopify have a built-in size chart?
+
+There is no ready-made size chart. But you can show a size guide page in a pop-up with the free Dawn theme, without an app.
+
+### Which size chart app is the cheapest?
+
+Of the apps with at least 80 reviews, BF is the cheapest for up to 100 charts, and Jotly is the cheapest for unlimited charts. Some new apps cost less, but have no reviews yet.
+
+### Can I change to another size chart app later?
+
+Yes. Keep your charts in a spreadsheet, so you never depend on one app. Kiwi and MP both offer to move your charts for free.
+
+### Will a size chart app slow down my store?
+
+It can, because every app adds something to your page. Test a product page before and after with Google's free [PageSpeed Insights](https://pagespeed.web.dev/).
+
+Want to see size advice and try-on together? Open our [demo store](/demo-store) and pick any product.
+`),
+  },
+  {
     slug: "virtual-try-on-clothes-no-sign-up",
     title: "Virtual Try-On With No Sign Up: How to Try Clothes on Free",
     excerpt:
@@ -429,7 +591,7 @@ If you already use a Google account, Google's tool is a good choice for clothes 
 
 This is how it works on Tryonclick. Other guest tools are similar.
 
-1. **Open the [try-on page](/try-on).** There is nothing to install.
+1. **Open the** [try-on page](/try-on). There is nothing to install.
 2. **Add a photo of yourself.** You can take a new one or choose one from your phone.
 3. **Add a photo of the clothing.** Save the product picture from the store, or take a screenshot and crop it to the item.
 4. **Press the button and wait.** The picture is usually ready in under a minute.

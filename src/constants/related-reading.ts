@@ -50,6 +50,7 @@ export const relatedReading = {
     { slug: "how-much-does-virtual-try-on-cost", title: "How much does virtual try-on cost?", note: "Check if it would pay for itself." },
   ],
   sizeCharts: [
+    { slug: "best-size-chart-app-for-shopify", title: "Best size chart app for Shopify", note: "6 apps by real cost, and the free way with no app." },
     { slug: "how-to-make-a-size-chart-for-your-clothing-brand", title: "How to make a size chart", note: "Measure your samples and turn them into sizes." },
     { slug: "how-to-read-a-size-chart", title: "How to read a size chart", note: "See your chart the way a shopper does." },
     { slug: "why-clothing-sizes-vary-between-brands", title: "Why sizes vary between brands", note: "Why you should not copy another brand's chart." },

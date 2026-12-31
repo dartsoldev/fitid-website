@@ -124,7 +124,11 @@ export default function SizeChartGeneratorPage() {
           <a href={routes.sizeConverter} className={link}>
             US, UK and EU size converter
           </a>{" "}
-          gives you the matching size names.
+          gives you the matching size names. Thinking about an app? See the{" "}
+          <a href={routes.blogPost("best-size-chart-app-for-shopify")} className={link}>
+            best size chart apps for Shopify
+          </a>
+          {" "}and the free way without one.
         </p>
       </Section>
 

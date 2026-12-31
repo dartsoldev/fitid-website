@@ -110,6 +110,12 @@ export const seoTargets: Record<string, SeoTarget> = {
     metaDescription:
       "The average ecommerce return rate is about 19% in the US. See clothing, shoes, electronics and beauty by category, with sources, and why numbers disagree.",
   },
+  "best-size-chart-app-for-shopify": {
+    focusKeyword: "best size chart app for shopify",
+    metaTitle: "Best Size Chart App for Shopify: 6 Compared",
+    metaDescription:
+      "Find the best size chart app for Shopify by real monthly cost. Compare Kiwi, MP, BF and Jotly, avoid order fees, and see the free way with no app.",
+  },
   "virtual-try-on-clothes-no-sign-up": {
     focusKeyword: "virtual try on clothes no sign up",
     metaTitle: "Virtual Try-On Clothes: No Sign Up, Free Tools",
