@@ -172,6 +172,10 @@ export default function CompareGenlookPage() {
           Want more tools in the list? See{" "}
           <a href={routes.blogPost("how-much-does-virtual-try-on-cost")} className={link}>
             what six try-on apps cost
+          </a>{" "}
+          or{" "}
+          <a href={routes.compareAntla} className={link}>
+            Antla vs Tryonclick
           </a>
           .
         </p>
