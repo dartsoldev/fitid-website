@@ -71,6 +71,7 @@ export const footerColumns: FooterColumn[] = [
       { label: "Body Shape Calculator", href: routes.bodyShapeCalculator },
       { label: "Face Shape Detector", href: routes.faceShapeDetector },
       { label: "Glasses Try-On", href: routes.glassesTryOn },
+      { label: "Letter to Number Sizes", href: routes.letterToNumber },
       { label: "Height and Weight Size Calculator", href: routes.sizeCalculator },
       { label: "For Shoppers", href: routes.forShoppers },
     ],

@@ -28,6 +28,7 @@ export const shareCards: Record<string, ShareCard> = {
   [routes.dressingRoom]: { headline: "A virtual dressing room for your store", label: "For online stores", art: dress },
   [routes.tryClothesOnline]: { headline: "Try on clothes online before you buy", label: "Free try-on", art: floral },
   [routes.sizeCalculator]: { headline: "What size am I? Size calculator by height and weight", label: "Free tool", art: drawing("height-weight-size") },
+  [routes.letterToNumber]: { headline: "Is a size 8 a medium? Letter and number sizes", label: "Free tool", art: drawing("sizes-vary") },
   [routes.glassesTryOn]: { headline: "Try glasses on your own photo, free", label: "Free tool", art: drawing("body-shapes") },
   [routes.faceShapeDetector]: { headline: "What is my face shape? Find out from one photo", label: "Free tool", art: drawing("body-shapes") },
   [routes.outfitCreator]: { headline: "Mix tops and bottoms, then see the outfit on you", label: "Outfit creator", art: looks },
