@@ -65,6 +65,8 @@ export const footerColumns: FooterColumn[] = [
       { label: "UK to EU Sizes", href: routes.ukToEuSizes },
       { label: "EU to US Sizes", href: routes.euToUsSizes },
       { label: "Men's Size Converter", href: routes.mensSizes },
+      { label: "Jeans Size Converter", href: routes.jeansSizes },
+      { label: "cm to Inches", href: routes.cmToInches },
       { label: "Size Chart Generator", href: routes.sizeChartGenerator },
       { label: "Body Shape Calculator", href: routes.bodyShapeCalculator },
       { label: "Face Shape Detector", href: routes.faceShapeDetector },

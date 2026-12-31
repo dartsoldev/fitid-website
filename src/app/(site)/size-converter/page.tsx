@@ -73,6 +73,8 @@ export default function SizeConverterPage() {
               { label: "US to UK sizes", href: routes.usToUkSizes },
               { label: "UK to EU sizes", href: routes.ukToEuSizes },
               { label: "EU to US sizes", href: routes.euToUsSizes },
+              { label: "Jeans sizes", href: routes.jeansSizes },
+              { label: "cm to inches", href: routes.cmToInches },
               { label: "Men's sizes", href: routes.mensSizes },
             ].map((item) => (
               <li key={item.href}>
