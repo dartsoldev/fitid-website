@@ -146,6 +146,12 @@ export const seoTargets: Record<string, SeoTarget> = {
     metaDescription:
       "The prom dress trends of 2027, from five reports compared. See the top styles and colors, what to skip, and the date to buy your dress for your prom.",
   },
+  "what-size-hoodie-should-i-get": {
+    focusKeyword: "what size hoodie should i get",
+    metaTitle: "What Size Hoodie Should I Get? Height and Weight",
+    metaDescription:
+      "Find your hoodie size from your height and weight. Charts for men and women from S to 3XL, women's to unisex sizes, and when to size up for a baggy fit.",
+  },
   "mens-shirt-size-by-height-and-weight": {
     focusKeyword: "men's shirt size by height and weight",
     metaTitle: "Men's Shirt Size by Height and Weight Chart",

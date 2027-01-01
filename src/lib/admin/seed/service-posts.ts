@@ -1203,6 +1203,177 @@ On January 1, 2027 we read five reports: Sherri Hill's [runway trends](https://w
 `),
   },
   {
+    slug: "what-size-hoodie-should-i-get",
+    title: "What Size Hoodie Should I Get? Height and Weight Charts",
+    excerpt:
+      "Find your height and weight and see your hoodie size, from S to 3XL. Separate charts for men and women, women's to unisex sizes, and when to size up for a baggy fit.",
+    category: "Fit & Sizing",
+    tags: ["hoodie size", "height and weight", "size chart", "shoppers"],
+    featuredImage: "/images/blog/what-size-hoodie.svg",
+    featuredImageAlt: "Drawing of a hoodie next to a height ruler, with a line across the chest and the sizes S, M and L with M chosen",
+    publishedAt: "2027-01-02",
+    focusKeyword: "what size hoodie should i get",
+    content: md(`
+A man who is 5'10" and 170 pounds usually wears a **medium** hoodie. At 5'10" and 200 pounds, it is usually a **large**. A woman who is 5'4" and 140 pounds usually wears a **small** in a unisex hoodie. Find your own height in the charts below.
+
+> **The short answer:** find your height, then the box with your weight. That is your normal, comfortable size. Want it baggy? Go up one size. If you usually buy women's sizes, go **down** one size in a unisex hoodie.
+
+These charts are for a standard unisex hoodie, the kind sold as merch, team hoodies and plain blanks. We built them on the size chart of the [Gildan 18500](https://www.sanmar.com/p/115/specSheetMeasurements), a very common plain hoodie.
+
+## Men's hoodie size chart by height and weight
+
+Find your height on the left. Each box shows the weights, in pounds, that usually wear that size.
+
+| Height | S | M | L | XL | 2XL | 3XL |
+|---|---|---|---|---|---|---|
+| 5'4" | 120–⁠135 | 135–⁠160 | 160–⁠190 | 190–⁠220 | 220–⁠245 | 245–⁠275 |
+| 5'5" | 120–⁠135 | 135–⁠160 | 160–⁠195 | 195–⁠225 | 225–⁠255 | 255–⁠285 |
+| 5'6" | 120–⁠140 | 140–⁠165 | 165–⁠195 | 195–⁠230 | 230–⁠260 | 260–⁠290 |
+| 5'7" | 125–⁠140 | 140–⁠170 | 170–⁠200 | 200–⁠235 | 235–⁠265 | 265–⁠300 |
+| 5'8" | 125–⁠145 | 145–⁠175 | 175–⁠205 | 205–⁠240 | 240–⁠275 | 275–⁠305 |
+| 5'9" | 130–⁠145 | 145–⁠175 | 175–⁠210 | 210–⁠245 | 245–⁠280 | 280–⁠315 |
+| 5'10" | 130–⁠150 | 150–⁠180 | 180–⁠215 | 215–⁠250 | 250–⁠285 | 285–⁠320 |
+| 5'11" | 135–⁠150 | 150–⁠185 | 185–⁠220 | 220–⁠255 | 255–⁠295 | 295–⁠330 |
+| 6'0" | 135–⁠155 | 155–⁠185 | 185–⁠225 | 225–⁠260 | 260–⁠300 | 300–⁠335 |
+| 6'1" | 140–⁠155 | 155–⁠190 | 190–⁠230 | 230–⁠270 | 270–⁠305 | 305–⁠345 |
+| 6'2" | 140–⁠160 | 160–⁠195 | 195–⁠235 | 235–⁠275 | 275–⁠315 | 315–⁠350 |
+| 6'3" | 140–⁠160 | 160–⁠195 | 195–⁠240 | 240–⁠280 | 280–⁠320 | 320–⁠360 |
+| 6'4" | 145–⁠165 | 165–⁠200 | 200–⁠245 | 245–⁠285 | 285–⁠325 | 325–⁠370 |
+
+Below the S column, look at XS.
+
+## Women's chart for a unisex hoodie
+
+This chart is for women buying a **unisex or men's** hoodie. It is not for hoodies made in women's sizes.
+
+| Height | S | M | L | XL | 2XL | 3XL |
+|---|---|---|---|---|---|---|
+| 5'0" | 120–⁠135 | 135–⁠160 | 160–⁠185 | 185–⁠210 | 210–⁠235 | 235–⁠260 |
+| 5'1" | 125–⁠140 | 140–⁠160 | 160–⁠190 | 190–⁠215 | 215–⁠245 | 245–⁠270 |
+| 5'2" | 130–⁠140 | 140–⁠165 | 165–⁠195 | 195–⁠220 | 220–⁠250 | 250–⁠275 |
+| 5'3" | 130–⁠145 | 145–⁠170 | 170–⁠200 | 200–⁠230 | 230–⁠255 | 255–⁠285 |
+| 5'4" | 135–⁠150 | 150–⁠175 | 175–⁠205 | 205–⁠235 | 235–⁠265 | 265–⁠295 |
+| 5'5" | 135–⁠155 | 155–⁠180 | 180–⁠210 | 210–⁠240 | 240–⁠270 | 270–⁠300 |
+| 5'6" | 140–⁠155 | 155–⁠185 | 185–⁠215 | 215–⁠245 | 245–⁠280 | 280–⁠310 |
+| 5'7" | 145–⁠160 | 160–⁠190 | 190–⁠220 | 220–⁠255 | 255–⁠285 | 285–⁠320 |
+| 5'8" | 145–⁠165 | 165–⁠190 | 190–⁠225 | 225–⁠260 | 260–⁠295 | 295–⁠325 |
+| 5'9" | 150–⁠165 | 165–⁠195 | 195–⁠230 | 230–⁠265 | 265–⁠300 | 300–⁠335 |
+| 5'10" | 155–⁠170 | 170–⁠200 | 200–⁠235 | 235–⁠270 | 270–⁠310 | 310–⁠345 |
+| 5'11" | 155–⁠175 | 175–⁠205 | 205–⁠240 | 240–⁠280 | 280–⁠315 | 315–⁠350 |
+| 6'0" | 160–⁠175 | 175–⁠210 | 210–⁠250 | 250–⁠285 | 285–⁠325 | 325–⁠360 |
+
+Below the S column, look at XS. For hoodies made in women's sizes, use [what size am I based on height and weight](/blog/what-size-am-i-based-on-height-and-weight).
+
+## Women's size to unisex hoodie size
+
+Unisex hoodies use men's sizes, so they are bigger. In most cases you go down one size.
+
+| You wear in women's | Your bust | Your unisex hoodie size |
+|---|---|---|
+| S | 32.5 to 35.5 in | XS |
+| M | 35.5 to 38 in | S |
+| L | 38 to 41 in | M |
+| XL | 41 to 44.5 in | L |
+| XXL | 44.5 to 48.5 in | XL |
+
+The women's sizes are from [Nike's women's tops chart](https://www.nike.com/size-fit/womens-tops-alpha). Like a loose hoodie? Then keep your usual letter. It will fit about one size big.
+
+Not every shop sells XS in unisex hoodies. If S is the smallest, it will be a little loose on you.
+
+## How big is each hoodie size?
+
+These are the sizes of the hoodie itself, not of your body.
+
+| Size | Fits a chest of | Hoodie, all the way around | Back length |
+|---|---|---|---|
+| S | 36 to 37 in | 40 in | 27 in |
+| M | 38 to 40 in | 44 in | 28 in |
+| L | 42 to 44 in | 48 in | 29 in |
+| XL | 46 to 48 in | 52 in | 30 in |
+| 2XL | 50 to 52 in | 56 in | 31 in |
+| 3XL | 54 to 56 in | 60 in | 32 in |
+
+Source: [SanMar's spec sheet for the Gildan 18500](https://www.sanmar.com/p/115/specSheetMeasurements), read on January 2, 2027. SanMar measures the chest flat, so we doubled it to get the number all the way around.
+
+A hoodie in your size is about 3 to 6 inches bigger than your chest. That is the room you need for a T-shirt underneath.
+
+## Should you size up in a hoodie?
+
+One size up adds **4 inches** around the chest and **1 inch** to the length. So you get much more width, but only a little more length.
+
+- **Normal fit:** take the size in the chart.
+- **Baggy fit:** go up one size.
+- **Very baggy:** go up two sizes. The shoulders will hang low and the sleeves will be long.
+- **The hoodie is sold as "oversized":** take your normal size. The extra room is already there.
+- **You are tall and slim:** do not size up only for length. Look for a tall size, such as "LT".
+
+## Check it with a hoodie you own
+
+This is the best test, and it takes one minute.
+
+1. Take a hoodie that fits you well and lay it flat.
+2. Measure straight across, one inch below the armpits.
+3. Compare that number with the "chest" or "width" number on the shop's size chart.
+
+About 22 inches is a medium in the Gildan chart, 24 is a large and 26 is an XL.
+
+## Why the same size feels different
+
+Each brand cuts its hoodies its own way. Here is the Gildan next to a heavier hoodie, the Independent Trading IND4000:
+
+| Size | Gildan 18500 width | Independent IND4000 width |
+|---|---|---|
+| S | 20 in | 21 in |
+| M | 22 in | 23 in |
+| L | 24 in | 24.5 in |
+| XL | 26 in | 26.5 in |
+| 2XL | 28 in | 27.5 in |
+| 3XL | 30 in | 28.5 in |
+
+The second hoodie is wider in S and M, but narrower in 2XL and 3XL. Its numbers are from [Jupmode's size chart](https://www.jupmode.com/pages/independent-unisex-heavyweight-hooded-sweatshirt-ind4000-size-chart). So if you wear 2XL or more, always check the width first. Here is more on [why sizes vary between brands](/blog/why-clothing-sizes-vary-between-brands).
+
+## How we made these charts
+
+1. **We estimated the chest.** Our size tool has a simple formula that turns height and weight into a typical chest size.
+2. **We matched it to the Gildan chart.** Where that chart leaves a gap between two sizes, we put the line in the middle.
+3. **We rounded** the weights to the nearest 5 pounds.
+
+This is an estimate, not a study of real shoppers. It is less exact for very light and very heavy people, and for people with a lot of muscle. We are Tryonclick, and we make size and try-on tools for online stores.
+
+## See the hoodie on you first
+
+The right size can still be the wrong hoodie. Before you order, you can [see it on your own photo](/try-on). The first 2 pictures are free, with no account. It shows the look, not the fit, so use it together with the chart.
+
+## Common questions
+
+### What size hoodie should I get if I'm 5'7"?
+
+Your weight decides it. Men usually wear an M from about 140 to 170 pounds, an L up to 200, and an XL up to 235. Women in a unisex hoodie usually wear an S from about 145 to 160 pounds, an M up to 190, and an L up to 220.
+
+### What size hoodie should I get if I'm 5'9"?
+
+Your weight decides it. Men usually wear an M from about 145 to 175 pounds, an L up to 210, and an XL up to 245. Women in a unisex hoodie usually wear an S from about 150 to 165 pounds, an M up to 195, and an L up to 230.
+
+### What size hoodie should I get if I'm 5'11"?
+
+Your weight decides it. Men usually wear an M from about 150 to 185 pounds, an L up to 220, and an XL up to 255. Women in a unisex hoodie usually wear an S from about 155 to 175 pounds, an M up to 205, and an L up to 240.
+
+### What size hoodie should I get if I'm 6 feet tall?
+
+Your weight decides it. Men usually wear an M from about 155 to 185 pounds, an L up to 225, and an XL up to 260. Women in a unisex hoodie usually wear an S from about 160 to 175 pounds, an M up to 210, and an L up to 250.
+
+### What size hoodie does a 200 pound man wear?
+
+From 5'8" to 6'2" it is usually a large. At 5'6" and 5'7" it is an L or XL, and below that an XL.
+
+### Is it better for a hoodie to be too big or too small?
+
+Too big. A loose hoodie still looks normal, and there is room for a shirt under it. If you are between two sizes, take the bigger one.
+
+For T-shirts and other shirts, see [men's shirt size by height and weight](/blog/mens-shirt-size-by-height-and-weight). For an answer with your exact numbers, use the free [size calculator](/tools/size-calculator-height-weight).
+`),
+  },
+  {
     slug: "mens-shirt-size-by-height-and-weight",
     title: "Men's Shirt Size by Height and Weight: S to 3XL Chart",
     excerpt:

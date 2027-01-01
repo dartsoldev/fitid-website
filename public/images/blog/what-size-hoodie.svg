@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="">
+  <rect width="1200" height="675" fill="#F3F5FF"/>
+  <g fill="none" stroke="#CFD6FF" stroke-width="1"><path d="M0 112h1200M0 224h1200M0 337h1200M0 450h1200M0 562h1200M200 0v675M400 0v675M600 0v675M800 0v675M1000 0v675"/></g>
+  <rect x="190" y="110" width="64" height="450" rx="14" fill="#ffffff" stroke="#AEB9FF" stroke-width="4"/>
+  <path d="M190 160h34M190 210h22M190 260h34M190 310h22M190 360h34M190 410h22M190 460h34M190 510h22" stroke="#AEB9FF" stroke-width="5"/>
+  <g stroke="#243DFF" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M456 190l-96 44-62 236 74 22 46-142v196h244V350l46 142 74-22-62-236-96-44z" fill="#E7EBFF"/><path d="M456 190c-14-70 28-110 84-110s98 40 84 110c-16 42-52 62-84 62s-68-20-84-62z" fill="#E7EBFF"/><path d="M488 186c-4-44 20-70 52-70s56 26 52 70c-12 24-32 36-52 36s-40-12-52-36z" fill="#ffffff"/><path d="M516 224v62M564 224v62M470 510l18-84h104l18 84M418 524h244" fill="none"/></g>
+  <path d="M418 356h244M418 356l18-14M418 356l18 14M662 356l-18-14M662 356l-18 14" fill="none" stroke="#243DFF" stroke-width="6" stroke-linecap="round"/>
+  <path d="M800 337h60m-22-20l22 20-22 20" fill="none" stroke="#243DFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Inter, Arial, sans-serif" font-size="46" font-weight="700" text-anchor="middle"><rect x="900" y="170" width="130" height="90" rx="20" fill="#ffffff" stroke="#AEB9FF" stroke-width="4"/><text x="965" y="231" fill="#6B7280">S</text><rect x="900" y="292" width="130" height="90" rx="20" fill="#243DFF"/><text x="965" y="353" fill="#ffffff">M</text><rect x="900" y="414" width="130" height="90" rx="20" fill="#ffffff" stroke="#AEB9FF" stroke-width="4"/><text x="965" y="475" fill="#6B7280">L</text></g>
+</svg>
