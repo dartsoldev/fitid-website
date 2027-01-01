@@ -55,7 +55,7 @@ export function RealResultsSection() {
   return (
     <section aria-labelledby="real-results-title" className="border-b border-line bg-white py-10 sm:py-14">
       <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-x-6 gap-y-2 px-4 sm:px-6 lg:px-8">
-        <h2 id="real-results-title" className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+        <h2 id="real-results-title" className="text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl">
           Real results, made by our try-on
         </h2>
         <p className="inline-flex items-center gap-1.5 text-sm text-muted">

@@ -191,8 +191,52 @@
 .rr-track { animation: rr-slide 60s linear infinite; }
 .rr-strip:hover .rr-track { animation-play-state: paused; }
 
+/* Home: serif headlines. The font has one weight, so the bold classes are switched off here. */
+.home-display h1, .home-display h2 {
+  font-family: var(--font-instrument-serif), ui-serif, Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+/* Home: a section rises and fades in as it scrolls into view. Pure CSS; browsers without
+   scroll-driven animations simply show the section. */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(2.5rem); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+/* Home: before/after slider. --ba is where the line stands, from the left. */
+@property --ba {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+@keyframes ba-sweep {
+  from { --ba: 24%; }
+  to { --ba: 76%; }
+}
+.ba-auto { animation: ba-sweep 3.5s ease-in-out infinite alternate; }
+.ba-after { clip-path: inset(0 0 0 var(--ba)); }
+.ba-line { left: var(--ba); }
+
+/* Home: the "made for you" panel fades in when its tab is chosen; cards lift on hover. */
+@keyframes mf-in {
+  from { opacity: 0; transform: translateY(0.75rem); }
+}
+.mf-panel { animation: mf-in 0.35s ease-out; }
+.lift { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.lift:hover { transform: translateY(-4px); border-color: var(--color-primary-500); box-shadow: 0 12px 30px -12px rgb(17 24 39 / 0.18); }
+
 @media (prefers-reduced-motion: reduce) {
-  .rr-track { animation: none; }
+  .rr-track, .reveal, .ba-auto, .mf-panel { animation: none; }
+  .lift, .lift:hover { transition: none; transform: none; }
   .rr-strip { overflow-x: auto; }
   .hl-look, .hl-garment, .hl-beam, .hl-flow, .hl-ring, .rise-in, .tryon-scan::after {
     animation: none;

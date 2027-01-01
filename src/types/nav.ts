@@ -12,5 +12,8 @@ export interface NavGroup {
 
 export interface FooterColumn {
   heading: string;
+  /** Shown at once. Keep it to 5 or fewer so the footer stays tidy. */
   links: NavItem[];
+  /** Folded under a "More" button. Still in the page, so search engines follow them. */
+  more?: NavItem[];
 }

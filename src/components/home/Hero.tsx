@@ -42,13 +42,13 @@ export function Hero() {
           </div>
           <h1
             id="hero-title"
-            className="rise-in mt-6 text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-ink text-balance sm:text-6xl lg:text-[3.75rem]"
+            className="rise-in mt-6 text-[2.9rem] font-semibold leading-[1] tracking-[-0.03em] text-ink text-balance sm:text-7xl lg:text-[4.5rem]"
             style={delay(0.08)}
           >
-            AI virtual <span className="whitespace-nowrap">try-on</span> for shoppers and stores.
+            AI virtual <span className="whitespace-nowrap">try-on.</span> <span className="italic text-primary-500">See it on you first.</span>
           </h1>
           <p className="rise-in mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl" style={delay(0.16)}>
-            Add one photo and see any outfit on yourself before you buy. Own a store? Put the same button on your product pages with one line of code.
+            For shoppers and clothing stores. Add one photo and see any outfit on yourself before you buy.
           </p>
 
           <div className="rise-in mt-8 flex flex-col gap-3 sm:flex-row" style={delay(0.24)}>
