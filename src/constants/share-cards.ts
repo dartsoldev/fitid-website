@@ -45,6 +45,7 @@ export const shareCards: Record<string, ShareCard> = {
   [routes.compareFashn]: { headline: "FASHN AI pricing in plain words", label: "Compare", art: drawing("try-on-cost") },
   [routes.sizeRecommendation]: { headline: "Find the right size before you order", label: "Size help", art: drawing("read-size-chart") },
   [routes.shirtSizeCalculator]: { headline: "Men's shirt size calculator: chest, neck, sleeve", label: "Free tool", art: drawing("mens-shirt-size-height-weight") },
+  [routes.pantsSizeCalculator]: { headline: "Pants size chart and calculator: waist and inseam", label: "Free tool", art: drawing("read-size-chart") },
   [routes.dressSizeCalculator]: { headline: "Dress size calculator: US, UK and EU", label: "Free tool", art: drawing("find-your-size") },
   [routes.cmToInches]: { headline: "cm to inches for clothing sizes", label: "Free tool", art: drawing("measure-yourself") },
   [routes.jeansSizes]: { headline: "Jeans size converter: what size is a 28?", label: "Free tool", art: drawing("sizes-vary") },

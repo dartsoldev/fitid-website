@@ -69,6 +69,7 @@ export const footerColumns: FooterColumn[] = [
       { label: "cm to Inches", href: routes.cmToInches },
       { label: "Dress Size Calculator", href: routes.dressSizeCalculator },
       { label: "Shirt Size Calculator", href: routes.shirtSizeCalculator },
+      { label: "Pants Size Calculator", href: routes.pantsSizeCalculator },
       { label: "Size Chart Generator", href: routes.sizeChartGenerator },
       { label: "Body Shape Calculator", href: routes.bodyShapeCalculator },
       { label: "Face Shape Detector", href: routes.faceShapeDetector },
