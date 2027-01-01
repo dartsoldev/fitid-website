@@ -6,6 +6,7 @@ import { blockedMessage, choosePayment, linkCreditToJob, refundCreditEntry, spen
 import { emailLowCredits, emailOutOfCredits } from "@/lib/email/customer";
 import { logger } from "@/lib/logger";
 import { storeForTryOn } from "@/lib/stores";
+import { cleanPage, cleanVisitor, recordStoreTryOn } from "@/lib/stores/sales";
 import { TRYON_AUTO, TRYON_CATEGORIES, TRYON_PHOTO_TYPES, TRYON_STEPS } from "@/lib/tryon/config";
 import { earlyVisitor, EARLY_STARTED_SCOPE, EARLY_USED_SCOPE, markBusy, returnEarly, startEarly, takeEarly } from "@/lib/tryon/early";
 import { addFreeTry, freeTriesLeft, readFreeTries } from "@/lib/tryon/free-tries";
@@ -226,6 +227,13 @@ export async function POST(request: NextRequest) {
     }
     // Counted after the reply is sent, so the shopper does not wait for it.
     const scopes = storeId ? [ALL_SCOPE, storeScope(storeId)] : [ALL_SCOPE];
+    // The store's "sales after a try-on": remember that this shopper tried this product.
+    const storeVisitor = storeId ? cleanVisitor(form.get("storeVisitor")) : null;
+    if (storeId && storeVisitor) {
+      const tried = storeId;
+      const page = cleanPage(form.get("storePage"));
+      after(() => recordStoreTryOn(tried, storeVisitor, page).catch((error) => logger.error("store_tryon_record_failed", { error })));
+    }
     after(() => Promise.all([recordTryOn(earlyJob ? [...scopes, EARLY_USED_SCOPE] : scopes), earlyJob ? null : markBusy().catch(() => undefined)]));
     // A free try-on by someone who is not signed in gets the tryonclick.com badge. Signed-in
     // shoppers, paid pictures and store shoppers get a clean picture.

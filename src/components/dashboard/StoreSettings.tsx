@@ -18,7 +18,7 @@ const card = "rounded-2xl border border-line bg-white p-5 sm:p-6";
 const field = "mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-[15px] text-ink outline-none focus:border-primary-500";
 const secondary = "inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-white px-4 text-sm font-medium text-ink hover:bg-surface disabled:opacity-60";
 
-function CopyText({ text, label }: { text: string; label: string }) {
+export function CopyText({ text, label }: { text: string; label: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <button

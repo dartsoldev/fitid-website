@@ -108,6 +108,7 @@ export function TryOnDemo({
   outfitGarments = NO_GARMENTS,
   storeChart,
   storeToken,
+  storeVisit,
   onResult,
   onUseOwnGarment,
   startEarly = false,
@@ -122,6 +123,8 @@ export function TryOnDemo({
   storeChart?: StoreChart | null;
   /** Store widget: proof that this window was opened through a store's key (counts usage for the store). */
   storeToken?: string;
+  /** Store widget: the shopper's random id and the product page, so the store can see sales after a try-on. */
+  storeVisit?: { visitor: string; page: string | null };
   /** Called with each finished image (the store widget shows it on the product page). */
   onResult?: (image: Blob) => void;
   /** Home page: a cross on the chosen garment that switches to uploading your own garment photo. */
@@ -334,7 +337,13 @@ export function TryOnDemo({
     if (!start) {
       const form = tryOnForm(personBlob, garmentOf, category, photoType);
       if (options.extrasToken) form.append("extrasToken", options.extrasToken);
-      else if (storeToken) form.append("storeToken", storeToken);
+      else if (storeToken) {
+        form.append("storeToken", storeToken);
+        if (storeVisit) {
+          form.append("storeVisitor", storeVisit.visitor);
+          if (storeVisit.page) form.append("storePage", storeVisit.page);
+        }
+      }
       start = await send(form);
       started = await read(start);
     }

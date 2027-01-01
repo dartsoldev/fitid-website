@@ -24,6 +24,7 @@ export function EmbedTryOn({
   outfitGarments,
   storeOrigin,
   storeToken,
+  storeVisit,
 }: {
   /** Products that go with this one (optional). */
   outfitGarments: readonly string[];
@@ -33,6 +34,8 @@ export function EmbedTryOn({
   storeOrigin: string;
   /** Set when the widget sent a valid store key for this website. */
   storeToken?: string;
+  /** The shopper's random id and the product page, for the store's "sales after a try-on". */
+  storeVisit?: { visitor: string; page: string | null };
 }) {
   const sendResult = useCallback((image: Blob) => {
     if (window.parent !== window) window.parent.postMessage({ type: "tryonclick:result", image }, storeOrigin);
@@ -89,7 +92,7 @@ export function EmbedTryOn({
       </header>
 
       <div className="pt-5">
-        <TryOnDemo garmentUrl={garmentUrl} moreGarments={moreGarments} outfitGarments={outfitGarments} storeChart={storeChart} storeToken={storeToken} onResult={sendResult} />
+        <TryOnDemo garmentUrl={garmentUrl} moreGarments={moreGarments} outfitGarments={outfitGarments} storeChart={storeChart} storeToken={storeToken} storeVisit={storeVisit} onResult={sendResult} />
       </div>
 
       <div id="quick-size" className="mt-8 scroll-mt-20">

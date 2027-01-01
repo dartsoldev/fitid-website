@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { EmbedTryOn } from "@/components/embed/EmbedTryOn";
 import { logger } from "@/lib/logger";
 import { checkStoreForEmbed } from "@/lib/stores";
+import { cleanPage, cleanVisitor } from "@/lib/stores/sales-rules";
 import { tryOnConfigured } from "@/lib/tryon/server";
 
 export const metadata: Metadata = {
@@ -30,7 +31,7 @@ const MAX_MORE = 4;
  * The page the store widget opens in an iframe:
  *   /embed?garment=<product image url>&origin=<the store's origin>
  *          [&more=<other colour image url>]...   [&outfit=<matching product image url>]...
- *          [&key=<the store's public key>]
+ *          [&key=<the store's public key>] [&visitor=<shopper's random id>&page=<product page path>]
  *
  * With a key, the store's website is checked (from the browser's Referer, else the origin the
  * widget reported) and try-ons are counted for that store. A missing or wrong key never stops
@@ -69,9 +70,19 @@ export default async function EmbedPage({ searchParams }: PageProps<"/embed">) {
     else logger.info("embed_store_key_not_used", { reason: check ? check.reason : "error", origin: referer?.origin ?? origin.origin });
   }
 
+  const visitor = storeToken ? cleanVisitor(params.visitor) : null;
+  const storeVisit = visitor ? { visitor, page: cleanPage(params.page) } : undefined;
+
   return (
     <main className="flex-1 bg-white">
-      <EmbedTryOn garmentUrl={garment.toString()} moreGarments={more} outfitGarments={outfit} storeOrigin={origin.origin} storeToken={storeToken} />
+      <EmbedTryOn
+        garmentUrl={garment.toString()}
+        moreGarments={more}
+        outfitGarments={outfit}
+        storeOrigin={origin.origin}
+        storeToken={storeToken}
+        storeVisit={storeVisit}
+      />
     </main>
   );
 }

@@ -113,6 +113,9 @@ export const collections = {
   creditLedger: "credit_ledger",
   stores: "stores",
   usageDaily: "usage_daily",
+  // "Sales after a try-on": a random id per shopper per store, and the orders stores report.
+  storeVisitors: "store_visitors",
+  storeOrders: "store_orders",
   billingEvents: "billing_events",
   apiKeys: "api_keys",
   apiJobs: "api_jobs",
@@ -154,6 +157,13 @@ const INDEXES: [collection: string, keys: IndexSpecification, options?: CreateIn
   [collections.stores, { stripeSubscriptionId: 1 }, { sparse: true }],
   [collections.stores, { shopifyShop: 1 }, { unique: true, partialFilterExpression: { shopifyShop: { $type: "string" } } }],
   [collections.usageDaily, { scope: 1, day: 1 }, { unique: true }],
+  [collections.storeVisitors, { storeId: 1, visitor: 1 }, { unique: true }],
+  [collections.storeVisitors, { storeId: 1, lastSeen: -1 }],
+  // A shopper not seen for 90 days is forgotten; orders are kept for 13 months.
+  [collections.storeVisitors, { lastSeen: 1 }, { expireAfterSeconds: 90 * 86_400 }],
+  [collections.storeOrders, { storeId: 1, orderId: 1 }, { unique: true }],
+  [collections.storeOrders, { storeId: 1, at: -1 }],
+  [collections.storeOrders, { at: 1 }, { expireAfterSeconds: 395 * 86_400 }],
   [collections.billingEvents, { eventId: 1 }, { unique: true }],
   [collections.apiKeys, { hash: 1 }, { unique: true }],
   [collections.apiKeys, { ownerId: 1, createdAt: 1 }],

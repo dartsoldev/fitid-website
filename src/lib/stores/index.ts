@@ -3,6 +3,7 @@ import { ObjectId } from "mongodb";
 import { HttpError, ValidationError } from "@/lib/admin/auth/errors";
 import { collections, getDb } from "@/lib/db/mongo";
 import { monthUsage, storeScope } from "@/lib/usage";
+import { deleteStoreSales } from "./sales";
 import {
   issueStoreToken,
   looksLikeStoreKey,
@@ -158,6 +159,7 @@ export async function deleteStore(ownerId: ObjectId, id: string): Promise<void> 
     throw new ValidationError("Cancel this store's plan first (Manage plan), then delete the store.");
   }
   await (await storesCollection()).deleteOne({ _id: store._id });
+  await deleteStoreSales(store._id);
 }
 
 /**
@@ -258,6 +260,7 @@ export async function deleteShopifyStore(shop: string): Promise<void> {
   if (!store) return;
   await col.deleteOne({ _id: store._id });
   await (await getDb()).collection(collections.usageDaily).deleteMany({ scope: storeScope(store._id.toHexString()) });
+  await deleteStoreSales(store._id);
 }
 
 /** For the Stripe webhook. */

@@ -11,6 +11,8 @@ import { createMetadata } from "@/lib/seo";
 import { getOwnedStore, PAID_PLAN_IDS, storePlans, toPublicStore, type StoreDoc } from "@/lib/stores";
 import { dailyUsage, monthUsage, storeScope } from "@/lib/usage";
 import { currentUser } from "@/lib/users/session";
+import { salesNumbers } from "@/lib/stores/sales";
+import { SalesAfterTryOn } from "@/components/dashboard/SalesAfterTryOn";
 import { StoreSettings } from "@/components/dashboard/StoreSettings";
 import { UsageBars } from "@/components/dashboard/UsageBars";
 import { Container } from "@/components/ui/Container";
@@ -39,7 +41,7 @@ export default async function StorePage({ params, searchParams }: PageProps<"/da
   }
 
   const scope = storeScope(store._id.toHexString());
-  const [days, month] = await Promise.all([dailyUsage(scope, 30), monthUsage(scope)]);
+  const [days, month, sales] = await Promise.all([dailyUsage(scope, 30), monthUsage(scope), salesNumbers(store._id)]);
   const plan = storePlans()[store.plan];
   const today = days.at(-1)?.tryOns ?? 0;
   const last7 = days.slice(-7).reduce((sum, d) => sum + d.tryOns, 0);
@@ -101,6 +103,8 @@ export default async function StorePage({ params, searchParams }: PageProps<"/da
             Counts try-ons started through your store key, by day (UTC). Shoppers&apos; photos are never stored here.
           </p>
         </section>
+
+        <SalesAfterTryOn numbers={sales} scriptUrl={WIDGET_SCRIPT_URL} storeKey={store.key} />
 
         <div className="mt-5">
           <StoreSettings store={toPublicStore(store)} scriptUrl={WIDGET_SCRIPT_URL} plansOpen={billing.plans} offers={offers} />

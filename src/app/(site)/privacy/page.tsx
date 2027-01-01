@@ -84,6 +84,15 @@ export default function PrivacyPage() {
                 details.
               </p>
               <p>
+                <strong>Sales after a try-on (inside stores).</strong> When a store uses our button with its key, the button keeps a random
+                shopper id in your browser&apos;s storage on that store&apos;s website. It is not your name, email or card, and we do not link
+                it to a Tryonclick account. We use it to tell the store, as totals, how many shoppers tried products on and how many then
+                bought. We receive: one visit note per day, which products you tried on, and, if the store adds our line to its order
+                confirmation page, the order number, total, currency and product links. We never receive your name, email, address or payment
+                details from the store. An id not seen for 90 days is deleted; order records are deleted after 13 months. You can clear the id
+                at any time by clearing that website&apos;s data in your browser.
+              </p>
+              <p>
                 <strong>API keys.</strong> If you make an API key, we keep its name, a one-way code of the key, when it was made and last used, and how
                 many pictures it made per day. For each picture we keep its status for 6 days, without the photos. Deleting your account deletes your
                 keys.

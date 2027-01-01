@@ -22,6 +22,15 @@
  *
  * Optional size chart: paste the <script type="application/json" data-tryonclick-sizes> line
  * from https://www.tryonclick.com/install into the page. Shoppers then get your real sizes.
+ *
+ * Sales after a try-on: put this on your thank-you (order confirmation) page instead. It shows
+ * no button; it tells your dashboard about the order, so you can see sales made after a try-on.
+ *   data-order="1001"            the order number
+ *   data-total="59.90"           the order total
+ *   data-currency="USD"          optional, default USD
+ *   data-products="/products/a,/products/b"   optional: the products' page links
+ * With a store key, the button keeps a random shopper id in this website's browser storage (no
+ * name, email or card) so an order can be matched to a try-on by the same shopper.
  */
 (function () {
   "use strict";
@@ -36,6 +45,63 @@
   // The bare domain redirects to www; the panel must be opened on the address it really lives at.
   if (base === "https://tryonclick.com") base = "https://www.tryonclick.com";
   var settings = (extension ? extension.settings : script.dataset) || {};
+  var validKey = settings.key && /^tk_[A-Za-z0-9_-]{20,40}$/.test(settings.key) ? settings.key : "";
+
+  // A random id for this shopper on this store's website (only with a store key).
+  function visitorId() {
+    if (!validKey) return "";
+    try {
+      var id = localStorage.getItem("tryonclick_visitor");
+      if (id && /^[A-Za-z0-9_-]{16,40}$/.test(id)) return id;
+      var bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      id = Array.prototype.map.call(bytes, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+      localStorage.setItem("tryonclick_visitor", id);
+      return id;
+    } catch {
+      return "";
+    }
+  }
+  var visitor = visitorId();
+
+  /** Tell the store's dashboard about a visit or an order. Fire and forget. */
+  function report(body) {
+    if (!validKey) return;
+    body.key = validKey;
+    if (visitor) body.visitor = visitor;
+    var url = base + "/api/stores/events";
+    var text = JSON.stringify(body);
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([text], { type: "text/plain" }))) return;
+    } catch {
+      // fall through to fetch
+    }
+    try {
+      fetch(url, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" }, body: text });
+    } catch {
+      // nothing to do: the shopper must never notice
+    }
+  }
+
+  // Thank-you page: report the order, show nothing.
+  if (!extension && settings.order) {
+    report({ type: "order", order: settings.order, total: settings.total, currency: settings.currency, products: settings.products });
+    return;
+  }
+
+  // One visit per shopper per day, so the dashboard can compare buyers with and without a try-on.
+  (function () {
+    if (extension || !visitor) return;
+    try {
+      var today = new Date().toISOString().slice(0, 10);
+      if (localStorage.getItem("tryonclick_seen") === today) return;
+      localStorage.setItem("tryonclick_seen", today);
+    } catch {
+      return;
+    }
+    report({ type: "visit" });
+  })();
+
   var label = settings.label || "See it on me";
   var color = settings.color || "#243dff";
   var FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
@@ -233,7 +299,8 @@
       encodeURIComponent(url) +
       "&origin=" +
       encodeURIComponent(location.origin) +
-      (settings.key && /^tk_[A-Za-z0-9_-]{20,40}$/.test(settings.key) ? "&key=" + encodeURIComponent(settings.key) : "") +
+      (validKey ? "&key=" + encodeURIComponent(validKey) : "") +
+      (validKey && visitor ? "&visitor=" + visitor + "&page=" + encodeURIComponent(location.pathname) : "") +
       linksFrom(settings.variants, url)
         .map(function (other) {
           return "&more=" + encodeURIComponent(other);
