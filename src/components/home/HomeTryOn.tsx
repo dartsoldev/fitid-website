@@ -8,8 +8,9 @@ import { dresses, garments, getGarment, goesWith, type GarmentFor } from "@/cons
 import { SizeQuiz } from "@/components/size/SizeQuiz";
 import { cn } from "@/lib/utils";
 
-/** A big part of the page's code, so it is fetched only when the visitor comes near it. */
-const TryOnDemo = dynamic(() => import("@/components/tryon/TryOnDemo").then((module) => module.TryOnDemo), { ssr: false, loading: () => <DemoPlaceholder /> });
+/** A big part of the page's code, so it waits until the page itself has loaded, or until the visitor comes near it. */
+const loadDemo = () => import("@/components/tryon/TryOnDemo").then((module) => module.TryOnDemo);
+const TryOnDemo = dynamic(loadDemo, { ssr: false, loading: () => <DemoPlaceholder /> });
 
 /** As tall as the demo at each screen size, so links to places further down the page land right. */
 function DemoPlaceholder() {
@@ -57,6 +58,19 @@ export function HomeTryOn({ dressesOnly = false }: { dressesOnly?: boolean }) {
       window.removeEventListener("hashchange", start);
     };
   }, [near]);
+
+  // Fetch the code quietly once the page is done, so a tap on "Try it free" does not wait for it on a slow connection.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    // A failed early fetch does not matter: it is tried again when the demo is needed.
+    const fetchSoon = () => (timer = setTimeout(() => void loadDemo().catch(() => undefined), 1000));
+    if (document.readyState === "complete") fetchSoon();
+    else window.addEventListener("load", fetchSoon, { once: true });
+    return () => {
+      window.removeEventListener("load", fetchSoon);
+      clearTimeout(timer);
+    };
+  }, []);
 
   const own = slug === OWN;
   const garment = own ? null : (getGarment(slug) ?? items[0]!);
