@@ -9,11 +9,11 @@ import { FaqSection } from "@/components/home/FaqSection";
 import { BeforeAfterSection } from "@/components/home/BeforeAfterSection";
 import { Hero } from "@/components/home/Hero";
 import { RealResultsSection } from "@/components/home/RealResultsSection";
-import { HowItWorksSection } from "@/components/home/HowItWorksSection";
 import { MadeForSection } from "@/components/home/MadeForSection";
 import { PricingSummarySection } from "@/components/home/PricingSummarySection";
 import { ToolkitSection } from "@/components/home/ToolkitSection";
 import { TryNowSection } from "@/components/home/TryNowSection";
+import { WatchSection } from "@/components/home/WatchSection";
 
 /** Headlines on this page. Loaded here, not in the layout, so other pages do not download it. */
 const instrumentSerif = Instrument_Serif({
@@ -47,9 +47,7 @@ export default function HomePage() {
       <RealResultsSection />
       <TryNowSection />
       <BeforeAfterSection />
-      <div className="reveal">
-        <HowItWorksSection />
-      </div>
+      <WatchSection />
       <MadeForSection />
       <ToolkitSection />
       <div className="reveal">
