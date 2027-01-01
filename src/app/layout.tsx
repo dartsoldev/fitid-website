@@ -12,6 +12,8 @@ const inter = Inter({
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
+  // Only code samples use it, so most pages should not fetch it up front.
+  preload: false,
   display: "swap",
 });
 

@@ -151,7 +151,8 @@
   background: linear-gradient(to top, rgb(36 61 255 / 0.28), transparent 22%);
   animation: hl-beam 12s ease-in-out infinite;
 }
-.hl-flow { animation: hl-flow 1.6s linear infinite; }
+/* Stops after one full turn of the picture: moving lines make the phone redraw on every frame. */
+.hl-flow { animation: hl-flow 1.6s linear 8; }
 .hl-ring { transform-box: fill-box; transform-origin: center; opacity: 0; animation: hl-ring 2.4s ease-out infinite; }
 /* Resting on the picture holds it still, so it can be looked at. */
 .hl-stage:hover .hl-look, .hl-stage:hover .hl-garment, .hl-stage:hover .hl-beam { animation-play-state: paused; }

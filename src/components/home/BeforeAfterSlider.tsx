@@ -1,21 +1,30 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
  * Drag a line across one picture: the photo we were given on the left, our try-on on the right.
- * Until the visitor touches it, the line moves slowly by itself ("ba-" in globals.css); it stands
- * still for visitors who prefer reduced motion. A plain range input does the dragging, so it
+ * Until the visitor touches it, the line moves slowly by itself while it is on screen ("ba-" in
+ * globals.css); off screen it stops, because it makes the phone redraw on every frame. It stands still for visitors who prefer reduced motion. A plain range input does the dragging, so it
  * works with a mouse, a finger and the arrow keys.
  */
 export function BeforeAfterSlider({ before, after, beforeAlt, afterAlt }: { before: string; after: string; beforeAlt: string; afterAlt: string }) {
   const [position, setPosition] = useState<number | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const [onScreen, setOnScreen] = useState(false);
   const style = position === null ? undefined : ({ "--ba": `${position}%` } as CSSProperties);
 
+  useEffect(() => {
+    if (!box.current) return;
+    const watcher = new IntersectionObserver(([entry]) => setOnScreen(Boolean(entry?.isIntersecting)));
+    watcher.observe(box.current);
+    return () => watcher.disconnect();
+  }, []);
+
   return (
-    <div className={cn("ba relative aspect-[2/3] w-full overflow-hidden rounded-3xl bg-surface shadow-float ring-1 ring-ink/5", position === null && "ba-auto")} style={style}>
+    <div ref={box} className={cn("ba relative aspect-[2/3] w-full overflow-hidden rounded-3xl bg-surface shadow-float ring-1 ring-ink/5", position === null && onScreen && "ba-auto")} style={style}>
       <Image src={before} alt={beforeAlt} fill sizes="(min-width: 1024px) 420px, 90vw" className="object-cover" />
       <div className="ba-after absolute inset-0">
         <Image src={after} alt={afterAlt} fill sizes="(min-width: 1024px) 420px, 90vw" className="object-cover" />

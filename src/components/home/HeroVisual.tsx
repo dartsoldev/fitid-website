@@ -42,7 +42,8 @@ export function HeroVisual() {
               alt="The try-on: the same woman in the same room, now wearing the emerald wrap dress"
               width={W}
               height={H}
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes="(min-width: 1024px) 360px, 58vw"
               className="size-full object-cover"
             />

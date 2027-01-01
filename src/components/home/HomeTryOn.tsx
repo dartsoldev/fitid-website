@@ -1,11 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, Upload } from "lucide-react";
 import { dresses, garments, getGarment, goesWith, type GarmentFor } from "@/constants/garments";
 import { SizeQuiz } from "@/components/size/SizeQuiz";
-import { TryOnDemo } from "@/components/tryon/TryOnDemo";
 import { cn } from "@/lib/utils";
+
+/** A big part of the page's code, so it is fetched only when the visitor comes near it. */
+const TryOnDemo = dynamic(() => import("@/components/tryon/TryOnDemo").then((module) => module.TryOnDemo), { ssr: false, loading: () => <DemoPlaceholder /> });
+
+/** As tall as the demo at each screen size, so links to places further down the page land right. */
+function DemoPlaceholder() {
+  return <div className="h-[830px] w-full rounded-2xl bg-surface sm:h-[857px] md:h-[942px] lg:h-[760px] xl:h-[902px]" aria-hidden="true" />;
+}
 
 /** The page address never changes while the page is open. */
 const noChange = () => () => {};
@@ -32,6 +41,22 @@ export function HomeTryOn({ dressesOnly = false }: { dressesOnly?: boolean }) {
   const [filter, setFilter] = useState<GarmentFor | "all">("all");
   // Links must be absolute; the page's own address is only known in the browser.
   const origin = useSyncExternalStore(noChange, () => window.location.origin, () => null);
+
+  // The demo starts when it is about two screens away. A link to a place on this page starts it at once, so nothing moves after the jump.
+  const demo = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = demo.current;
+    if (!el || near) return;
+    const start = () => setNear(true);
+    const watcher = new IntersectionObserver(([entry]) => (entry?.isIntersecting || window.location.hash) && start(), { rootMargin: "1000px 0px" });
+    watcher.observe(el);
+    window.addEventListener("hashchange", start);
+    return () => {
+      watcher.disconnect();
+      window.removeEventListener("hashchange", start);
+    };
+  }, [near]);
 
   const own = slug === OWN;
   const garment = own ? null : (getGarment(slug) ?? items[0]!);
@@ -69,8 +94,8 @@ export function HomeTryOn({ dressesOnly = false }: { dressesOnly?: boolean }) {
         <GarmentRow word={word} items={shown} selected={slug} onSelect={setSlug} />
       </fieldset>
 
-      <div className="mt-6">
-        {origin ? (
+      <div ref={demo} className="mt-6">
+        {origin && near ? (
           <TryOnDemo
             garmentUrl={garment ? absolute(garment.image) : undefined}
             outfitGarments={outfit}
@@ -78,7 +103,7 @@ export function HomeTryOn({ dressesOnly = false }: { dressesOnly?: boolean }) {
             startEarly
           />
         ) : (
-          <div className="aspect-[16/9] w-full animate-pulse rounded-2xl bg-surface" aria-hidden="true" />
+          <DemoPlaceholder />
         )}
       </div>
 
@@ -153,13 +178,12 @@ function GarmentRow({ word, items, selected, onSelect }: { word: string; items: 
         </button>
         {items.map((option) => (
           <button key={option.slug} type="button" aria-pressed={option.slug === selected} onClick={() => onSelect(option.slug)} className={tile(option.slug === selected)}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- small local product pictures */}
-            <img
+            <Image
               src={option.image}
               alt=""
               width={768}
               height={1024}
-              loading="lazy"
+              sizes="(min-width: 640px) 112px, 96px"
               className="aspect-[3/4] w-full rounded-lg bg-surface object-cover"
             />
             <span className="mt-1.5 block truncate px-0.5 text-xs font-medium text-ink sm:text-sm">{option.name}</span>
