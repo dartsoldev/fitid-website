@@ -184,7 +184,16 @@
   animation: tryon-sweep 2.4s ease-in-out infinite;
 }
 
+/* Home: the row of real try-on results slides left for ever. The list is printed twice, so -50% is one full turn. */
+@keyframes rr-slide {
+  to { transform: translateX(-50%); }
+}
+.rr-track { animation: rr-slide 60s linear infinite; }
+.rr-strip:hover .rr-track { animation-play-state: paused; }
+
 @media (prefers-reduced-motion: reduce) {
+  .rr-track { animation: none; }
+  .rr-strip { overflow-x: auto; }
   .hl-look, .hl-garment, .hl-beam, .hl-flow, .hl-ring, .rise-in, .tryon-scan::after {
     animation: none;
   }

@@ -12,6 +12,7 @@ import { ForBusinessSection } from "@/components/home/ForBusinessSection";
 import { ForShoppersSection } from "@/components/home/ForShoppersSection";
 import { Hero } from "@/components/home/Hero";
 import { HowItWorksSection } from "@/components/home/HowItWorksSection";
+import { RealResultsSection } from "@/components/home/RealResultsSection";
 import { PricingSummarySection } from "@/components/home/PricingSummarySection";
 import { ProblemSection } from "@/components/home/ProblemSection";
 import { SizeGuidanceSection } from "@/components/home/SizeGuidanceSection";
@@ -38,6 +39,7 @@ export default function HomePage() {
     <>
       <JsonLd data={softwareApplicationSchema()} />
       <Hero />
+      <RealResultsSection />
       <TryNowSection />
       <ProblemSection />
       <HowItWorksSection />
