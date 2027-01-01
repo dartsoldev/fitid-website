@@ -93,6 +93,14 @@ export default function PrivacyPage() {
                 at any time by clearing that website&apos;s data in your browser.
               </p>
               <p>
+                <strong>&ldquo;Email me this look&rdquo; (inside stores).</strong> After a try-on inside a store, you may choose to type your
+                email to get the picture. This is optional. We email you the picture and share your address with that store, with the
+                product you tried. A separate box, unticked unless you tick it, asks whether the store may send you news and offers; if you
+                tick it, we save its exact wording and the time as a record of your choice. Every email has an unsubscribe link. The store
+                can download and delete these addresses, and it is responsible for how it uses them under its own privacy policy. Addresses
+                are deleted when the store is deleted, or earlier if you ask us.
+              </p>
+              <p>
                 <strong>API keys.</strong> If you make an API key, we keep its name, a one-way code of the key, when it was made and last used, and how
                 many pictures it made per day. For each picture we keep its status for 6 days, without the photos. Deleting your account deletes your
                 keys.

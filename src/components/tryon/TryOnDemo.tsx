@@ -126,7 +126,7 @@ export function TryOnDemo({
   /** Store widget: the shopper's random id and the product page, so the store can see sales after a try-on. */
   storeVisit?: { visitor: string; page: string | null };
   /** Called with each finished image (the store widget shows it on the product page). */
-  onResult?: (image: Blob) => void;
+  onResult?: (image: Blob, jobId?: string) => void;
   /** Home page: a cross on the chosen garment that switches to uploading your own garment photo. */
   onUseOwnGarment?: () => void;
   /**
@@ -470,7 +470,7 @@ export function TryOnDemo({
       if (!job) return;
       // Keep a copy on this device so the same try-on is instant next time.
       if (job.image && key) void saveResult(key, job.image, job.seconds);
-      if (job.image) onResult?.(job.image);
+      if (job.image) onResult?.(job.image, jobIdFrom(job.imageUrl));
       if (url && job.image && !layered) setReady((current) => new Set(current).add(url));
       setLook(null);
       setResult({

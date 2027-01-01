@@ -345,3 +345,30 @@ export function accountDeletedEmail(brand: EmailBrand, input: { name: string }):
     text: `Goodbye, ${hello}.\n\n${body}\n\n${help}${footerText(brand)}`,
   };
 }
+
+/**
+ * "Email me this look": the shopper asked for their try-on picture inside a store.
+ * Sent by Tryonclick for the store, with the store's name first and an unsubscribe link.
+ */
+export function lookEmail(
+  brand: EmailBrand,
+  input: { storeName: string; imageUrl: string; productUrl: string | null; unsubscribeUrl: string },
+): BuiltEmail {
+  const store = escapeHtml(input.storeName);
+  const image = `<p style="margin:0 0 18px 0;"><img src="${escapeHtml(input.imageUrl)}" alt="Your try-on picture" width="360" style="display:block;width:100%;max-width:360px;height:auto;border-radius:10px;border:1px solid ${LINE};"></p>`;
+  const kept = "The picture stays available for 7 days, then it is deleted.";
+  const why = `You asked for this picture on ${input.storeName}'s website.`;
+  return {
+    subject: cleanSubject(`Your look from ${input.storeName}`),
+    html: layout(brand, {
+      preheader: `Here is the picture you made on ${input.storeName}.`,
+      heading: `Your look from ${store}`,
+      bodyHtml: `${P("Here is the picture you made. Save it if you want to keep it.")}
+${image}
+${P(escapeHtml(kept))}
+${P(`<span style="font-size:13px;color:${MUTED};">${escapeHtml(why)} <a href="${escapeHtml(input.unsubscribeUrl)}" style="color:${MUTED};">Unsubscribe</a></span>`)}`,
+      button: input.productUrl ? { label: "Back to the product", href: input.productUrl } : undefined,
+    }),
+    text: `Your look from ${input.storeName}\n\nHere is the picture you made: ${input.imageUrl}\n${kept}${input.productUrl ? `\n\nBack to the product: ${input.productUrl}` : ""}\n\n${why}\nUnsubscribe: ${input.unsubscribeUrl}${footerText(brand)}`,
+  };
+}

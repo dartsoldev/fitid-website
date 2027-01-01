@@ -3,6 +3,7 @@ import { ObjectId } from "mongodb";
 import { HttpError, ValidationError } from "@/lib/admin/auth/errors";
 import { collections, getDb } from "@/lib/db/mongo";
 import { monthUsage, storeScope } from "@/lib/usage";
+import { deleteStoreLeads } from "./leads";
 import { deleteStoreSales } from "./sales";
 import {
   issueStoreToken,
@@ -160,6 +161,7 @@ export async function deleteStore(ownerId: ObjectId, id: string): Promise<void> 
   }
   await (await storesCollection()).deleteOne({ _id: store._id });
   await deleteStoreSales(store._id);
+  await deleteStoreLeads(store._id);
 }
 
 /**
@@ -169,13 +171,14 @@ export async function deleteStore(ownerId: ObjectId, id: string): Promise<void> 
 export async function checkStoreForEmbed(
   key: unknown,
   pageOrigin: string | null,
-): Promise<{ ok: true; token: string; storeName: string } | { ok: false; reason: "unknown_key" | "wrong_site" | "paused" }> {
+): Promise<{ ok: true; token: string; storeName: string; collectsEmails: boolean } | { ok: false; reason: "unknown_key" | "wrong_site" | "paused" }> {
   if (!looksLikeStoreKey(key)) return { ok: false, reason: "unknown_key" };
   const store = await (await storesCollection()).findOne({ key });
   if (!store) return { ok: false, reason: "unknown_key" };
   if (store.status !== "active") return { ok: false, reason: "paused" };
   if (!pageOrigin || !originMatchesDomains(pageOrigin, store.domains)) return { ok: false, reason: "wrong_site" };
-  return { ok: true, token: issueStoreToken(store._id.toHexString(), tokenSecret()), storeName: store.name };
+  // Only stores with a Tryonclick dashboard can see collected emails (Shopify stores get theirs later).
+  return { ok: true, token: issueStoreToken(store._id.toHexString(), tokenSecret()), storeName: store.name, collectsEmails: Boolean(store.ownerId) };
 }
 
 /** For the try-on API: the store behind a token, if it may still make try-ons this month. */
@@ -189,6 +192,14 @@ export async function storeForTryOn(token: unknown): Promise<{ store: StoreDoc }
     return { blocked: "This store's try-ons for this month are used up. Please try again next month." };
   }
   return { store };
+}
+
+/** The store behind a store token from the try-on window (for "Email me this look"). */
+export async function storeFromToken(token: unknown): Promise<StoreDoc | null> {
+  const id = readStoreToken(token, tokenSecret());
+  if (!id) return null;
+  const store = await (await storesCollection()).findOne({ _id: new ObjectId(id) });
+  return store && store.status === "active" ? store : null;
 }
 
 export async function findStoreById(id: string): Promise<StoreDoc | null> {
@@ -261,6 +272,7 @@ export async function deleteShopifyStore(shop: string): Promise<void> {
   await col.deleteOne({ _id: store._id });
   await (await getDb()).collection(collections.usageDaily).deleteMany({ scope: storeScope(store._id.toHexString()) });
   await deleteStoreSales(store._id);
+  await deleteStoreLeads(store._id);
 }
 
 /** For the Stripe webhook. */

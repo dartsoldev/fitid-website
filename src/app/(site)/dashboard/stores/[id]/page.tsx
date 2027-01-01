@@ -11,7 +11,10 @@ import { createMetadata } from "@/lib/seo";
 import { getOwnedStore, PAID_PLAN_IDS, storePlans, toPublicStore, type StoreDoc } from "@/lib/stores";
 import { dailyUsage, monthUsage, storeScope } from "@/lib/usage";
 import { currentUser } from "@/lib/users/session";
+import { emailConfigured } from "@/lib/email/mailer";
+import { listLeads } from "@/lib/stores/leads";
 import { salesNumbers } from "@/lib/stores/sales";
+import { ShopperEmails } from "@/components/dashboard/ShopperEmails";
 import { SalesAfterTryOn } from "@/components/dashboard/SalesAfterTryOn";
 import { StoreSettings } from "@/components/dashboard/StoreSettings";
 import { UsageBars } from "@/components/dashboard/UsageBars";
@@ -41,7 +44,8 @@ export default async function StorePage({ params, searchParams }: PageProps<"/da
   }
 
   const scope = storeScope(store._id.toHexString());
-  const [days, month, sales] = await Promise.all([dailyUsage(scope, 30), monthUsage(scope), salesNumbers(store._id)]);
+  const emailQuery = typeof query.q === "string" ? query.q.slice(0, 80) : "";
+  const [days, month, sales, emails] = await Promise.all([dailyUsage(scope, 30), monthUsage(scope), salesNumbers(store._id), listLeads(store._id, emailQuery)]);
   const plan = storePlans()[store.plan];
   const today = days.at(-1)?.tryOns ?? 0;
   const last7 = days.slice(-7).reduce((sum, d) => sum + d.tryOns, 0);
@@ -105,6 +109,15 @@ export default async function StorePage({ params, searchParams }: PageProps<"/da
         </section>
 
         <SalesAfterTryOn numbers={sales} scriptUrl={WIDGET_SCRIPT_URL} storeKey={store.key} />
+
+        <ShopperEmails
+          storeId={store._id.toHexString()}
+          leads={emails.leads}
+          total={emails.total}
+          marketing={emails.marketing}
+          query={emailQuery}
+          emailOn={emailConfigured()}
+        />
 
         <div className="mt-5">
           <StoreSettings store={toPublicStore(store)} scriptUrl={WIDGET_SCRIPT_URL} plansOpen={billing.plans} offers={offers} />

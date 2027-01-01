@@ -116,6 +116,8 @@ export const collections = {
   // "Sales after a try-on": a random id per shopper per store, and the orders stores report.
   storeVisitors: "store_visitors",
   storeOrders: "store_orders",
+  // Shopper emails a store collected with "Email me this look" (and their marketing consent).
+  storeLeads: "store_leads",
   billingEvents: "billing_events",
   apiKeys: "api_keys",
   apiJobs: "api_jobs",
@@ -164,6 +166,8 @@ const INDEXES: [collection: string, keys: IndexSpecification, options?: CreateIn
   [collections.storeOrders, { storeId: 1, orderId: 1 }, { unique: true }],
   [collections.storeOrders, { storeId: 1, at: -1 }],
   [collections.storeOrders, { at: 1 }, { expireAfterSeconds: 395 * 86_400 }],
+  [collections.storeLeads, { storeId: 1, email: 1 }, { unique: true }],
+  [collections.storeLeads, { storeId: 1, createdAt: -1 }],
   [collections.billingEvents, { eventId: 1 }, { unique: true }],
   [collections.apiKeys, { hash: 1 }, { unique: true }],
   [collections.apiKeys, { ownerId: 1, createdAt: 1 }],

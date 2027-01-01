@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { SizeQuiz } from "@/components/size/SizeQuiz";
 import { TryOnDemo } from "@/components/tryon/TryOnDemo";
 import { LogoMark } from "@/components/ui/Logo";
+import { LookEmailBox } from "./LookEmailBox";
 import { sanitizeStoreChart, type StoreChart } from "@/lib/size/store-chart";
 import { warmUpTryOn } from "@/lib/tryon/warm";
 
@@ -25,6 +26,7 @@ export function EmbedTryOn({
   storeOrigin,
   storeToken,
   storeVisit,
+  emailStore,
 }: {
   /** Products that go with this one (optional). */
   outfitGarments: readonly string[];
@@ -36,8 +38,13 @@ export function EmbedTryOn({
   storeToken?: string;
   /** The shopper's random id and the product page, for the store's "sales after a try-on". */
   storeVisit?: { visitor: string; page: string | null };
+  /** Set when this store collects "Email me this look" addresses (and email delivery is on). */
+  emailStore?: { name: string };
 }) {
-  const sendResult = useCallback((image: Blob) => {
+  // The newest picture that exists on our server (a copy remembered on the device has none).
+  const [jobId, setJobId] = useState<string | null>(null);
+  const sendResult = useCallback((image: Blob, id?: string) => {
+    if (id) setJobId(id);
     if (window.parent !== window) window.parent.postMessage({ type: "tryonclick:result", image }, storeOrigin);
   }, [storeOrigin]);
 
@@ -93,6 +100,9 @@ export function EmbedTryOn({
 
       <div className="pt-5">
         <TryOnDemo garmentUrl={garmentUrl} moreGarments={moreGarments} outfitGarments={outfitGarments} storeChart={storeChart} storeToken={storeToken} storeVisit={storeVisit} onResult={sendResult} />
+        {emailStore && storeToken && jobId ? (
+          <LookEmailBox key={jobId} storeName={emailStore.name} storeToken={storeToken} storeOrigin={storeOrigin} page={storeVisit?.page ?? null} jobId={jobId} />
+        ) : null}
       </div>
 
       <div id="quick-size" className="mt-8 scroll-mt-20">
