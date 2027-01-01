@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { BOOK_DEMO_URL } from "@/constants/booking";
 import { routes } from "@/constants/routes";
 import type { NavGroup, NavItem } from "@/types/nav";
@@ -12,6 +12,7 @@ import { AccountButton } from "@/components/auth/AccountButton";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
+import { NavIcon } from "./NavIcon";
 
 interface MobileNavProps {
   groups: NavGroup[];
@@ -104,19 +105,37 @@ export function MobileNav({ groups, link }: MobileNavProps) {
         </div>
 
         <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-4 py-4 sm:px-6">
-          {groups.map((group) => (
-            <div key={group.label} className="mb-2 border-b border-line pb-2">
-              <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-[0.08em] text-muted">{group.label}</p>
-              <ul>
+          {groups.map((group, index) => (
+            <details key={group.label} open={index === 0} className="group border-b border-line">
+              <summary className="flex min-h-13 cursor-pointer list-none items-center justify-between px-3 text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                {group.label}
+                <ChevronDown aria-hidden="true" className="size-5 text-muted transition-transform group-open:rotate-180" />
+              </summary>
+              <ul className="pb-3">
                 {group.items.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className={itemClass}>
-                      {item.label}
+                    <Link href={item.href} className="flex min-h-12 items-center gap-3 rounded-lg px-3 py-2 hover:bg-surface">
+                      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600">
+                        <NavIcon name={item.icon} className="size-[18px]" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[15px] font-medium leading-snug text-ink">{item.label}</span>
+                        {item.description ? (
+                          <span className="block text-[13px] leading-snug text-muted">{item.description}</span>
+                        ) : null}
+                      </span>
                     </Link>
                   </li>
                 ))}
+                {group.footer ? (
+                  <li>
+                    <Link href={group.footer.href} className="flex min-h-11 items-center px-3 text-[15px] font-semibold text-primary-600">
+                      {group.footer.label}
+                    </Link>
+                  </li>
+                ) : null}
               </ul>
-            </div>
+            </details>
           ))}
           <Link href={link.href} className={itemClass}>
             {link.label}

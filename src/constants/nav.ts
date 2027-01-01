@@ -2,46 +2,71 @@ import type { FooterColumn, NavGroup, NavItem } from "@/types/nav";
 import { routes } from "./routes";
 
 /**
- * Header dropdowns (desktop) / grouped lists (mobile). Descriptions say what works
- * today; keep them in step with constants/integrations.ts.
+ * Header menus: a small map of the site. Every link has one short line that says
+ * what the page does today; keep them in step with constants/integrations.ts.
+ * Keep each group at 8 links so the two-column panel stays even.
  */
 export const headerMenus: NavGroup[] = [
   {
-    label: "Products",
+    label: "Product",
     items: [
-      { label: "Virtual try-on", href: routes.virtualTryOn, description: "See clothes on your own photo" },
-      { label: "Size recommendation", href: routes.sizeRecommendation, description: "Your size from a few easy questions" },
-      { label: "Try-on API (beta)", href: routes.developers, description: "Build try-on into your own product" },
-      { label: "Size converter", href: routes.sizeConverter, description: "Free tool for US, UK and EU sizes" },
-      { label: "Size chart generator", href: routes.sizeChartGenerator, description: "Free tool to make a chart for your store" },
-      { label: "Body shape calculator", href: routes.bodyShapeCalculator, description: "Free tool: chest, waist and hips" },
+      { label: "Virtual try-on", href: routes.virtualTryOn, description: "See clothes on your own photo", icon: "shirt" },
+      { label: "How it works", href: routes.howItWorks, description: "Two pictures in, one picture out", icon: "play" },
+      { label: "Try on dresses", href: routes.dressTryOn, description: "Everyday, formal and wedding dresses", icon: "sparkles" },
+      { label: "AI clothes changer", href: routes.clothesChanger, description: "Swap the outfit in a photo", icon: "wand" },
+      { label: "Glasses try-on", href: routes.glassesTryOn, description: "Frames on a photo of your face", icon: "glasses" },
+      { label: "Outfit creator", href: routes.outfitCreator, description: "Pair a top with a bottom", icon: "layers" },
+      { label: "Size recommendation", href: routes.sizeRecommendation, description: "Your size from a few easy questions", icon: "ruler" },
+      { label: "For shoppers", href: routes.forShoppers, description: "Check the look before you buy", icon: "bag" },
     ],
+    note: "Free to try. No card needed.",
+    footer: { label: "Try it free", href: routes.tryOn },
   },
   {
-    label: "Platforms",
+    label: "Free tools",
     items: [
-      { label: "Any website", href: routes.install, description: "One line of code, works today" },
-      { label: "Shopify", href: routes.shopify, description: "Works with the store button. App planned" },
-      { label: "WooCommerce", href: routes.woocommerce, description: "Works with the store button. Plugin planned" },
-      { label: "All integrations", href: routes.integrations, description: "What is live and what is planned" },
-      { label: "Compare try-on software", href: routes.tryOnSoftware, description: "Types, prices and what to check" },
+      { label: "Size converter", href: routes.sizeConverter, description: "US, UK and EU sizes side by side", icon: "swap" },
+      { label: "What size am I?", href: routes.sizeCalculator, description: "A size from your height and weight", icon: "ruler" },
+      { label: "Dress size calculator", href: routes.dressSizeCalculator, description: "From bust, waist and hips", icon: "calculator" },
+      { label: "Pants size calculator", href: routes.pantsSizeCalculator, description: "Waist size and leg length", icon: "calculator" },
+      { label: "Shirt size calculator", href: routes.shirtSizeCalculator, description: "Men's size from chest, neck and sleeve", icon: "calculator" },
+      { label: "Kids' size chart", href: routes.kidsSizeCalculator, description: "By height or age, baby to big kids", icon: "baby" },
+      { label: "Body shape calculator", href: routes.bodyShapeCalculator, description: "From chest, waist and hips", icon: "shapes" },
+      { label: "Face shape detector", href: routes.faceShapeDetector, description: "From one selfie, in your browser", icon: "scan" },
     ],
+    note: "Every tool is free. No sign-up.",
+  },
+  {
+    label: "For stores",
+    items: [
+      { label: "For business", href: routes.business, description: "What try-on does for a clothing store", icon: "store" },
+      { label: "Add to your store", href: routes.install, description: "One line of code, works today", icon: "code" },
+      { label: "Shopify", href: routes.shopify, description: "Works with the store button. App planned", icon: "plug" },
+      { label: "WooCommerce", href: routes.woocommerce, description: "Works with the store button. Plugin planned", icon: "plug" },
+      { label: "Try-on API (beta)", href: routes.developers, description: "Build try-on into your own product", icon: "terminal" },
+      { label: "Live demo store", href: routes.demoStore, description: "Press the button on a sample shop", icon: "monitor" },
+      { label: "Return rate calculator", href: routes.returnRateCalculator, description: "What returns cost your store", icon: "chart" },
+      { label: "Compare try-on software", href: routes.tryOnSoftware, description: "Types, prices and what to check", icon: "scale" },
+    ],
+    note: "What is live and what is planned:",
+    footer: { label: "All integrations", href: routes.integrations },
   },
   {
     label: "Resources",
     items: [
-      { label: "How it works", href: routes.howItWorks },
-      { label: "For shoppers", href: routes.forShoppers },
-      { label: "For stores", href: routes.business },
-      { label: "Return rate calculator", href: routes.returnRateCalculator },
-      { label: "Live demo store", href: routes.demoStore },
-      { label: "Blog", href: routes.blog },
-      { label: "FAQ", href: routes.faq },
+      { label: "Blog", href: routes.blog, description: "Guides on try-on, sizing and returns", icon: "book" },
+      { label: "FAQ", href: routes.faq, description: "Short answers to common questions", icon: "help" },
+      { label: "Size chart generator", href: routes.sizeChartGenerator, description: "Make a size chart for your store", icon: "table" },
+      { label: "2027 retail calendar", href: routes.retailCalendar2027, description: "Sale dates for clothing stores", icon: "calendar" },
+      { label: "Color of the Year 2027", href: routes.colorOfTheYear2027, description: "The color and how to wear it", icon: "palette" },
+      { label: "Security", href: routes.security, description: "How your photos are kept safe", icon: "shield" },
+      { label: "About", href: routes.about, description: "Who builds Tryonclick", icon: "users" },
+      { label: "Contact", href: routes.contact, description: "Ask us anything", icon: "mail" },
     ],
   },
 ];
 
-/** Plain link between Platforms and Resources. */
+/** Plain link between For stores and Resources. */
 export const pricingLink: NavItem = { label: "Pricing", href: routes.pricing };
 
 export const footerColumns: FooterColumn[] = [

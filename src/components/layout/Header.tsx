@@ -15,7 +15,7 @@ import { NavMenu } from "./NavMenu";
  * Only the dropdowns, the drawer and the account button ship client JS.
  */
 export function Header() {
-  const [products, platforms, resources] = headerMenus;
+  const [product, tools, stores, resources] = headerMenus;
   return (
     <header className="sticky top-0 z-40">
       <a
@@ -28,12 +28,15 @@ export function Header() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
           <Logo />
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-1">
+            <ul className="relative flex items-center gap-0.5">
               <li>
-                <NavMenu group={products!} />
+                <NavMenu group={product!} />
               </li>
               <li>
-                <NavMenu group={platforms!} />
+                <NavMenu group={tools!} />
+              </li>
+              <li>
+                <NavMenu group={stores!} />
               </li>
               <li>
                 <Link href={pricingLink.href} className="inline-flex h-10 items-center rounded-full px-3.5 text-[15px] font-medium text-ink/80 hover:bg-surface hover:text-ink">
@@ -48,9 +51,12 @@ export function Header() {
 
           <div className="hidden items-center justify-end gap-2 lg:flex">
             <AccountButton />
-            <Button href={BOOK_DEMO_URL} variant="secondary" size="sm" className="shadow-card">
-              Book a demo
-            </Button>
+            {/* Four menus need the room on small laptops; the demo link is also in the drawer and on /business. */}
+            <span className="hidden xl:block">
+              <Button href={BOOK_DEMO_URL} variant="secondary" size="sm" className="shadow-card">
+                Book a demo
+              </Button>
+            </span>
             <Button href={routes.tryOn} size="sm">
               Start free
             </Button>
