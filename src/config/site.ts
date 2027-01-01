@@ -48,8 +48,16 @@ export const siteConfig = {
     heroScreenshot: process.env.NEXT_PUBLIC_HERO_SCREENSHOT ?? "",
   },
   /**
+   * Tryonclick's own social accounts: shown in the footer and listed for search engines.
+   * Add TikTok, YouTube, X, LinkedIn and Facebook here once they exist.
+   */
+  social: [
+    { name: "Instagram", url: "https://www.instagram.com/tryonclick/" },
+    { name: "Pinterest", url: "https://www.pinterest.com/tryonclick/" },
+  ],
+  /**
    * Public pages that are officially about Tryonclick, for search engines ("sameAs").
-   * Add the LinkedIn, Instagram and Facebook addresses here once they exist.
+   * The social accounts above are added to this list automatically.
    */
   profiles: ["https://www.dartsol.com/products/tryonclick"],
   /** Honest, public product status labels used across the site. */

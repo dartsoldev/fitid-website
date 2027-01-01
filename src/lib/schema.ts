@@ -32,7 +32,7 @@ export function organizationSchema(): JsonLd {
     name: siteConfig.name,
     alternateName: "Tryonclick by DartSol",
     url: siteConfig.url,
-    sameAs: [...siteConfig.profiles],
+    sameAs: [...siteConfig.profiles, ...siteConfig.social.map((account) => account.url)],
     parentOrganization: {
       "@type": "Organization",
       name: siteConfig.legal.entityName,

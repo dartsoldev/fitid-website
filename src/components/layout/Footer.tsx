@@ -5,6 +5,7 @@ import { routes } from "@/constants/routes";
 import { footerColumns } from "@/constants/nav";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { CookieSettingsButton } from "@/components/tracking/CookieSettingsButton";
 import type { NavItem } from "@/types/nav";
 
@@ -42,6 +43,7 @@ export function Footer({ showCookieSettings = false }: { showCookieSettings?: bo
               <br />
               {siteConfig.legal.address.city}, {siteConfig.legal.address.region} {siteConfig.legal.address.postalCode}, USA
             </address>
+            <SocialLinks className="mt-6" />
             <p className="mt-6 max-w-xs text-xs leading-relaxed text-muted">
               Try-on pictures are previews and size advice is a guide. Fit may vary.
             </p>
