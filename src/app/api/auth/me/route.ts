@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { assertSameSite, tryOnError, tryOnJson } from "@/lib/tryon/server";
+import { emailSignInConfigured } from "@/lib/users/email-code";
 import { currentUser, deleteUserAccount, googleSignInConfigured, toPublicUser } from "@/lib/users/session";
 import { HttpError } from "@/lib/admin/auth/errors";
 import { emailAccountDeleted } from "@/lib/email/customer";
@@ -11,7 +12,9 @@ export const runtime = "nodejs";
 export async function GET(request: NextRequest) {
   try {
     const user = await currentUser();
-    return tryOnJson({ user: user ? toPublicUser(user) : null, signInAvailable: googleSignInConfigured() });
+    const google = googleSignInConfigured();
+    const email = emailSignInConfigured();
+    return tryOnJson({ user: user ? toPublicUser(user) : null, signInAvailable: google || email, google, email });
   } catch (error) {
     return tryOnError(error, request);
   }

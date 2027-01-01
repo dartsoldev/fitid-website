@@ -55,7 +55,7 @@ export default async function CreditsPage() {
         ) : null}
 
         <ul className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-3 md:items-center">
-          {CREDIT_PACKS.map((pack) => (
+          {CREDIT_PACKS.filter((pack) => !pack.big).map((pack) => (
             <li
               key={pack.id}
               className={cn(
@@ -96,6 +96,39 @@ export default async function CreditsPage() {
             </li>
           ))}
         </ul>
+
+        <section aria-labelledby="big-packs-title" className="mx-auto mt-6 grid max-w-5xl gap-5 rounded-2xl border border-line bg-white p-6 shadow-card sm:p-7 md:grid-cols-3 md:items-center">
+          <div>
+            <h2 id="big-packs-title" className="text-lg font-semibold text-ink">
+              Big packs
+            </h2>
+            <p className="mt-1 text-sm text-muted">For families, stylists and creators who try on a lot.</p>
+          </div>
+          {CREDIT_PACKS.filter((pack) => pack.big).map((pack) => (
+            <div key={pack.id} className="flex items-center justify-between gap-4 border-t border-line pt-5 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+              <div>
+                <p className="text-sm font-medium text-ink">
+                  {pack.credits.toLocaleString("en-US")} credits
+                </p>
+                <p className="mt-1 text-3xl font-semibold tracking-tight text-ink">{formatMoney(pack.priceCents)}</p>
+                <p className="mt-1 text-sm text-muted">About {perTryOn(pack)} per picture</p>
+              </div>
+              <div className="w-36 shrink-0">
+                {!open ? (
+                  <button type="button" disabled className="h-11 w-full rounded-lg border border-line bg-surface text-sm font-medium text-muted">
+                    Opens soon
+                  </button>
+                ) : user ? (
+                  <BuyCredits pack={pack.id} label="Get credits" primary={false} />
+                ) : (
+                  <Button href={`${routes.signIn}?next=${encodeURIComponent(routes.credits)}`} variant="secondary" fullWidth>
+                    Sign in to buy
+                  </Button>
+                )}
+              </div>
+            </div>
+          ))}
+        </section>
 
         {open ? (
           <p className="mt-6 flex items-center justify-center gap-2 text-center text-sm text-muted">

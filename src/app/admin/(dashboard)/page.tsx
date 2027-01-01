@@ -25,7 +25,7 @@ export default async function AdminDashboardPage() {
         <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard label="Customer accounts" value={customers.total} href="/admin/customers" hint={`${customers.today} new today`} />
           <StatCard label="New this week" value={customers.week} href="/admin/customers" hint="Signed up with Google" />
-          <StatCard label="Got 10 free credits" value={customers.bonusAccounts} href="/admin/customers" />
+          <StatCard label="Got welcome credits" value={customers.bonusAccounts} href="/admin/customers" />
           <StatCard label="Credits used on try-ons" value={customers.creditsUsed} href="/admin/usage" hint={`${customers.creditsUsedWeek} in the last 7 days`} />
         </div>
       ) : null}

@@ -24,16 +24,16 @@ describe("CSV downloads", () => {
 });
 
 describe("running-low email rule", () => {
-  it("is on at 5 credits by default", () => {
-    assert.deepEqual(DEFAULT_EMAIL_AUTOMATION, { lowCreditsOn: true, lowCreditsAt: 5 });
+  it("is on at 2 credits by default", () => {
+    assert.deepEqual(DEFAULT_EMAIL_AUTOMATION, { lowCreditsOn: true, lowCreditsAt: 2 });
   });
 
   it("counts 1 to the number as low, but not 0 (it has its own email) and not more", () => {
     const on = DEFAULT_EMAIL_AUTOMATION;
-    assert.equal(isLowBalance(5, on), true);
+    assert.equal(isLowBalance(2, on), true);
     assert.equal(isLowBalance(1, on), true);
     assert.equal(isLowBalance(0, on), false);
-    assert.equal(isLowBalance(6, on), false);
+    assert.equal(isLowBalance(3, on), false);
     assert.equal(isLowBalance(3, { ...on, lowCreditsOn: false }), false);
   });
 
@@ -45,13 +45,13 @@ describe("running-low email rule", () => {
 });
 
 describe("credit plans", () => {
-  it("start at $6.99 and get cheaper per picture as they grow", () => {
+  it("start at $1.99 and get cheaper per picture as they grow", () => {
     const sorted = [...CREDIT_PACKS].sort((a, b) => a.priceCents - b.priceCents);
-    assert.equal(sorted[0]!.priceCents, 699);
+    assert.equal(sorted[0]!.priceCents, 199);
     for (let i = 1; i < sorted.length; i += 1) {
       assert.ok(sorted[i]!.priceCents / sorted[i]!.credits < sorted[i - 1]!.priceCents / sorted[i - 1]!.credits);
     }
     assert.equal(CREDIT_PACKS.filter((p) => p.popular).length, 1);
-    assert.equal(perTryOn(sorted[0]!), "11.7¢");
+    assert.equal(perTryOn(sorted[0]!), "13.3¢");
   });
 });

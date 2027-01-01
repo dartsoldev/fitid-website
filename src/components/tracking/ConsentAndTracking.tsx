@@ -47,21 +47,21 @@ export function ConsentAndTracking({ ga, gtm, pixel, privacyHref }: { ga: string
     <div role="dialog" aria-modal="false" aria-labelledby="consent-title" className="fixed inset-x-3 bottom-3 z-50 sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-w-md">
       <div className="rounded-2xl border border-line bg-white p-5 shadow-xl">
         <p id="consent-title" className="text-base font-semibold text-ink">
-          Can we measure visits?
+          Cookies on Tryonclick
         </p>
         <p className="mt-1.5 text-sm leading-relaxed text-muted">
-          With your OK we use Google Analytics{pixel ? " and the Meta Pixel" : ""} to see which pages and ads bring visitors. They set cookies. Your try-on
-          photos are never shared with them.{" "}
+          Essential cookies keep you signed in and make payments work, so they are always on. With your OK we also use Google Analytics
+          {pixel ? " and the Meta Pixel" : ""} to see which pages and ads bring visitors. Your try-on photos are never shared with them.{" "}
           <a href={privacyHref} className="text-primary-500 underline underline-offset-2">
             Privacy policy
           </a>
         </p>
         <div className="mt-4 grid grid-cols-2 gap-2">
           <button type="button" onClick={() => decide("declined")} className="h-11 rounded-lg border border-line bg-white text-[15px] font-medium text-ink hover:bg-surface">
-            Decline
+            Essential only
           </button>
           <button type="button" onClick={() => decide("accepted")} className="h-11 rounded-lg bg-primary-500 text-[15px] font-medium text-white hover:bg-primary-600">
-            Accept
+            Accept all
           </button>
         </div>
       </div>

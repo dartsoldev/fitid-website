@@ -5,7 +5,7 @@
  * credit balance: SIGNUP_BONUS credits when the account is made, plus any credits bought.
  * A credit is only used once the free try-ons are gone, and a failed try-on gives it back.
  */
-export const SIGNUP_BONUS_CREDITS = 10;
+export const SIGNUP_BONUS_CREDITS = 5;
 
 /** The most an admin can add or remove in one go, so a typing slip stays small. */
 export const MAX_ADMIN_ADJUST = 1000;

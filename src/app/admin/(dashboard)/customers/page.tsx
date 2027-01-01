@@ -34,7 +34,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
       <PageHeader title="Customers" description="People who signed in on the website, and their try-on credits. Open one to give or remove credits." />
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Accounts" value={stats.total} hint={`${stats.today} today · ${stats.week} in the last 7 days`} />
-        <StatCard label="Got 10 free credits" value={stats.bonusAccounts} hint={`${stats.bonusCredits} welcome credits given`} />
+        <StatCard label="Got welcome credits" value={stats.bonusAccounts} hint={`${stats.bonusCredits} welcome credits given`} />
         <StatCard label="Credits used on try-ons" value={stats.creditsUsed} hint={`${stats.creditsUsedWeek} in the last 7 days`} />
         <StatCard label="Signed in this week" value={stats.activeWeek} hint="Last sign-in within 7 days" />
       </div>

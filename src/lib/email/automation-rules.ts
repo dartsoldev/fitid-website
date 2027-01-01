@@ -2,7 +2,7 @@
  * Rules for the automatic "running low on credits" email. No server-only imports.
  * The admin turns it on or off and picks the number in Admin → Settings.
  */
-export const LOW_CREDITS_DEFAULT = 5;
+export const LOW_CREDITS_DEFAULT = 2;
 export const LOW_CREDITS_MAX = 50;
 /** At most one "running low" email in this long, however often the balance dips. */
 export const LOW_CREDITS_GAP_MS = 7 * 24 * 60 * 60 * 1000;

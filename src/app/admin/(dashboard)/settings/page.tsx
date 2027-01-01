@@ -17,7 +17,7 @@ export const metadata: Metadata = { title: "Settings" };
 
 /** The automatic emails, in the order a customer meets them. */
 const AUTOMATIC_EMAILS = [
-  { name: "Welcome", when: "First Google sign-in, with their 10 free credits", to: "Customer" },
+  { name: "Welcome", when: "First sign-in (Google or email), with their free credits", to: "Customer" },
   { name: "New sign-up alert", when: "Every new account", to: "Your team inbox" },
   { name: "Running low", when: "Credits fall to your number below (at most weekly)", to: "Customer" },
   { name: "Out of credits", when: "Credits reach 0 (at most weekly)", to: "Customer" },

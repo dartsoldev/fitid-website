@@ -2,6 +2,9 @@
 export interface Me {
   user: { name: string; email: string; credits: number } | null;
   signInAvailable: boolean;
+  /** Which ways to sign in are switched on. */
+  google?: boolean;
+  email?: boolean;
 }
 
 let request: Promise<Me | null> | undefined;

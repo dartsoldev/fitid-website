@@ -764,7 +764,7 @@ export function TryOnDemo({
                 }}
                 className="mt-2 inline-flex font-semibold text-primary-500 underline underline-offset-2"
               >
-                {errorCode === "sign_in" ? "Sign in with Google for 10 free credits" : "Get more credits"}
+                {errorCode === "sign_in" ? `Sign in for ${SIGNUP_BONUS_CREDITS} free credits` : "Get more credits"}
               </a>
             ) : null}
           </div>

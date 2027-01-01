@@ -18,7 +18,8 @@ const SESSION_MS = 30 * 24 * 60 * 60 * 1000;
 
 export interface UserDoc {
   _id: ObjectId;
-  googleSub: string;
+  /** Set for accounts that signed in with Google. Missing for email-only accounts. */
+  googleSub?: string;
   email: string;
   name: string;
   status: "active" | "blocked";
@@ -67,6 +68,13 @@ export async function upsertGoogleUser(profile: GoogleProfile): Promise<{ user: 
   const db = await getDb();
   const users = db.collection<Omit<UserDoc, "_id">>(collections.users);
   const now = new Date();
+  // Someone who first signed up with a code to this email is the same person: Google has checked the address.
+  const linked = await users.findOneAndUpdate(
+    { email: profile.email, googleSub: { $exists: false } },
+    { $set: { googleSub: profile.sub, name: profile.name, lastLoginAt: now } },
+    { returnDocument: "after" },
+  );
+  if (linked) return { user: linked as UserDoc, isNew: false };
   const result = await users.findOneAndUpdate(
     { googleSub: profile.sub },
     {
@@ -74,6 +82,26 @@ export async function upsertGoogleUser(profile: GoogleProfile): Promise<{ user: 
       $setOnInsert: { googleSub: profile.sub, status: "active" as const, createdAt: now, credits: 0 },
     },
     { upsert: true, returnDocument: "after", includeResultMetadata: true },
+  );
+  if (!result.value) throw new Error("user upsert returned nothing");
+  return { user: result.value as UserDoc, isNew: !result.lastErrorObject?.updatedExisting };
+}
+
+/**
+ * "Sign up with email", after the code was checked: the account with this address
+ * (made with Google or with a code), or a new one.
+ */
+export async function findOrCreateEmailUser(email: string): Promise<{ user: UserDoc; isNew: boolean }> {
+  const db = await getDb();
+  const users = db.collection<Omit<UserDoc, "_id">>(collections.users);
+  const now = new Date();
+  const result = await users.findOneAndUpdate(
+    { email },
+    {
+      $set: { lastLoginAt: now },
+      $setOnInsert: { email, name: email.split("@")[0]!.slice(0, 80), status: "active" as const, createdAt: now, credits: 0 },
+    },
+    { sort: { createdAt: 1 }, upsert: true, returnDocument: "after", includeResultMetadata: true },
   );
   if (!result.value) throw new Error("user upsert returned nothing");
   return { user: result.value as UserDoc, isNew: !result.lastErrorObject?.updatedExisting };

@@ -10,12 +10,16 @@ export interface CreditPack {
   priceCents: number;
   note: string;
   popular?: boolean;
+  /** Big packs for heavy use, shown in their own row under the main three. */
+  big?: boolean;
 }
 
 export const CREDIT_PACKS: readonly CreditPack[] = [
-  { id: "starter", name: "Starter", credits: 60, priceCents: 699, note: "Good for one shopping trip" },
-  { id: "plus", name: "Plus", credits: 175, priceCents: 1499, note: "Good for a new season's wardrobe", popular: true },
-  { id: "pro", name: "Pro", credits: 400, priceCents: 2999, note: "Good for regular shoppers and families" },
+  { id: "mini", name: "Mini", credits: 15, priceCents: 199, note: "For a quick look at a few pieces" },
+  { id: "standard", name: "Standard", credits: 60, priceCents: 699, note: "For one shopping trip", popular: true },
+  { id: "plus", name: "Plus", credits: 100, priceCents: 999, note: "For a new season's wardrobe" },
+  { id: "family", name: "Family", credits: 300, priceCents: 2400, note: "For families and regular shoppers", big: true },
+  { id: "creator", name: "Creator", credits: 1000, priceCents: 6900, note: "For stylists and creators", big: true },
 ];
 
 export function findPack(id: unknown): CreditPack | null {

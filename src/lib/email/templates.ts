@@ -372,3 +372,20 @@ ${P(`<span style="font-size:13px;color:${MUTED};">${escapeHtml(why)} <a href="${
     text: `Your look from ${input.storeName}\n\nHere is the picture you made: ${input.imageUrl}\n${kept}${input.productUrl ? `\n\nBack to the product: ${input.productUrl}` : ""}\n\n${why}\nUnsubscribe: ${input.unsubscribeUrl}${footerText(brand)}`,
   };
 }
+
+/** "Sign up with email": the 6-digit code. Nothing else in it, so it is quick to read on a phone. */
+export function signInCodeEmail(brand: EmailBrand, input: { code: string; minutes: number }): BuiltEmail {
+  const code = input.code.replace(/\D/g, "").slice(0, 6);
+  const note = `It works for ${input.minutes} minutes. If you did not ask for it, you can ignore this email: nobody can sign in without the code.`;
+  return {
+    subject: cleanSubject(`${code} is your ${brand.name} code`),
+    html: layout(brand, {
+      preheader: `Your sign-in code is ${code}.`,
+      heading: "Your sign-in code",
+      bodyHtml: `${P(`Type this code on ${escapeHtml(brand.name)} to sign in.`)}
+${bigNumber(code, "your code")}
+${P(`<span style="font-size:13px;color:${MUTED};">${escapeHtml(note)}</span>`)}`,
+    }),
+    text: `Your ${brand.name} sign-in code is ${code}.\n\n${note}${footerText(brand)}`,
+  };
+}

@@ -142,7 +142,7 @@ describe("credit packs", () => {
     assert.deepEqual(each, [...each].sort((a, b) => b - a));
   });
   it("only finds packs on the list, and shows prices for people", () => {
-    assert.equal(findPack("plus")?.credits, 175);
+    assert.equal(findPack("plus")?.credits, 100);
     for (const bad of ["free", "", null, undefined, { id: "plus" }, "popular"]) assert.equal(findPack(bad), null);
     assert.equal(formatMoney(900), "$9");
     assert.equal(formatMoney(950), "$9.50");

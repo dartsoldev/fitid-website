@@ -49,11 +49,16 @@ export default function PrivacyPage() {
                 We never receive your Google password. You can delete your account at any time from the My account page.
               </p>
               <p>
+                <strong>When you sign in with your email</strong>, we store your email address with your account and send
+                you a 6-digit code to type in. We keep only a scrambled copy of the code, and it is deleted after 10
+                minutes or once it is used. There is no password.
+              </p>
+              <p>
                 <strong>Credits and payments.</strong> For signed-in accounts we keep your credit balance and a list of
                 credit changes (welcome bonus, try-ons paid with a credit, purchases). When you buy credits or a store
                 plan, payment is handled by Stripe: we receive a payment confirmation and Stripe&apos;s customer and
                 subscription references, never your full card number. When you delete your account we keep only a
-                one-way code of your Google account, so the welcome bonus is not given twice.
+                one-way code of your Google account or email address, so the welcome bonus is not given twice.
               </p>
               <p>
                 <strong>Your free try-ons.</strong> When you use a free try-on without an account, we set one cookie that remembers it on your device
