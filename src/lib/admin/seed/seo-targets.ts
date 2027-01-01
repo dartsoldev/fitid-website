@@ -134,6 +134,12 @@ export const seoTargets: Record<string, SeoTarget> = {
     metaDescription:
       "Use Google's free 'Try it on' button in Search, with a selfie or in Chrome. Exact steps, best photo, how to delete it, and fixes if the button is missing.",
   },
+  "best-virtual-try-on-api": {
+    focusKeyword: "best virtual try on api",
+    metaTitle: "Best Virtual Try-On API: 7 Compared by Price",
+    metaDescription:
+      "Virtual try-on API pricing from each company's own page: Google, FASHN, Genlook, Photoroom and more. Cost per picture, free tests, speed and products.",
+  },
   "prom-dress-trends-2027": {
     focusKeyword: "prom dress trends 2027",
     metaTitle: "Prom Dress Trends 2027: Styles and Colors",

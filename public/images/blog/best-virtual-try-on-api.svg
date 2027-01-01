@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="">
+  <rect width="1200" height="675" fill="#F3F5FF"/>
+  <g fill="none" stroke="#CFD6FF" stroke-width="1"><path d="M0 112h1200M0 224h1200M0 337h1200M0 450h1200M0 562h1200M200 0v675M400 0v675M600 0v675M800 0v675M1000 0v675"/></g>
+  <g stroke="#243DFF" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="#ffffff">
+    <rect x="130" y="130" width="190" height="190" rx="24"/><circle cx="225" cy="200" r="30" fill="#AEB9FF"/><path d="M170 296q8-50 55-50t55 50" fill="#AEB9FF"/>
+    <rect x="130" y="360" width="190" height="190" rx="24"/><path d="M195 400l-36 20 14 34 16-6v62h72v-62l16 6 14-34-36-20q-12 14-30 14t-30-14z" fill="#E7EBFF"/>
+    <path d="M345 225h70q30 0 30 40v30M345 455h70q30 0 30-40v-30" fill="none"/>
+    <rect x="450" y="230" width="280" height="220" rx="28" fill="#243DFF"/>
+    <path d="M750 340h80m-24-22l24 22-24 22" fill="none"/>
+    <rect x="860" y="130" width="220" height="420" rx="24"/><circle cx="970" cy="220" r="34" fill="#AEB9FF"/><path d="M925 270l-36 24 16 40 20-8v92h90v-92l20 8 16-40-36-24q-16 18-45 18t-45-18z" fill="#E7EBFF"/><path d="M938 420v90M1002 420v90" fill="none"/>
+  </g>
+  <text x="590" y="362" font-family="Consolas, monospace" font-size="62" font-weight="700" text-anchor="middle" fill="#ffffff">{ API }</text>
+</svg>

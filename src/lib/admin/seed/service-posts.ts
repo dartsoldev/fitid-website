@@ -931,6 +931,130 @@ Found something without the button? [Try it on with Tryonclick](/try-on).
 `),
   },
   {
+    slug: "best-virtual-try-on-api",
+    title: "Best Virtual Try-On API for Clothes: 7 Compared by Price",
+    excerpt:
+      "Seven virtual try-on APIs compared by price per picture, free tests, products and speed. Every price was read on the company's own page, with the cost of 1,000 try-ons side by side.",
+    category: "For Merchants",
+    tags: ["virtual try-on api", "developers", "pricing", "comparison"],
+    featuredImage: "/images/blog/best-virtual-try-on-api.svg",
+    featuredImageAlt: "Drawing of a person photo and a shirt photo going into an API box, and a picture of the person in the shirt coming out",
+    publishedAt: "2027-01-01",
+    focusKeyword: "best virtual try on api",
+    content: md(`
+There is no single best virtual try-on API. On price, **Genlook** is the lowest we found, from 2 to 4 cents a picture. **Google** costs 6 cents and fits teams that already use Google Cloud. **FASHN** costs 7.5 cents and has the most control for fashion photos.
+
+> **The short answer:** pick two APIs, send the same five products and the same five people to both, and look at the pictures. Price differences are small. Bad pictures are expensive.
+
+No developer on your team? Then you do not need an API. [Add a ready-made try-on button](/install) with one line of code.
+
+**We make Tryonclick, and it has an API too.** It is in this list, so read the page with that in mind. We have not tested the picture quality of the others, so this is a price and feature comparison, not a ranking of quality.
+
+## Virtual try-on API pricing compared
+
+All prices are in US dollars and were read on January 1, 2027.
+
+| API | One try-on | 1,000 try-ons | Smallest purchase |
+|---|---|---|---|
+| [Genlook](https://genlook.app/developers) | $0.04, or $0.02 on a plan | $40, or $20 on a plan | $5 pack |
+| [Google](https://cloud.google.com/vertex-ai/generative-ai/pricing) | $0.06 | $60 | None stated |
+| [FASHN](https://fashn.ai/pricing) | From $0.075 | From $75 | $7.50 |
+| [FASHN on fal.ai](https://fal.ai/models/fal-ai/fashn/tryon/v1.6) | $0.075 | $75 | Not stated |
+| [Photoroom](https://www.photoroom.com/api/pricing) | $0.10 | $100 | Monthly plan |
+| [Pixelcut](https://www.pixelcut.ai/api) | $0.10 | $100 | $10 a month |
+| [Tryonclick](/developers) (ours) | Not on sale yet | Not on sale yet | Free test keys |
+
+FASHN can use 1, 2 or 3 credits for one picture, depending on size and quality. So the highest setting costs 22.5 cents. See our [FASHN pricing page](/compare/fashn-ai-pricing) for the full sum.
+
+### APIs without a price we could read
+
+- [FitRoom](https://fitroom.app/api-pricing): one try-on is 1 credit, but the price of a credit did not show on the page.
+- [TryItOn](https://tryiton.now/for-developers): one picture is 1 credit. We could not see the price of its credit packs.
+- Kling: its price page showed us no prices. The older [Kling try-on on fal.ai](https://fal.ai/models/fal-ai/kling/v1-5/kolors-virtual-try-on) is marked as deprecated, so do not start a new project on it.
+
+## What each API can do
+
+| API | Products | Speed it claims | Free test |
+|---|---|---|---|
+| Genlook | Clothes, shoes, glasses, jewelry, bags, hats | About 8 seconds | 10 credits |
+| Google | Clothes | Not stated | None stated for try-on |
+| FASHN (Try-On Max) | Clothes, shoes, hats, jewelry, bags | 10 to 55 seconds | No free API credits |
+| Photoroom | Clothes | Not stated | 1,000 test calls a month, with a watermark |
+| Pixelcut | Clothes, best with tops | Not stated | None stated |
+| Tryonclick | Clothes | 10 to 25 seconds, longer after a quiet time | Test keys that return a sample picture |
+
+These are the companies' own claims. Time it yourself, from your own server, before you promise a number to your shoppers.
+
+## Which one should you choose?
+
+- **You want the lowest price:** start with Genlook.
+- **You already pay for Google Cloud:** use Google's virtual-try-on-001. It can return up to 4 pictures for each request, and the price is for each picture.
+- **You make product photos for a brand:** look at FASHN. Its pictures can be very large, up to 4K.
+- **You also need background removal and photo editing:** look at Photoroom or Pixelcut. Try-on is one tool of many there.
+- **You want try-on and a size suggestion together:** look at [our API](/developers). The size call is free and can use your own size chart. It is a beta with a shared daily limit, so it is not ready for a very large store.
+- **You want shoes, glasses or jewelry:** do not use ours, Google's or Photoroom's. They are made for clothes.
+
+## The costs people forget
+
+The picture is the cheap part. Plan for these too:
+
+1. **Building the button.** You need an upload screen, a waiting screen, an error message and a phone version.
+2. **Second tries.** Shoppers often test more than one photo or color. Count 2 or 3 pictures for each shopper, not one.
+3. **People who abuse it.** Without a daily limit for each visitor, one person can spend your whole budget in a night.
+4. **Photo privacy.** You are sending a photo of a real person to another company. Write it in your privacy policy, and say when the photo is deleted.
+5. **Keeping the key secret.** Call the API from your server. If the key is in your web page, anyone can copy it and spend your credits.
+
+If that is more work than you want, a ready-made button already includes these parts. Here is [what the finished tools cost](/blog/how-much-does-virtual-try-on-cost).
+
+## How long is the shopper's photo kept?
+
+Ask this before you sign up. Here is what we found on the companies' pages:
+
+- **FASHN** keeps the result for three days as standard, and does not train on your content unless you agree.
+- **Pixelcut** deletes photos and results after 24 hours at most.
+- **Tryonclick** removes photos within 7 days and does not use them to train AI.
+- **Google, Photoroom and fal.ai:** we did not find a clear answer on the pages we read. Ask them, or read their data terms.
+
+## How to test a try-on API in one hour
+
+1. Choose five of your own products: one plain shirt, one with a print, one dress, one pair of pants and one dark item.
+2. Use five photos of people who said yes. Mix body types, skin tones and light.
+3. Send all 25 pairs to two APIs, and save the results with the time each one took.
+4. Check four things: is the color right, is the print right, is the length right, and is the face still the same person?
+5. Count the pictures you would be happy to show a customer. Divide the total cost by that number. **That is your real price.**
+
+An API at 4 cents that gets half of the pictures right costs more than one at 7 cents that gets nine out of ten right.
+
+## Common questions
+
+### How much does a virtual try-on API cost?
+
+On January 1, 2027, the prices we could read were between $0.02 and $0.10 for one normal picture. Large, high quality pictures can cost more than 20 cents.
+
+### How much is the Google virtual try-on API?
+
+Google's price page lists virtual try-on at $0.06 for each picture. If you ask for 4 pictures in one request, you pay for 4.
+
+### Is there a free virtual try-on API?
+
+Not for real use, as far as we found. For testing, Genlook gives 10 free credits, Photoroom gives 1,000 test calls a month with a watermark, and Tryonclick gives free test keys that return a sample picture.
+
+### Can I use a try-on API on Shopify or WooCommerce?
+
+Yes, but a developer has to build the button and a small server part. If you only need the button, use an app or [one line of code](/install).
+
+### Do I need 3D models of my clothes?
+
+No. All the APIs in the price table work from normal photos of the product.
+
+### Can an API tell the shopper their size?
+
+Most only make the picture. A try-on picture shows the look and not the fit. For size you need a second tool, or an API with a size call.
+
+Ready to build? [Get a free test key](/developers) and send your first request in a few minutes.
+`),
+  },
+  {
     slug: "prom-dress-trends-2027",
     title: "Prom Dress Trends 2027: The Styles and Colors to Know",
     excerpt:
